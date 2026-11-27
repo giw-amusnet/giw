@@ -2,6 +2,11 @@
 
 Godot 4.7 game (GL Compatibility renderer, 1920x1080, web-export friendly).
 
+## Setup
+
+Large assets (models, textures, audio) are stored with Git LFS. Install it once before cloning: `brew install git-lfs && git lfs install`.
+New binary types are tracked in `.gitattributes` (`git lfs track "*.ext"`).
+
 ## Run
 
 Open `project.godot` in Godot 4.7, or:
