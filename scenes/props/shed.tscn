@@ -1,0 +1,734 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/weathered_plank_siding/weathered_plank_siding_diff.jpg" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/weathered_plank_siding/weathered_plank_siding_nor.jpg" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/weathered_brown_planks/weathered_brown_planks_diff.jpg" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/weathered_brown_planks/weathered_brown_planks_nor.jpg" id="4_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/shed_door.tscn" id="5_r"]
+[ext_resource type="PackedScene" path="res://assets/models/Lantern_01/Lantern_01.gltf" id="6_r"]
+[ext_resource type="Script" path="res://scripts/lamp.gd" id="7_r"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_crate_01/wooden_crate_01.gltf" id="8_r"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_bucket_01/wooden_bucket_01.gltf" id="9_r"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_stool_01/wooden_stool_01.gltf" id="10_r"]
+[ext_resource type="PackedScene" path="res://assets/models/can_rusted/can_rusted.gltf" id="11_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/cobweb.tscn" id="12_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/dust_decal.tscn" id="13_r"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.58, 0.55, 0.5, 1)
+albedo_texture = ExtResource("1_r")
+normal_enabled = true
+normal_texture = ExtResource("2_r")
+roughness = 0.95
+uv1_triplanar = true
+uv1_scale = Vector3(0.7, 0.7, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.62, 0.56, 0.48, 1)
+albedo_texture = ExtResource("3_r")
+normal_enabled = true
+normal_texture = ExtResource("4_r")
+roughness = 0.9
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.2, 0.19, 0.18, 1)
+albedo_texture = ExtResource("3_r")
+roughness = 0.85
+uv1_triplanar = true
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.56, 0.44, 0.32, 1)
+albedo_texture = ExtResource("3_r")
+roughness = 0.8
+uv1_triplanar = true
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(0.62, 0.5, 0.36, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(0.45, 0.28, 0.15, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+metallic = 0.85
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+albedo_color = Color(0.32, 0.2, 0.13, 1)
+metallic = 0.6
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_9"]
+albedo_color = Color(0.2, 0.28, 0.24, 1)
+metallic = 0.6
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_10"]
+albedo_color = Color(0.3, 0.26, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_11"]
+transparency = 1
+albedo_color = Color(0.45, 0.43, 0.38, 0.72)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12"]
+albedo_color = Color(0.86, 0.74, 0.55, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_13"]
+albedo_color = Color(0.55, 0.47, 0.33, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
+size = Vector3(2.3, 0.9, 0.66)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_15"]
+size = Vector3(1.0, 0.7, 0.36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
+size = Vector3(0.5, 0.4, 0.4)
+
+[node name="Shed" type="Node3D"]
+
+[node name="Walls" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Front" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 1.26)
+size = Vector3(3.4, 2.4, 0.08)
+material = SubResource("StandardMaterial3D_1")
+
+[node name="Back" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -1.26)
+size = Vector3(3.4, 2.4, 0.08)
+material = SubResource("StandardMaterial3D_1")
+
+[node name="West" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.66, 1.2, 0)
+size = Vector3(0.08, 2.4, 2.6)
+material = SubResource("StandardMaterial3D_1")
+
+[node name="East" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.66, 1.2, 0)
+size = Vector3(0.08, 2.4, 2.6)
+material = SubResource("StandardMaterial3D_1")
+
+[node name="PostWS" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 1.2, 1.25)
+size = Vector3(0.11, 2.4, 0.11)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="PostES" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.2, 1.25)
+size = Vector3(0.11, 2.4, 0.11)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="PostWN" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 1.2, -1.25)
+size = Vector3(0.11, 2.4, 0.11)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="PostEN" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.65, 1.2, -1.25)
+size = Vector3(0.11, 2.4, 0.11)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="RoofLine" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 0.99106, 0.13341, 0, -0.13341, 0.99106, 0, 2.76964, -0.08005)
+size = Vector3(4.4, 1.2, 3.6)
+operation = 2
+
+[node name="Doorway" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.99, 1.26)
+size = Vector3(1.74, 1.98, 0.4)
+operation = 2
+
+[node name="WindowHole" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.66, 1.45, -0.35)
+size = Vector3(0.4, 0.55, 0.8)
+operation = 2
+
+[node name="Lintel" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, 1.31)
+size = Vector3(1.96, 0.1, 0.05)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Sill" type="CSGBox3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, 1.15, -0.35)
+size = Vector3(0.08, 0.05, 0.92)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Floor" type="CSGCombiner3D" parent="."]
+
+[node name="Board1" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.47, 0.012, 0)
+size = Vector3(0.285, 0.025, 2.44)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Board2" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.175, 0.012, 0)
+size = Vector3(0.285, 0.025, 2.44)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Board3" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.88, 0.012, 0)
+size = Vector3(0.285, 0.025, 2.44)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Board4" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.585, 0.012, 0)
+size = Vector3(0.285, 0.025, 2.44)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Board5" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 0.012, 0)
+size = Vector3(0.285, 0.025, 2.44)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Board6" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.012, 0)
+size = Vector3(0.285, 0.025, 2.44)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Board7" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.012, 0)
+size = Vector3(0.285, 0.025, 2.44)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Board8" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(0.99978, -0.02094, 0, 0.02094, 0.99978, 0, 0, 0, 1, 0.595, 0.004, 0)
+size = Vector3(0.285, 0.025, 2.44)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Board9" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89, 0.012, 0)
+size = Vector3(0.285, 0.025, 2.44)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Board10" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.185, 0.012, 0)
+size = Vector3(0.285, 0.025, 2.44)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Board11" type="CSGBox3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0.012, 0)
+size = Vector3(0.285, 0.025, 2.44)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Roof" type="CSGCombiner3D" parent="."]
+use_collision = true
+
+[node name="Deck" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 0.99106, 0.13341, 0, -0.13341, 0.99106, 0, 2.225, 0.05)
+size = Vector3(3.8, 0.05, 3.1)
+material = SubResource("StandardMaterial3D_3")
+
+[node name="Patch" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(0.98944, -0.04448, 0.13793, 0.02594, 0.99072, 0.13341, -0.14258, -0.12843, 0.98142, 0.7, 2.26, 0.3)
+size = Vector3(0.5, 0.02, 0.9)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="FasciaFront" type="CSGBox3D" parent="Roof"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.33, 1.55)
+size = Vector3(3.8, 0.14, 0.04)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Glass" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.66, 1.45, -0.35)
+size = Vector3(0.01, 0.55, 0.8)
+material = SubResource("StandardMaterial3D_11")
+
+[node name="GlassBar" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.66, 1.45, -0.35)
+size = Vector3(0.03, 0.55, 0.03)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="DoorLeft" parent="." instance=ExtResource("5_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0, 1.29)
+start_open = 0.18
+
+[node name="DoorRight" parent="." instance=ExtResource("5_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.86, 0, 1.29)
+swing = 1.0
+
+[node name="Workbench" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0, -0.86)
+
+[node name="Frame" type="CSGCombiner3D" parent="Workbench"]
+
+[node name="Top" type="CSGBox3D" parent="Workbench/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+size = Vector3(2.3, 0.07, 0.66)
+material = SubResource("StandardMaterial3D_4")
+
+[node name="LegLF" type="CSGBox3D" parent="Workbench/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.41, 0.25)
+size = Vector3(0.08, 0.82, 0.08)
+material = SubResource("StandardMaterial3D_4")
+
+[node name="LegRF" type="CSGBox3D" parent="Workbench/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.41, 0.25)
+size = Vector3(0.08, 0.82, 0.08)
+material = SubResource("StandardMaterial3D_4")
+
+[node name="LegLB" type="CSGBox3D" parent="Workbench/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.41, -0.25)
+size = Vector3(0.08, 0.82, 0.08)
+material = SubResource("StandardMaterial3D_4")
+
+[node name="LegRB" type="CSGBox3D" parent="Workbench/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05, 0.41, -0.25)
+size = Vector3(0.08, 0.82, 0.08)
+material = SubResource("StandardMaterial3D_4")
+
+[node name="Shelf" type="CSGBox3D" parent="Workbench/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+size = Vector3(2.18, 0.03, 0.56)
+material = SubResource("StandardMaterial3D_4")
+
+[node name="Rail" type="CSGBox3D" parent="Workbench/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0.27)
+size = Vector3(2.1, 0.08, 0.03)
+material = SubResource("StandardMaterial3D_4")
+
+[node name="Collision" type="StaticBody3D" parent="Workbench"]
+
+[node name="Shape" type="CollisionShape3D" parent="Workbench/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_14")
+
+[node name="Vice" type="CSGCombiner3D" parent="Workbench"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.9, 0.3)
+
+[node name="Jaw" type="CSGBox3D" parent="Workbench/Vice"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+size = Vector3(0.2, 0.1, 0.06)
+material = SubResource("StandardMaterial3D_9")
+
+[node name="Jaw2" type="CSGBox3D" parent="Workbench/Vice"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.09)
+size = Vector3(0.2, 0.1, 0.05)
+material = SubResource("StandardMaterial3D_9")
+
+[node name="Screw" type="CSGCylinder3D" parent="Workbench/Vice"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.03, 0.18)
+radius = 0.012
+height = 0.22
+sides = 10
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Bar" type="CSGCylinder3D" parent="Workbench/Vice"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.03, 0.29)
+radius = 0.008
+height = 0.26
+sides = 10
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Plane" type="CSGCombiner3D" parent="Workbench"]
+transform = Transform3D(0.91355, 0, 0.40674, 0, 1, 0, -0.40674, 0, 0.91355, -0.45, 0.92, 0.08)
+
+[node name="Body" type="CSGBox3D" parent="Workbench/Plane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+size = Vector3(0.06, 0.05, 0.24)
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Sole" type="CSGBox3D" parent="Workbench/Plane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.022, 0)
+size = Vector3(0.058, 0.008, 0.24)
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Tote" type="CSGBox3D" parent="Workbench/Plane"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.05)
+size = Vector3(0.025, 0.06, 0.06)
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Mallet" type="CSGCombiner3D" parent="Workbench"]
+transform = Transform3D(0, -0.5, -0.86603, 1, 0, 0, 0, -0.86603, 0.5, 0.35, 0.92, -0.12)
+
+[node name="Head" type="CSGBox3D" parent="Workbench/Mallet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+size = Vector3(0.12, 0.07, 0.07)
+material = SubResource("StandardMaterial3D_4")
+
+[node name="Shaft" type="CSGCylinder3D" parent="Workbench/Mallet"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+radius = 0.012
+height = 0.28
+sides = 10
+material = SubResource("StandardMaterial3D_6")
+
+[node name="UnfinishedBird" type="CSGCombiner3D" parent="Workbench"]
+transform = Transform3D(0.81915, 0, -0.57358, 0, 1, 0, 0.57358, 0, 0.81915, -0.05, 0.89, 0.02)
+
+[node name="Body" type="CSGSphere3D" parent="Workbench/UnfinishedBird"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+radius = 0.05
+radial_segments = 10
+rings = 6
+material = SubResource("StandardMaterial3D_5")
+
+[node name="Head" type="CSGSphere3D" parent="Workbench/UnfinishedBird"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.045)
+radius = 0.03
+radial_segments = 10
+rings = 6
+material = SubResource("StandardMaterial3D_5")
+
+[node name="Block" type="CSGBox3D" parent="Workbench/UnfinishedBird"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+size = Vector3(0.09, 0.06, 0.12)
+material = SubResource("StandardMaterial3D_5")
+
+[node name="Shaving1" type="CSGBox3D" parent="Workbench"]
+transform = Transform3D(0.97815, 0.20791, 0, -0.20791, 0.97815, 0, 0, 0, 1, -0.3, 0.9, 0)
+size = Vector3(0.06, 0.004, 0.02)
+material = SubResource("StandardMaterial3D_12")
+
+[node name="Shaving2" type="CSGBox3D" parent="Workbench"]
+transform = Transform3D(0.73822, -0.15691, 0.65606, 0.20791, 0.97815, 0, -0.64172, 0.1364, 0.75471, -0.2, 0.9, 0.06)
+size = Vector3(0.06, 0.004, 0.02)
+material = SubResource("StandardMaterial3D_12")
+
+[node name="Shaving3" type="CSGBox3D" parent="Workbench"]
+transform = Transform3D(0.13613, 0.02894, 0.99027, -0.20791, 0.97815, 0, -0.96863, -0.20589, 0.13917, -0.1, 0.9, 0.12)
+size = Vector3(0.06, 0.004, 0.02)
+material = SubResource("StandardMaterial3D_12")
+
+[node name="Shaving4" type="CSGBox3D" parent="Workbench"]
+transform = Transform3D(-0.53274, 0.11324, 0.83867, 0.20791, 0.97815, 0, -0.82034, 0.17437, -0.54464, -0.03, 0.9, 0)
+size = Vector3(0.06, 0.004, 0.02)
+material = SubResource("StandardMaterial3D_12")
+
+[node name="Shaving5" type="CSGBox3D" parent="Workbench"]
+transform = Transform3D(-0.94026, -0.19986, 0.27564, -0.20791, 0.97815, 0, -0.26961, -0.05731, -0.96126, 0.07, 0.9, 0.06)
+size = Vector3(0.06, 0.004, 0.02)
+material = SubResource("StandardMaterial3D_12")
+
+[node name="Shaving6" type="CSGBox3D" parent="Workbench"]
+transform = Transform3D(-0.8865, 0.18843, -0.42262, 0.20791, 0.97815, 0, 0.41338, -0.08787, -0.90631, -0.28, 0.9, 0.12)
+size = Vector3(0.06, 0.004, 0.02)
+material = SubResource("StandardMaterial3D_12")
+
+[node name="Shaving7" type="CSGBox3D" parent="Workbench"]
+transform = Transform3D(-0.39785, -0.08457, -0.91355, -0.20791, 0.97815, 0, 0.89358, 0.18994, -0.40674, -0.21, 0.9, 0)
+size = Vector3(0.06, 0.004, 0.02)
+material = SubResource("StandardMaterial3D_12")
+
+[node name="Shaving8" type="CSGBox3D" parent="Workbench"]
+transform = Transform3D(0.28598, -0.06079, -0.9563, 0.20791, 0.97815, 0, 0.93541, -0.19883, 0.29237, -0.11, 0.9, 0.06)
+size = Vector3(0.06, 0.004, 0.02)
+material = SubResource("StandardMaterial3D_12")
+
+[node name="Shaving9" type="CSGBox3D" parent="Workbench"]
+transform = Transform3D(0.82952, 0.17632, -0.52992, -0.20791, 0.97815, 0, 0.51834, 0.11018, 0.84805, -0.01, 0.9, 0.12)
+size = Vector3(0.06, 0.004, 0.02)
+material = SubResource("StandardMaterial3D_12")
+
+[node name="TrySquare" type="CSGCombiner3D" parent="Workbench"]
+transform = Transform3D(0.96593, 0, 0.25882, 0, 1, 0, -0.25882, 0, 0.96593, 0.62, 0.9, -0.1)
+
+[node name="Blade" type="CSGBox3D" parent="Workbench/TrySquare"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0, 0)
+size = Vector3(0.2, 0.004, 0.025)
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Stock" type="CSGBox3D" parent="Workbench/TrySquare"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04, 0, 0.04)
+size = Vector3(0.025, 0.012, 0.11)
+material = SubResource("StandardMaterial3D_6")
+
+[node name="ToolBoard" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 1.45, -1.208)
+
+[node name="Board" type="CSGBox3D" parent="ToolBoard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+size = Vector3(1.9, 0.62, 0.02)
+material = SubResource("StandardMaterial3D_10")
+
+[node name="Saw" type="CSGCombiner3D" parent="ToolBoard"]
+transform = Transform3D(0.99756, 0.06976, 0, -0.06976, 0.99756, 0, 0, 0, 1, -0.55, 0.02, 0.025)
+
+[node name="Blade" type="CSGBox3D" parent="ToolBoard/Saw"]
+transform = Transform3D(0.99756, -0.06976, 0, 0.06976, 0.99756, 0, 0, 0, 1, 0.08, 0, 0)
+size = Vector3(0.5, 0.12, 0.003)
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Grip" type="CSGBox3D" parent="ToolBoard/Saw"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21, 0.02, 0)
+size = Vector3(0.12, 0.13, 0.025)
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Hammer" type="CSGCombiner3D" parent="ToolBoard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0.03)
+
+[node name="Shaft" type="CSGCylinder3D" parent="ToolBoard/Hammer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.06, 0)
+radius = 0.013
+height = 0.3
+sides = 10
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Head" type="CSGBox3D" parent="ToolBoard/Hammer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+size = Vector3(0.11, 0.03, 0.03)
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Chisel1" type="CSGCombiner3D" parent="ToolBoard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.05, 0.025)
+
+[node name="Handle" type="CSGCylinder3D" parent="ToolBoard/Chisel1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+radius = 0.012
+height = 0.1
+sides = 10
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Blade" type="CSGBox3D" parent="ToolBoard/Chisel1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+size = Vector3(0.012, 0.11, 0.004)
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Chisel2" type="CSGCombiner3D" parent="ToolBoard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23, 0.05, 0.025)
+
+[node name="Handle" type="CSGCylinder3D" parent="ToolBoard/Chisel2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+radius = 0.012
+height = 0.1
+sides = 10
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Blade" type="CSGBox3D" parent="ToolBoard/Chisel2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+size = Vector3(0.016, 0.11, 0.004)
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Chisel3" type="CSGCombiner3D" parent="ToolBoard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.01, 0.025)
+
+[node name="Handle" type="CSGCylinder3D" parent="ToolBoard/Chisel3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+radius = 0.012
+height = 0.1
+sides = 10
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Blade" type="CSGBox3D" parent="ToolBoard/Chisel3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+size = Vector3(0.02, 0.11, 0.004)
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Chisel4" type="CSGCombiner3D" parent="ToolBoard"]
+transform = Transform3D(0.99255, -0.12187, 0, 0.12187, 0.99255, 0, 0, 0, 1, 0.37, 0.05, 0.025)
+
+[node name="Handle" type="CSGCylinder3D" parent="ToolBoard/Chisel4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+radius = 0.012
+height = 0.1
+sides = 10
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Blade" type="CSGBox3D" parent="ToolBoard/Chisel4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 0)
+size = Vector3(0.024, 0.11, 0.004)
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Brace" type="CSGCombiner3D" parent="ToolBoard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 0.02, 0.03)
+
+[node name="Crank" type="CSGBox3D" parent="ToolBoard/Brace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0, 0)
+size = Vector3(0.012, 0.22, 0.012)
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Arm1" type="CSGBox3D" parent="ToolBoard/Brace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0.11, 0)
+size = Vector3(0.07, 0.012, 0.012)
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Arm2" type="CSGBox3D" parent="ToolBoard/Brace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, -0.11, 0)
+size = Vector3(0.07, 0.012, 0.012)
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Pad" type="CSGCylinder3D" parent="ToolBoard/Brace"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+radius = 0.02
+height = 0.05
+sides = 10
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Rope" type="CSGTorus3D" parent="ToolBoard"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.85, -0.08, 0.04)
+inner_radius = 0.07
+outer_radius = 0.11
+sides = 12
+ring_sides = 6
+material = SubResource("StandardMaterial3D_13")
+
+[node name="LeaningBoard1" type="CSGBox3D" parent="."]
+transform = Transform3D(0.98769, -0.15643, 0, 0.15643, 0.98769, 0, 0, 0, 1, -1.4, 1.05, 0.55)
+size = Vector3(0.025, 2.1, 0.12)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="LeaningBoard2" type="CSGBox3D" parent="."]
+transform = Transform3D(0.98325, -0.18224, 0, 0.18224, 0.98325, 0, 0, 0, 1, -1.365, 1.05, 0.68)
+size = Vector3(0.025, 1.98, 0.17)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="LeaningBoard3" type="CSGBox3D" parent="."]
+transform = Transform3D(0.97815, -0.20791, 0, 0.20791, 0.97815, 0, 0, 0, 1, -1.33, 1.05, 0.81)
+size = Vector3(0.025, 1.86, 0.12)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="LeaningBoard4" type="CSGBox3D" parent="."]
+transform = Transform3D(0.97237, -0.23345, 0, 0.23345, 0.97237, 0, 0, 0, 1, -1.295, 1.05, 0.94)
+size = Vector3(0.025, 1.74, 0.17)
+material = SubResource("StandardMaterial3D_5")
+
+[node name="LeaningBoard5" type="CSGBox3D" parent="."]
+transform = Transform3D(0.96593, -0.25882, 0, 0.25882, 0.96593, 0, 0, 0, 1, -1.26, 1.05, 1.07)
+size = Vector3(0.025, 1.62, 0.12)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Shelf" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0, -0.45)
+
+[node name="Board1" type="CSGBox3D" parent="Shelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+size = Vector3(0.26, 0.025, 0.9)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Board2" type="CSGBox3D" parent="Shelf"]
+transform = Transform3D(0.99939, 0.0349, 0, -0.0349, 0.99939, 0, 0, 0, 1, 0, 1.62, 0)
+size = Vector3(0.26, 0.025, 0.9)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Bracket1" type="CSGBox3D" parent="Shelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.17, -0.38)
+size = Vector3(0.2, 0.14, 0.02)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Bracket2" type="CSGBox3D" parent="Shelf"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.17, 0.38)
+size = Vector3(0.2, 0.14, 0.02)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Tin1" parent="Shelf" instance=ExtResource("11_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.263, -0.25)
+
+[node name="Tin2" parent="Shelf" instance=ExtResource("11_r")]
+transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, 0.02, 1.263, -0.08)
+
+[node name="Tin4" parent="Shelf" instance=ExtResource("11_r")]
+transform = Transform3D(0.34202, 0, 0.93969, 0, 1, 0, -0.93969, 0, 0.34202, 0.01, 1.633, 0.22)
+
+[node name="Tin3" parent="Shelf" instance=ExtResource("11_r")]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 1.633, -0.2)
+
+[node name="Sawhorse" type="Node3D" parent="."]
+transform = Transform3D(0.97815, 0, 0.20791, 0, 1, 0, -0.20791, 0, 0.97815, 0.7, 0, 0.35)
+
+[node name="Frame" type="CSGCombiner3D" parent="Sawhorse"]
+
+[node name="Beam" type="CSGBox3D" parent="Sawhorse/Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+size = Vector3(0.9, 0.07, 0.08)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="LegLB" type="CSGBox3D" parent="Sawhorse/Frame"]
+transform = Transform3D(1, 0, 0, 0, 0.9703, 0.24192, 0, -0.24192, 0.9703, -0.36, 0.3, -0.1)
+size = Vector3(0.05, 0.66, 0.05)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="LegLF" type="CSGBox3D" parent="Sawhorse/Frame"]
+transform = Transform3D(1, 0, 0, 0, 0.9703, -0.24192, 0, 0.24192, 0.9703, -0.36, 0.3, 0.1)
+size = Vector3(0.05, 0.66, 0.05)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="LegRB" type="CSGBox3D" parent="Sawhorse/Frame"]
+transform = Transform3D(1, 0, 0, 0, 0.9703, 0.24192, 0, -0.24192, 0.9703, 0.36, 0.3, -0.1)
+size = Vector3(0.05, 0.66, 0.05)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="LegRF" type="CSGBox3D" parent="Sawhorse/Frame"]
+transform = Transform3D(1, 0, 0, 0, 0.9703, -0.24192, 0, 0.24192, 0.9703, 0.36, 0.3, 0.1)
+size = Vector3(0.05, 0.66, 0.05)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="Work" type="CSGBox3D" parent="Sawhorse/Frame"]
+transform = Transform3D(0.99452, 0, -0.10453, 0, 1, 0, 0.10453, 0, 0.99452, 0.05, 0.67, 0)
+size = Vector3(1.3, 0.03, 0.2)
+material = SubResource("StandardMaterial3D_5")
+
+[node name="Collision" type="StaticBody3D" parent="Sawhorse"]
+
+[node name="Shape" type="CollisionShape3D" parent="Sawhorse/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("BoxShape3D_15")
+
+[node name="Stool" parent="." instance=ExtResource("10_r")]
+transform = Transform3D(0.90631, 0, 0.42262, 0, 1, 0, -0.42262, 0, 0.90631, -0.55, 0, -0.25)
+
+[node name="Crate" parent="." instance=ExtResource("8_r")]
+transform = Transform3D(0.99027, 0, -0.13917, 0, 1, 0, 0.13917, 0, 0.99027, 1.25, 0, -0.1)
+
+[node name="Bucket" parent="." instance=ExtResource("9_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0, 0.75)
+
+[node name="CrateCollision" type="StaticBody3D" parent="."]
+transform = Transform3D(0.99027, 0, -0.13917, 0, 1, 0, 0.13917, 0, 0.99027, 1.25, 0, -0.1)
+
+[node name="Shape" type="CollisionShape3D" parent="CrateCollision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_16")
+
+[node name="Broom" type="CSGCombiner3D" parent="."]
+transform = Transform3D(0.98481, 0.17365, 0, -0.17365, 0.98481, 0, 0, 0, 1, 1.55, 0.68, 0.85)
+
+[node name="Stick" type="CSGCylinder3D" parent="Broom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+radius = 0.012
+height = 1.2
+sides = 10
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Head" type="CSGBox3D" parent="Broom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(0.06, 0.16, 0.3)
+material = SubResource("StandardMaterial3D_13")
+
+[node name="Lantern" parent="." instance=ExtResource("6_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.88, 0.2)
+script = ExtResource("7_r")
+
+[node name="Hook" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 2.2, 0.2)
+size = Vector3(0.01, 0.12, 0.01)
+material = SubResource("StandardMaterial3D_8")
+
+[node name="Neglect" type="Node3D" parent="." groups=["era_now"]]
+
+[node name="Cobweb1" parent="Neglect" instance=ExtResource("12_r")]
+transform = Transform3D(0.70711, 0, 0.70711, 0, 1, 0, -0.70711, 0, 0.70711, -1.6, 2, -1.2)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Cobweb2" parent="Neglect" instance=ExtResource("12_r")]
+transform = Transform3D(0.70711, 0, -0.70711, 0, 1, 0, 0.70711, 0, 0.70711, 1.6, 1.98, -1.2)
+
+[node name="Cobweb3" parent="Neglect" instance=ExtResource("12_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.59, 1.72, -0.35)
+
+[node name="BenchDust" parent="Neglect" instance=ExtResource("13_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.9, -0.86)
+size = Vector3(2.3, 0.15, 0.66)
+
+[node name="FloorDust" parent="Neglect" instance=ExtResource("13_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+size = Vector3(3.2, 0.2, 2.4)

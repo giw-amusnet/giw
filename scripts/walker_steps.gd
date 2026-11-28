@@ -1,6 +1,6 @@
 class_name WalkerSteps
 extends AudioStreamPlayer3D
-## Footsteps for someone a cutscene moves (memory_1977.gd walks people along marks by setting their position):
+## Footsteps for someone a cutscene moves (Stage.walk() moves people along marks by setting their position):
 ## put it under the person. A step every `stride` metres they travel along the ground, the sound from the floor
 ## under them (StepSurface). Under the player it only plays while input_locked: walking freely, player.gd does it.
 

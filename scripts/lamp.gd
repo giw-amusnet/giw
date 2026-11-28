@@ -1,15 +1,14 @@
 extends "res://scripts/no_shadow.gd"
 ## Attach to a lamp, lantern, candle or bulb model. Like no_shadow.gd, the model doesn't block its own light.
-## In the present the house is dark, so unless `lit_in_present` is on, the model's glow goes out too:
-## flame meshes are hidden and glowing surfaces get an unlit copy. (The OmniLight3D beside the model is
-## tagged "era_then" separately, so it only exists in the past.)
+## The house's lamps are props: the present has no power, and the past is daytime. Unless `lit` is on, the model's
+## glow is put out: flame meshes are hidden and glowing surfaces get an unlit copy.
 
-@export var lit_in_present := false
+@export var lit := false
 
 
 func _ready() -> void:
 	super()
-	if Era.is_now() and not lit_in_present:
+	if not lit:
 		_put_out()
 
 

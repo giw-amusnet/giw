@@ -69,3 +69,7 @@ toggle_view={
 
 3d_physics/layer_1="world"
 3d_physics/layer_2="interactable"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"

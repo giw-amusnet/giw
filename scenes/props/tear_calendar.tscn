@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.42, 0.3, 0.2, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.95, 0.93, 0.88, 1)
+roughness = 0.9
+
+[sub_resource type="SystemFont" id="SystemFont_3"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "Liberation Serif", "Serif")
+font_weight = 700
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+size = Vector3(0.2, 0.28, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.16, 0.19, 0.016)
+
+[node name="Calendar" type="Node3D"]
+
+[node name="Board" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Pad" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.025, 0.012)
+mesh = SubResource("BoxMesh_5")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Month" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0.0205)
+pixel_size = 0.0005
+modulate = Color(0.68, 0.12, 0.1, 1)
+outline_size = 0
+font = SubResource("SystemFont_3")
+font_size = 44
+text = "MAY"
+
+[node name="Day" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0.0205)
+pixel_size = 0.0005
+modulate = Color(0.1, 0.09, 0.08, 1)
+outline_size = 0
+font = SubResource("SystemFont_3")
+font_size = 150
+text = "12"
+
+[node name="Weekday" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 0.0205)
+pixel_size = 0.0005
+modulate = Color(0.3, 0.28, 0.26, 1)
+outline_size = 0
+font = SubResource("SystemFont_3")
+font_size = 30
+text = "SATURDAY"
+
+[node name="Year" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.107, 0.0205)
+pixel_size = 0.0005
+modulate = Color(0.3, 0.28, 0.26, 1)
+outline_size = 0
+font = SubResource("SystemFont_3")
+font_size = 26
+text = "2001"

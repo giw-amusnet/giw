@@ -7,10 +7,10 @@ extends CanvasLayer
 const MENU_SCENE := "res://scenes/main_menu.tscn"
 ## Where and when each scene is: place, date, and a line under them ("" for none).
 const PLACES := {
-	"res://scenes/apartment.tscn": ["Brinport", "24 November 2008", ""],
-	"res://scenes/main.tscn": ["Bellwash", "24 November 2008", ""],
-	"res://scenes/memory_1977.tscn": ["Bellwash", "3 February 1977", "Senna's memory"],
-	"res://scenes/present_honey.tscn": ["Bellwash", "24 November 2008", ""],
+	"res://scenes/apartment.tscn": ["Brinport", "24 November 2026", ""],
+	"res://scenes/main.tscn": ["Bellwash", "24 November 2026", ""],
+	"res://scenes/past_may_2001.tscn": ["Bellwash", "12 May 2001", "Danny, eight years old"],
+	"res://scenes/present_honey.tscn": ["Bellwash", "24 November 2026", ""],
 }
 
 var is_open := false
@@ -105,7 +105,7 @@ func _on_exit() -> void:
 	Engine.time_scale = 1.0
 	get_tree().paused = false
 	is_open = false
-	Era.current = Era.Period.NOW  # the menu is the house in 2008, also when leaving from a memory
+	Era.current = Era.Period.NOW  # the menu is the house in 2026, also when leaving from the past
 	Transition.travel(MENU_SCENE)  # its own black is up straight away, and the game is freed under it
 	visible = false
 	_black.visible = false

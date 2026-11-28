@@ -1,7 +1,7 @@
 extends Node
 ## The present after the grandfather's memory (docs/story.md, end of "Second visit"): he steps out of the mended
 ## house and finds his grandparents together in the yard. His phone rings ("Honey": Audrey, his wife), he talks
-## to his grandparents (Grandpa jokes about her grandfather Ben), the blonde girl appears and they greet her as
+## to his grandparents (Grandpa jokes about her grandfather Henry), the blonde girl appears and they greet her as
 ## his daughter. She giggles, runs back inside, and is gone when he reaches the portrait room (the living room).
 ## How she was there before anything changed stays unanswered on purpose.
 ## shortcut: nothing loads this scene yet (the grandfather's memory isn't built); open it and press F6.
@@ -17,9 +17,9 @@ const CALL: PackedStringArray = [
 const TALK: PackedStringArray = [
 	"\"Grandma. Grandpa.\"",
 	"Grandpa: There he is! Your grandma told me you were here.",
-	"Grandpa: Did you get scolded by your wife again? Ha! She really is a handful, just like her grandfather Ben.",
-	"Grandfather Ben... the neighbour?",
-	"Grandpa found his tools again, and Ben shares the same passion. Maybe they grew close... and maybe our families did too.",
+	"Grandpa: Did you get scolded by your wife again? Ha! She really is a handful, just like her grandfather Henry.",
+	"Grandfather Henry... the neighbour?",
+	"Grandpa found his tools again, and Henry shares the same passion. Maybe they grew close... and maybe our families did too.",
 ]
 const GIRL: PackedStringArray = [
 	"Grandma: Oh! Why didn't you tell us you brought your daughter too?",

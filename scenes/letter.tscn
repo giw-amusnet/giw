@@ -118,28 +118,27 @@ theme_override_font_sizes/normal_font_size = 21
 theme_override_font_sizes/bold_font_size = 24
 theme_override_font_sizes/italics_font_size = 21
 bbcode_enabled = true
-text = "[center][b]TOWN OF BELLWASH[/b]
-[font_size=17]Civil Registry  ·  4 Quay Street  ·  Bellwash, Rovess[/font_size][/center]
+text = "[center][b]ESTATE OF ARTHUR REED[/b]
+[font_size=17]Estate Office  ·  4 Quay Street  ·  Bellwash, Rovess[/font_size][/center]
 
-[right]Bellwash, 19 November 2008[/right]
-Mr Orin Rook
+[right]18 November 2026[/right]
+Mr Daniel Reed
 Flat 7, 22 Cable Street
 Brinport
 
-Dear Mr Rook,
+Dear Daniel,
 
-In the course of reviewing estates left unsettled in the civil registers, this office has matched a number of entries to your name. On that basis the estate attached to the property described in the enclosed deed has been reopened, and you are recorded as its sole heir.
+Your grandfather, Arthur Reed, left the house and its contents to you. Enclosed are the keys collected from his personal effects.
 
-The property is a house on Millrace Lane, Bellwash. It has stood empty for many years. We regret that no keys to it could be found among the estate papers.
+The furniture, photographs, and other family belongings remain in the house. Please contact the estate office when you are ready to discuss the remaining arrangements.
 
-You may take possession at any time. Should you wish to see the registers for yourself, they are kept at this office.
+We are sorry for your loss.
 
-Yours faithfully,
+Yours sincerely,
 
-[i]H. Vell[/i]
-Clerk of the Civil Registry
+[i]Estate Office[/i]
 
-[font_size=17]Enclosed: deed of property no. 114/7[/font_size]"
+[font_size=17]Enclosed: deed of property no. 114/7, house keys[/font_size]"
 scroll_active = false
 
 [node name="DeedPage" type="Control" parent="Pages"]
@@ -191,10 +190,10 @@ PLOT ............. 114/7
 DWELLING ......... One house of two storeys,
                    with cellar and garden
 
-REGISTERED ....... 3 March 1951
+REGISTERED ....... 3 March 1969
 
-HOLDERS .......... A. Rook
-                   L. Rook
+HOLDERS .......... A. Reed
+                   E. Reed
 
 
 
@@ -222,9 +221,9 @@ theme_override_colors/font_color = Color(0.55, 0.16, 0.12, 0.78)
 theme_override_fonts/font = SubResource("SystemFont_mono_b")
 theme_override_font_sizes/font_size = 19
 theme_override_styles/normal = SubResource("StyleBoxFlat_stamp")
-text = "ESTATE REOPENED
-17 NOV 2008
-HEIR: ORIN ROOK"
+text = "ESTATE OF A. REED
+18 NOV 2026
+HEIR: DANIEL REED"
 horizontal_alignment = 1
 vertical_alignment = 1
 

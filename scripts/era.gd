@@ -1,5 +1,5 @@
 extends Node
-## Autoload "Era": which time the game is in, the present (2008) or the past (1977, Senna's memory).
+## Autoload "Era": which time the game is in, the present (late autumn 2026) or the past (Daniel's childhood, 2001).
 ##
 ## Tag a node with the group "era_now" if it only exists in the present (dust, debris, broken glass,
 ## the boarded window, the dead garden) or "era_then" if it only exists in the past (lamps that are lit,

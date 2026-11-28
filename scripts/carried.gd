@@ -1,5 +1,5 @@
 extends Node3D
-## A prop someone carries (a suitcase in a hand, a book against the chest). After carry(), it stays at one
+## A prop someone carries (a flower, a magazine). After carry(), it stays at one
 ## of the carrier's bones, upright and turned the way the carrier faces.
 
 ## Humanoid bone it follows.
@@ -21,6 +21,12 @@ func carry(who: Node3D) -> void:
 	_carrier = who
 	_skeleton = who.find_child("GeneralSkeleton", true, false)
 	_bone = _skeleton.find_bone(bone)
+
+
+## Stops following: it stays where it is (put it down with global_transform).
+func drop() -> void:
+	_bone = -1
+	_carrier = null
 
 
 func _process(_delta: float) -> void:

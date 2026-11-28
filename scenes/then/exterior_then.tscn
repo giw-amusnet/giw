@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/weathered_brown_planks/weathered_brown_planks_diff.jpg" id="1_weathered_br"]
 [ext_resource type="Texture2D" path="res://assets/textures/pine_bark/pine_bark_diff.jpg" id="2_pine_bark_di"]
 [ext_resource type="Script" path="res://scripts/bare_tree.gd" id="3_bare_tree"]
+[ext_resource type="Script" path="res://scripts/spring_lawn.gd" id="4_lawn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
 albedo_color = Color(0.5, 0.47, 0.42, 1)
@@ -16,39 +17,17 @@ albedo_texture = ExtResource("2_pine_bark_di")
 roughness = 1.0
 uv1_triplanar = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
-shading_mode = 0
-albedo_color = Color(1, 0.72, 0.4, 1)
-emission_enabled = true
-emission = Color(1, 0.72, 0.4, 1)
-emission_energy_multiplier = 3
-
-[sub_resource type="SphereMesh" id="SphereMesh_4"]
-radius = 0.06
-height = 0.12
-radial_segments = 12
-rings = 6
-
 [node name="ExteriorThen" type="Node3D" groups=["era_then"]]
 
-[node name="Moon" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.819152, -0.42625, 0.383798, 0, 0.669131, 0.743145, -0.573576, 0.608749, -0.54812, 0, 12, 0)
-light_color = Color(0.6, 0.7, 1, 1)
-light_energy = 0.14
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707, -0.4355, 0.557, 0, 0.7876, 0.616, -0.707, -0.4355, 0.557, 0, 12, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.5
+light_angular_distance = 1.0
 shadow_enabled = true
 
-[node name="PorchBulb" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 7.1)
-mesh = SubResource("SphereMesh_4")
-material_override = SubResource("StandardMaterial3D_3")
-cast_shadow = 0
-
-[node name="PorchLight" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 7.1)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 1.2
-omni_range = 7
-shadow_enabled = true
+[node name="SpringLawn" type="Node" parent="."]
+script = ExtResource("4_lawn")
 
 [node name="PorchRail" type="CSGBox3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.62, 0.9, 7.06)
@@ -65,6 +44,7 @@ height = 7.5
 trunk_radius = 0.16
 droop = 0.1
 material = SubResource("StandardMaterial3D_2")
+leaves = 0.75
 
 [node name="BareTree2" type="Node3D" parent="Trees"]
 transform = Transform3D(0.798636, 0, 0.601815, 0, 1, 0, -0.601815, 0, 0.798636, 8.5, -0.15, 14)
@@ -74,6 +54,7 @@ height = 8.2
 trunk_radius = 0.17
 droop = 0.12
 material = SubResource("StandardMaterial3D_2")
+leaves = 0.75
 
 [node name="BareTree3" type="Node3D" parent="Trees"]
 transform = Transform3D(0.275637, 0, 0.961262, 0, 1, 0, -0.961262, 0, 0.275637, -12.5, -0.15, 16.5)
@@ -83,6 +64,7 @@ height = 6.8
 trunk_radius = 0.14
 droop = 0.15
 material = SubResource("StandardMaterial3D_2")
+leaves = 0.75
 
 [node name="BareTree4" type="Node3D" parent="Trees"]
 transform = Transform3D(-0.358368, 0, 0.93358, 0, 1, 0, -0.93358, 0, -0.358368, 12, -0.15, 9.5)
@@ -92,6 +74,7 @@ height = 8.6
 trunk_radius = 0.18
 droop = 0.1
 material = SubResource("StandardMaterial3D_2")
+leaves = 0.75
 
 [node name="BareTree5" type="Node3D" parent="Trees"]
 transform = Transform3D(-0.848048, 0, 0.529919, 0, 1, 0, -0.529919, 0, -0.848048, -11, -0.15, 3)
@@ -101,15 +84,17 @@ height = 7.2
 trunk_radius = 0.15
 droop = 0.14
 material = SubResource("StandardMaterial3D_2")
+leaves = 0.75
 
 [node name="BareTree6" type="Node3D" parent="Trees"]
-transform = Transform3D(-0.996195, 0, -0.087156, 0, 1, 0, 0.087156, 0, -0.996195, 11, -0.15, 1.5)
+transform = Transform3D(-0.996195, 0, -0.087156, 0, 1, 0, 0.087156, 0, -0.996195, 13.8, -0.15, 1.9)
 script = ExtResource("3_bare_tree")
 tree_seed = 787
 height = 7.8
 trunk_radius = 0.16
 droop = 0.1
 material = SubResource("StandardMaterial3D_2")
+leaves = 0.75
 
 [node name="BareTree7" type="Node3D" parent="Trees"]
 transform = Transform3D(-0.743145, 0, -0.669131, 0, 1, 0, 0.669131, 0, -0.743145, -13, -0.15, -5)
@@ -119,6 +104,7 @@ height = 8
 trunk_radius = 0.17
 droop = 0.12
 material = SubResource("StandardMaterial3D_2")
+leaves = 0.75
 
 [node name="BareTree8" type="Node3D" parent="Trees"]
 transform = Transform3D(-0.190809, 0, -0.981627, 0, 1, 0, 0.981627, 0, -0.190809, 12.5, -0.15, -6.5)
@@ -128,6 +114,7 @@ height = 7
 trunk_radius = 0.15
 droop = 0.16
 material = SubResource("StandardMaterial3D_2")
+leaves = 0.75
 
 [node name="BareTree9" type="Node3D" parent="Trees"]
 transform = Transform3D(0.438371, 0, -0.898794, 0, 1, 0, 0.898794, 0, 0.438371, -10.5, -0.15, -10.5)
@@ -137,6 +124,7 @@ height = 8.4
 trunk_radius = 0.18
 droop = 0.1
 material = SubResource("StandardMaterial3D_2")
+leaves = 0.75
 
 [node name="BareTree10" type="Node3D" parent="Trees"]
 transform = Transform3D(0.891007, 0, -0.45399, 0, 1, 0, 0.45399, 0, 0.891007, 4, -0.15, -12.5)
@@ -146,6 +134,7 @@ height = 7.6
 trunk_radius = 0.16
 droop = 0.13
 material = SubResource("StandardMaterial3D_2")
+leaves = 0.75
 
 [node name="BareTree11" type="Node3D" parent="Trees"]
 transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 9, -0.15, 25.6)
@@ -155,6 +144,7 @@ height = 8.8
 trunk_radius = 0.18
 droop = 0.1
 material = SubResource("StandardMaterial3D_2")
+leaves = 0.75
 
 [node name="BareTree12" type="Node3D" parent="Trees"]
 transform = Transform3D(0.681998, 0, 0.731354, 0, 1, 0, -0.731354, 0, 0.681998, -7.5, -0.15, 24.5)
@@ -164,3 +154,4 @@ height = 8
 trunk_radius = 0.17
 droop = 0.12
 material = SubResource("StandardMaterial3D_2")
+leaves = 0.75

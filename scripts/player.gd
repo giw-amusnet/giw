@@ -1,5 +1,5 @@
 extends CharacterBody3D
-## The player. First person in the house; third person inside memories (call set_view_mode).
+## The player. First person in the present; third person in the past (call set_view_mode).
 ## Esc opens the pause menu (the "Pause" autoload, pause_menu.gd); a click captures the mouse again if it got
 ## loose. V toggles the view in debug builds.
 ## Interaction (E) is done by the Interactor under the active camera; in third person it moves to the third-person camera.
@@ -12,12 +12,14 @@ enum View { FIRST_PERSON, THIRD_PERSON }
 	set = set_view_mode
 ## How quickly the body turns towards the walking direction in third person.
 @export var turn_speed := 10.0
-## Walking speed inside memories (third person). Slower than first person so the walk animation looks natural.
+## Walking speed in the past (third person). Slower than first person so the walk animation looks natural.
 @export var third_person_speed := 1.2
-## Character model for third person. Empty: the heir. A memory scene sets the person it is played as.
+## Character model for third person. Empty: the heir. The past sets Danny, Daniel at eight (Ansel's model).
 @export var body_scene: PackedScene
 
-const WALK_ANIM_SPEED := 1.4  # m/s the Mixamo "Walk" clip covers at normal speed (measured from planted-foot travel)
+## m/s the "Walk" clip covers at normal speed on this body (measured from planted-foot travel): 1.4 for an adult;
+## a child's shorter legs cover less, so the clip is sped up more to keep the feet from sliding.
+@export var walk_clip_speed := 1.4
 
 ## Metres walked between footstep sounds.
 @export var stride := 0.8
@@ -118,7 +120,7 @@ func _physics_process(delta: float) -> void:
 		var ground_speed := Vector2(get_real_velocity().x, get_real_velocity().z).length()
 		var blend := clampf(ground_speed / third_person_speed, 0.0, 1.0)
 		_anim.set("parameters/locomotion/blend_position", blend)
-		_anim.set("parameters/walk_speed/scale", lerpf(1.0, third_person_speed / WALK_ANIM_SPEED, blend))
+		_anim.set("parameters/walk_speed/scale", lerpf(1.0, third_person_speed / walk_clip_speed, blend))
 		_interactor.reach_offset = _spring.get_hit_length()  # the camera is this far behind the player
 
 
