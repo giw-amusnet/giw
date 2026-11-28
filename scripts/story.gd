@@ -18,6 +18,17 @@ var reunited := false
 var back_from_past := false
 
 
+## The completed memories select the authored present-day chapter for this return.
+func present_house_scene() -> String:
+	if parents_saved:
+		return "res://scenes/present_final.tscn"
+	if grandpa_saved:
+		return "res://scenes/present_honey.tscn"
+	if grandma_saved:
+		return "res://scenes/present_garden.tscn"
+	return "res://scenes/main.tscn"
+
+
 ## Back to how a new game starts (the main menu calls it on Play).
 func reset() -> void:
 	door_unlocked = false

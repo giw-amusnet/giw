@@ -5,7 +5,7 @@ extends Node3D
 ## part of it fills with colour. The girl crosses the hall with a cosmos ("Come and see."), takes his hand and leads
 ## him out, lets go at the garden and slips away round the house before Grandma looks up. Grandma thinks it's an
 ## ordinary visit: E hugs her, E lets go; then he sits with her on the bench a while, and goes back in to the portrait,
-## where Grandpa is still grey. Frees itself (and Grandma, her garden) until the past has changed (Story.grandma_saved).
+## where Grandpa is still grey. This chapter opens on the restored garden.
 
 const BLOOM_LINES: PackedStringArray = ["Her blouse is plum. I'd forgotten that.", "I was there."]
 const FLOWER := "\"Wait. Where did you get that flower?\""
@@ -58,15 +58,15 @@ var _grandpa_said := false
 
 
 func _ready() -> void:
-	if not Story.grandma_saved:
-		queue_free()
-		return
 	# The stage root builds the house, its front door, and the portrait in _ready.
 	await get_parent().ready
 	_front = $"../House/Doors/FrontDoor"
 	_door = get_tree().get_first_node_in_group(&"intro_door")
 	_portrait = get_tree().get_first_node_in_group(&"family_portrait")
-	$"../Vignette".hide()
+	_girl.visible = false
+	_front.locked = false
+	_door.prompt = "Open"
+	_door.interacted.connect(_on_door_used)
 	_portrait.set_dust(1.0)
 	_portrait.set_wiped(1.0)  # where he wiped her face
 	_portrait.set_colour(FamilyPortrait.Part.ELEANOR, 1.0 if Story.reunited else 0.0)
@@ -113,6 +113,10 @@ func _ready() -> void:
 	_take.prompt = "Take her hand"
 	_take.enabled = true
 	_lock(false)
+
+
+func _on_door_used() -> void:
+	_door.prompt = "Open" if _front._open > 0.5 else "Close"
 
 
 func _process(_delta: float) -> void:

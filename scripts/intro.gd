@@ -7,7 +7,7 @@ extends Node
 ## Looking at the photograph (E): Mom always said he moved just before the shutter, and his hand is a blur. Then
 ## holding E wipes the dust from Grandma's face; regret takes over and the portrait pulls him into his childhood
 ## (past_may_2001.tscn), into daylight. Things to look at around the house give him a thought (Search).
-## Once the past has changed (Story.grandma_saved), reunion.gd runs the present instead.
+## Completing the May visit leads to present_garden.tscn.
 
 const PAST_SCENE := "res://scenes/past_may_2001.tscn"
 const SOONER := "\"I should have come sooner.\""
@@ -76,10 +76,6 @@ func _ready() -> void:
 	_where.enabled = false
 	_base_fov = _camera.fov
 	_setup_front_door()
-	if Story.grandma_saved:
-		set_process(false)
-		set_physics_process(false)
-		return  # the present has changed: reunion.gd
 	_portrait.set_dust(1.0)
 	_portrait.use.enabled = false
 	_portrait.use.progress_changed.connect(_on_touch_progress)

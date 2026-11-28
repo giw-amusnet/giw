@@ -3,7 +3,7 @@ extends Node
 ## figure in the portrait can be touched, and the touch takes him into the second visit, 9 June 2001
 ## (memory_grandpa.tscn). reunion.gd puts a first look in front of the portrait when that reunion is over
 ## ("AfterLook": "Grandpa's still grey."); once he has looked, the touch behind it is free.
-## Its own node in main.tscn, after Reunion, so reunion.gd stays as it is.
+## The reunion and this portrait interaction share the present-day garden scene.
 
 const PAST_SCENE := "res://scenes/memory_grandpa.tscn"
 const PULL_TIME := 1.6
@@ -41,7 +41,7 @@ func _pull() -> void:
 	_player.input_locked = true
 	_interactor.locked = true
 	_hud.set_cutscene(true)
-	$"../Intro/Swell".play()
+	$Swell.play()
 	var from := _camera.global_transform
 	var to := _portrait.focus_point.global_transform
 	var pull := create_tween()

@@ -127,6 +127,18 @@ func _run() -> void:
 	check(claire.scene_file_path == Cast.CLAIRE and thomas.scene_file_path == Cast.THOMAS, "Mom and Dad are the cast's models (as in the portrait)")
 	check(not claire.visible and not thomas.visible, "they're behind their door")
 	check(main.get_node_or_null("House/Upstairs/BoxRoom/cardboard_box_01") == null and main.get_node_or_null("Upstairs/TheirRoom/Bed") != null, "the box room is their bedroom in 2001")
+	var house := main.get_node("House")
+	check(house.has_node("Exterior/Yard/Terrain/Collision") and house.has_node("Exterior/Yard/Fence/Gate"), "August uses the authored terrain and fence")
+	check(main.restorations == 3 and house.has_node("Exterior/Shell/Porch/PorchRail")
+		and not house.has_node("RestoredInterior"), "the parents' visit begins at Grandpa's exterior stage")
+	var garden := house.get_node("RestoredGarden")
+	check(house.get_node("WorldEnvironment").environment == garden.garden_environment
+		and garden.get_node("EveningSun").is_visible_in_tree(), "the August memory uses the stage's sky and sunlight")
+	check(house.has_node("Garden/FrontGarden") and main.find_children("PottingBench", "", true, false).size() == 1, "the scissors and jar share Grandma's planted garden")
+	var table: Node3D = house.get_node("Garden/SideTable")
+	var jar_at_start: Vector3 = main.get_node("Garden/Jar").global_position
+	var tabletop_offset := table.to_local(jar_at_start)
+	check(Vector2(tabletop_offset.x, tabletop_offset.z).length() < 0.3 and tabletop_offset.y > 0.4, "the flower jar is on the garden side table")
 	var silent: Array[String] = []
 	for group: Array in main.SPOKEN:
 		for text: String in group:

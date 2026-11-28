@@ -1,4 +1,4 @@
-extends Node3D
+extends "res://scripts/house_map.gd"
 ## 24 and 25 August 2001: the third visit, for Mom and Dad (Story_Script.md, S11 "Upstairs Voices", S12 "Mrs. Wife",
 ## S13 "The Cake", S14 "A Chair at the Table" and S15 "To the Boy I Used to Be"). Danny in third person, as on the other visits. E starts
 ## conversations and quick looks; what Danny does with his hands is done with the mouse (Gesture): the mouse stops
@@ -149,7 +149,6 @@ const WRITE_BACK := "I hope you write back."
 const DRAWINGS := "I was always making things. I just didn't know what to call it."
 const HINT_DRAWER := "If I want him to find this, it needs to stay here."
 const ONE_MORE := "One more thing. For me."
-const PRESENT_SCENE := "res://scenes/present_final.tscn"
 const LETTER_SCENE := preload("res://scenes/letter.tscn")
 ## Every line above, for the test that checks each has its clip.
 const SPOKEN := [ARGUMENT, AFTER_ARGUMENT, ASK_FLOWER, [THIS_ONE], FIRST_POT, [UPRIGHT, CALENDAR, LISTEN, HINT_FLOWER, SMILE,
@@ -1183,7 +1182,7 @@ func _on_portrait() -> void:
 	_hud.set_focus(0.0)
 	Story.parents_saved = true
 	Era.current = Era.Period.NOW
-	get_tree().change_scene_to_file(PRESENT_SCENE)
+	get_tree().change_scene_to_file(Story.present_house_scene())
 
 
 # ---- shared ----

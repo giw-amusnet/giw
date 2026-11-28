@@ -1,4 +1,4 @@
-extends Node3D
+extends "res://scripts/house_map.gd"
 ## Saturday 12 May 2001 (Story_Script.md, S03 "The Name on the Packet" and S04 "One Pot"). Daniel is eight again,
 ## Danny, played in third person (Ansel's model), and comes to in front of the portrait at a child's height. Grandma
 ## sits out in the front garden by her untended pots, talking to her sister Maggie, who died this spring. He talks to
@@ -6,10 +6,8 @@ extends Node3D
 ## full-screen reader: A / D turn, E keeps it open there) and puts the open page on her table. She chooses one pot;
 ## he holds it steady while she fills it and sows the seeds, and she sets it by the front door. Once she has thanked
 ## him, touching the portrait takes him back to the present, changed (Story.grandma_saved); before that the glass
-## stays solid ("I'm not ready to go."). Load it with Era.current already set to THEN (intro.gd does), or the past's
-## dressing is missing.
+## stays solid ("I'm not ready to go.").
 
-const PRESENT_SCENE := "res://scenes/main.tscn"
 const ARRIVE: PackedStringArray = ["Grandma?"]
 const HANDS: PackedStringArray = ["These are my hands. When I was little."]
 const CALLING := "Grandma: I nearly phoned you this morning, Maggie."
@@ -76,6 +74,12 @@ var _holding: Array[TwoBoneIK3D] = []  # his hands on the open magazine
 
 
 func _ready() -> void:
+	# The May porch has clear spring light while the present keeps its own atmosphere.
+	var world: WorldEnvironment = $House/WorldEnvironment
+	var spring := world.environment.duplicate() as Environment
+	spring.fog_enabled = false
+	spring.volumetric_fog_enabled = false
+	world.environment = spring
 	Cast.dress(_player)
 	Cast.younger(_eleanor)
 	$Player/CameraPivot.position.y = 1.0  # an eight-year-old: the camera lower and closer
@@ -239,7 +243,7 @@ func _on_place() -> void:
 	_packet.bone = &"LeftHand"
 	_packet.carry(_eleanor)
 	await _stage.stand_up(_eleanor, 1.2)
-	await _stage.walk(_eleanor, [&"EleanorBench"], 0.8)
+	await _stage.walk(_eleanor, [&"EleanorBeforeSeat", &"EleanorBench"], 0.8)
 	_stage.face(_eleanor, _pot.global_position, 0.4)
 	_stage.play(_eleanor, &"Interact", &"Idle")
 	await _stage.wait(1.6)
@@ -334,7 +338,7 @@ func _on_portrait() -> void:
 	Story.grandma_saved = true
 	Story.back_from_past = true
 	Era.current = Era.Period.NOW
-	get_tree().change_scene_to_file(PRESENT_SCENE)
+	get_tree().change_scene_to_file(Story.present_house_scene())
 
 
 func _lock(on: bool) -> void:

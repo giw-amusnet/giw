@@ -34,8 +34,11 @@ var _push := 0.0
 var _leaving := false
 
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	Era.current = Era.Period.NOW
+
+
+func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var env := $House/WorldEnvironment as WorldEnvironment
 	env.environment = menu_environment

@@ -62,7 +62,7 @@ func aim(player: CharacterBody3D, at: Vector3, target: Vector3) -> void:
 	await frames(5)
 	var pivot: Node3D = player.get_node("CameraPivot")
 	var cam: Camera3D = player.find_child("ThirdPersonCamera", true, false)
-	for i in 4:  # the camera sits over his shoulder and swings with the pivot: home in on it
+	for i in 12:  # allow the spring arm to settle between the workbench and the sloping hut wall
 		var d := (target - cam.global_position).normalized()
 		var off := -cam.global_basis.z
 		pivot.rotation.y += atan2(-d.x, -d.z) - atan2(-off.x, -off.z)
@@ -80,8 +80,8 @@ func _run() -> void:
 	story.door_unlocked = true
 	story.grandma_saved = true
 	story.reunited = true  # he has sat with Grandma
-	change_scene_to_file("res://scenes/main.tscn")
-	check(await wait_scene("Main"), "Grandma's present loads")
+	change_scene_to_file("res://scenes/present_garden.tscn")
+	check(await wait_scene("PresentGarden"), "Grandma's present loads")
 	var portrait := get_first_node_in_group("family_portrait") as FamilyPortrait
 	var look := portrait.get_node_or_null("AfterLook") as Thought
 	check(look != null and look.enabled, "the portrait gives a first look (reunion.gd)")
@@ -96,11 +96,19 @@ func _run() -> void:
 	var player: CharacterBody3D = main.get_node("Player")
 	var arthur: Node3D = main.get_node("Arthur")
 	var talk: Interactable = main.get_node("Arthur/Talk")
-	var bird: Node3D = main.get_node("Workshop/Bird")
+	var workshop: Node3D = main.get_node("Workshop")
+	var bird: Node3D = workshop.get_node("Bird")
+	check(main.restorations == 1 and main.has_node("House/Exterior/Yard/Terrain/Collision"), "the June memory uses the grandmother stage terrain")
+	check(main.has_node("House/Garden/FrontGarden") and main.find_children("PottingBench", "", true, false).size() == 1, "the restored May planting and its shared furniture remain")
+	var garden := main.get_node("House/RestoredGarden")
+	check(garden.scene_file_path == "res://scenes/props/grandmother_lunchtime.tscn" and main.get_node("House/WorldEnvironment").environment == garden.garden_environment, "June uses the planted map's sky and lighting")
+	check(garden.get_node("EveningSun").is_visible_in_tree() and not main.has_node("House/Exterior/Then/Dressing/Sun"), "only the planted map lights the garden")
+	check(garden.get_node("Trees").is_visible_in_tree() and garden.get_node("Grass").is_visible_in_tree() and not main.has_node("House/Exterior/Then/Dressing/SpringLawn"), "June keeps the planted map's trees and grass")
+	check(workshop.global_transform.is_equal_approx(main.get_node("House/Exterior/Shed").global_transform), "the workshop interaction points follow the shed on the terrain")
 	var stage: VoicedStage = main.get_node("Stage")
 	portrait = get_first_node_in_group("family_portrait") as FamilyPortrait
 	check(portrait.colour_of(FamilyPortrait.Part.ELEANOR) > 0.99 and is_zero_approx(portrait.colour_of(FamilyPortrait.Part.ARTHUR)), "the portrait: Grandma in colour, Grandpa still grey")
-	check(main.get_node_or_null("House/Neglect") == null and main.get_node_or_null("House/Exterior/Then") != null, "the house as it was in 2001")
+	check(era.current == 1 and main.has_node("House/Neglect/IndoorAmbient") and main.has_node("House/Exterior/Now/WindowDamage") and not main.has_node("House/Exterior/Now/Car"), "the workshop memory keeps the planted stage’s light and unrepaired house")
 	check(player.get("view") == 1, "Danny, in third person")
 	check(SitPose.on(arthur).influence > 0.99, "Grandpa sits on his stool in the shed")
 	check(not (main.get_node("House/Exterior/Shed/Workbench/UnfinishedBird") as Node3D).visible, "the bird isn't on the bench yet")
@@ -121,13 +129,21 @@ func _run() -> void:
 	check(subtitle() == main.LOOK_AROUND, "Grandpa before the bird: have a look around")
 	var interactor: Interactor = player.find_child("Interactor", true, false)
 	var bird_take: Interactable = main.get_node("Workshop/Bird/Take")
-	await aim(player, Vector3(11.0, -0.126, -1.9), bird.global_position + Vector3(0, 0.05, 0))
+	# Cross the threshold from the terrain onto the workshop floor using Danny's movement.
+	player.global_position = workshop.to_global(Vector3(0, 0.16, 2.1))
+	player.get_node("CameraPivot").global_rotation.y = workshop.global_rotation.y
+	await frames(5)
+	Input.action_press(&"move_forward")
+	var inside := await until(func() -> bool: return workshop.to_local(player.global_position).z < 0.9, 4.0)
+	Input.action_release(&"move_forward")
+	check(inside and absf(workshop.to_local(player.global_position).y) < 0.12, "Danny can walk into the open hut from the terrain")
+	await aim(player, workshop.to_global(Vector3(0, 0.024, 0.3)), bird.global_position + Vector3(0, 0.05, 0))
 	check(interactor.target == bird_take, "looking at the bird under the bench finds it (the bench doesn't block it)")
 	bird_take.press()
 	await frames(5)
 	check(main.beat == main.Beat.SHOW and talk.prompt == "Show Grandpa the bird", "he takes the bird from the bottom shelf")
 	check(bird.global_position.distance_to(player.global_position) < 1.2, "and carries it")
-	player.global_position = Vector3(11.0, -0.126, -1.5)
+	player.global_position = workshop.to_global(Vector3(0, 0.024, 0.7))
 	check(await until(func() -> bool: return main._greeted, 3.0), "in the shed doorway: Grandpa? / In here, Danny.")
 	check(await skip_until(func() -> bool: return not main._busy, 20.0), "greeted")
 
@@ -140,7 +156,7 @@ func _run() -> void:
 	place.press()
 	var hold: Interactable = main.get_node("Workshop/Hold")
 	check(await skip_until(func() -> bool: return hold.enabled and not player.input_locked, 30.0), "the bird is on the bench: hold it there")
-	check(bird.global_position.distance_to(main.get_node("Marks/BirdOnBench").global_position) < 0.01, "on the bench")
+	check(bird.global_position.distance_to(main.get_node("Workshop/Marks/BirdOnBench").global_position) < 0.01, "on the bench")
 	await aim(player, player.global_position, bird.global_position)
 	check(interactor.target == hold, "looking at the bird on the bench finds the wing to hold")
 	Input.action_press(&"interact")
@@ -156,13 +172,13 @@ func _run() -> void:
 
 	var clamp_take: Interactable = main.get_node("Workshop/Clamp/Take")
 	check(await skip_until(func() -> bool: return clamp_take.enabled and not player.input_locked, 60.0), "Henry's chair: Grandpa asks for the clamp")
-	await aim(player, Vector3(10.6, -0.126, -1.3), main.get_node("Workshop/Calendar").global_position)
+	await aim(player, workshop.to_global(Vector3(-0.4, 0.024, 0.9)), main.get_node("Workshop/Calendar").global_position)
 	check(interactor.target == main.get_node("Workshop/Calendar/Look"), "the calendar by the door can be read")
 	check((main.get_node("Workshop/HenryChair") as Node3D).visible, "Henry's chair is in the shed")
 	portrait.use.press()
 	await frames(5)
 	check(subtitle() == main.STILL_WAITING, "the portrait now: they're still waiting at the bench")
-	await aim(player, Vector3(11.1, -0.126, -2.3), main.get_node("Workshop/Clamp").global_position + Vector3(0, 0.03, 0))
+	await aim(player, workshop.to_global(Vector3(0.1, 0.024, -0.1)), main.get_node("Workshop/Clamp").global_position + Vector3(0, 0.03, 0))
 	check(interactor.target == clamp_take, "looking at the clamp on the bottom shelf finds it")
 	clamp_take.press()
 	await frames(5)

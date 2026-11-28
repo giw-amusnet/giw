@@ -1,6 +1,6 @@
 @tool
 extends Node3D
-## Builds the present-day house for the story chapters and standalone stage previews.
+## Builds the authored estate for present-day chapters, childhood memories and previews.
 
 enum Restoration { GARDEN = 1, EXTERIOR = 2, INTERIOR = 4 }
 
@@ -23,21 +23,23 @@ var restorations: int = 0:
 ## Story chapters keep their own door interactions and cinematic fades.
 @export var story_chapter := false
 
+## Memory scripts own their player, dialogue, and HUD. They inherit the estate from the preceding present.
+@export var childhood_memory := false
+
 var _built_restorations := -1
 
 
+func _enter_tree() -> void:
+	if Engine.is_editor_hint():
+		return
+	Era.current = Era.Period.THEN if childhood_memory else Era.Period.NOW
+	if childhood_memory:
+		_build_house()
+
+
 func _ready() -> void:
-	if not Engine.is_editor_hint():
-		Era.current = Era.Period.NOW
-		if story_chapter:
-			if Story.grandma_saved:
-				restorations |= Restoration.GARDEN
-			if Story.grandpa_saved:
-				restorations |= Restoration.EXTERIOR
-			if Story.parents_saved:
-				restorations |= Restoration.INTERIOR
 	_build_house()
-	if not Engine.is_editor_hint():
+	if not Engine.is_editor_hint() and not childhood_memory:
 		$HUD.watch($Player/Camera3D/Interactor)
 		if not story_chapter:
 			$HUD.fade_from_black(0.5)
@@ -51,7 +53,7 @@ func _build_house() -> void:
 		remove_child(previous)
 		previous.queue_free()
 
-	var house := make_house(restorations)
+	var house := make_house(restorations, childhood_memory)
 	if not story_chapter:
 		house.get_node("Doors/FrontDoor").locked = false
 	add_child(house)
@@ -59,7 +61,7 @@ func _build_house() -> void:
 
 
 ## Assemble before entering the tree, while both eras' window and roof pieces still exist.
-static func make_house(mask: int) -> Node3D:
+static func make_house(mask: int, childhood := false) -> Node3D:
 	var house := HOUSE.instantiate() as Node3D
 	house.name = "House"
 	if mask & Restoration.GARDEN:
@@ -69,6 +71,10 @@ static func make_house(mask: int) -> Node3D:
 		house.add_child(garden)
 		house.add_child(furnishings)
 		garden.apply_to(house, furnishings)
+		if childhood:
+			# The window light, sunlight and sky come from the same stage.
+			var world := house.get_node("WorldEnvironment") as WorldEnvironment
+			world.set("then_environment", world.environment)
 	if mask & Restoration.EXTERIOR:
 		EXTERIOR.apply(house)
 	var interior_restored := bool(mask & Restoration.INTERIOR)
@@ -81,12 +87,17 @@ static func make_house(mask: int) -> Node3D:
 	var sitting_room := SITTING_ROOM.instantiate()
 	sitting_room.apply_to(house, interior_restored)
 	house.get_node("LivingRoom").add_child(sitting_room)
-	if Engine.is_editor_hint():
-		# During play Era handles these. The editor preview uses the present-day dressing.
+	if childhood:
+		house.get_node("Exterior/Now/Car").free()
+		house.get_node("Exterior/Now/GroundMist").hide()
+	if childhood or Engine.is_editor_hint():
+		# Keep this stage's damage and lighting even when the quest itself takes place in 2001.
 		var nodes := house.find_children("*", "", true, false)
 		nodes.reverse()
 		for node in nodes:
 			if node.is_in_group(&"era_then"):
 				node.free()
+			elif childhood and node.is_in_group(&"era_now"):
+				node.remove_from_group(&"era_now")
 
 	return house

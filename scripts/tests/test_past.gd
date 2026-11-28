@@ -61,6 +61,13 @@ func until(cond: Callable, seconds: float) -> bool:
 	return cond.call()
 
 
+func reachable_from_porch(item: Interactable, eye: Vector3) -> bool:
+	var target: Vector3 = item.get_node("Shape").global_position
+	var ray := PhysicsRayQueryParameters3D.create(eye, target, 3)
+	ray.collide_with_areas = true
+	return eye.distance_to(target) <= item.max_distance and item.get_world_3d().direct_space_state.intersect_ray(ray).get("collider") == item
+
+
 func _initialize() -> void:
 	_run.call_deferred()
 
@@ -71,7 +78,7 @@ func _run() -> void:
 	story.reset()
 	story.door_unlocked = true
 	story.visited_past = true
-	era.current = 1
+	era.current = era.Period.NOW
 	change_scene_to_file("res://scenes/past_may_2001.tscn")
 	check(await wait_scene("Past2001"), "12 May 2001 loaded")
 	var past := current_scene
@@ -85,8 +92,18 @@ func _run() -> void:
 	check(is_zero_approx((portrait.get_node("Photo") as MeshInstance3D).get_instance_shader_parameter(&"dust")), "the portrait is new: no dust")
 	check(portrait.global_position.distance_to(Vector3(-4.25, 2.0, 0.53)) < 0.05, "on the same wall")
 	check(past.get_node("Garden/Pots/Tipped1").get("tipped"), "her pots, untended")
-	var memory_bench: Transform3D = past.get_node("Garden/Bench").global_transform
-	var memory_table: Transform3D = past.get_node("Garden/SideTable").global_transform
+	check(past.get_node("Garden").scene_file_path == "res://scenes/props/garden_layout.tscn", "the May quest uses the authored garden layout")
+	check(past.restorations == 0 and past.has_node("House/LivingRoom/SittingRoom/Wingback") and not past.has_node("House/RestoredGarden"), "the May porch quest uses the first house map")
+	check(past.has_node("House/Exterior/Yard/Terrain/Collision") and past.has_node("House/Exterior/Lane/TerrainRoad"), "the garden stands on the estate terrain and lane")
+	check(era.current == 1 and past.has_node("House/Exterior/Now/WindowDamage") and not past.has_node("House/Exterior/Now/Car"), "the childhood visit keeps the original weathered house")
+	var spring: Environment = past.get_node("House/WorldEnvironment").environment
+	check(not spring.fog_enabled and not spring.volumetric_fog_enabled, "the May garden opens in clear spring light")
+	var porch: CSGBox3D = past.get_node("House/Exterior/Shell/Porch/CSGBox3D")
+	for path in ["Garden/Bench", "Garden/SideTable", "Garden/PottingBench", "Garden/Magazine", "Garden/ChosenPot", "Garden/SeedTin", "Garden/WateringCan", "Eleanor", "Marks/DannyPot"]:
+		var item: Node3D = past.get_node(path)
+		var local := porch.to_local(item.global_position)
+		check(absf(local.x) < porch.size.x * 0.5 and absf(local.z) < porch.size.z * 0.5 and local.y >= porch.size.y * 0.5 - 0.01, path + " sits on the wooden porch")
+	var pot_spot: Vector3 = past.get_node("Marks/PotByDoor").global_position
 	Engine.time_scale = 3.0
 	check(await until(func() -> bool: return subtitle() == "Grandma: I nearly phoned you this morning, Maggie.", 20.0), "through the open door: she's talking to Maggie")
 	var front: Node3D = past.get_node("House/Doors/FrontDoor")
@@ -99,11 +116,13 @@ func _run() -> void:
 
 	var talk: Interactable = past.get_node("Eleanor/Talk")
 	check(await until(func() -> bool: return talk.enabled, 8.0), "Grandma can be talked to")
+	check(reachable_from_porch(talk, Vector3(0.0, 1.1, 7.28)), "Danny can aim at talk from the porch aisle")
 	talk.press()
 	check(await until(func() -> bool: return subtitle() == "Grandma: Hello, Danny.", 6.0), "Grandma: Hello, Danny.")
 	check(await until(func() -> bool: return subtitle() == "Grandma: You can stay, if you like.", 50.0), "she makes room for him")
 	var look: Interactable = past.get_node("Garden/SeedTin/Look")
 	check(await until(func() -> bool: return look.enabled and not player.input_locked, 6.0), "the seed tin can be looked in")
+	check(reachable_from_porch(look, Vector3(0.0, 1.1, 6.74)), "Danny can aim at look from the porch aisle")
 	look.press()
 	await frames(3)
 	check(past.get_node("Cameras/Packet").current, "close on the packet")
@@ -114,6 +133,7 @@ func _run() -> void:
 	Engine.time_scale = 1.0
 
 	# the magazine: read a page, turn to the cosmos, keep it open there
+	check(reachable_from_porch(take, Vector3(-0.23, 0.85, 6.94)), "Danny can aim at take from the porch aisle")
 	take.press()
 	var reader: Magazine = past.get_node("Reader")
 	check(reader.is_open and player.input_locked, "the magazine opens full screen")
@@ -129,12 +149,14 @@ func _run() -> void:
 	var place: Interactable = past.get_node("Garden/PlaceSpot")
 	check(place.enabled and not player.input_locked, "he can show her the page")
 	Engine.time_scale = 3.0
+	check(reachable_from_porch(place, Vector3(0.0, 1.1, 6.95)), "Danny can aim at place from the porch aisle")
 	place.press()
 	check(await until(func() -> bool: return subtitle() == "Grandma: Yes. That's them.", 10.0), "Grandma: Yes. That's them.")
 	check(await until(func() -> bool: return subtitle() == "Grandma: One pot. I could manage one.", 45.0), "she chooses one pot")
 	check(SitPose.on(eleanor).influence < 0.01, "she got up")
 	var steady: Interactable = past.get_node("Garden/ChosenPot/Steady")
 	check(await until(func() -> bool: return steady.enabled and not player.input_locked, 10.0), "he can hold it steady")
+	check(reachable_from_porch(steady, Vector3(0.55, 1.1, 6.74)), "Danny can aim at steady from the porch aisle")
 	steady.press()
 	var body_sk: Skeleton3D = player.get_node("Body/Heir").find_child("GeneralSkeleton", true, false)
 	check(await until(func() -> bool: return body_sk.find_children("*", "TwoBoneIK3D", false, false).size() == 2, 10.0), "both his hands on the pot")
@@ -149,14 +171,13 @@ func _run() -> void:
 
 	# the portrait, gently: back to a changed present
 	portrait.use.press()
-	check(await wait_scene("Main"), "the touch takes him back to 2026")
+	check(await wait_scene("PresentGarden"), "the touch takes him into the restored present-day garden")
 	var main := current_scene
 	check(era.current == 0 and story.grandma_saved, "the present has changed: Grandma lived")
 	var reunion := main.get_node_or_null("Reunion")
 	var garden: Node3D = main.get_node("House/Garden")
 	check(reunion != null and garden.has_node("FrontGarden"), "Grandma and the stage's flower beds are in the present")
-	check(garden.get_node("Bench").global_transform.is_equal_approx(memory_bench), "the bench stays where it was in May")
-	check(garden.get_node("SideTable").global_transform.is_equal_approx(memory_table), "the table stays beside the bench")
+	check(garden.get_node("Pots/ByTheDoor").global_position.is_equal_approx(pot_spot), "the flowering pot is where Eleanor set it down in the memory")
 	check(main.find_children("PottingBench", "", true, false).size() == 1, "one shared set of garden furniture")
 	check(garden.get_node("Pots/ByTheDoor").flowers > 0, "the pot Danny helped plant is flowering")
 	var env: Environment = main.get_node("House/WorldEnvironment").environment

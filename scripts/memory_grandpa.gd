@@ -1,4 +1,4 @@
-extends Node3D
+extends "res://scripts/house_map.gd"
 ## Saturday 9 June 2001: the second visit (Story_Script.md, S07 "The Wooden Bird" and S08 "Someone to Hold the Other
 ## End"). Danny again, in third person as on 12 May (past_may_2001.gd). Grandma has kept planting: more pots by the
 ## front door. Grandpa sits idle on his stool in the shed. Danny takes the broken wooden bird from the bench's bottom
@@ -11,7 +11,6 @@ extends Node3D
 ## Lines: "Grandpa: ..." and "Henry: ..." are spoken, Danny's own words are in quotes, the rest is Daniel's inner
 ## voice; "" is a beat of silence. The Stage is a VoicedStage, so each line plays its clip.
 
-const PRESENT_SCENE := "res://scenes/present_honey.tscn"
 const PLANTING := "She kept planting."
 const GREETING := ["\"Grandpa?\"", "Grandpa: In here, Danny. Mind the box by your feet."]
 const CALENDAR := "Only a few weeks after the flowers."
@@ -126,6 +125,8 @@ func _ready() -> void:
 	$House/Doors/FrontDoor.set_open(1.0)
 	$House/Doors/LivingRoomDoor.set_open(1.0)
 	var shed: Node3D = $House/Exterior/Shed
+	# The actors, shelf pickups and both hands use coordinates local to the workshop floor.
+	$Workshop.global_transform = shed.global_transform
 	shed.get_node("DoorLeft").set_open(1.0)  # the workshop door stands open
 	shed.get_node("DoorRight").set_open(1.0)
 	shed.get_node("Workbench/UnfinishedBird").visible = false  # in 2001 it's the bird on the shelf, its wing off
@@ -145,7 +146,6 @@ func _ready() -> void:
 	_stage.stand(_arthur, &"ArthurStool")
 	SitPose.on(_arthur).influence = 1.0
 	_stage.play(_arthur, &"Sad_Idle", &"")
-	_stage.stand(_player, &"ChildStart")
 	_hud.set_fade_colour(Color(1.0, 0.97, 0.9))
 	_hud.fade_from_black(2.4)
 	await _stage.wait(1.2)
@@ -317,7 +317,7 @@ func _on_portrait() -> void:
 	_hud.set_focus(0.0)
 	Story.grandpa_saved = true
 	Era.current = Era.Period.NOW
-	get_tree().change_scene_to_file(PRESENT_SCENE)
+	get_tree().change_scene_to_file(Story.present_house_scene())
 
 
 ## Lines one after the other; Grandpa gestures while a line is his.
