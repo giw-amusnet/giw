@@ -126,7 +126,7 @@ func _process(_delta: float) -> void:
 		Beat.DONE:
 			if not _grandpa_said and _portrait.near(_player.global_position):
 				_grandpa_said = true
-				_hud.say(GRANDPA, 3.6)
+				_stage.thoughts(GRANDPA, 3.6)
 
 
 func _physics_process(delta: float) -> void:
