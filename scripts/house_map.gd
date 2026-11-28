@@ -23,10 +23,18 @@ var restorations: int = 0:
 ## Story chapters keep their own door interactions and cinematic fades.
 @export var story_chapter := false
 
-## Memory scripts own their player, dialogue, and HUD. They inherit the estate from the preceding present.
+## Memory scripts own their player, dialogue and HUD on the inherited estate.
 @export var childhood_memory := false
 
+## Keep the original overcast weather on a planted estate.
+@export var arrival_weather := false:
+	set(value):
+		arrival_weather = value
+		if is_node_ready():
+			_build_house.call_deferred()
+
 var _built_restorations := -1
+var _built_arrival_weather := false
 
 
 func _enter_tree() -> void:
@@ -46,22 +54,23 @@ func _ready() -> void:
 
 
 func _build_house() -> void:
-	if not is_inside_tree() or _built_restorations == restorations:
+	if not is_inside_tree() or (_built_restorations == restorations and _built_arrival_weather == arrival_weather):
 		return
 	var previous := get_node_or_null("House")
 	if previous:
 		remove_child(previous)
 		previous.queue_free()
 
-	var house := make_house(restorations, childhood_memory)
+	var house := make_house(restorations, childhood_memory, arrival_weather)
 	if not story_chapter:
 		house.get_node("Doors/FrontDoor").locked = false
 	add_child(house)
 	_built_restorations = restorations
+	_built_arrival_weather = arrival_weather
 
 
 ## Assemble before entering the tree, while both eras' window and roof pieces still exist.
-static func make_house(mask: int, childhood := false) -> Node3D:
+static func make_house(mask: int, childhood := false, keep_arrival_weather := false) -> Node3D:
 	var house := HOUSE.instantiate() as Node3D
 	house.name = "House"
 	if mask & Restoration.GARDEN:
@@ -70,7 +79,7 @@ static func make_house(mask: int, childhood := false) -> Node3D:
 		var furnishings := GARDEN_FURNISHINGS.instantiate()
 		house.add_child(garden)
 		house.add_child(furnishings)
-		garden.apply_to(house, furnishings)
+		garden.apply_to(house, furnishings, keep_arrival_weather)
 	if mask & Restoration.EXTERIOR:
 		EXTERIOR.apply(house)
 	var interior_restored := bool(mask & Restoration.INTERIOR)
@@ -84,7 +93,9 @@ static func make_house(mask: int, childhood := false) -> Node3D:
 	sitting_room.apply_to(house, interior_restored)
 	house.get_node("LivingRoom").add_child(sitting_room)
 	if childhood:
-		house.get_node("Exterior/Now/Car").free()
+		# Visits to Eleanor’s garden share the complete grounds with her present-day reunion.
+		if mask != Restoration.GARDEN:
+			house.get_node("Exterior/Now/Car").free()
 		# The memory uses this stage's sky, fog and sun until the portrait returns us to the present.
 		var world := house.get_node("WorldEnvironment") as WorldEnvironment
 		world.set("then_environment", world.environment)

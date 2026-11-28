@@ -1,7 +1,7 @@
 extends "res://scripts/house_map.gd"
 ## Saturday 12 May 2001 (Story_Script.md, S03 "The Name on the Packet" and S04 "One Pot"). Daniel is eight again,
 ## Danny, played in third person (Ansel's model), and comes to in front of the portrait at a child's height. Grandma
-## sits on the left side of the front porch by her untended pots, talking to her sister Maggie, who died this spring. He talks to
+## sits on her garden bench, talking to her sister Maggie, who died this spring. He talks to
 ## her (Talk), looks in her seed tin (Maggie's packet, "Cosmos"), finds the cosmos in her gardening magazine (a
 ## full-screen reader: A / D turn, E keeps it open there) and puts the open page on her table. She chooses one pot;
 ## he holds it steady while she fills it and sows the seeds, and she sets it by the front door. Once she has thanked
@@ -53,16 +53,16 @@ var beat := Beat.ARRIVED
 @onready var _stage: Stage = $Stage
 @onready var _eleanor: Node3D = $Eleanor
 @onready var _talk: Interactable = $Eleanor/Talk
-@onready var _tin: Node3D = $Garden/SeedTin
-@onready var _packet: Node3D = $Garden/SeedTin/Packet
-@onready var _photo: Node3D = $Garden/MaggiePhoto
-@onready var _magazine: Node3D = $Garden/Magazine
+@onready var _tin: Node3D = $QuestProps/SeedTin
+@onready var _packet: Node3D = $QuestProps/SeedTin/Packet
+@onready var _photo: Node3D = $QuestProps/MaggiePhoto
+@onready var _magazine: Node3D = $QuestProps/Magazine
 @onready var _open: Node3D = $OpenMagazine
 @onready var _reader: Magazine = $Reader
-@onready var _place: Interactable = $Garden/PlaceSpot
-@onready var _chosen: Node3D = $Garden/ChosenPot  # carried.gd: she carries it to the door
-@onready var _pot: FlowerPot = $Garden/ChosenPot/Pot
-@onready var _steady: Interactable = $Garden/ChosenPot/Steady
+@onready var _place: Interactable = $QuestProps/PlaceSpot
+@onready var _chosen: Node3D = $QuestProps/ChosenPot  # carried.gd: she carries it to the door
+@onready var _pot: FlowerPot = $QuestProps/ChosenPot/Pot
+@onready var _steady: Interactable = $QuestProps/ChosenPot/Steady
 @onready var _portrait: FamilyPortrait = get_tree().get_first_node_in_group(&"family_portrait")
 @onready var _front: Node3D = $House/Doors/FrontDoor
 
@@ -108,7 +108,7 @@ func _ready() -> void:
 	_open.visible = false
 	# Grandma on the bench, Maggie's photo in her hand
 	_photo.carry(_eleanor)
-	_stage.stand(_eleanor, &"EleanorSeat")
+	_eleanor.global_transform = $House/Garden/Bench/Seat2.global_transform
 	SitPose.on(_eleanor).influence = 1.0
 	_stage.play(_eleanor, &"Sad_Idle", &"")
 	_stage.stand(_player, &"ChildStart")
@@ -167,7 +167,7 @@ func _on_talk() -> void:
 		await _stage.line(line)
 	# she makes room on the bench beside her
 	var shift := create_tween()
-	shift.tween_property(_eleanor, "global_position", _stage.mark(&"EleanorMadeRoom").global_position, 1.0)
+	shift.tween_property(_eleanor, "global_position", $House/Garden/Bench/Seat1.global_position, 1.0)
 	await _stage.line(STAY)
 	beat = Beat.TALKED
 	_tin.get_node("Look").enabled = true
@@ -229,6 +229,8 @@ func _on_place() -> void:
 	_open.global_transform = $Marks/MagazineOpen.global_transform
 	$Sounds/Paper.play()
 	await _stage.line(SHOW[0])
+	await _stage.stand_up(_eleanor, 1.2)
+	await _stage.walk(_eleanor, [&"EleanorBeforeSeat", &"EleanorTable"], 0.8)
 	_stage.face(_eleanor, _open.global_position, 0.6)
 	var touch := _stage.reach(_eleanor, "Right", $Marks/PacketReach, $Marks/PacketElbow, 0.8)
 	await _stage.line(SHOW[1])
@@ -236,8 +238,7 @@ func _on_place() -> void:
 	_stage.release(touch, 0.5)
 	_packet.bone = &"LeftHand"
 	_packet.carry(_eleanor)
-	await _stage.stand_up(_eleanor, 1.2)
-	await _stage.walk(_eleanor, [&"EleanorBeforeSeat", &"EleanorBench"], 0.8)
+	await _stage.walk(_eleanor, [&"GardenAisle", &"EleanorBench"], 0.8)
 	_stage.face(_eleanor, _pot.global_position, 0.4)
 	_stage.play(_eleanor, &"Interact", &"Idle")
 	await _stage.wait(1.6)
@@ -260,8 +261,8 @@ func _on_steady() -> void:
 	_hud.set_cutscene(true)
 	await _stage.walk(_player, [&"DannyPot"], 1.0)
 	await _stage.face(_player, _pot.global_position, 0.4).finished
-	var hands := [_stage.reach(_body, "Left", $Garden/ChosenPot/LeftSide, $Marks/DannyElbowLeft, 0.6),
-		_stage.reach(_body, "Right", $Garden/ChosenPot/RightSide, $Marks/DannyElbowRight, 0.6)]
+	var hands := [_stage.reach(_body, "Left", $QuestProps/ChosenPot/LeftSide, $Marks/DannyElbowLeft, 0.6),
+		_stage.reach(_body, "Right", $QuestProps/ChosenPot/RightSide, $Marks/DannyElbowRight, 0.6)]
 	await _stage.wait(0.8)
 	_stage.face(_eleanor, _pot.global_position, 0.4)
 	for i in 2:  # two scoops of compost
@@ -280,7 +281,7 @@ func _on_steady() -> void:
 	_tuck_packet()
 	# she takes it to the front door, then back past the table
 	_chosen.carry(_eleanor)
-	await _stage.walk(_eleanor, [&"EleanorPath", &"EleanorAisle", &"EleanorDoor"], 0.8)
+	await _stage.walk(_eleanor, [&"EleanorPath", &"PorchStep", &"EleanorAisle", &"EleanorDoor"], 0.8)
 	_stage.play(_eleanor, &"Interact", &"Idle")
 	await _stage.wait(1.0)
 	_chosen.drop()
@@ -288,7 +289,7 @@ func _on_steady() -> void:
 	$Search/Pot.global_position = _pot.global_position + Vector3(0, 0.15, 0)
 	$Search/Pot.enabled = true
 	await _stage.wait(0.8)
-	await _stage.walk(_eleanor, [&"EleanorAisle", &"EleanorPath", &"EleanorTable"], 0.8)
+	await _stage.walk(_eleanor, [&"EleanorAisle", &"PorchStep", &"EleanorPath", &"GardenAisle", &"EleanorTable"], 0.8)
 	_stage.face(_eleanor, _photo.global_position, 0.6)
 	_stage.play(_eleanor, &"Sad_Idle", &"")
 	await _stage.line(WISH)
@@ -297,7 +298,7 @@ func _on_steady() -> void:
 	_stage.play(_eleanor, &"Idle", &"")
 	await _stage.line(THANKS)
 	await _stage.walk(_eleanor, [&"EleanorBeforeSeat"], 0.8)
-	await _stage.sit(_eleanor, _stage.mark(&"EleanorSeat"), 1.2)
+	await _stage.sit(_eleanor, $House/Garden/Bench/Seat2, 1.2)
 	beat = Beat.THANKED
 	_talk.enabled = true
 	_lock(false)

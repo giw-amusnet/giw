@@ -108,7 +108,7 @@ func _run() -> void:
 	var stage: VoicedStage = main.get_node("Stage")
 	portrait = get_first_node_in_group("family_portrait") as FamilyPortrait
 	check(portrait.colour_of(FamilyPortrait.Part.ELEANOR) > 0.99 and is_zero_approx(portrait.colour_of(FamilyPortrait.Part.ARTHUR)), "the portrait: Grandma in colour, Grandpa still grey")
-	check(era.current == 1 and main.has_node("House/Neglect/IndoorAmbient") and main.has_node("House/Exterior/Now/WindowDamage") and not main.has_node("House/Exterior/Now/Car"), "the workshop memory keeps the planted stage’s light and unrepaired house")
+	check(era.current == 1 and main.has_node("House/Neglect/IndoorAmbient") and main.has_node("House/Exterior/Now/WindowDamage"), "the workshop memory keeps the planted stage’s light and unrepaired house")
 	check(player.get("view") == 1, "Danny, in third person")
 	check(SitPose.on(arthur).influence > 0.99, "Grandpa sits on his stool in the shed")
 	check(not (main.get_node("House/Exterior/Shed/Workbench/UnfinishedBird") as Node3D).visible, "the bird isn't on the bench yet")

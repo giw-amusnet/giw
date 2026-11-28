@@ -19,6 +19,10 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var era := root.get_node("Era")
+	var authored_garden: Dictionary
+	var arrival_weather: Array
+	var garden_weather: Array
+
 	for i in MAPS.size():
 		era.current = era.Period.THEN
 		if change_scene_to_file(MAPS[i]) != OK:
@@ -29,7 +33,11 @@ func _run() -> void:
 		_check_map(PRESETS[i])
 		if PRESETS[i] == 7:
 			_check_sitting_room_route()
+		if PRESETS[i] == 0:
+			arrival_weather = _outdoor_weather()
 		if PRESETS[i] == 1:
+			authored_garden = _garden_layout()
+			garden_weather = _outdoor_weather()
 			var lens := current_scene.get_node("House/RestoredGarden/EveningSun/LensGlare") as MeshInstance3D
 			var player := current_scene.get_node("Player") as Node3D
 			for z in [10.0, 6.3, 3.0]:
@@ -51,8 +59,59 @@ func _run() -> void:
 		await process_frame
 		_check_map(mask)
 
+	# Use the actual story scenes, including the same property in Grandma's and Grandpa's memories.
+	for scene in ["past_may_2001", "present_garden", "memory_grandpa"]:
+		if change_scene_to_file("res://scenes/%s.tscn" % scene) != OK:
+			quit(1)
+			return
+		await scene_changed
+		await physics_frame
+		var layout := _garden_layout()
+		check(layout.size() == authored_garden.size(), "%s has the complete planted garden" % scene)
+		for path in authored_garden:
+			if layout.get(path) != authored_garden[path]:
+				check(false, "%s differs from stage 02 at %s" % [scene, path])
+				break
+		var expected_weather := arrival_weather if scene == "past_may_2001" else garden_weather
+		check(_outdoor_weather() == expected_weather, "%s uses the matching stage's sun, sky and fog" % scene)
+
 	print("House map checks: %d failures" % failures)
 	quit(failures)
+
+
+## Compare scene instances, rendered meshes and the settings of procedurally grown pots in their world positions.
+func _garden_layout() -> Dictionary:
+	var house := current_scene.get_node("House")
+	var layout := {}
+	for path in ["Garden", "RestoredGarden/Trees", "RestoredGarden/Grass", "RestoredGarden/RoadsideTrees",
+			"Exterior/Yard", "Exterior/Lane/TerrainRoad", "Exterior/Now/Car"]:
+		var branch := house.get_node_or_null(path)
+		check(branch != null, "shared garden scenery at " + path)
+		if not branch:
+			continue
+		for node: Node3D in [branch] + branch.find_children("*", "Node3D", true, true):
+			var part := [node.scene_file_path, node.global_transform, node.is_visible_in_tree()]
+			if node is MeshInstance3D and node.mesh:
+				part.append(node.mesh.resource_path)
+			elif node is MultiMeshInstance3D and node.multimesh:
+				part.append(node.multimesh.resource_path)
+			elif node is CollisionShape3D and node.shape:
+				part.append(node.shape.resource_path)
+			elif node is FlowerPot:
+				part.append_array([node.get_script().resource_path, node.pot_seed, node.flowers, node.soil, node.tipped])
+			layout[house.get_path_to(node)] = part
+	return layout
+
+
+func _outdoor_weather() -> Array:
+	var house := current_scene.get_node("House")
+	var env: Environment = house.get_node("WorldEnvironment").environment
+	var foggy := (env.volumetric_fog_enabled and env.volumetric_fog_density > 0.0) or (env.fog_enabled and env.fog_density > 0.0)
+	var weather := [env.sky.resource_path, foggy, house.get_node("Exterior/Now/GroundMist").is_visible_in_tree()]
+	for sun: DirectionalLight3D in house.find_children("*", "DirectionalLight3D", true, false):
+		if sun.is_visible_in_tree() and sun.light_energy > 0.0:
+			weather.append([house.get_path_to(sun), sun.global_transform, sun.light_color, sun.light_energy])
+	return weather
 
 
 func _check_map(mask: int) -> void:
