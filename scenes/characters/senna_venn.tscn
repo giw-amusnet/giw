@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/characters/senna_venn/senna_venn.glb" id="1_ac4do"]
+[ext_resource type="AnimationLibrary" uid="uid://bj7u75ejjgeyn" path="res://assets/animations/mixamo/mixamo.glb" id="2_r1dss"]
+
+[node name="SennaVenn" type="Node3D" unique_id=2042370176]
+
+[node name="Model" type="Node3D" parent="." unique_id=352546946 instance=ExtResource("1_ac4do")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=87440812]
+root_node = NodePath("../Model")
+libraries/ = ExtResource("2_r1dss")
+autoplay = &"Idle"

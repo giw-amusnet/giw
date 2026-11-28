@@ -14,7 +14,7 @@ enum View { FIRST_PERSON, THIRD_PERSON }
 ## Walking speed inside memories (third person). Slower than first person so the walk animation looks natural.
 @export var third_person_speed := 1.2
 
-const WALK_ANIM_SPEED := 0.97  # m/s the UAL "Walk" clip travels at normal speed (measured from its root-motion version)
+const WALK_ANIM_SPEED := 1.4  # m/s the Mixamo "Walk" clip covers at normal speed (measured from planted-foot travel)
 const STEPS_WOOD := preload("res://assets/audio/footsteps/steps_wood.tres")
 const STEPS_GRASS := preload("res://assets/audio/footsteps/steps_grass.tres")
 const STEPS_CONCRETE := preload("res://assets/audio/footsteps/steps_concrete.tres")

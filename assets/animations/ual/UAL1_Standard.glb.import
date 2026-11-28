@@ -22660,7 +22660,9 @@ _subresources={
 },
 "nodes": {
 "PATH:Armature/Skeleton3D": {
-"retarget/bone_map": Resource("res://assets/animations/bone_maps/ual_bone_map.tres")
+"retarget/bone_map": Resource("res://assets/animations/bone_maps/ual_bone_map.tres"),
+"retarget/rest_fixer/fix_silhouette/enable": true,
+"retarget/rest_fixer/fix_silhouette/threshold": 2.0
 }
 }
 }

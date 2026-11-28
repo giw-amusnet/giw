@@ -44,6 +44,7 @@ _subresources={
 "PATH:Heir_rig_export/Skeleton3D": {
 "retarget/bone_map": Resource("res://assets/animations/bone_maps/heir_bone_map.tres"),
 "retarget/rest_fixer/fix_silhouette/enable": true,
+"retarget/rest_fixer/fix_silhouette/filter": [&"LeftShoulder", &"RightShoulder"],
 "retarget/rest_fixer/fix_silhouette/threshold": 2.0
 }
 }

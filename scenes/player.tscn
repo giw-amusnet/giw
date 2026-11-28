@@ -3,7 +3,8 @@
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/interactor.gd" id="4_interactor"]
 [ext_resource type="PackedScene" path="res://assets/models/player/heir.glb" id="2_heir"]
-[ext_resource type="AnimationLibrary" path="res://assets/animations/ual/UAL1_Standard.glb" id="3_qhqgy"]
+[ext_resource type="Script" path="res://scripts/posture_fix.gd" id="5_posture"]
+[ext_resource type="AnimationLibrary" uid="uid://bj7u75ejjgeyn" path="res://assets/animations/mixamo/mixamo.glb" id="3_qhqgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.3
@@ -64,6 +65,9 @@ visible = false
 
 [node name="Heir" parent="Body" unique_id=1663566548 instance=ExtResource("2_heir")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="PostureFix" type="SkeletonModifier3D" parent="Body/Heir/Heir_rig_export/GeneralSkeleton"]
+script = ExtResource("5_posture")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Body" unique_id=949400840]
 root_node = NodePath("../Heir")

@@ -42,7 +42,7 @@ Controls: WASD / arrows to walk, mouse to look, **E** to use (press for doors, h
 assets/
   models/<id>/        CC0 furniture, plants and logs from Poly Haven; front door from Polyscann, room door from OpenGameArt
   models/player/      the heir (player character): heir.glb, editable source in source/heir.blend
-  animations/         Quaternius Universal Animation Library (CC0) + humanoid bone maps for retargeting
+  animations/         Mixamo motion-capture clips (mixamo/), old Quaternius UAL pack (ual/), humanoid bone maps for retargeting
   textures/<id>/      CC0 textures (Poly Haven, ambientCG) + our cobweb, dust and grandma photo placeholder
   audio/<id>/         sound effects (CC0 from Freesound; clock and pull-in synthesized). A .tres AudioStreamRandomizer in a folder mixes its takes
   CREDITS.md          where every third-party asset came from
@@ -166,14 +166,34 @@ The game is first person in the house and **third person inside the memories** (
 - **The character, "the heir":** a man around 30 in an olive jacket over a striped shirt, jeans and worn brown shoes, with short messy brown hair. He was built with MakeHuman (the MPFB plugin in Blender), so he's CC0.
   - **In-game model:** `assets/models/player/heir.glb` (1.80 m tall, 52-bone skeleton with Mixamo names, so Mixamo animations fit directly).
   - **Editable source:** `assets/models/player/source/heir.blend`, with textures packed in. Godot ignores this folder.
-  - **To change him:** open the `.blend`, edit the `Heir` character (MPFB panel), then re-export. The export steps are: make an export copy, bake modifiers and remove helpers, apply shape keys, then export a GLB with skinning, `+Y up`, and no animations, to `heir.glb`. In `player.tscn` the model is turned 180° inside `Body`, because MakeHuman characters face +Z.
-- **Animations:** from Quaternius's **Universal Animation Library** (CC0, 43 clips) in `assets/animations/ual/`, imported as an *animation library*.
+  - **To change him:** open the `.blend`, edit the `Heir` character (MPFB panel), then re-export. The export steps are: make an export copy, bake modifiers and remove helpers, apply shape keys, then export a GLB with skinning, `+Y up`, and no animations, to `heir.glb`. **Before exporting, run the `straighten_spine.py` text block** (stored in the .blend, Scripting tab) with the export rig selected. Also: the eyebrow material's bump map must stay disconnected. The glTF exporter turns it into a normal map made from the brow colour image, and Godot then compresses that image as a normal map, so the brows render yellow-green. MakeHuman's male skeleton zigzags in the middle of the spine (Spine1 leans back 24°, Spine2 forward 17°). Godot reads bone directions from joint positions, so without this every animation gives him a hunchback. The script moves those two joints onto a straight line without moving the mesh. In `player.tscn` the model is turned 180° inside `Body`, because MakeHuman characters face +Z.
+- **Animations:** realistic motion capture from **Mixamo**, merged into one file, `assets/animations/mixamo/mixamo.glb`, imported as an *animation library*. Clips: `Idle` (Breathing Idle), `Walk`, `Sad_Idle`, `Sad_Walk`, `Standing_Idle`, `Talking`, `Interact` (Picking Up Object).
+  - **Source files:** the original Mixamo downloads are in `mixamo/source/` (Godot ignores that folder). To add a clip, download it from mixamo.com (FBX Binary, Without Skin, 30 fps, "In Place" for walks), put it there, then in Blender import every FBX, rename each action to the clip name, put them as NLA tracks on one armature and export a GLB with animation mode "NLA tracks". Set its loop mode in `mixamo.glb.import`.
+  - The old Quaternius UAL pack is still in `assets/animations/ual/`, but nothing uses it now: its clips looked stylised and goofy for this game.
   - **How the clips fit him:** both skeletons are retargeted to Godot's humanoid profile using the bone maps in `assets/animations/bone_maps/`. That gives them the same bone names, so the clips play on the heir.
-  - **His import has "fix silhouette" on (threshold 2°).** It straightens his A-pose rest pose to the T-pose the clips were made for. Without it his arms and legs come out wrong. Keep it on if you re-export him.
+  - **His import has "fix silhouette" on (threshold 2°).** It straightens his A-pose rest pose to the T-pose the clips were made for. Without it his arms and legs come out wrong. Keep it on if you re-export him. **The animation library has it on too** (`mixamo.glb.import`), so both sides share the same reference pose. Both use the same **filter, `LeftShoulder, RightShoulder`**: Mixamo's collarbones are level, MakeHuman's slope down 29° like real ones. Without the filter Godot lifts them to level, and every character walks around in a permanent shrug with boxy shoulders. If only the characters have it, every pose comes out offset (hunchback, chest leaning back).
   - **`Body/AnimationTree`** blends Idle and Walk by speed, and plays Interact once when E is pressed in third person.
-  - **Walking speed in third person** is `third_person_speed` (1.2 m/s). The Walk clip naturally travels 0.97 m/s, so the tree speeds it up to match and his feet don't slide.
-  - **Other useful clips in the library:** `Walk_Formal`, `Idle_Talking`, `Sitting_Enter` / `Sitting_Idle` / `Sitting_Exit`, `PickUp_Table`, `Crouch_*`. Add them to the tree as needed.
+  - **`PostureFix`** (`scripts/posture_fix.gd`, a SkeletonModifier3D under his skeleton) corrects every clip after it plays:
+    - *Collarbones* (`shoulder_amount`): lifted back to rest, with the upper arms turned back by the same amount. On MakeHuman's sloped collarbones the Mixamo walk drops them a further ~16°, so without it he looks narrow whenever he walks. Just overriding the collarbones with Idle's is wrong: the arm swing is built around the dropped collarbones, so his arms swing out wide.
+    - *Waist* (`waist_forward_deg`, 7°): every clip leans his torso back 7–9° from the Spine bone, with the neck tipped forward to make up for it. The Spine is tilted forward and the Neck back by the same amount, so the torso stands about straight and the head still faces where the clip points it.
+  - **Walking speed in third person** is `third_person_speed` (1.2 m/s). The Walk clip naturally travels about 1.4 m/s (`WALK_ANIM_SPEED`, measured from planted-foot travel), so the tree slows it down to match and his feet don't slide. `Sad_Walk` is about 0.7 m/s.
+  - **Other clips in the library:** `Sad_Idle`, `Sad_Walk`, `Standing_Idle`, `Talking`. Add them to the tree as needed.
 - **Interaction in third person:** the player's one `Interactor` moves from `Camera3D` to the third-person camera when switching views. The HUD and `intro.gd` keep working, because it's the same node. Its `reach_offset` is set to the camera's distance behind the player, so reach and each Interactable's `max_distance` still count from the player. Keep the game starting in first person: `intro.gd` finds the Interactor at `Player/Camera3D/Interactor` when it starts.
+
+### Story characters (NPCs)
+
+Built the same way as the heir: MakeHuman/MPFB, with the same 52-bone Mixamo-named rig, retargeted with `heir_bone_map.tres`, "fix silhouette" on (as on the animation library), and the shared Mixamo animation library. Each one comes from its sheet in `docs/characters/` (branch `feature/initial-story`).
+
+| Character | Scene to drop into a level | Model | Look |
+|---|---|---|---|
+| Senna Venn | `scenes/characters/senna_venn.tscn` | `assets/models/characters/senna_venn/` | 1977: late thirties, sturdy, broad face with high round cheeks, light skin (changed from the sheet's medium-brown on request), beauty mark under the left cheekbone, almost-black hair pinned back low, dark teal knit cardigan, brown skirt, black boots |
+| Davor Venn | `scenes/characters/davor_venn.tscn` | `assets/models/characters/davor_venn/` | 1977: late thirties, wiry, long face, strong straight nose, slightly downturned eyes, light olive skin, dark hair receding at the temples, tobacco-brown work jacket over a pale shirt, charcoal trousers |
+
+- **Using a character scene:** each one is the model, turned to face −Z, plus an `AnimationPlayer` that autoplays `Idle`. Call `$AnimationPlayer.play("Talking")` (or `Sad_Idle`, `Sad_Walk`, `Walk`, `Standing_Idle`…) for other clips.
+- **Editable source:** both characters are in `assets/models/characters/source/venn_couple.blend`, with textures packed in.
+- **Recoloured outfits and skin** are packed images inside that file (`senna_outfit_diffuse`, `davor_outfit_diffuse`, `senna_skin_diffuse` with the beauty mark, and so on). The original MakeHuman pack files are untouched.
+- **Re-exporting:** the same steps as the heir, including `straighten_spine.py` for Davor (and any other male character). Make an export copy, bake modifiers and remove helpers, apply shape keys, then export a GLB without animations to `assets/models/characters/<name>/<name>.glb`.
+- **Known gaps:** Senna's checked blouse isn't a separate layer, because the pack has no cardigan-over-blouse outfit, so her top reads as one teal knit. Davor's wind-reddened ears aren't painted in.
 
 ## Visual rules (keep the mood consistent)
 
