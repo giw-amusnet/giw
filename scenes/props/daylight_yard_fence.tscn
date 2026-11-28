@@ -1,0 +1,869 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/weathered_brown_planks/weathered_brown_planks_diff.jpg" id="1_hnx2q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hnx2q"]
+albedo_color = Color(0.5, 0.47, 0.42, 1)
+albedo_texture = ExtResource("1_hnx2q")
+roughness = 0.9
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_2jmoj"]
+material = SubResource("StandardMaterial3D_hnx2q")
+size = Vector3(0.1, 1.2, 0.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kuj6y"]
+material = SubResource("StandardMaterial3D_hnx2q")
+size = Vector3(1, 0.09, 0.04)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b8bid"]
+material = SubResource("StandardMaterial3D_hnx2q")
+size = Vector3(0.1, 1.1, 0.03)
+
+[sub_resource type="BoxMesh" id="BoxMesh_2xvue"]
+material = SubResource("StandardMaterial3D_hnx2q")
+size = Vector3(1.05, 0.08, 0.03)
+
+[node name="@Node3D@115" type="Node3D" unique_id=1659637792]
+
+[node name="FrontWest" type="Node3D" parent="." unique_id=796020492]
+
+[node name="Post01" type="MeshInstance3D" parent="FrontWest" unique_id=321143436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 2.6153584, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Post02" type="MeshInstance3D" parent="FrontWest" unique_id=1621799878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.197671, 2.1366773, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail01Low" type="MeshInstance3D" parent="FrontWest" unique_id=159670688]
+transform = Transform3D(1.8980464, 0.24871412, 0, -0.48738608, 0.96857697, 0, 0, 0, 1, -15.129744, 2.2860177, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail01High" type="MeshInstance3D" parent="FrontWest" unique_id=828527133]
+transform = Transform3D(1.8980464, 0.24871412, 0, -0.48738608, 0.96857697, 0, 0, 0, 1, -15.129744, 2.8360176, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post03" type="MeshInstance3D" parent="FrontWest" unique_id=161017425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.333525, 1.7732348, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail02Low" type="MeshInstance3D" parent="FrontWest" unique_id=169516504]
+transform = Transform3D(1.8984994, 0.19136152, 0, -0.37014005, 0.9815196, 0, 0, 0, 1, -13.265598, 1.864956, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail02High" type="MeshInstance3D" parent="FrontWest" unique_id=429876494]
+transform = Transform3D(1.8984994, 0.19136152, 0, -0.37014005, 0.9815196, 0, 0, 0, 1, -13.265598, 2.414956, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post04" type="MeshInstance3D" parent="FrontWest" unique_id=291489107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.469379, 1.4797163, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail03Low" type="MeshInstance3D" parent="FrontWest" unique_id=1631866364]
+transform = Transform3D(1.8987193, 0.15553851, 0, -0.29896238, 0.98782986, 0, 0, 0, 1, -11.401452, 1.5364755, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail03High" type="MeshInstance3D" parent="FrontWest" unique_id=1515008213]
+transform = Transform3D(1.8987193, 0.15553851, 0, -0.29896238, 0.98782986, 0, 0, 0, 1, -11.401452, 2.0864754, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post05" type="MeshInstance3D" parent="FrontWest" unique_id=128352687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.605232, 1.1887684, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail04Low" type="MeshInstance3D" parent="FrontWest" unique_id=1940716082]
+transform = Transform3D(1.8987285, 0.15420868, 0, -0.2963452, 0.9880383, 0, 0, 0, 1, -9.537306, 1.2442423, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail04High" type="MeshInstance3D" parent="FrontWest" unique_id=529665853]
+transform = Transform3D(1.8987285, 0.15420868, 0, -0.2963452, 0.9880383, 0, 0, 0, 1, -9.537306, 1.7942423, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post06" type="MeshInstance3D" parent="FrontWest" unique_id=309685447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.741087, 0.8867454, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail05Low" type="MeshInstance3D" parent="FrontWest" unique_id=369551252]
+transform = Transform3D(1.8986948, 0.15993139, 0, -0.30762053, 0.9871282, 0, 0, 0, 1, -7.6731596, 0.9477569, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail05High" type="MeshInstance3D" parent="FrontWest" unique_id=1616761082]
+transform = Transform3D(1.8986948, 0.15993139, 0, -0.30762053, 0.9871282, 0, 0, 0, 1, -7.6731596, 1.4977568, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post07" type="MeshInstance3D" parent="FrontWest" unique_id=1771874981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8769407, 0.62675804, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail06Low" type="MeshInstance3D" parent="FrontWest" unique_id=2025512130]
+transform = Transform3D(1.8988106, 0.13813032, 0, -0.2648219, 0.990414, 0, 0, 0, 1, -5.809014, 0.66675174, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail06High" type="MeshInstance3D" parent="FrontWest" unique_id=282028411]
+transform = Transform3D(1.8988106, 0.13813032, 0, -0.2648219, 0.990414, 0, 0, 0, 1, -5.809014, 1.2167517, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post08" type="MeshInstance3D" parent="FrontWest" unique_id=926228670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0127945, 0.38368267, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail07Low" type="MeshInstance3D" parent="FrontWest" unique_id=1175392562]
+transform = Transform3D(1.8988525, 0.12930042, 0, -0.24760088, 0.9916055, 0, 0, 0, 1, -3.9448676, 0.41522035, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail07High" type="MeshInstance3D" parent="FrontWest" unique_id=359784396]
+transform = Transform3D(1.8988525, 0.12930042, 0, -0.24760088, 0.9916055, 0, 0, 0, 1, -3.9448676, 0.96522033, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post09" type="MeshInstance3D" parent="FrontWest" unique_id=619378582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1486483, 0.29000133, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail08Low" type="MeshInstance3D" parent="FrontWest" unique_id=152904359]
+transform = Transform3D(1.8991021, 0.050190944, 0, -0.09543801, 0.99873966, 0, 0, 0, 1, -2.0807214, 0.246842, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail08High" type="MeshInstance3D" parent="FrontWest" unique_id=1887145169]
+transform = Transform3D(1.8991021, 0.050190944, 0, -0.09543801, 0.99873966, 0, 0, 0, 1, -2.0807214, 0.796842, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="FrontEast" type="Node3D" parent="." unique_id=1339310813]
+
+[node name="Post10" type="MeshInstance3D" parent="FrontEast" unique_id=338050378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57135165, 0.28999943, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Post11" type="MeshInstance3D" parent="FrontEast" unique_id=2128423673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4922056, 0.4686026, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail09Low" type="MeshInstance3D" parent="FrontEast" unique_id=1355289095]
+transform = Transform3D(1.9557036, -0.09258178, 0, 0.18184352, 0.99570507, 0, 0, 0, 1, 1.5317786, 0.289301, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail09High" type="MeshInstance3D" parent="FrontEast" unique_id=51827551]
+transform = Transform3D(1.9557036, -0.09258178, 0, 0.18184352, 0.99570507, 0, 0, 0, 1, 1.5317786, 0.839301, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post12" type="MeshInstance3D" parent="FrontEast" unique_id=1866334934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.413059, 0.6227965, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail10Low" type="MeshInstance3D" parent="FrontEast" unique_id=942211192]
+transform = Transform3D(1.9557413, -0.080016226, 0, 0.15699443, 0.9967935, 0, 0, 0, 1, 3.4526324, 0.45569953, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail10High" type="MeshInstance3D" parent="FrontEast" unique_id=905244866]
+transform = Transform3D(1.9557413, -0.080016226, 0, 0.15699443, 0.9967935, 0, 0, 0, 1, 3.4526324, 1.0056995, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post13" type="MeshInstance3D" parent="FrontEast" unique_id=1923255942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3339133, 0.507678, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail11Low" type="MeshInstance3D" parent="FrontEast" unique_id=1712382440]
+transform = Transform3D(1.9557914, 0.059823558, 0, -0.117212325, 0.998209, 0, 0, 0, 1, 5.3734865, 0.47523722, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail11High" type="MeshInstance3D" parent="FrontEast" unique_id=1977356596]
+transform = Transform3D(1.9557914, 0.059823558, 0, -0.117212325, 0.998209, 0, 0, 0, 1, 5.3734865, 1.0252372, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post14" type="MeshInstance3D" parent="FrontEast" unique_id=1630916587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.254767, 0.47103494, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail12Low" type="MeshInstance3D" parent="FrontEast" unique_id=1655012633]
+transform = Transform3D(1.9558477, 0.019072954, 0, -0.03731058, 0.9998181, 0, 0, 0, 1, 7.29434, 0.39935645, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail12High" type="MeshInstance3D" parent="FrontEast" unique_id=1080599875]
+transform = Transform3D(1.9558477, 0.019072954, 0, -0.03731058, 0.9998181, 0, 0, 0, 1, 7.29434, 0.94935644, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post15" type="MeshInstance3D" parent="FrontEast" unique_id=1526701139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.175621, 0.6201214, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail13Low" type="MeshInstance3D" parent="FrontEast" unique_id=1057710939]
+transform = Transform3D(1.9557487, -0.07738197, 0, 0.15179484, 0.9970015, 0, 0, 0, 1, 9.215195, 0.45557818, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail13High" type="MeshInstance3D" parent="FrontEast" unique_id=1913733928]
+transform = Transform3D(1.9557487, -0.07738197, 0, 0.15179484, 0.9970015, 0, 0, 0, 1, 9.215195, 1.0055782, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post16" type="MeshInstance3D" parent="FrontEast" unique_id=1109372331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.096476, 0.9324631, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail14Low" type="MeshInstance3D" parent="FrontEast" unique_id=1757099239]
+transform = Transform3D(1.9554008, -0.1604976, 0, 0.3179591, 0.9870362, 0, 0, 0, 1, 11.136048, 0.6862923, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail14High" type="MeshInstance3D" parent="FrontEast" unique_id=1496064233]
+transform = Transform3D(1.9554008, -0.1604976, 0, 0.3179591, 0.9870362, 0, 0, 0, 1, 11.136048, 1.2362922, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post17" type="MeshInstance3D" parent="FrontEast" unique_id=326667329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.017329, 1.3041911, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail15Low" type="MeshInstance3D" parent="FrontEast" unique_id=603796211]
+transform = Transform3D(1.955216, -0.18999718, 0, 0.37837783, 0.98178464, 0, 0, 0, 1, 13.056902, 1.0283271, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail15High" type="MeshInstance3D" parent="FrontEast" unique_id=1157631792]
+transform = Transform3D(1.955216, -0.18999718, 0, 0.37837783, 0.98178464, 0, 0, 0, 1, 13.056902, 1.5783271, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post18" type="MeshInstance3D" parent="FrontEast" unique_id=462355075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 1.6565676, 19.008884)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail16Low" type="MeshInstance3D" parent="FrontEast" unique_id=449620945]
+transform = Transform3D(1.9552791, -0.18043683, 0, 0.35869175, 0.98358655, 0, 0, 0, 1, 14.9777565, 1.3903793, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail16High" type="MeshInstance3D" parent="FrontEast" unique_id=1266192721]
+transform = Transform3D(1.9552791, -0.18043683, 0, 0.35869175, 0.98358655, 0, 0, 0, 1, 14.9777565, 1.9403793, 19.008884)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="East" type="Node3D" parent="." unique_id=1910862007]
+
+[node name="Post19" type="MeshInstance3D" parent="East" unique_id=1369666423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 1.5512371, 16.961826)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail17Low" type="MeshInstance3D" parent="East" unique_id=1200691210]
+transform = Transform3D(0, 0, 1, -0.107129, 0.9986788, 0, -2.082012, -0.051386572, 0, 15.938183, 1.5139023, 17.985355)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail17High" type="MeshInstance3D" parent="East" unique_id=554145096]
+transform = Transform3D(0, 0, 1, -0.107129, 0.9986788, 0, -2.082012, -0.051386572, 0, 15.938183, 2.0639024, 17.985355)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post20" type="MeshInstance3D" parent="East" unique_id=1908430801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 1.3042054, 14.914766)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail18Low" type="MeshInstance3D" parent="East" unique_id=1149183850]
+transform = Transform3D(0, 0, 1, -0.25122494, 0.9927972, 0, -2.081808, -0.11980712, 0, 15.938183, 1.3377212, 15.938296)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail18High" type="MeshInstance3D" parent="East" unique_id=1463696418]
+transform = Transform3D(0, 0, 1, -0.25122494, 0.9927972, 0, -2.081808, -0.11980712, 0, 15.938183, 1.8877212, 15.938296)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post21" type="MeshInstance3D" parent="East" unique_id=1202912480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 0.9493074, 12.867708)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail19Low" type="MeshInstance3D" parent="East" unique_id=1858711865]
+transform = Transform3D(0, 0, 1, -0.36087674, 0.9853019, 0, -2.0815437, -0.17082156, 0, 15.938183, 1.0367564, 13.891237)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail19High" type="MeshInstance3D" parent="East" unique_id=1324718656]
+transform = Transform3D(0, 0, 1, -0.36087674, 0.9853019, 0, -2.0815437, -0.17082156, 0, 15.938183, 1.5867563, 13.891237)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post22" type="MeshInstance3D" parent="East" unique_id=1872831502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 0.7851934, 10.820649)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail20Low" type="MeshInstance3D" parent="East" unique_id=2024890100]
+transform = Transform3D(0, 0, 1, -0.166911, 0.9968018, 0, -2.0819473, -0.07991422, 0, 15.938183, 0.7772504, 11.844179)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail20High" type="MeshInstance3D" parent="East" unique_id=290435896]
+transform = Transform3D(0, 0, 1, -0.166911, 0.9968018, 0, -2.0819473, -0.07991422, 0, 15.938183, 1.3272504, 11.844179)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post23" type="MeshInstance3D" parent="East" unique_id=2108393201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 0.89074177, 8.77359)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail21Low" type="MeshInstance3D" parent="East" unique_id=532726962]
+transform = Transform3D(0, 0, 1, 0.107350625, 0.99867344, 0, -2.0820127, 0.051492587, 0, 15.938183, 0.7479676, 9.797119)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail21High" type="MeshInstance3D" parent="East" unique_id=1915861474]
+transform = Transform3D(0, 0, 1, 0.107350625, 0.99867344, 0, -2.0820127, 0.051492587, 0, 15.938183, 1.2979676, 9.797119)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post24" type="MeshInstance3D" parent="East" unique_id=984256194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 1.0418973, 6.726531)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail22Low" type="MeshInstance3D" parent="East" unique_id=1193875240]
+transform = Transform3D(0, 0, 1, 0.15373287, 0.99728495, 0, -2.0819643, 0.073639825, 0, 15.938183, 0.8763195, 7.7500606)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail22High" type="MeshInstance3D" parent="East" unique_id=116772301]
+transform = Transform3D(0, 0, 1, 0.15373287, 0.99728495, 0, -2.0819643, 0.073639825, 0, 15.938183, 1.4263195, 7.7500606)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post25" type="MeshInstance3D" parent="East" unique_id=1717895961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 1.1384988, 4.679473)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail23Low" type="MeshInstance3D" parent="East" unique_id=890736899]
+transform = Transform3D(0, 0, 1, 0.09825131, 0.9988884, 0, -2.0820193, 0.04713794, 0, 15.938183, 1.000198, 5.703002)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail23High" type="MeshInstance3D" parent="East" unique_id=1524614971]
+transform = Transform3D(0, 0, 1, 0.09825131, 0.9988884, 0, -2.0820193, 0.04713794, 0, 15.938183, 1.550198, 5.703002)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post26" type="MeshInstance3D" parent="East" unique_id=493634537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 1.2842994, 2.6324139)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail24Low" type="MeshInstance3D" parent="East" unique_id=925760902]
+transform = Transform3D(0, 0, 1, 0.14828715, 0.9974732, 0, -2.0819707, 0.071044445, 0, 15.938183, 1.121399, 3.6559434)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail24High" type="MeshInstance3D" parent="East" unique_id=1853935867]
+transform = Transform3D(0, 0, 1, 0.14828715, 0.9974732, 0, -2.0819707, 0.071044445, 0, 15.938183, 1.671399, 3.6559434)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post27" type="MeshInstance3D" parent="East" unique_id=160274294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 1.4066396, 0.58535385)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail25Low" type="MeshInstance3D" parent="East" unique_id=1303877265]
+transform = Transform3D(0, 0, 1, 0.12442822, 0.998219, 0, -2.0819979, 0.059657417, 0, 15.938183, 1.2554694, 1.6088839)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail25High" type="MeshInstance3D" parent="East" unique_id=1253455131]
+transform = Transform3D(0, 0, 1, 0.12442822, 0.998219, 0, -2.0819979, 0.059657417, 0, 15.938183, 1.8054694, 1.6088839)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post28" type="MeshInstance3D" parent="East" unique_id=398402631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 1.2665577, -1.4617043)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail26Low" type="MeshInstance3D" parent="East" unique_id=331964976]
+transform = Transform3D(0, 0, 1, -0.14247137, 0.9976669, 0, -2.0819767, -0.06827117, 0, 15.938183, 1.2465986, -0.4381752)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail26High" type="MeshInstance3D" parent="East" unique_id=266935597]
+transform = Transform3D(0, 0, 1, -0.14247137, 0.9976669, 0, -2.0819767, -0.06827117, 0, 15.938183, 1.7965986, -0.4381752)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post29" type="MeshInstance3D" parent="East" unique_id=1880861104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 0.9047331, -3.5087624)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail27Low" type="MeshInstance3D" parent="East" unique_id=1891850315]
+transform = Transform3D(0, 0, 1, -0.36791646, 0.9847359, 0, -2.081524, -0.17405543, 0, 15.938183, 0.9956454, -2.4852333)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail27High" type="MeshInstance3D" parent="East" unique_id=1613803360]
+transform = Transform3D(0, 0, 1, -0.36791646, 0.9847359, 0, -2.081524, -0.17405543, 0, 15.938183, 1.5456454, -2.4852333)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post30" type="MeshInstance3D" parent="East" unique_id=591662665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 0.63507885, -5.5558224)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail28Low" type="MeshInstance3D" parent="East" unique_id=429787339]
+transform = Transform3D(0, 0, 1, -0.27422526, 0.9914353, 0, -2.0817604, -0.13059938, 0, 15.938183, 0.679906, -4.5322924)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail28High" type="MeshInstance3D" parent="East" unique_id=2068197713]
+transform = Transform3D(0, 0, 1, -0.27422526, 0.9914353, 0, -2.0817604, -0.13059938, 0, 15.938183, 1.229906, -4.5322924)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post31" type="MeshInstance3D" parent="East" unique_id=390025859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 0.55277103, -7.6028805)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail29Low" type="MeshInstance3D" parent="East" unique_id=2029832531]
+transform = Transform3D(0, 0, 1, -0.08371396, 0.9991927, 0, -2.08203, -0.040175397, 0, 15.938183, 0.50392497, -6.5793514)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail29High" type="MeshInstance3D" parent="East" unique_id=10856657]
+transform = Transform3D(0, 0, 1, -0.08371396, 0.9991927, 0, -2.08203, -0.040175397, 0, 15.938183, 1.0539249, -6.5793514)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post32" type="MeshInstance3D" parent="East" unique_id=1286571638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 0.48579496, -9.649939)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail30Low" type="MeshInstance3D" parent="East" unique_id=995715984]
+transform = Transform3D(0, 0, 1, -0.0681206, 0.9994652, 0, -2.0820394, -0.03270071, 0, 15.938183, 0.429283, -8.62641)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail30High" type="MeshInstance3D" parent="East" unique_id=1713736301]
+transform = Transform3D(0, 0, 1, -0.0681206, 0.9994652, 0, -2.0820394, -0.03270071, 0, 15.938183, 0.979283, -8.62641)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post33" type="MeshInstance3D" parent="East" unique_id=1458441982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 0.43532318, -11.696997)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail31Low" type="MeshInstance3D" parent="East" unique_id=376907424]
+transform = Transform3D(0, 0, 1, -0.051334474, 0.99969625, 0, -2.0820477, -0.024648275, 0, 15.938183, 0.37055907, -10.673468)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail31High" type="MeshInstance3D" parent="East" unique_id=408761771]
+transform = Transform3D(0, 0, 1, -0.051334474, 0.99969625, 0, -2.0820477, -0.024648275, 0, 15.938183, 0.92055905, -10.673468)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post34" type="MeshInstance3D" parent="East" unique_id=923818936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 0.6048421, -13.744057)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail32Low" type="MeshInstance3D" parent="East" unique_id=854184012]
+transform = Transform3D(0, 0, 1, 0.17240745, 0.99658877, 0, -2.0819407, 0.08252844, 0, 15.938183, 0.43008265, -12.720527)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail32High" type="MeshInstance3D" parent="East" unique_id=1644649456]
+transform = Transform3D(0, 0, 1, 0.17240745, 0.99658877, 0, -2.0819407, 0.08252844, 0, 15.938183, 0.98008263, -12.720527)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post35" type="MeshInstance3D" parent="East" unique_id=1893758808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.938183, 0.97836345, -15.791115)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail33Low" type="MeshInstance3D" parent="East" unique_id=1190951423]
+transform = Transform3D(0, 0, 1, 0.37980396, 0.9837573, 0, -2.0814898, 0.17950362, 0, 15.938183, 0.7016028, -14.767586)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail33High" type="MeshInstance3D" parent="East" unique_id=1897578811]
+transform = Transform3D(0, 0, 1, 0.37980396, 0.9837573, 0, -2.0814898, 0.17950362, 0, 15.938183, 1.2516028, -14.767586)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Back" type="Node3D" parent="." unique_id=1325447114]
+
+[node name="Post36" type="MeshInstance3D" parent="Back" unique_id=992932883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.938183, 0.82014316, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail34Low" type="MeshInstance3D" parent="Back" unique_id=610695810]
+transform = Transform3D(-2.0348911, -0.07886446, 0, -0.16098198, 0.99688536, 0, 0, 0, -1, 14.938183, 0.80925405, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail34High" type="MeshInstance3D" parent="Back" unique_id=1078820552]
+transform = Transform3D(-2.0348911, -0.07886446, 0, -0.16098198, 0.99688536, 0, 0, 0, -1, 14.938183, 1.359254, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post37" type="MeshInstance3D" parent="Back" unique_id=1949326531]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.938183, 0.6441726, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail35Low" type="MeshInstance3D" parent="Back" unique_id=1890117007]
+transform = Transform3D(-2.0348654, -0.08764668, 0, -0.1790382, 0.9961516, 0, 0, 0, -1, 12.938183, 0.6421579, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail35High" type="MeshInstance3D" parent="Back" unique_id=1275753435]
+transform = Transform3D(-2.0348654, -0.08764668, 0, -0.1790382, 0.9961516, 0, 0, 0, -1, 12.938183, 1.1921579, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post38" type="MeshInstance3D" parent="Back" unique_id=1371155688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.938183, 0.45336193, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail36Low" type="MeshInstance3D" parent="Back" unique_id=416357541]
+transform = Transform3D(-2.0348418, -0.09497408, 0, -0.19413477, 0.9954797, 0, 0, 0, -1, 10.938183, 0.45876727, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail36High" type="MeshInstance3D" parent="Back" unique_id=1721117592]
+transform = Transform3D(-2.0348418, -0.09497408, 0, -0.19413477, 0.9954797, 0, 0, 0, -1, 10.938183, 1.0087672, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post39" type="MeshInstance3D" parent="Back" unique_id=1942892165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.938183, 0.3528046, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail37Low" type="MeshInstance3D" parent="Back" unique_id=476427715]
+transform = Transform3D(-2.034956, -0.050215233, 0, -0.10231486, 0.99873847, 0, 0, 0, -1, 8.938183, 0.31308326, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail37High" type="MeshInstance3D" parent="Back" unique_id=1187910123]
+transform = Transform3D(-2.034956, -0.050215233, 0, -0.10231486, 0.99873847, 0, 0, 0, -1, 8.938183, 0.86308324, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post40" type="MeshInstance3D" parent="Back" unique_id=575782705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.938183, 0.452475, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail38Low" type="MeshInstance3D" parent="Back" unique_id=1157575389]
+transform = Transform3D(-2.0349567, 0.049773432, 0, 0.10141248, 0.99876046, 0, 0, 0, -1, 6.938183, 0.3126398, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail38High" type="MeshInstance3D" parent="Back" unique_id=1192312349]
+transform = Transform3D(-2.0349567, 0.049773432, 0, 0.10141248, 0.99876046, 0, 0, 0, -1, 6.938183, 0.8626398, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post41" type="MeshInstance3D" parent="Back" unique_id=1488091181]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9381828, 0.7457852, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail39Low" type="MeshInstance3D" parent="Back" unique_id=1040545496]
+transform = Transform3D(-2.0346296, 0.14510296, 0, 0.29838878, 0.98941654, 0, 0, 0, -1, 4.938183, 0.5091301, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail39High" type="MeshInstance3D" parent="Back" unique_id=1994212732]
+transform = Transform3D(-2.0346296, 0.14510296, 0, 0.29838878, 0.98941654, 0, 0, 0, -1, 4.938183, 1.0591301, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post42" type="MeshInstance3D" parent="Back" unique_id=1351831419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9381828, 1.0902905, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail40Low" type="MeshInstance3D" parent="Back" unique_id=872350362]
+transform = Transform3D(-2.034492, 0.1697527, 0, 0.35044667, 0.98548675, 0, 0, 0, -1, 2.9381828, 0.82803786, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail40High" type="MeshInstance3D" parent="Back" unique_id=672233047]
+transform = Transform3D(-2.034492, 0.1697527, 0, 0.35044667, 0.98548675, 0, 0, 0, -1, 2.9381828, 1.3780378, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post43" type="MeshInstance3D" parent="Back" unique_id=564657066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06181717, 1.3307457, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail41Low" type="MeshInstance3D" parent="Back" unique_id=1443927007]
+transform = Transform3D(-2.0347497, 0.11936796, 0, 0.24463305, 0.99285007, 0, 0, 0, -1, 0.93818283, 1.1205181, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail41High" type="MeshInstance3D" parent="Back" unique_id=1204410275]
+transform = Transform3D(-2.0347497, 0.11936796, 0, 0.24463305, 0.99285007, 0, 0, 0, -1, 0.93818283, 1.670518, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post44" type="MeshInstance3D" parent="Back" unique_id=638835957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0618172, 1.4137144, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail42Low" type="MeshInstance3D" parent="Back" unique_id=1671389005]
+transform = Transform3D(-2.03497, 0.041448705, 0, 0.084419414, 0.9991406, 0, 0, 0, -1, -1.0618172, 1.28223, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail42High" type="MeshInstance3D" parent="Back" unique_id=2119856632]
+transform = Transform3D(-2.03497, 0.041448705, 0, 0.084419414, 0.9991406, 0, 0, 0, -1, -1.0618172, 1.83223, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post45" type="MeshInstance3D" parent="Back" unique_id=1798515350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.061817, 1.4037027, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail43Low" type="MeshInstance3D" parent="Back" unique_id=489673153]
+transform = Transform3D(-2.0349996, -0.0050057736, 0, -0.010186875, 0.9999875, 0, 0, 0, -1, -3.0618172, 1.3187085, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail43High" type="MeshInstance3D" parent="Back" unique_id=832584377]
+transform = Transform3D(-2.0349996, -0.0050057736, 0, -0.010186875, 0.9999875, 0, 0, 0, -1, -3.0618172, 1.8687085, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post46" type="MeshInstance3D" parent="Back" unique_id=1755115466]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.061817, 1.396977, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail44Low" type="MeshInstance3D" parent="Back" unique_id=379765612]
+transform = Transform3D(-2.0349998, -0.0033628752, 0, -0.006843489, 0.9999944, 0, 0, 0, -1, -5.061817, 1.3103398, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail44High" type="MeshInstance3D" parent="Back" unique_id=1037888784]
+transform = Transform3D(-2.0349998, -0.0033628752, 0, -0.006843489, 0.9999944, 0, 0, 0, -1, -5.061817, 1.8603398, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post47" type="MeshInstance3D" parent="Back" unique_id=166194176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.061817, 1.4131789, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail45Low" type="MeshInstance3D" parent="Back" unique_id=556146250]
+transform = Transform3D(-2.034999, 0.008100721, 0, 0.0164855, 0.9999672, 0, 0, 0, -1, -7.061817, 1.3150779, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail45High" type="MeshInstance3D" parent="Back" unique_id=382396603]
+transform = Transform3D(-2.034999, 0.008100721, 0, 0.0164855, 0.9999672, 0, 0, 0, -1, -7.061817, 1.8650779, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post48" type="MeshInstance3D" parent="Back" unique_id=1247441552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.061817, 1.4078994, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail46Low" type="MeshInstance3D" parent="Back" unique_id=1438393411]
+transform = Transform3D(-2.0349998, -0.0026397614, 0, -0.005371933, 0.99999654, 0, 0, 0, -1, -9.061817, 1.3205391, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail46High" type="MeshInstance3D" parent="Back" unique_id=2130403190]
+transform = Transform3D(-2.0349998, -0.0026397614, 0, -0.005371933, 0.99999654, 0, 0, 0, -1, -9.061817, 1.8705391, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post49" type="MeshInstance3D" parent="Back" unique_id=972585744]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.061817, 1.3462787, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail47Low" type="MeshInstance3D" parent="Back" unique_id=1648206222]
+transform = Transform3D(-2.0349834, -0.030795742, 0, -0.062698565, 0.99952567, 0, 0, 0, -1, -11.061817, 1.287089, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail47High" type="MeshInstance3D" parent="Back" unique_id=930451294]
+transform = Transform3D(-2.0349834, -0.030795742, 0, -0.062698565, 0.99952567, 0, 0, 0, -1, -11.061817, 1.837089, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post50" type="MeshInstance3D" parent="Back" unique_id=1796162891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.061817, 1.2929254, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail48Low" type="MeshInstance3D" parent="Back" unique_id=974361715]
+transform = Transform3D(-2.0349877, -0.026667168, 0, -0.054286662, 0.9996444, 0, 0, 0, -1, -13.061817, 1.229602, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail48High" type="MeshInstance3D" parent="Back" unique_id=358255550]
+transform = Transform3D(-2.0349877, -0.026667168, 0, -0.054286662, 0.9996444, 0, 0, 0, -1, -13.061817, 1.7796019, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post51" type="MeshInstance3D" parent="Back" unique_id=888514918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 1.3832202, -15.791116)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail49Low" type="MeshInstance3D" parent="Back" unique_id=1177230497]
+transform = Transform3D(-2.0349643, 0.045101475, 0, 0.09187339, 0.99898237, 0, 0, 0, -1, -15.061817, 1.2480727, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail49High" type="MeshInstance3D" parent="Back" unique_id=533196135]
+transform = Transform3D(-2.0349643, 0.045101475, 0, 0.09187339, 0.99898237, 0, 0, 0, -1, -15.061817, 1.7980727, -15.791116)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="West" type="Node3D" parent="." unique_id=1838697887]
+
+[node name="Post52" type="MeshInstance3D" parent="West" unique_id=193401653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 1.0292878, -13.744057)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail50Low" type="MeshInstance3D" parent="West" unique_id=543270707]
+transform = Transform3D(0, 0, -1, -0.35989538, 0.9853802, 0, 2.0815475, 0.17037025, 0, -16.061817, 1.116254, -14.767586)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail50High" type="MeshInstance3D" parent="West" unique_id=1184641009]
+transform = Transform3D(0, 0, -1, -0.35989538, 0.9853802, 0, 2.0815475, 0.17037025, 0, -16.061817, 1.6662539, -14.767586)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post53" type="MeshInstance3D" parent="West" unique_id=1145685069]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 0.8296589, -11.696999)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail51Low" type="MeshInstance3D" parent="West" unique_id=1924516200]
+transform = Transform3D(0, 0, -1, -0.20302592, 0.9952786, 0, 2.081893, 0.097059436, 0, -16.061817, 0.83947337, -12.720528)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail51High" type="MeshInstance3D" parent="West" unique_id=1351859716]
+transform = Transform3D(0, 0, -1, -0.20302592, 0.9952786, 0, 2.081893, 0.097059436, 0, -16.061817, 1.3894733, -12.720528)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post54" type="MeshInstance3D" parent="West" unique_id=733929401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 0.5900697, -9.649939)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail52Low" type="MeshInstance3D" parent="West" unique_id=1550932738]
+transform = Transform3D(0, 0, -1, -0.24365789, 0.99322027, 0, 2.0818229, 0.11624714, 0, -16.061817, 0.61986434, -10.673469)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail52High" type="MeshInstance3D" parent="West" unique_id=1518987055]
+transform = Transform3D(0, 0, -1, -0.24365789, 0.99322027, 0, 2.0818229, 0.11624714, 0, -16.061817, 1.1698643, -10.673469)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post55" type="MeshInstance3D" parent="West" unique_id=1263617552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 0.42069095, -7.6028805)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail53Low" type="MeshInstance3D" parent="West" unique_id=1451268945]
+transform = Transform3D(0, 0, -1, -0.17226489, 0.9965943, 0, 2.081939, 0.08246073, 0, -16.061817, 0.41538033, -8.62641)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail53High" type="MeshInstance3D" parent="West" unique_id=334129786]
+transform = Transform3D(0, 0, -1, -0.17226489, 0.9965943, 0, 2.081939, 0.08246073, 0, -16.061817, 0.9653803, -8.62641)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post56" type="MeshInstance3D" parent="West" unique_id=443549485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 0.42417663, -5.5558214)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail54Low" type="MeshInstance3D" parent="West" unique_id=1585983636]
+transform = Transform3D(0, 0, -1, 0.0035452768, 0.9999986, 0, 2.0820591, -0.001702772, 0, -16.061817, 0.3324338, -6.579351)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail54High" type="MeshInstance3D" parent="West" unique_id=625340654]
+transform = Transform3D(0, 0, -1, 0.0035452768, 0.9999986, 0, 2.0820591, -0.001702772, 0, -16.061817, 0.8824338, -6.579351)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post57" type="MeshInstance3D" parent="West" unique_id=539266485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 0.4207787, -3.5087624)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail55Low" type="MeshInstance3D" parent="West" unique_id=903771414]
+transform = Transform3D(0, 0, -1, -0.0034560387, 0.9999986, 0, 2.0820591, 0.0016599115, 0, -16.061817, 0.33247766, -4.532292)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail55High" type="MeshInstance3D" parent="West" unique_id=1721745926]
+transform = Transform3D(0, 0, -1, -0.0034560387, 0.9999986, 0, 2.0820591, 0.0016599115, 0, -16.061817, 0.88247764, -4.532292)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post58" type="MeshInstance3D" parent="West" unique_id=1276789100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 0.28537887, -1.4617043)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail56Low" type="MeshInstance3D" parent="West" unique_id=719083250]
+transform = Transform3D(0, 0, -1, -0.1377098, 0.99781966, 0, 2.081982, 0.065999396, 0, -16.061817, 0.26307878, -2.4852333)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail56High" type="MeshInstance3D" parent="West" unique_id=1281462746]
+transform = Transform3D(0, 0, -1, -0.1377098, 0.99781966, 0, 2.081982, 0.065999396, 0, -16.061817, 0.81307876, -2.4852333)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post59" type="MeshInstance3D" parent="West" unique_id=1149231015]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 0.23374408, 0.5853548)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail57Low" type="MeshInstance3D" parent="West" unique_id=1294004824]
+transform = Transform3D(0, 0, -1, -0.052517347, 0.999682, 0, 2.082048, 0.025215868, 0, -16.061817, 0.16956148, -0.43817472)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail57High" type="MeshInstance3D" parent="West" unique_id=927609859]
+transform = Transform3D(0, 0, -1, -0.052517347, 0.999682, 0, 2.082048, 0.025215868, 0, -16.061817, 0.71956146, -0.43817472)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post60" type="MeshInstance3D" parent="West" unique_id=2124526981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 0.45582575, 2.6324148)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail58Low" type="MeshInstance3D" parent="West" unique_id=562275339]
+transform = Transform3D(0, 0, -1, 0.2258566, 0.9941667, 0, 2.081856, -0.10785525, 0, -16.061817, 0.2547849, 1.6088848)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail58High" type="MeshInstance3D" parent="West" unique_id=667229145]
+transform = Transform3D(0, 0, -1, 0.2258566, 0.9941667, 0, 2.081856, -0.10785525, 0, -16.061817, 0.8047849, 1.6088848)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post61" type="MeshInstance3D" parent="West" unique_id=390716959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 0.7678432, 4.679473)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail59Low" type="MeshInstance3D" parent="West" unique_id=225039740]
+transform = Transform3D(0, 0, -1, 0.31729132, 0.98858225, 0, 2.0816586, -0.15068205, 0, -16.061817, 0.5218345, 3.6559439)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail59High" type="MeshInstance3D" parent="West" unique_id=20628913]
+transform = Transform3D(0, 0, -1, 0.31729132, 0.98858225, 0, 2.0816586, -0.15068205, 0, -16.061817, 1.0718344, 3.6559439)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post62" type="MeshInstance3D" parent="West" unique_id=1495766336]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 0.95928854, 6.726531)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail60Low" type="MeshInstance3D" parent="West" unique_id=1877733330]
+transform = Transform3D(0, 0, -1, 0.19470441, 0.99565536, 0, 2.081906, -0.093115866, 0, -16.061817, 0.7735659, 5.703002)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail60High" type="MeshInstance3D" parent="West" unique_id=1858230861]
+transform = Transform3D(0, 0, -1, 0.19470441, 0.99565536, 0, 2.081906, -0.093115866, 0, -16.061817, 1.3235658, 5.703002)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post63" type="MeshInstance3D" parent="West" unique_id=283275178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 1.1059504, 8.773591)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail61Low" type="MeshInstance3D" parent="West" unique_id=346864316]
+transform = Transform3D(0, 0, -1, 0.14916293, 0.9974433, 0, 2.0819707, -0.07146189, 0, -16.061817, 0.94261944, 7.750061)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail61High" type="MeshInstance3D" parent="West" unique_id=262340482]
+transform = Transform3D(0, 0, -1, 0.14916293, 0.9974433, 0, 2.0819707, -0.07146189, 0, -16.061817, 1.4926194, 7.750061)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post64" type="MeshInstance3D" parent="West" unique_id=878180697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 1.3185277, 10.820649)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail62Low" type="MeshInstance3D" parent="West" unique_id=562431946]
+transform = Transform3D(0, 0, -1, 0.2161925, 0.99465126, 0, 2.081871, -0.10328985, 0, -16.061817, 1.122239, 9.79712)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail62High" type="MeshInstance3D" parent="West" unique_id=1827294965]
+transform = Transform3D(0, 0, -1, 0.2161925, 0.99465126, 0, 2.081871, -0.10328985, 0, -16.061817, 1.672239, 9.79712)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post65" type="MeshInstance3D" parent="West" unique_id=1761426928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 1.506104, 12.867707)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail63Low" type="MeshInstance3D" parent="West" unique_id=637853006]
+transform = Transform3D(0, 0, -1, 0.19077004, 0.9958281, 0, 2.0819123, -0.091249846, 0, -16.061817, 1.3223158, 11.844178)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail63High" type="MeshInstance3D" parent="West" unique_id=932206375]
+transform = Transform3D(0, 0, -1, 0.19077004, 0.9958281, 0, 2.0819123, -0.091249846, 0, -16.061817, 1.8723158, 11.844178)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post66" type="MeshInstance3D" parent="West" unique_id=229888977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 1.6369939, 14.914765)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail64Low" type="MeshInstance3D" parent="West" unique_id=2033629599]
+transform = Transform3D(0, 0, -1, 0.13312325, 0.997962, 0, 2.081987, -0.06381018, 0, -16.061817, 1.4815489, 13.891236)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail64High" type="MeshInstance3D" parent="West" unique_id=935310297]
+transform = Transform3D(0, 0, -1, 0.13312325, 0.997962, 0, 2.081987, -0.06381018, 0, -16.061817, 2.031549, 13.891236)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Post67" type="MeshInstance3D" parent="West" unique_id=113192581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.061817, 1.961844, 16.961826)
+mesh = SubResource("BoxMesh_2jmoj")
+
+[node name="Rail65Low" type="MeshInstance3D" parent="West" unique_id=1322804315]
+transform = Transform3D(0, 0, -1, 0.33033565, 0.98764145, 0, 2.0816286, -0.15672979, 0, -16.061817, 1.7094189, 15.938295)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail65High" type="MeshInstance3D" parent="West" unique_id=299112444]
+transform = Transform3D(0, 0, -1, 0.33033565, 0.98764145, 0, 2.0816286, -0.15672979, 0, -16.061817, 2.259419, 15.938295)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail66Low" type="MeshInstance3D" parent="West" unique_id=1529828420]
+transform = Transform3D(0, 0, -1, 0.6641587, 0.95263255, 0, 2.0804002, -0.3041238, 0, -16.061817, 2.198601, 17.985355)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Rail66High" type="MeshInstance3D" parent="West" unique_id=724666113]
+transform = Transform3D(0, 0, -1, 0.6641587, 0.95263255, 0, 2.0804002, -0.3041238, 0, -16.061817, 2.748601, 17.985355)
+mesh = SubResource("BoxMesh_kuj6y")
+
+[node name="Gate" type="Node3D" parent="." unique_id=2104427460]
+transform = Transform3D(-0.25352636, 0, -0.9848077, 0, 1, 0, 1.4378194, 0, -0.1736482, -1.1036484, -0.10499866, 19.008884)
+
+[node name="Picket1" type="MeshInstance3D" parent="Gate" unique_id=1699176174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.55, 0)
+mesh = SubResource("BoxMesh_b8bid")
+
+[node name="Picket2" type="MeshInstance3D" parent="Gate" unique_id=129456190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29, 0.55, 0)
+mesh = SubResource("BoxMesh_b8bid")
+
+[node name="Picket3" type="MeshInstance3D" parent="Gate" unique_id=1865240339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.55, 0)
+mesh = SubResource("BoxMesh_b8bid")
+
+[node name="Picket4" type="MeshInstance3D" parent="Gate" unique_id=325201568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, 0.55, 0)
+mesh = SubResource("BoxMesh_b8bid")
+
+[node name="Picket5" type="MeshInstance3D" parent="Gate" unique_id=166186443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.55, 0)
+mesh = SubResource("BoxMesh_b8bid")
+
+[node name="Picket6" type="MeshInstance3D" parent="Gate" unique_id=937093438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.97, 0.55, 0)
+mesh = SubResource("BoxMesh_b8bid")
+
+[node name="Brace" type="MeshInstance3D" parent="Gate" unique_id=312214782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.3, -0.02)
+mesh = SubResource("BoxMesh_2xvue")
+
+[node name="Brace2" type="MeshInstance3D" parent="Gate" unique_id=1198676393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.85, -0.02)
+mesh = SubResource("BoxMesh_2xvue")

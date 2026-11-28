@@ -1,0 +1,439 @@
+[gd_scene format=3 uid="uid://bdtognuvm8m5h"]
+
+[ext_resource type="PackedScene" path="res://scenes/house.tscn" id="1_house"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
+[ext_resource type="Script" uid="uid://cea78qsysehtp" path="res://scripts/house_daylight.gd" id="4_daylight"]
+[ext_resource type="PackedScene" path="res://scenes/props/daylight_yard.tscn" id="5_yard"]
+[ext_resource type="PackedScene" path="res://scenes/props/daylight_hearth.tscn" id="6_hearth"]
+[ext_resource type="Shader" path="res://shaders/daylight_clouds.gdshader" id="7_clouds"]
+[ext_resource type="Texture2D" path="res://assets/textures/weathered_plank_siding/weathered_plank_siding_diff.jpg" id="8_siding"]
+[ext_resource type="Texture2D" path="res://assets/textures/weathered_plank_siding/weathered_plank_siding_nor.jpg" id="9_siding_normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/weathered_plank_siding/weathered_plank_siding_rough.jpg" id="10_siding_roughness"]
+[ext_resource type="PackedScene" path="res://scenes/props/chimney_smoke.tscn" id="11_smoke"]
+[ext_resource type="PackedScene" path="res://scenes/props/daylight_yard_fence.tscn" id="12_fence"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_daylight"]
+sky_top_color = Color(0.28, 0.5, 0.76, 1)
+sky_horizon_color = Color(0.82, 0.79, 0.73, 1)
+sky_curve = 0.29
+ground_bottom_color = Color(0.38, 0.36, 0.31, 1)
+ground_horizon_color = Color(0.82, 0.79, 0.73, 1)
+
+[sub_resource type="Sky" id="Sky_daylight"]
+sky_material = SubResource("ProceduralSkyMaterial_daylight")
+
+[sub_resource type="Environment" id="Environment_daylight"]
+background_mode = 2
+sky = SubResource("Sky_daylight")
+ambient_light_source = 2
+ambient_light_color = Color(0.8, 0.87, 1, 1)
+ambient_light_sky_contribution = 0.0
+ambient_light_energy = 0.28
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.16
+ssao_enabled = true
+ssao_radius = 1.25
+ssao_intensity = 1.1
+ssil_enabled = true
+ssil_radius = 2.0
+ssil_intensity = 0.57
+glow_enabled = true
+glow_intensity = 0.17
+glow_bloom = 0.012
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_gi_inject = 0.0
+volumetric_fog_anisotropy = 0.12
+volumetric_fog_length = 14.0
+volumetric_fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 1.05
+
+[sub_resource type="FogMaterial" id="FogMaterial_window_dust"]
+density = 0.033
+albedo = Color(0.99, 0.94, 0.84, 1)
+edge_fade = 0.22
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_landing_bulb"]
+albedo_color = Color(1, 0.86, 0.66, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.44, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_landing_bulb"]
+material = SubResource("StandardMaterial3D_landing_bulb")
+radius = 0.037
+height = 0.08
+radial_segments = 12
+rings = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_daylight_clouds"]
+render_priority = -10
+shader = ExtResource("7_clouds")
+shader_parameter/wind = Vector2(1.4, -0.35)
+shader_parameter/cloud_scale = 0.00125
+shader_parameter/coverage_threshold = 0.52
+shader_parameter/cloud_light = Color(1, 0.98, 0.94, 1)
+shader_parameter/cloud_shade = Color(0.59, 0.68, 0.79, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_daylight_clouds"]
+material = SubResource("ShaderMaterial_daylight_clouds")
+size = Vector2(6400, 6400)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_daylight_siding"]
+albedo_color = Color(0.66, 0.66, 0.64, 1)
+albedo_texture = ExtResource("8_siding")
+roughness_texture = ExtResource("10_siding_roughness")
+normal_enabled = true
+normal_texture = ExtResource("9_siding_normal")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_daylight_wooden_stool"]
+size = Vector3(0.425, 0.437, 0.442)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_daylight_folding_stool"]
+size = Vector3(0.528, 0.442, 0.547)
+
+[node name="HouseDaylight" type="Node3D" unique_id=568549125]
+script = ExtResource("4_daylight")
+
+[node name="House" parent="." unique_id=1891620782 instance=ExtResource("1_house")]
+
+[node name="WorldEnvironment" parent="House" index="0" unique_id=1126590012]
+environment = SubResource("Environment_daylight")
+
+[node name="MorningSun" parent="House" index="1" unique_id=68436234]
+transform = Transform3D(0.9563285, -0.14174287, 0.25572643, 0, 0.8746091, 0.48483306, -0.29237893, -0.46362013, 0.8364435, 0, 10, 0)
+light_color = Color(1, 0.82, 0.6, 1)
+light_energy = 3.65
+light_volumetric_fog_energy = 0.65
+light_angular_distance = 2.7
+shadow_blur = 1.25
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 54.0
+
+[node name="CSGBox3D" parent="House/Exterior/Shell/Cladding" index="0"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D2" parent="House/Exterior/Shell/Cladding" index="1"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D3" parent="House/Exterior/Shell/Cladding" index="2"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D4" parent="House/Exterior/Shell/Cladding" index="3"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D9" parent="House/Exterior/Shell/Cladding" index="8"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D10" parent="House/Exterior/Shell/Cladding" index="9"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D11" parent="House/Exterior/Shell/Cladding" index="10"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D12" parent="House/Exterior/Shell/Cladding" index="11"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D13" parent="House/Exterior/Shell/Cladding" index="12"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D14" parent="House/Exterior/Shell/Cladding" index="13"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D15" parent="House/Exterior/Shell/Cladding" index="14"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D16" parent="House/Exterior/Shell/Cladding" index="15"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D17" parent="House/Exterior/Shell/Cladding" index="16"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D18" parent="House/Exterior/Shell/Cladding" index="17"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D19" parent="House/Exterior/Shell/Cladding" index="18"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D20" parent="House/Exterior/Shell/Cladding" index="19"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D21" parent="House/Exterior/Shell/Cladding" index="20"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D22" parent="House/Exterior/Shell/Cladding" index="21"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D23" parent="House/Exterior/Shell/Cladding" index="22"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D24" parent="House/Exterior/Shell/Cladding" index="23"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="TransomHole" parent="House/Exterior/Shell/Cladding" index="91"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGPolygon3D" parent="House/Exterior/Shell/Roof" index="4"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGPolygon3D2" parent="House/Exterior/Shell/Roof" index="5"]
+material = SubResource("StandardMaterial3D_daylight_siding")
+
+[node name="CSGBox3D5" parent="House/Exterior/Shell/Roof" index="6" unique_id=178391802]
+visible = false
+
+[node name="CSGBox3D6" parent="House/Exterior/Shell/Roof" index="7" unique_id=539416250]
+visible = false
+
+[node name="CSGBox3D7" parent="House/Exterior/Shell/Roof" index="8" unique_id=149532412]
+visible = false
+
+[node name="CSGBox3D8" parent="House/Exterior/Shell/Roof" index="9" unique_id=604338601]
+visible = false
+
+[node name="CSGBox3D9" parent="House/Exterior/Shell/Roof" index="10" unique_id=711552918]
+visible = false
+
+[node name="CSGBox3D10" parent="House/Exterior/Shell/Roof" index="11" unique_id=1403311163]
+visible = false
+
+[node name="ChimneySmoke" parent="House/Exterior/Shell/Chimney" instance=ExtResource("11_smoke")]
+position = Vector3(-4.25, 10.81, 0.35)
+
+[node name="Ground" parent="House/Exterior" index="1" unique_id=591516944]
+visible = false
+use_collision = false
+
+[node name="Fence" parent="House/Exterior" index="5"]
+visible = false
+
+[node name="Trees" parent="House/Exterior/Now" index="0" unique_id=137414358]
+visible = false
+
+[node name="BareTree2" parent="House/Exterior/Now/Trees" index="1" unique_id=1995364706]
+transform = Transform3D(0.5282398, 0, -0.8490952, 0, 1, 0, 0.8490952, 0, 0.5282398, 8.5, -0.15, 12.803003)
+
+[node name="WindowDamage" parent="House/Exterior/Now" index="4"]
+visible = false
+
+[node name="GroundMist" parent="House/Exterior/Now" index="6" unique_id=1535535288]
+visible = false
+
+[node name="NoMistIndoors" parent="House/Exterior/Now" index="7" unique_id=632876538]
+visible = false
+
+[node name="LivingWindowDust" parent="House/Exterior/Now" index="9"]
+visible = false
+
+[node name="WindowGrime" parent="House/Exterior/Now" index="11"]
+visible = false
+
+[node name="Cobwebs" parent="House/Neglect" parent_id_path=PackedInt32Array(1891620782, 1774538553) index="0" unique_id=274537837]
+visible = false
+
+[node name="DustMotes" parent="House/Neglect" parent_id_path=PackedInt32Array(1891620782, 1774538553) index="1" unique_id=1103670628]
+visible = false
+
+[node name="Dust" parent="House/Neglect" parent_id_path=PackedInt32Array(1891620782, 1774538553) index="2" unique_id=1330891825]
+visible = false
+
+[node name="Cobweb" parent="House/Neglect/Decay/LivingRoom" index="9"]
+visible = false
+
+[node name="Cobweb2" parent="House/Neglect/Decay/LivingRoom" index="10"]
+visible = false
+
+[node name="Cobweb3" parent="House/Neglect/Decay/LivingRoom" index="11"]
+visible = false
+
+[node name="Cobweb4" parent="House/Neglect/Decay/LivingRoom" index="12"]
+visible = false
+
+[node name="Cobweb" parent="House/Neglect/Decay/Study" index="8"]
+visible = false
+
+[node name="Cobweb2" parent="House/Neglect/Decay/Study" index="9"]
+visible = false
+
+[node name="Cobweb3" parent="House/Neglect/Decay/Study" index="10"]
+visible = false
+
+[node name="Cobweb" parent="House/Neglect/Decay/Bedroom" index="8"]
+visible = false
+
+[node name="Cobweb2" parent="House/Neglect/Decay/Bedroom" index="9"]
+visible = false
+
+[node name="Cobweb3" parent="House/Neglect/Decay/Bedroom" index="10"]
+visible = false
+
+[node name="Cobweb" parent="House/Neglect/Decay/Kitchen" index="9"]
+visible = false
+
+[node name="Cobweb2" parent="House/Neglect/Decay/Kitchen" index="10"]
+visible = false
+
+[node name="Cobweb3" parent="House/Neglect/Decay/Kitchen" index="11"]
+visible = false
+
+[node name="Cobwebs" parent="House/Upstairs/Neglect" index="0"]
+visible = false
+
+[node name="Cobwebs" parent="House/Basement/Neglect" index="0"]
+visible = false
+
+[node name="wooden_stool_01" parent="House/Neglect/Decay/LivingRoom" index="2"]
+transform = Transform3D(0.9781476, 0, -0.20791169, 0, 1, 0, 0.20791169, 0, 0.9781476, -5.9, 0, 2.05)
+
+[node name="SeatCollision" type="StaticBody3D" parent="House/Neglect/Decay/LivingRoom/wooden_stool_01"]
+
+[node name="Shape" type="CollisionShape3D" parent="House/Neglect/Decay/LivingRoom/wooden_stool_01/SeatCollision"]
+position = Vector3(0, 0.2185, 0)
+shape = SubResource("BoxShape3D_daylight_wooden_stool")
+
+[node name="folding_wooden_stool" parent="House/Neglect/Decay/LivingRoom" index="3"]
+transform = Transform3D(0.94551858, 0, 0.32556815, 0, 1, 0, -0.32556815, 0, 0.94551858, -2.34, 0, 4.65)
+
+[node name="SeatCollision" type="StaticBody3D" parent="House/Neglect/Decay/LivingRoom/folding_wooden_stool"]
+
+[node name="Shape" type="CollisionShape3D" parent="House/Neglect/Decay/LivingRoom/folding_wooden_stool/SeatCollision"]
+position = Vector3(0, 0.221, 0)
+shape = SubResource("BoxShape3D_daylight_folding_stool")
+
+[node name="folding_wooden_stool" parent="House/Neglect/Decay/Study" index="3"]
+transform = Transform3D(0.93969262, 0, -0.34202014, 0, 1, 0, 0.34202014, 0, 0.93969262, -5.6, 0, -4.6)
+
+[node name="SeatCollision" type="StaticBody3D" parent="House/Neglect/Decay/Study/folding_wooden_stool"]
+
+[node name="Shape" type="CollisionShape3D" parent="House/Neglect/Decay/Study/folding_wooden_stool/SeatCollision"]
+position = Vector3(0, 0.221, 0)
+shape = SubResource("BoxShape3D_daylight_folding_stool")
+
+[node name="wicker_basket_01" parent="House/Neglect/Decay/Study" index="4"]
+transform = Transform3D(0.9781476, 0, 0.20791169, 0, 1, 0, -0.20791169, 0, 0.9781476, -2.45, 0.002, -4.25)
+
+[node name="wooden_stool_01" parent="House/Neglect/Decay/Bedroom" index="2"]
+transform = Transform3D(0.96592583, 0, 0.25881905, 0, 1, 0, -0.25881905, 0, 0.96592583, 3.6, 0, -3.0)
+
+[node name="SeatCollision" type="StaticBody3D" parent="House/Neglect/Decay/Bedroom/wooden_stool_01"]
+
+[node name="Shape" type="CollisionShape3D" parent="House/Neglect/Decay/Bedroom/wooden_stool_01/SeatCollision"]
+position = Vector3(0, 0.2185, 0)
+shape = SubResource("BoxShape3D_daylight_wooden_stool")
+
+[node name="can_rusted" parent="House/Neglect/Decay/Bedroom" index="4"]
+transform = Transform3D(1.0, 0, -0.0, 0, 1, 0, 0.0, 0, 1.0, 2.95, 0.002, -1.85)
+
+[node name="FallenFrame" parent="House/Neglect/Decay/LivingRoom" index="4"]
+transform = Transform3D(0, 0, -1, 1, 0, 0, 0, -1, 0, -6.87, 1.48, 1.65)
+
+[node name="painted_wooden_chair_03" parent="House/Kitchen" index="6"]
+transform = Transform3D(1.0, 0, -0.0, 0, 1, 0, 0.0, 0, 1.0, 3.9, 0.004, 2.05)
+
+[node name="FrontDoor" parent="House/Doors" parent_id_path=PackedInt32Array(1891620782, 1047025996) index="0" unique_id=1529415202]
+locked = false
+
+[node name="WindowLight" type="Node3D" parent="." unique_id=1671311421]
+
+[node name="LivingRoomWindowDust" type="FogVolume" parent="WindowLight" unique_id=1486366670]
+transform = Transform3D(0.98768836, -0.058601383, 0.14504352, 0, 0.92718387, 0.37460658, -0.15643448, -0.36999455, 0.91576874, -4.63, 0.96, 3.96)
+size = Vector3(1.48, 1.26, 4)
+material = SubResource("FogMaterial_window_dust")
+
+[node name="FrontWindowSun" type="SpotLight3D" parent="WindowLight" unique_id=1096492165]
+transform = Transform3D(0.98768836, -0.058601383, 0.14504352, 0, 0.92718387, 0.37460658, -0.15643448, -0.36999455, 0.91576874, -3.7, 3.18, 9.65)
+light_color = Color(1, 0.81, 0.56, 1)
+light_energy = 9.0
+light_volumetric_fog_energy = 1.4
+light_size = 0.12
+light_specular = 0.24
+shadow_enabled = true
+shadow_normal_bias = 0.25
+spot_range = 12.0
+spot_attenuation = 0.43
+spot_angle = 18.0
+
+[node name="WestWindowBounce" type="AreaLight3D" parent="WindowLight" unique_id=2142738212]
+transform = Transform3D(-4.371139e-08, 0.190809, -0.98162717, 0, 0.98162717, 0.190809, 1, 8.3405265e-09, -4.2908287e-08, -7.36, 1.75, 3)
+light_color = Color(0.7, 0.82, 1, 1)
+light_energy = 1.05
+light_size = 0.56
+shadow_enabled = true
+area_size = Vector2(1.16, 0.87)
+
+[node name="Hearth" parent="WindowLight" unique_id=1635038496 instance=ExtResource("6_hearth")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0, 0.5)
+
+[node name="StudyWindow" type="AreaLight3D" parent="WindowLight" unique_id=73889141]
+transform = Transform3D(-1, 2.1149484e-08, -8.482595e-08, 0, 0.9702957, 0.2419219, 8.742278e-08, 0.2419219, -0.9702957, -4.25, 1.78, -6.54)
+light_color = Color(0.79, 0.88, 1, 1)
+light_energy = 1.8
+light_size = 0.6
+shadow_enabled = true
+area_range = 5.5
+area_size = Vector2(1.18, 0.78)
+
+[node name="StudyLamp" type="OmniLight3D" parent="WindowLight" unique_id=711249580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 1.47, -5.43)
+light_color = Color(1, 0.68, 0.38, 1)
+light_energy = 1.05
+light_size = 0.24
+light_specular = 0.15
+shadow_enabled = true
+omni_range = 3.1
+
+[node name="HallTransom" type="SpotLight3D" parent="WindowLight" unique_id=894833275]
+transform = Transform3D(1, 0, 0, 0, 0.89879405, 0.43837115, 0, -0.43837115, 0.89879405, 0, 2.55, 5.78)
+light_color = Color(1, 0.87, 0.72, 1)
+light_energy = 2.1
+light_size = 0.42
+shadow_enabled = true
+spot_range = 6.3
+spot_angle = 35.0
+
+[node name="LandingBulb" type="MeshInstance3D" parent="WindowLight" unique_id=398824030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.38, -3.8)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_landing_bulb")
+
+[node name="LandingLight" type="OmniLight3D" parent="WindowLight" unique_id=1023210820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.21, -3.8)
+light_color = Color(1, 0.73, 0.45, 1)
+light_energy = 1.42
+light_size = 0.34
+light_specular = 0.2
+shadow_enabled = true
+omni_range = 5.1
+
+[node name="Player" parent="." unique_id=95062432 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 16.8)
+
+[node name="HUD" parent="." unique_id=1912732535 instance=ExtResource("3_hud")]
+
+[node name="Fade" parent="HUD" index="5"]
+color = Color(0, 0, 0, 0)
+
+[node name="DaylightYard" parent="." unique_id=1136378500 instance=ExtResource("5_yard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06181717, -0.027517319, -0.00888443)
+
+[node name="DaylightFence" parent="DaylightYard" instance=ExtResource("12_fence")]
+
+[node name="Clouds" type="MeshInstance3D" parent="." unique_id=1342419135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 140, 0)
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("PlaneMesh_daylight_clouds")
+
+[editable path="House"]
+[editable path="House/Exterior"]
+[editable path="House/Neglect/Decay"]
+[editable path="House/Upstairs"]
+[editable path="House/Basement"]
+[editable path="DaylightYard"]
+[editable path="HUD"]

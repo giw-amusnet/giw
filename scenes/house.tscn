@@ -1,8 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/textures/old_wooden_floor_01/old_wooden_floor_01_diff.jpg" id="1_g6dbt"]
-[ext_resource type="Texture2D" path="res://assets/textures/old_wooden_floor_01/old_wooden_floor_01_nor.jpg" id="2_d2wsp"]
-[ext_resource type="Texture2D" path="res://assets/textures/old_wooden_floor_01/old_wooden_floor_01_rough.jpg" id="3_j00kf"]
 [ext_resource type="Texture2D" path="res://assets/textures/dirty_tiles/dirty_tiles_diff.jpg" id="4_bveog"]
 [ext_resource type="Texture2D" path="res://assets/textures/dirty_tiles/dirty_tiles_nor.jpg" id="5_y08by"]
 [ext_resource type="Texture2D" path="res://assets/textures/dirty_tiles/dirty_tiles_rough.jpg" id="6_e6xbv"]
@@ -12,18 +9,6 @@
 [ext_resource type="Texture2D" path="res://assets/textures/decrepit_wallpaper/decrepit_wallpaper_diff.jpg" id="10_ij34q"]
 [ext_resource type="Texture2D" path="res://assets/textures/decrepit_wallpaper/decrepit_wallpaper_nor.jpg" id="11_4ni8k"]
 [ext_resource type="Texture2D" path="res://assets/textures/decrepit_wallpaper/decrepit_wallpaper_rough.jpg" id="12_5ne2e"]
-[ext_resource type="Texture2D" path="res://assets/textures/Wallpaper001A/Wallpaper001A_diff.jpg" id="13_srwjn"]
-[ext_resource type="Texture2D" path="res://assets/textures/Wallpaper001A/Wallpaper001A_nor.jpg" id="14_dlt11"]
-[ext_resource type="Texture2D" path="res://assets/textures/Wallpaper001A/Wallpaper001A_rough.jpg" id="15_j8m1h"]
-[ext_resource type="Texture2D" path="res://assets/textures/Wallpaper001B/Wallpaper001B_diff.jpg" id="16_myx16"]
-[ext_resource type="Texture2D" path="res://assets/textures/Wallpaper001B/Wallpaper001B_nor.jpg" id="17_pktex"]
-[ext_resource type="Texture2D" path="res://assets/textures/Wallpaper001B/Wallpaper001B_rough.jpg" id="18_bllgg"]
-[ext_resource type="Texture2D" path="res://assets/textures/Wallpaper001C/Wallpaper001C_diff.jpg" id="19_4hirc"]
-[ext_resource type="Texture2D" path="res://assets/textures/Wallpaper001C/Wallpaper001C_nor.jpg" id="20_we5ds"]
-[ext_resource type="Texture2D" path="res://assets/textures/Wallpaper001C/Wallpaper001C_rough.jpg" id="21_kpnqy"]
-[ext_resource type="Texture2D" path="res://assets/textures/Wallpaper002A/Wallpaper002A_diff.jpg" id="22_ysfsj"]
-[ext_resource type="Texture2D" path="res://assets/textures/Wallpaper002A/Wallpaper002A_nor.jpg" id="23_nl70d"]
-[ext_resource type="Texture2D" path="res://assets/textures/Wallpaper002A/Wallpaper002A_rough.jpg" id="24_hxqcr"]
 [ext_resource type="Texture2D" path="res://assets/textures/floral_jacquard/floral_jacquard_diff.jpg" id="25_t68ji"]
 [ext_resource type="Texture2D" path="res://assets/textures/floral_jacquard/floral_jacquard_nor.jpg" id="26_dm3oj"]
 [ext_resource type="Texture2D" path="res://assets/textures/floral_jacquard/floral_jacquard_rough.jpg" id="27_47s7f"]
@@ -74,7 +59,9 @@
 [ext_resource type="AudioStream" uid="uid://c4tp85f806mr" path="res://assets/audio/chimney_wind/chimney_wind.ogg" id="93_chimney"]
 [ext_resource type="AudioStream" path="res://assets/audio/house_creaks/house_creaks.tres" id="94_creaks"]
 [ext_resource type="Script" path="res://scripts/random_sound.gd" id="95_rsnd"]
+[ext_resource type="Material" path="res://assets/materials/csg_box_sage.tres" id="csg_box_sage"]
 [ext_resource type="Shader" path="res://shaders/dust_sheet.gdshader" id="99_sheet"]
+
 [sub_resource type="Shader" id="Shader_predawn"]
 code = "shader_type sky;
 // Foggy early morning: pale overcast grey, a little brighter and warmer low in the east (+x).
@@ -118,15 +105,6 @@ adjustment_enabled = true
 adjustment_contrast = 1.05
 adjustment_saturation = 0.7
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ysfsj"]
-albedo_color = Color(0.7, 0.62, 0.55, 1)
-albedo_texture = ExtResource("1_g6dbt")
-roughness_texture = ExtResource("3_j00kf")
-normal_enabled = true
-normal_texture = ExtResource("2_d2wsp")
-uv1_scale = Vector3(0.5, 0.5, 0.5)
-uv1_triplanar = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nl70d"]
 albedo_color = Color(0.75, 0.75, 0.72, 1)
 albedo_texture = ExtResource("4_bveog")
@@ -162,48 +140,6 @@ roughness_texture = ExtResource("9_wm0b6")
 normal_enabled = true
 normal_texture = ExtResource("8_l6yao")
 uv1_scale = Vector3(0.5, 0.5, 0.5)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t68ji"]
-albedo_color = Color(0.7, 0.72, 0.68, 1)
-albedo_texture = ExtResource("10_ij34q")
-roughness_texture = ExtResource("12_5ne2e")
-normal_enabled = true
-normal_texture = ExtResource("11_4ni8k")
-uv1_scale = Vector3(0.5, 0.5, 0.5)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dm3oj"]
-albedo_color = Color(0.42, 0.52, 0.45, 1)
-albedo_texture = ExtResource("13_srwjn")
-roughness_texture = ExtResource("15_j8m1h")
-normal_enabled = true
-normal_texture = ExtResource("14_dlt11")
-uv1_scale = Vector3(1.6666666, 1.6666666, 1.6666666)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_47s7f"]
-albedo_color = Color(0.75, 0.68, 0.55, 1)
-albedo_texture = ExtResource("16_myx16")
-roughness_texture = ExtResource("18_bllgg")
-normal_enabled = true
-normal_texture = ExtResource("17_pktex")
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tx88r"]
-albedo_color = Color(0.8, 0.78, 0.7, 1)
-albedo_texture = ExtResource("19_4hirc")
-roughness_texture = ExtResource("21_kpnqy")
-normal_enabled = true
-normal_texture = ExtResource("20_we5ds")
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5i6um"]
-albedo_color = Color(0.8, 0.68, 0.68, 1)
-albedo_texture = ExtResource("22_ysfsj")
-roughness_texture = ExtResource("24_hxqcr")
-normal_enabled = true
-normal_texture = ExtResource("23_nl70d")
 uv1_triplanar = true
 
 [sub_resource type="Gradient" id="Gradient_ye4ir"]
@@ -732,7 +668,7 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="Structure/Floor" unique_id=1706918076]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 size = Vector3(14.2, 0.2, 12.2)
-material = SubResource("StandardMaterial3D_ysfsj")
+material = SubResource("StandardMaterial3D_nl70d")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="Structure/Floor" unique_id=1948275353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 0.002, 3)
@@ -765,122 +701,122 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="Structure/Walls" unique_id=2057087612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -6)
 size = Vector3(14.2, 2.8, 0.2)
-material = SubResource("StandardMaterial3D_t68ji")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="Structure/Walls" unique_id=1811847179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 6)
 size = Vector3(14.2, 2.8, 0.2)
-material = SubResource("StandardMaterial3D_t68ji")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="Structure/Walls" unique_id=1266039660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.4, 0)
 size = Vector3(0.2, 2.8, 12)
-material = SubResource("StandardMaterial3D_t68ji")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="Structure/Walls" unique_id=596343059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.4, 0)
 size = Vector3(0.2, 2.8, 12)
-material = SubResource("StandardMaterial3D_t68ji")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="Structure/Walls" unique_id=359542011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.4, 0)
 size = Vector3(0.2, 2.8, 12)
-material = SubResource("StandardMaterial3D_t68ji")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="Structure/Walls" unique_id=1840430638]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.4, 0)
 size = Vector3(0.2, 2.8, 12)
-material = SubResource("StandardMaterial3D_t68ji")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="Structure/Walls" unique_id=2000546541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.4, 0)
 size = Vector3(5.5, 2.8, 0.2)
-material = SubResource("StandardMaterial3D_t68ji")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="Structure/Walls" unique_id=380109215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.4, 0)
 size = Vector3(5.5, 2.8, 0.2)
-material = SubResource("StandardMaterial3D_t68ji")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D9" type="CSGBox3D" parent="Structure/Walls" unique_id=1100844817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.4, 0.105)
 size = Vector3(5.3, 2.8, 0.01)
-material = SubResource("StandardMaterial3D_dm3oj")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D10" type="CSGBox3D" parent="Structure/Walls" unique_id=1866954200]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.4, 5.895)
 size = Vector3(5.3, 2.8, 0.01)
-material = SubResource("StandardMaterial3D_dm3oj")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D11" type="CSGBox3D" parent="Structure/Walls" unique_id=177790421]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.895, 1.4, 3)
 size = Vector3(0.01, 2.8, 5.8)
-material = SubResource("StandardMaterial3D_dm3oj")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D12" type="CSGBox3D" parent="Structure/Walls" unique_id=1026288233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.605, 1.4, 3)
 size = Vector3(0.01, 2.8, 5.8)
-material = SubResource("StandardMaterial3D_dm3oj")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D13" type="CSGBox3D" parent="Structure/Walls" unique_id=1212995950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.4, -5.895)
 size = Vector3(5.3, 2.8, 0.01)
-material = SubResource("StandardMaterial3D_47s7f")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D14" type="CSGBox3D" parent="Structure/Walls" unique_id=1815925436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.4, -0.105)
 size = Vector3(5.3, 2.8, 0.01)
-material = SubResource("StandardMaterial3D_47s7f")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D15" type="CSGBox3D" parent="Structure/Walls" unique_id=450883402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.895, 1.4, -3)
 size = Vector3(0.01, 2.8, 5.8)
-material = SubResource("StandardMaterial3D_47s7f")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D16" type="CSGBox3D" parent="Structure/Walls" unique_id=1734955516]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.605, 1.4, -3)
 size = Vector3(0.01, 2.8, 5.8)
-material = SubResource("StandardMaterial3D_47s7f")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D17" type="CSGBox3D" parent="Structure/Walls" unique_id=1206167413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.4, 0.105)
 size = Vector3(5.3, 2.8, 0.01)
-material = SubResource("StandardMaterial3D_tx88r")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D18" type="CSGBox3D" parent="Structure/Walls" unique_id=499383791]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.4, 5.895)
 size = Vector3(5.3, 2.8, 0.01)
-material = SubResource("StandardMaterial3D_tx88r")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D19" type="CSGBox3D" parent="Structure/Walls" unique_id=1025555721]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.605, 1.4, 3)
 size = Vector3(0.01, 2.8, 5.8)
-material = SubResource("StandardMaterial3D_tx88r")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D20" type="CSGBox3D" parent="Structure/Walls" unique_id=815460784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.895, 1.4, 3)
 size = Vector3(0.01, 2.8, 5.8)
-material = SubResource("StandardMaterial3D_tx88r")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D21" type="CSGBox3D" parent="Structure/Walls" unique_id=22330800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.4, -5.895)
 size = Vector3(5.3, 2.8, 0.01)
-material = SubResource("StandardMaterial3D_5i6um")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D22" type="CSGBox3D" parent="Structure/Walls" unique_id=138431276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.4, -0.105)
 size = Vector3(5.3, 2.8, 0.01)
-material = SubResource("StandardMaterial3D_5i6um")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D23" type="CSGBox3D" parent="Structure/Walls" unique_id=852692070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.605, 1.4, -3)
 size = Vector3(0.01, 2.8, 5.8)
-material = SubResource("StandardMaterial3D_5i6um")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D24" type="CSGBox3D" parent="Structure/Walls" unique_id=311401920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.895, 1.4, -3)
 size = Vector3(0.01, 2.8, 5.8)
-material = SubResource("StandardMaterial3D_5i6um")
+material = ExtResource("csg_box_sage")
 
 [node name="CSGBox3D25" type="CSGBox3D" parent="Structure/Walls" unique_id=1781299727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.05, 3)
@@ -3198,7 +3134,6 @@ size = Vector3(2, 0.3, 2)
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 6)
 swing = -1.0
 locked = true
-tint = Color(0.36, 0.28, 0.25, 1)
 use_interactable = NodePath("../../Exterior/FrontDoor")
 
 [node name="LivingRoomDoor" type="Node3D" parent="Doors" unique_id=1282530739 node_paths=PackedStringArray("leaf") instance=ExtResource("64_5ne2e")]
@@ -3206,7 +3141,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5
 script = ExtResource("64_4ni8k")
 start_open = 0.85
 swing = -1.0
-tint = Color(0.9, 0.95, 0.88, 1)
 leaf = NodePath("Hinge")
 hinge_axis = Vector3(0, -1, 0)
 
@@ -3215,7 +3149,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5
 script = ExtResource("64_4ni8k")
 start_open = 0.3
 swing = -1.0
-tint = Color(0.8, 0.82, 0.86, 1)
 leaf = NodePath("Hinge")
 hinge_axis = Vector3(0, -1, 0)
 
@@ -3224,7 +3157,6 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.5, 0, 3)
 script = ExtResource("64_4ni8k")
 start_open = 1.0
 swing = 1.0
-tint = Color(1, 0.97, 0.88, 1)
 leaf = NodePath("Hinge")
 hinge_axis = Vector3(0, -1, 0)
 
@@ -3233,7 +3165,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5,
 script = ExtResource("64_4ni8k")
 start_open = 0.15
 swing = -1.0
-tint = Color(0.95, 0.9, 0.9, 1)
 leaf = NodePath("Hinge")
 hinge_axis = Vector3(0, -1, 0)
 

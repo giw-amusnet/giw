@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/door.gd" id="1_yepiq"]
 [ext_resource type="PackedScene" path="res://assets/models/old_wooden_door/old_wooden_door.gltf" id="2_8dmq6"]
 [ext_resource type="Script" path="res://scripts/interactable.gd" id="9_interactable"]
+[ext_resource type="Material" path="res://assets/materials/snow_white_door_paint.tres" id="10_paint"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lbmyp"]
 size = Vector3(0.9, 0.06, 2.04)
@@ -17,6 +18,12 @@ hinge_axis = Vector3(0, 0, 1)
 
 [node name="Model" type="Node3D" parent="." unique_id=412342882 instance=ExtResource("2_8dmq6")]
 
+[node name="Old_Wooden_Door_02" parent="Model" index="0"]
+material_override = ExtResource("10_paint")
+
+[node name="Old_Wooden_Door" parent="Model/Old_Wooden_Door_02" index="0"]
+material_override = ExtResource("10_paint")
+
 [node name="LeafBody" type="StaticBody3D" parent="." unique_id=404185610]
 
 [node name="Shape" type="CollisionShape3D" parent="LeafBody" unique_id=65314134]
@@ -29,3 +36,5 @@ script = ExtResource("9_interactable")
 [node name="Shape" type="CollisionShape3D" parent="LeafBody/Interactable"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.453, -0.03, -1.03)
 shape = SubResource("BoxShape3D_use")
+
+[editable path="Model"]
