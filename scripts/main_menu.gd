@@ -11,7 +11,7 @@ const CHAPTERS: Array[Dictionary] = [
 	{title = "I. The key", scene = "res://scenes/main.tscn"},
 	{title = "II. Grandma's cosmos  (12 May 2001)", scene = "res://scenes/past_may_2001.tscn", then = true,
 		story = {door_unlocked = true, visited_past = true}},
-	{title = "III. Grandma", scene = "res://scenes/main.tscn",
+	{title = "III. Grandma", scene = "res://scenes/present_garden.tscn",
 		story = {door_unlocked = true, visited_past = true, grandma_saved = true, back_from_past = true}},
 	{title = "IV. The wooden bird  (9 June 2001)", scene = "res://scenes/memory_grandpa.tscn", then = true,
 		story = {door_unlocked = true, visited_past = true, grandma_saved = true, reunited = true}},
@@ -51,8 +51,11 @@ var _chapters := Button.new()
 var _list := VBoxContainer.new()
 
 
-func _ready() -> void:
+func _enter_tree() -> void:
 	Era.current = Era.Period.NOW
+
+
+func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var env := $House/WorldEnvironment as WorldEnvironment
 	env.environment = menu_environment

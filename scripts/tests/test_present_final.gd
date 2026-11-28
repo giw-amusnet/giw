@@ -137,6 +137,10 @@ func _run() -> void:
 	var prompt: Control = main.get_node("HUD/Prompt")
 	check(await skip_until(func() -> bool: return prompt.modulate.a > 0.9 and prompt.label == "Hold to hug Mom and Dad", 40.0), "prompt: hold to hug Mom and Dad")
 	check(player.get("view") == 1 and main.get_node("ActivityCamera").current, "seen from beside them")
+	for who: Node3D in [player, main.get_node("Claire"), main.get_node("Thomas")]:
+		var feet := Transform3D(Basis.IDENTITY, Vector3(who.global_position.x, 0.06, who.global_position.z))
+		check(absf(who.global_position.y) < 0.06 and not player.test_move(feet, Vector3.ZERO, null, 0.001, true),
+			"%s has clear floor for the reunion hug" % who.name)
 	await hold(true)
 	var sk: Skeleton3D = player.find_child("GeneralSkeleton", true, false)
 	check(await until(func() -> bool: return sk.find_children("*", "TwoBoneIK3D", false, false).size() == 2, 3.0), "his arms round them")
@@ -212,6 +216,7 @@ func _run() -> void:
 	check(reader != null and reader.is_open and reader.get_node("Pages").get_child_count() == 9, "nine pages, read full screen")
 	check("I found a letter in my drawer" in (reader.get_node("Pages").get_child(0).get_node("Text") as RichTextLabel).text, "26 August 2001: he found the letter")
 	check(is_instance_valid(beat._past), "meanwhile the old house is made ready for the glass")
+	check(beat._past.has_node("House/Neglect") and beat._past.has_node("House/Exterior/Yard/Fence"), "the glass shows the neglected arrival map")
 	var seventeenth := false
 	for i in 9:
 		await create_timer(reader.read_time + 0.6).timeout

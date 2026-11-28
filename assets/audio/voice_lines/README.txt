@@ -10,6 +10,8 @@ Daniel Reed's folder.
 manifest.json is the machine-readable cue list. Join audio_root and a cue's
 audio field to get its Godot resource path. The text field holds the exact
 spoken text from Story_Script.md, and source_line points into that file.
+Recordings from earlier drafts have a null source_line when the corresponding
+line has been removed from the current script.
 The gain_db field sets the playback trim for each take. The mix closes 80%
 of the difference between measured loudness and -20.5 LUFS (-22.5 LUFS for
 whispers and echoes), leaving 2.5 dB of peak headroom before the final mix.

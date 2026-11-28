@@ -1,0 +1,136 @@
+[gd_scene format=3]
+
+[ext_resource type="AudioStream" path="res://assets/audio/pull_swell/pull_swell.wav" id="6_r"]
+[ext_resource type="Script" path="res://scripts/voiced_stage.gd" id="10_r"]
+[ext_resource type="PackedScene" path="res://scenes/characters/grandmother.tscn" id="12_r"]
+[ext_resource type="Script" path="res://scripts/walker_steps.gd" id="13_r"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="15_r"]
+[ext_resource type="Script" path="res://scripts/thought.gd" id="16_r"]
+[ext_resource type="Script" path="res://scripts/reunion.gd" id="17_r"]
+[ext_resource type="Script" path="res://scripts/carried.gd" id="18_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/watering_can.tscn" id="26_r"]
+[ext_resource type="Script" path="res://scripts/to_grandpa.gd" id="29_grandpa"]
+[ext_resource type="PackedScene" path="res://scenes/props/arrival_marks.tscn" id="arrival_marks"]
+[ext_resource type="PackedScene" path="res://scenes/props/estate_guide.tscn" id="estate_guide"]
+[ext_resource type="PackedScene" path="res://scenes/props/estate_observations.tscn" id="estate_observations"]
+[ext_resource type="PackedScene" path="res://scenes/stages/02_grandmother.tscn" id="2_garden"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(0.6, 1.7, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_19"]
+size = Vector3(0.6, 0.4, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_20"]
+size = Vector3(2.4, 0.6, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_21"]
+size = Vector3(0.3, 0.4, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_22"]
+size = Vector3(1.8, 2, 0.3)
+
+[node name="PresentGarden" instance=ExtResource("2_garden")]
+story_chapter = true
+
+[node name="Steps" type="AudioStreamPlayer3D" parent="Player"]
+script = ExtResource("13_r")
+
+[node name="Marks" parent="." instance=ExtResource("arrival_marks")]
+
+[node name="Stage" type="Node" parent="." node_paths=PackedStringArray("marks", "hud")]
+script = ExtResource("10_r")
+scenes = PackedStringArray("S05", "S06")
+marks = NodePath("../Marks")
+hud = NodePath("../HUD")
+
+[node name="Girl" parent="." instance=ExtResource("estate_guide")]
+
+[node name="Search" parent="." instance=ExtResource("estate_observations")]
+
+[node name="Reunion" type="Node3D" parent="."]
+script = ExtResource("17_r")
+
+[node name="Eleanor" parent="Reunion" instance=ExtResource("12_r")]
+transform = Transform3D(0.832, 0, 0.555, 0, 1, 0, -0.555, 0, 0.832, -3.15, -0.15, 10.35)
+
+[node name="Steps" type="AudioStreamPlayer3D" parent="Reunion/Eleanor"]
+script = ExtResource("13_r")
+volume_db = -4.0
+
+[node name="Hug" type="Area3D" parent="Reunion/Eleanor"]
+script = ExtResource("15_r")
+enabled = false
+max_distance = 2.2
+
+[node name="Shape" type="CollisionShape3D" parent="Reunion/Eleanor/Hug"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("BoxShape3D_4")
+
+[node name="Talk" type="Area3D" parent="Reunion/Eleanor"]
+script = ExtResource("16_r")
+enabled = false
+max_distance = 2.6
+
+[node name="Shape" type="CollisionShape3D" parent="Reunion/Eleanor/Talk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+shape = SubResource("BoxShape3D_4")
+
+[node name="Can" type="Node3D" parent="Reunion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, -0.15, 10.65)
+script = ExtResource("18_r")
+offset = Vector3(0.04, -0.3, 0.02)
+
+[node name="WateringCan" parent="Reunion/Can" instance=ExtResource("26_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+
+[node name="Garden" type="Node3D" parent="Reunion"]
+
+[node name="BenchCamera" type="Camera3D" parent="Reunion/Garden"]
+position = Vector3(-0.12, 1.34, -2.15)
+rotation = Vector3(-0.17, -3.086, 0)
+fov = 43.0
+
+[node name="SitSpot" type="Area3D" parent="Reunion/Garden"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.47, 0.43, 9.6)
+script = ExtResource("15_r")
+prompt = "Sit with her"
+enabled = false
+max_distance = 2.6
+
+[node name="Shape" type="CollisionShape3D" parent="Reunion/Garden/SitSpot"]
+shape = SubResource("BoxShape3D_19")
+
+[node name="PorchPots" type="Area3D" parent="Reunion/Garden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 6.5)
+script = ExtResource("16_r")
+max_distance = 2.6
+lines = PackedStringArray("There used to be nothing here but broken pots.")
+
+[node name="Shape" type="CollisionShape3D" parent="Reunion/Garden/PorchPots"]
+shape = SubResource("BoxShape3D_20")
+
+[node name="ReadLabel" type="Area3D" parent="Reunion/Garden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0.2, 10.29)
+script = ExtResource("16_r")
+max_distance = 2.6
+lines = PackedStringArray("Grandma: I know which ones they are. I like seeing her name.")
+
+[node name="Shape" type="CollisionShape3D" parent="Reunion/Garden/ReadLabel"]
+shape = SubResource("BoxShape3D_21")
+
+[node name="Workshop" type="Area3D" parent="Reunion/Garden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.446, 1.108, -6.643)
+script = ExtResource("16_r")
+max_distance = 2.6
+lines = PackedStringArray("Still just as he left it.")
+
+[node name="Shape" type="CollisionShape3D" parent="Reunion/Garden/Workshop"]
+shape = SubResource("BoxShape3D_22")
+
+[node name="SecondVisit" type="Node" parent="."]
+script = ExtResource("29_grandpa")
+
+[node name="Swell" type="AudioStreamPlayer" parent="SecondVisit"]
+stream = ExtResource("6_r")
+volume_db = -3.0

@@ -91,7 +91,11 @@ func _run() -> void:
 	var ray := PhysicsRayQueryParameters3D.create(gap + Vector3(0, 0.4, -0.9), gap + Vector3(0, 0.4, 1.5), 1)
 	check(fence.get_world_3d().direct_space_state.intersect_ray(ray).is_empty(), "the gateway is clear through to the driveway")
 	check(get_nodes_in_group("era_then").is_empty(), "no past-only nodes left in the present (%d)" % get_nodes_in_group("era_then").size())
-	check(main.find_children("*", "OmniLight3D", true, false).is_empty(), "no light sources in the house")
+	var lamps := main.find_children("*", "OmniLight3D", true, false)
+	check(lamps.size() == 1 and lamps[0] == main.get_node("House/LivingRoom/vintage_oil_lamp/DimLamplight"), "the dim sitting-room lamp lights the arrival")
+	var env: Environment = main.get_node("House/WorldEnvironment").environment
+	var foggy := (env.volumetric_fog_enabled and env.volumetric_fog_density > 0.0) or (env.fog_enabled and env.fog_density > 0.0)
+	check(foggy and not main.has_node("House/Garden"), "the first visit opens on the foggy, unrestored house")
 	check(main.get_node_or_null("Reunion") == null, "the changed present isn't there yet (no Grandma, no garden)")
 	var grime := main.get_node("House/Exterior/Now/WindowGrime")
 	check(grime.get_child_count() == 15, "grime on the other 15 panes")
@@ -134,9 +138,14 @@ func _run() -> void:
 	check(door.prompt == "Unlock" and front.locked, "front door locked, prompt: Unlock")
 	check(not girl.visible, "no girl yet")
 
-	# Unlock, then Open
-	player.global_position = Vector3(0.0, 0.0, 7.3)
-	await frames(5)
+	# Walk from the gate to the porch, then unlock and open the front door.
+	Input.action_press("move_forward")
+	for i in 420:
+		await physics_frame
+		if player.global_position.z < 7.3:
+			break
+	Input.action_release("move_forward")
+	check(player.global_position.z < 7.4 and player.global_position.y > -0.03, "the lane leads onto the porch")
 	aim(player, door.global_position)
 	await frames(5)
 	check(interactor.target == door, "front door targeted from the porch")
@@ -199,12 +208,17 @@ func _run() -> void:
 	await create_timer(0.8).timeout
 	check(subtitle().begins_with("Grandma. I was sixteen"), "regret while holding (%s)" % subtitle())
 	check(portrait.wiped() > 0.05, "the dust is coming off")
-	await create_timer(2.0).timeout
-	check(subtitle().begins_with("Mom and Dad"), "more regret (%s)" % subtitle())
-	await create_timer(3.0).timeout
+	check(await until(func() -> bool: return subtitle().begins_with("Mom and Dad"), 5.0), "more regret (%s)" % subtitle())
+	check(await until(func() -> bool: return subtitle().begins_with("And Grandpa"), 6.0), "last regret (%s)" % subtitle())
+	check(await until(func() -> bool: return player.input_locked, 6.0), "control locks when the wipe finishes")
 	Input.action_release("interact")
 	check(player.input_locked and portrait.wiped() > 0.99, "the hold completes: her face is clean, and he's pulled in")
-	check(await wait_scene("Past2001"), "12 May 2001 loads")
+	var reached_past := await until(func() -> bool: return current_scene != null and current_scene.name == "Past2001", 10.0)
+	check(reached_past, "12 May 2001 loads after the last thought finishes")
+	if not reached_past:
+		quit(fails)
+		return
+	await frames(5)
 	var past := current_scene
 	check(era.current == 1 and story.visited_past, "era: the past; visited_past set")
 	check(past.find_child("Ansel_paperhat_export", true, false).visible == false, "Danny has no paper hat")

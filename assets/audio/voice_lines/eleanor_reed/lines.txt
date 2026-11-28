@@ -2,169 +2,169 @@ Eleanor Reed
 Search for words, a cue ID, or a filename.
 
 S03_003  s03_003_i_nearly_phoned_you_this_morning_maggie.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 257 · spoken
+  The Name on the Packet · Story_Script.md line 425 · spoken
   I nearly phoned you this morning, Maggie.
 
 S03_005  s03_005_hello_danny.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 271 · spoken
+  The Name on the Packet · Story_Script.md line 439 · spoken
   Hello, Danny.
 
 S03_008  s03_008_not_very_today.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 283 · spoken
+  The Name on the Packet · Story_Script.md line 451 · spoken
   Not very, today.
 
 S03_010  s03_010_yes.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 291 · spoken
+  The Name on the Packet · Story_Script.md line 459 · spoken
   Yes.
 
 S03_011  s03_011_you_can_stay_if_you_like.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 297 · spoken
+  The Name on the Packet · Story_Script.md line 465 · spoken
   You can stay, if you like.
 
 S03_013  s03_013_every_spring_always_more_than_i_had.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 311 · spoken
+  The Name on the Packet · Story_Script.md line 479 · spoken
   Every spring. Always more than I had room for.
 
 S03_015  s03_015_all_along_her_path_you_could_hardly.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 319 · spoken
+  The Name on the Packet · Story_Script.md line 487 · spoken
   All along her path. You could hardly get to the door.
 
 S03_017  s03_017_she_hated_that_hat_wore_it_all.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 344 · optional
+  The Name on the Packet · Story_Script.md line 512 · optional
   She hated that hat. Wore it all summer anyway.
 
 S03_021  s03_021_theres_room_for_it_in_the_tin.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 352 · repeat
+  The Name on the Packet · Story_Script.md line 520 · repeat
   There's room for it in the tin. Don't lose it.
 
 S04_002  s04_002_yes_thats_them.mp3  [exported]
-  One Pot · Story_Script.md line 378 · spoken
+  One Pot · Story_Script.md line 554 · spoken
   Yes. That's them.
 
 S04_003  s04_003_one_pot_i_could_manage_one.mp3  [exported]
-  One Pot · Story_Script.md line 384 · spoken
+  One Pot · Story_Script.md line 560 · spoken
   One pot. I could manage one.
 
 S04_004  s04_004_would_you_hold_this_steady_danny.mp3  [exported]
-  One Pot · Story_Script.md line 390 · spoken
+  One Pot · Story_Script.md line 566 · spoken
   Would you hold this steady, Danny?
 
 S04_005  s04_005_there_thats_enough_you_can_let_go.mp3  [exported]
-  One Pot · Story_Script.md line 398 · spoken
+  One Pot · Story_Script.md line 574 · spoken
   There. That's enough. You can let go.
 
 S04_007  s04_007_for_now_ill_see_it_when_i.mp3  [exported]
-  One Pot · Story_Script.md line 406 · spoken
+  One Pot · Story_Script.md line 582 · spoken
   For now. I'll see it when I make the tea.
 
 S04_008  s04_008_i_wish_i_could_tell_her.mp3  [exported]
-  One Pot · Story_Script.md line 412 · spoken
+  One Pot · Story_Script.md line 588 · spoken
   I wish I could tell her.
 
 S04_009  s04_009_thank_you_for_holding_that.mp3  [exported]
-  One Pot · Story_Script.md line 418 · spoken
+  One Pot · Story_Script.md line 594 · spoken
   Thank you for holding that.
 
 S04_011  s04_011_nothing_to_see_yet_give_it_a.mp3  [exported]
-  One Pot · Story_Script.md line 435 · optional
+  One Pot · Story_Script.md line 611 · optional
   Nothing to see yet. Give it a chance.
 
 S04_012  s04_012_ill_do_that_in_a_moment.mp3  [exported]
-  One Pot · Story_Script.md line 437 · optional
+  One Pot · Story_Script.md line 613 · optional
   I'll do that in a moment.
 
 S04_013  s04_013_just_hold_the_sides_for_me.mp3  [exported]
-  One Pot · Story_Script.md line 440 · fallback
+  One Pot · Story_Script.md line 616 · fallback
   Just hold the sides for me.
 
 S04_014  s04_014_im_going_to_sit_out_here_a.mp3  [exported]
-  One Pot · Story_Script.md line 441 · repeat
+  One Pot · Story_Script.md line 617 · repeat
   I'm going to sit out here a little longer.
 
 S06_001  s06_001_there_you_are_danny.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 514 · spoken
+  An Ordinary Visit · Story_Script.md line 704 · spoken
   There you are, Danny.
 
 S06_003  s06_003_have_you_been_here_long.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 522 · spoken
+  An Ordinary Visit · Story_Script.md line 712 · spoken
   Have you been here long?
 
 S06_004  s06_004_whats_all_this.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 530 · spoken
+  An Ordinary Visit · Story_Script.md line 720 · spoken
   What's all this?
 
 S06_006  s06_006_you_were_here_on_sunday.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 538 · spoken
+  An Ordinary Visit · Story_Script.md line 728 · spoken
   You were here on Sunday.
 
 S06_008  s06_008_of_course_you_can.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 552 · spoken
+  An Ordinary Visit · Story_Script.md line 742 · spoken
   Of course you can.
 
 S06_010  s06_010_started_with_one_pot_couldnt_face_much.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 566 · spoken
+  An Ordinary Visit · Story_Script.md line 756 · spoken
   Started with one pot. Couldn't face much else that year.
 
 S06_012  s06_012_some_days_some_days_i_just_sat.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 574 · spoken
+  An Ordinary Visit · Story_Script.md line 764 · spoken
   Some days. Some days I just sat here.
 
 S06_013  s06_013_i_still_see_things_maggie_would_like.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 580 · spoken
+  An Ordinary Visit · Story_Script.md line 770 · spoken
   I still see things Maggie would like. Catch myself thinking I must tell her.
 
 S06_015  s06_015_always_too_many.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 588 · spoken
+  An Ordinary Visit · Story_Script.md line 778 · spoken
   Always too many.
 
 S06_016  s06_016_ill_be_in_when_ive_finished_here.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 598 · spoken
+  An Ordinary Visit · Story_Script.md line 788 · spoken
   I'll be in when I've finished here.
 
 S06_018  s06_018_i_know_which_ones_they_are_i.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 613 · optional
+  An Ordinary Visit · Story_Script.md line 803 · optional
   I know which ones they are. I like seeing her name.
 
 S06_020  s06_020_take_your_time_love.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 617 · repeat
+  An Ordinary Visit · Story_Script.md line 807 · repeat
   Take your time, love.
 
 S09_026  s09_026_on_the_little_table.mp3  [exported]
-  Honey · Story_Script.md line 1127 · spoken · offscreen
+  Honey · Story_Script.md line 1296 · spoken · offscreen
   On the little table.
 
 S10_009  s10_009_i_told_him_youd_come_today.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1190 · spoken
+  You Didn't Tell Us · Story_Script.md line 1359 · spoken
   I told him you'd come today.
 
 S10_017  s10_017_weve_photographs_somewhere_you_children_painted_ever.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1224 · spoken
+  You Didn't Tell Us · Story_Script.md line 1393 · spoken
   We've photographs somewhere. You children painted everything you could reach.
 
 S10_022  s10_022_you_didnt_tell_us_lily_was_with.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1250 · spoken
+  You Didn't Tell Us · Story_Script.md line 1411 · spoken
   You didn't tell us Lily was with you.
 
 S11_012  s11_012_who_is_it_for.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1393 · spoken
+  Upstairs Voices · Story_Script.md line 1554 · spoken
   Who is it for?
 
 S11_014  s11_014_this_one_then_theres_a_little_jar.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1403 · spoken
+  Upstairs Voices · Story_Script.md line 1564 · spoken
   This one, then. There's a little jar on the table.
 
 S11_015  s11_015_from_that_first_little_pot_theyve_done.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1411 · spoken
+  Upstairs Voices · Story_Script.md line 1572 · spoken
   From that first little pot. They've done rather well, haven't they?
 
 S11_021  s11_021_keep_it_upright_love.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1431 · repeat
+  Upstairs Voices · Story_Script.md line 1592 · repeat
   Keep it upright, love.
 
 S18_010  s18_010_would_you_like_one_for_your_room.mp3  [exported]
-  The Life in the Notebooks · Story_Script.md line 2256 · spoken · to Lily
+  The Life in the Notebooks · Earlier script draft · spoken · to Lily
   Would you like one for your room?
 
 S18_012  s18_012_here_you_are.mp3  [exported]
-  The Life in the Notebooks · Story_Script.md line 2264 · spoken
+  The Life in the Notebooks · Earlier script draft · spoken
   Here you are.
