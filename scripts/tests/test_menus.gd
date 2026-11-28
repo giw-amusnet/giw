@@ -159,6 +159,9 @@ func _run() -> void:
 	check(not paused and Engine.time_scale == 1.0, "not paused and normal speed in the menu")
 	check(not pause.visible, "the pause menu is hidden in the menu")
 	check(root.get_node("Era").current == 0 and is_instance_valid(current_scene.get_node_or_null("House/Exterior/Now")), "the menu is in 2026 after leaving the past")
+	# Era queues other-period nodes for removal while the new scene enters the tree.
+	await process_frame
+	await process_frame
 	check(current_scene.get_node_or_null("House/Exterior/Then") == null, "no 2001 dressing in the menu")
 	await wait(1.0)
 	check(current_scene.get_node("Music").playing, "the menu music plays again")

@@ -74,7 +74,7 @@ The daylight yard is in `scenes/props/daylight_yard.tscn`. It uses a baked Terra
 
 ### House restoration maps
 
-The family memories reuse the estate Daniel has just visited. In May he finds Eleanor and her unplanted pot on the front porch of the arrival map. In June he meets Arthur at the workshop on the same planted garden map as the reunion. In August the parents’ memory uses the repaired grandfather map. The present-day returns use the garden, repaired exterior and furnished interior in turn, with their quest actors and portrait interactions. The standalone scenes are in `scenes/stages/`.
+The family memories reuse the estate Daniel has just visited. In May he finds Eleanor and her unplanted pot on the left side of the foggy arrival porch. In June he meets Arthur at the workshop on the same planted garden map as the reunion. In August the parents’ memory uses the repaired grandfather map. The present-day returns use the garden, repaired exterior and furnished interior in turn, with their quest actors and portrait interactions. The standalone scenes are in `scenes/stages/`.
 
 Open a scene from `scenes/stages/` and press **F6** to walk through it from the gate. The four previews share the terrain, fence and workshop. Take the right fork on the front walk to reach the workshop’s double doors.
 

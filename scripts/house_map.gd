@@ -71,10 +71,6 @@ static func make_house(mask: int, childhood := false) -> Node3D:
 		house.add_child(garden)
 		house.add_child(furnishings)
 		garden.apply_to(house, furnishings)
-		if childhood:
-			# The window light, sunlight and sky come from the same stage.
-			var world := house.get_node("WorldEnvironment") as WorldEnvironment
-			world.set("then_environment", world.environment)
 	if mask & Restoration.EXTERIOR:
 		EXTERIOR.apply(house)
 	var interior_restored := bool(mask & Restoration.INTERIOR)
@@ -89,7 +85,9 @@ static func make_house(mask: int, childhood := false) -> Node3D:
 	house.get_node("LivingRoom").add_child(sitting_room)
 	if childhood:
 		house.get_node("Exterior/Now/Car").free()
-		house.get_node("Exterior/Now/GroundMist").hide()
+		# The memory uses this stage's sky, fog and sun until the portrait returns us to the present.
+		var world := house.get_node("WorldEnvironment") as WorldEnvironment
+		world.set("then_environment", world.environment)
 	if childhood or Engine.is_editor_hint():
 		# Keep this stage's damage and lighting even when the quest itself takes place in 2001.
 		var nodes := house.find_children("*", "", true, false)

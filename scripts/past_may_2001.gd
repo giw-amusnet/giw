@@ -1,7 +1,7 @@
 extends "res://scripts/house_map.gd"
 ## Saturday 12 May 2001 (Story_Script.md, S03 "The Name on the Packet" and S04 "One Pot"). Daniel is eight again,
 ## Danny, played in third person (Ansel's model), and comes to in front of the portrait at a child's height. Grandma
-## sits out in the front garden by her untended pots, talking to her sister Maggie, who died this spring. He talks to
+## sits on the left side of the front porch by her untended pots, talking to her sister Maggie, who died this spring. He talks to
 ## her (Talk), looks in her seed tin (Maggie's packet, "Cosmos"), finds the cosmos in her gardening magazine (a
 ## full-screen reader: A / D turn, E keeps it open there) and puts the open page on her table. She chooses one pot;
 ## he holds it steady while she fills it and sows the seeds, and she sets it by the front door. Once she has thanked
@@ -74,12 +74,6 @@ var _holding: Array[TwoBoneIK3D] = []  # his hands on the open magazine
 
 
 func _ready() -> void:
-	# The May porch has clear spring light while the present keeps its own atmosphere.
-	var world: WorldEnvironment = $House/WorldEnvironment
-	var spring := world.environment.duplicate() as Environment
-	spring.fog_enabled = false
-	spring.volumetric_fog_enabled = false
-	world.environment = spring
 	Cast.dress(_player)
 	Cast.younger(_eleanor)
 	$Player/CameraPivot.position.y = 1.0  # an eight-year-old: the camera lower and closer
@@ -286,7 +280,7 @@ func _on_steady() -> void:
 	_tuck_packet()
 	# she takes it to the front door, then back past the table
 	_chosen.carry(_eleanor)
-	await _stage.walk(_eleanor, [&"EleanorPath", &"EleanorDoor"], 0.8)
+	await _stage.walk(_eleanor, [&"EleanorPath", &"EleanorAisle", &"EleanorDoor"], 0.8)
 	_stage.play(_eleanor, &"Interact", &"Idle")
 	await _stage.wait(1.0)
 	_chosen.drop()
@@ -294,7 +288,7 @@ func _on_steady() -> void:
 	$Search/Pot.global_position = _pot.global_position + Vector3(0, 0.15, 0)
 	$Search/Pot.enabled = true
 	await _stage.wait(0.8)
-	await _stage.walk(_eleanor, [&"EleanorPath", &"EleanorTable"], 0.8)
+	await _stage.walk(_eleanor, [&"EleanorAisle", &"EleanorPath", &"EleanorTable"], 0.8)
 	_stage.face(_eleanor, _photo.global_position, 0.6)
 	_stage.play(_eleanor, &"Sad_Idle", &"")
 	await _stage.line(WISH)

@@ -96,13 +96,15 @@ func _run() -> void:
 	check(past.restorations == 0 and past.has_node("House/LivingRoom/SittingRoom/Wingback") and not past.has_node("House/RestoredGarden"), "the May porch quest uses the first house map")
 	check(past.has_node("House/Exterior/Yard/Terrain/Collision") and past.has_node("House/Exterior/Lane/TerrainRoad"), "the garden stands on the estate terrain and lane")
 	check(era.current == 1 and past.has_node("House/Exterior/Now/WindowDamage") and not past.has_node("House/Exterior/Now/Car"), "the childhood visit keeps the original weathered house")
-	var spring: Environment = past.get_node("House/WorldEnvironment").environment
-	check(not spring.fog_enabled and not spring.volumetric_fog_enabled, "the May garden opens in clear spring light")
+	var morning: Environment = past.get_node("House/WorldEnvironment").environment
+	var has_fog := (morning.volumetric_fog_enabled and morning.volumetric_fog_density > 0.0) or (morning.fog_enabled and morning.fog_density > 0.0)
+	check(has_fog and past.get_node("House/Exterior/Now/GroundMist").is_visible_in_tree(), "the May porch keeps the arrival fog")
+	check(morning.sky.resource_path == "res://assets/materials/arrival_sky.tres" and past.get_node("House/LivingRoom/vintage_oil_lamp/DimLamplight").is_visible_in_tree(), "the childhood scene shares the arrival sky and dim sitting-room lamp")
 	var porch: CSGBox3D = past.get_node("House/Exterior/Shell/Porch/CSGBox3D")
-	for path in ["Garden/Bench", "Garden/SideTable", "Garden/PottingBench", "Garden/Magazine", "Garden/ChosenPot", "Garden/SeedTin", "Garden/WateringCan", "Eleanor", "Marks/DannyPot"]:
+	for path in ["Garden/Bench", "Garden/SideTable", "Garden/PottingBench", "Garden/Magazine", "Garden/ChosenPot", "Garden/SeedTin", "Garden/WateringCan", "Garden/Compost", "Eleanor", "Marks/DannyPot", "Marks/PotByDoor"]:
 		var item: Node3D = past.get_node(path)
 		var local := porch.to_local(item.global_position)
-		check(absf(local.x) < porch.size.x * 0.5 and absf(local.z) < porch.size.z * 0.5 and local.y >= porch.size.y * 0.5 - 0.01, path + " sits on the wooden porch")
+		check(local.x < 0.0 and -local.x < porch.size.x * 0.5 and absf(local.z) < porch.size.z * 0.5 and local.y >= porch.size.y * 0.5 - 0.01, path + " stays on the left of the wooden porch")
 	var pot_spot: Vector3 = past.get_node("Marks/PotByDoor").global_position
 	Engine.time_scale = 3.0
 	check(await until(func() -> bool: return subtitle() == "Grandma: I nearly phoned you this morning, Maggie.", 20.0), "through the open door: she's talking to Maggie")
@@ -156,7 +158,7 @@ func _run() -> void:
 	check(SitPose.on(eleanor).influence < 0.01, "she got up")
 	var steady: Interactable = past.get_node("Garden/ChosenPot/Steady")
 	check(await until(func() -> bool: return steady.enabled and not player.input_locked, 10.0), "he can hold it steady")
-	check(reachable_from_porch(steady, Vector3(0.55, 1.1, 6.74)), "Danny can aim at steady from the porch aisle")
+	check(reachable_from_porch(steady, Vector3(-0.24, 1.1, 7.25)), "Danny can aim at steady from the porch aisle")
 	steady.press()
 	var body_sk: Skeleton3D = player.get_node("Body/Heir").find_child("GeneralSkeleton", true, false)
 	check(await until(func() -> bool: return body_sk.find_children("*", "TwoBoneIK3D", false, false).size() == 2, 10.0), "both his hands on the pot")
@@ -165,7 +167,7 @@ func _run() -> void:
 	check(await until(func() -> bool: return subtitle() == "Grandma: There. That's enough. You can let go.", 30.0), "You can let go.")
 	check(await until(func() -> bool: return subtitle() == "Grandma: For now. I'll see it when I make the tea.", 15.0), "it goes by the door")
 	check(await until(func() -> bool: return subtitle() == "Grandma: Thank you for holding that.", 80.0), "she thanks him")
-	check(past.get_node("Garden/ChosenPot").global_position.distance_to(Vector3(0.85, 0.0, 6.45)) < 0.05, "the pot stands by the front door")
+	check(past.get_node("Garden/ChosenPot").global_position.distance_to(Vector3(-0.86, 0.0, 6.47)) < 0.05, "the pot stands by the front door")
 	check(await until(func() -> bool: return SitPose.on(eleanor).influence > 0.99 and not player.input_locked, 20.0), "back on her bench; control back")
 	Engine.time_scale = 1.0
 
@@ -177,9 +179,9 @@ func _run() -> void:
 	var reunion := main.get_node_or_null("Reunion")
 	var garden: Node3D = main.get_node("House/Garden")
 	check(reunion != null and garden.has_node("FrontGarden"), "Grandma and the stage's flower beds are in the present")
-	check(garden.get_node("Pots/ByTheDoor").global_position.is_equal_approx(pot_spot), "the flowering pot is where Eleanor set it down in the memory")
+	check(garden.get_node("Pots/ByTheDoor3").global_position.is_equal_approx(pot_spot), "the flowering pot is where Eleanor set it down in the memory")
 	check(main.find_children("PottingBench", "", true, false).size() == 1, "one shared set of garden furniture")
-	check(garden.get_node("Pots/ByTheDoor").flowers > 0, "the pot Danny helped plant is flowering")
+	check(garden.get_node("Pots/ByTheDoor3").flowers > 0, "the pot Danny helped plant is flowering")
 	var env: Environment = main.get_node("House/WorldEnvironment").environment
 	var foggy := (env.volumetric_fog_enabled and env.volumetric_fog_density > 0.0) or (env.fog_enabled and env.fog_density > 0.0)
 	check(main.has_node("House/RestoredGarden/IndoorDust") and not foggy, "the restored garden uses its midday light")

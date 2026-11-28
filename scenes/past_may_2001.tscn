@@ -110,52 +110,55 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.52, 0.62)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 0.95, 1.3)
 
 [node name="EleanorSeat" type="Marker3D" parent="Marks"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.4, 0, 7.12)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.45, 0, 6.86)
 
 [node name="EleanorMadeRoom" type="Marker3D" parent="Marks"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.4, 0, 6.99)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.45, 0, 6.71)
 
 [node name="EleanorBeforeSeat" type="Marker3D" parent="Marks"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.88, 0, 7.12)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.04, 0, 7.21)
 
 [node name="PhotoOnTable" type="Marker3D" parent="Marks"]
-transform = Transform3D(0.81915, 0, 0.57358, 0, 1, 0, -0.57358, 0, 0.81915, -0.97, 0.53, 6.28)
+transform = Transform3D(0.81915, 0, 0.57358, 0, 1, 0, -0.57358, 0, 0.81915, -0.59, 0.533, 6.7)
 
 [node name="PacketReach" type="Marker3D" parent="Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.40, 0.62, 6.56)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99, 0.62, 6.9)
 
 [node name="PacketElbow" type="Marker3D" parent="Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.09, 0.79, 6.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 0.79, 6.78)
 
 [node name="PacketBack" type="Marker3D" parent="Marks"]
-transform = Transform3D(1, 0, 0, 0, 0.52992, 0.84805, 0, -0.84805, 0.52992, -1.40, 0.622, 6.53)
+transform = Transform3D(1, 0, 0, 0, 0.52992, 0.84805, 0, -0.84805, 0.52992, -0.99, 0.625, 6.87)
 
 [node name="MagazineOpen" type="Marker3D" parent="Marks"]
-transform = Transform3D(-1, 0, 0, 0, 0.20791, -0.97815, 0, -0.97815, -0.20791, -1.03, 0.55, 6.55)
+transform = Transform3D(-1, 0, 0, 0, 0.20791, -0.97815, 0, -0.97815, -0.20791, -0.7, 0.55, 6.92)
 
 [node name="EleanorTable" type="Marker3D" parent="Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0, 6.81)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, 7.22)
 
 [node name="EleanorBench" type="Marker3D" parent="Marks"]
-transform = Transform3D(0.90631, 0, 0.42262, 0, 1, 0, -0.42262, 0, 0.90631, 0.74, 0, 7.16)
+transform = Transform3D(0.90631, 0, 0.42262, 0, 1, 0, -0.42262, 0, 0.90631, -1.09, 0, 7.23)
 
 [node name="DannyPot" type="Marker3D" parent="Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.81, 0, 6.77)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.64, 0, 7.3)
 
 [node name="DannyElbowLeft" type="Marker3D" parent="Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68, 0.61, 6.49)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.65, 7.41)
 
 [node name="DannyElbowRight" type="Marker3D" parent="Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.69, 0.61, 7.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.93, 0.65, 7.36)
 
 [node name="EleanorPath" type="Marker3D" parent="Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0, 7.23)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0, 7.25)
+
+[node name="EleanorAisle" type="Marker3D" parent="Marks"]
+position = Vector3(-0.30, 0, 6.47)
 
 [node name="EleanorDoor" type="Marker3D" parent="Marks"]
-transform = Transform3D(0.86603, 0, -0.5, 0, 1, 0, 0.5, 0, 0.86603, 0.56, 0, 6.72)
+transform = Transform3D(0.86603, 0, -0.5, 0, 1, 0, 0.5, 0, 0.86603, -0.62, 0, 6.38)
 
 [node name="PotByDoor" type="Marker3D" parent="Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 6.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0, 6.47)
 
 [node name="Stage" type="Node" parent="." node_paths=PackedStringArray("marks", "hud")]
 script = ExtResource("6_r")
@@ -164,7 +167,7 @@ marks = NodePath("../Marks")
 hud = NodePath("../HUD")
 
 [node name="Eleanor" parent="." instance=ExtResource("7_r")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.4, 0, 7.12)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.45, 0, 6.86)
 
 [node name="Steps" type="AudioStreamPlayer3D" parent="Eleanor"]
 script = ExtResource("8_r")
@@ -184,43 +187,43 @@ shape = SubResource("BoxShape3D_4")
 [node name="Garden" parent="." instance=ExtResource("18_layout")]
 
 [node name="Bench" parent="Garden"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.34, 0, 7.37)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -1.39, 0, 6.81)
 
 [node name="SideTable" parent="Garden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.17, 0, 6.43)
+transform = Transform3D(0.70, 0, 0, 0, 1, 0, 0, 0, 1, -0.79, 0, 6.82)
 
 [node name="PottingBench" parent="Garden"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.34, 0, 7.12)
+transform = Transform3D(0.75, 0, 0, 0, 1, 0, 0, 0, 1, -0.995, 0, 7.73)
 
 [node name="Compost" parent="Garden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 0, 7.76)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0, 6.37)
 
 [node name="Stacked1" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.86, 7.38)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.08, 0.86, 7.74)
 
 [node name="Stacked2" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.38, 0.86, 7.63)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.61, 0.86, 7.87)
 
 [node name="Empty1" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 7.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.48, 0, 6.45)
 
 [node name="Empty2" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.37, 0.29, 6.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.28, 0.285, 7.71)
 
 [node name="Tipped1" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.42, 0, 7.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, 7.28)
 
 [node name="Tipped2" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0.29, 7.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.285, 7.8)
 
 [node name="Empty3" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 0.29, 7.08)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03, 0.285, 7.62)
 
 [node name="SeedTin" parent="Garden" instance=ExtResource("20_r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.40, 0.53, 6.53)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.99, 0.533, 6.87)
 
 [node name="MaggiePhoto" type="Node3D" parent="Garden"]
-transform = Transform3D(0.81915, 0, 0.57358, 0, 1, 0, -0.57358, 0, 0.81915, -0.97, 0.53, 6.28)
+transform = Transform3D(0.81915, 0, 0.57358, 0, 1, 0, -0.57358, 0, 0.81915, -0.59, 0.533, 6.7)
 script = ExtResource("12_r")
 offset = Vector3(-0.02, -0.06, -0.06)
 
@@ -231,10 +234,10 @@ size = Vector2(0.11, 0.15)
 faded = 0.6
 
 [node name="Magazine" parent="Garden" instance=ExtResource("9_r")]
-transform = Transform3D(0.95106, 0, -0.30902, 0, 1, 0, 0.30902, 0, 0.95106, -0.99, 0.01, 6.54)
+transform = Transform3D(0.95106, 0, -0.30902, 0, 1, 0, 0.30902, 0, 0.95106, -0.63, 0.01, 6.9)
 
 [node name="PlaceSpot" type="Area3D" parent="Garden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03, 0.59, 6.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.59, 6.94)
 script = ExtResource("10_r")
 prompt = "Show her the page"
 enabled = false
@@ -244,14 +247,14 @@ max_distance = 3.0
 shape = SubResource("BoxShape3D_5")
 
 [node name="ChosenPot" type="Node3D" parent="Garden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.86, 6.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.86, 7.59)
 script = ExtResource("12_r")
 bone = &"RightHand"
 offset = Vector3(0.02, -0.12, -0.12)
 
 [node name="Pot" type="Node3D" parent="Garden/ChosenPot"]
 script = ExtResource("13_r")
-pot_seed = 21
+pot_seed = 3
 
 [node name="LeftSide" type="Marker3D" parent="Garden/ChosenPot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.095, 0.08, 0.01)
@@ -270,11 +273,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
 shape = SubResource("BoxShape3D_6")
 
 [node name="Stalks" parent="Garden/Pots" instance=ExtResource("25_r")]
-transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, 1.37, 0.41, 6.8)
+transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, -1.28, 0.405, 7.71)
 scale = Vector3(0.18, 0.25, 0.18)
 
 [node name="WateringCan" parent="Garden" instance=ExtResource("21_r")]
-transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, 0.99, 0, 7.78)
+transform = Transform3D(0.76604, 0, 0.64279, 0, 1, 0, -0.64279, 0, 0.76604, -1.33, 0.86, 7.68)
 
 [node name="Calendar" parent="Garden" instance=ExtResource("22_r")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.655, 1.45, 2.05)
@@ -296,7 +299,7 @@ lines = PackedStringArray("12 May 2001. Two thousand and one. I was eight.")
 shape = SubResource("BoxShape3D_8")
 
 [node name="Photo" type="Area3D" parent="Search"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.97, 0.62, 6.28)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.59, 0.62, 6.7)
 script = ExtResource("11_r")
 max_distance = 2.8
 lines = PackedStringArray("Grandma: She hated that hat. Wore it all summer anyway.")
@@ -305,7 +308,7 @@ lines = PackedStringArray("Grandma: She hated that hat. Wore it all summer anywa
 shape = SubResource("BoxShape3D_9")
 
 [node name="Pot" type="Area3D" parent="Search"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0.15, 6.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0.15, 6.47)
 script = ExtResource("11_r")
 max_distance = 2.8
 lines = PackedStringArray("Grandma: Nothing to see yet. Give it a chance.")
@@ -314,7 +317,7 @@ lines = PackedStringArray("Grandma: Nothing to see yet. Give it a chance.")
 shape = SubResource("BoxShape3D_10")
 
 [node name="Can" type="Area3D" parent="Search"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99, 0.25, 7.78)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.33, 1.04, 7.68)
 script = ExtResource("11_r")
 max_distance = 2.8
 lines = PackedStringArray("Grandma: I'll do that in a moment.")
@@ -325,7 +328,7 @@ shape = SubResource("BoxShape3D_11")
 [node name="Cameras" type="Node3D" parent="."]
 
 [node name="Packet" type="Camera3D" parent="Cameras"]
-transform = Transform3D(1, 0, 0, 0, 0.66913, 0.74314, 0, -0.74314, 0.66913, -1.40, 0.93, 6.90)
+transform = Transform3D(1, 0, 0, 0, 0.66913, 0.74314, 0, -0.74314, 0.66913, -0.99, 0.93, 7.23)
 fov = 30.0
 
 [node name="Sounds" type="Node" parent="."]
