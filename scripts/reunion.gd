@@ -118,7 +118,7 @@ func _process(_delta: float) -> void:
 			if not _girl.visible and to_her.length() < 5.5:
 				_met()
 		Beat.DONE:
-			if not _grandpa_said and _player.global_position.x < -1.75 and _player.global_position.z < 5.5 and _player.global_position.y < 1.0:
+			if not _grandpa_said and _portrait.near(_player.global_position):
 				_grandpa_said = true
 				_stage.say(GRANDPA)
 

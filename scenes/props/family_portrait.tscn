@@ -60,7 +60,7 @@ mode = 1
 prompt = "Touch the portrait"
 hold_time = 5.0
 enabled = false
-max_distance = 3.0
+max_distance = 1.5
 
 [node name="Shape" type="CollisionShape3D" parent="Interactable"]
 shape = SubResource("BoxShape3D_touch")

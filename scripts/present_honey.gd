@@ -140,7 +140,6 @@ func _ready() -> void:
 	_portrait.use.mode = Interactable.Mode.PRESS
 	_portrait.use.prompt = "Touch family portrait"
 	_portrait.use.one_shot = false
-	_portrait.use.max_distance = 2.8
 	_portrait.use.enabled = false
 	_portrait.use.interacted.connect(_on_portrait)
 	_front.locked = false

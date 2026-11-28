@@ -222,7 +222,7 @@ func _run() -> void:
 	(reunion.get_node("Eleanor/Talk") as Interactable).press()
 	await frames(2)
 	check(voice.playing and voice.stream.resource_path.ends_with("_take_your_time_love.mp3") and subtitle() == reunion.LATER[0], "a recorded thought is spoken: %s" % [voice.stream.resource_path if voice.stream else null])
-	player.global_position = Vector3(-3.2, 0.0, 3.4)
+	player.global_position = Vector3(-4.1, 0.0, 1.6)
 	check(await until(func() -> bool: return subtitle().begins_with("Grandpa used to ask"), 4.0), "inside, Grandpa's figure catches his eye")
 	Engine.time_scale = 1.0
 	print("DONE fails=%d" % fails)
