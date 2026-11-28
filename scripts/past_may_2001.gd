@@ -71,6 +71,7 @@ var beat := Beat.ARRIVED
 var _idle := 0.0
 var _hinted := false
 var _called := false
+var _arrived := false  # the arrival lines are over, so walking to the door can start her call without cutting them
 var _look_again_said := false
 var _holding: Array[TwoBoneIK3D] = []  # his hands on the open magazine
 
@@ -123,12 +124,14 @@ func _ready() -> void:
 	_hud.caption("12 May 2001", 3.0)
 	await _stage.wait(1.0)
 	_stage.say(HANDS)
-	await _stage.wait(6.0)
+	await _stage.wait(3.0)
+	_arrived = true
+	await _stage.wait(3.0)
 	_call_maggie()
 
 
 func _process(delta: float) -> void:
-	if not _called and _player.global_position.x > -1.9:
+	if not _called and _arrived and _player.global_position.x > -1.9:
 		_call_maggie()
 	if beat == Beat.THANKED and not _look_again_said and _player.global_position.z < 6.0:
 		_look_again_said = true

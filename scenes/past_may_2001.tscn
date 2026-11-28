@@ -176,7 +176,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 6.45)
 
 [node name="Stage" type="Node" parent="." node_paths=PackedStringArray("marks", "hud")]
 script = ExtResource("6_r")
-scenes = PackedStringArray("S03", "S04")
+scenes = PackedStringArray("S02", "S03", "S04")
 marks = NodePath("../Marks")
 hud = NodePath("../HUD")
 

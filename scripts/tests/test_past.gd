@@ -84,7 +84,7 @@ func _run() -> void:
 	for text: String in lines + past.TALK + past.PACKET + past.PAGE_LINES.values() + past.SHOW + past.BY_THE_DOOR:
 		if not (past.get_node("Stage") as VoicedStage).has_voice(text):
 			silent.append(text)
-	check(silent.is_empty(), "every line of S03 and S04 has its voice clip %s" % [silent])
+	check(silent.is_empty(), "every line of S02-S04 in 2001 has its voice clip %s" % [silent])
 	check(player.get("view") == 1 and past.find_child("Ansel_paperhat_export", true, false).visible == false, "Danny, in third person")
 	check(SitPose.on(eleanor).influence > 0.99, "Grandma sits on her bench")
 	var hair := eleanor.find_child("Grandmother_short03_export", true, false) as MeshInstance3D
@@ -92,8 +92,14 @@ func _run() -> void:
 	check(is_zero_approx((portrait.get_node("Photo") as MeshInstance3D).get_instance_shader_parameter(&"dust")), "the portrait is new: no dust")
 	check(portrait.global_position.distance_to(Vector3(-4.25, 2.0, 0.53)) < 0.05, "on the same wall")
 	check(past.get_node("Garden/Pots/Tipped1").get("tipped"), "her pots, untended")
+	var voice: AudioStreamPlayer = (past.get_node("Stage") as VoicedStage).voice
+	player.global_position.x = -1.5  # straight to the door: her call must neither cut the arrival lines nor be cut by them
+	check(await until(func() -> bool: return subtitle() == past.ARRIVE, 5.0) and voice.stream.resource_path.ends_with("s02_005_grandma.mp3"), "arrival: Grandma? in his adult inner voice")
+	check(await until(func() -> bool: return subtitle() == past.HANDS, 6.0), "These are my hands.")
 	Engine.time_scale = 3.0
 	check(await until(func() -> bool: return subtitle() == "Grandma: I nearly phoned you this morning, Maggie.", 20.0), "through the open door: she's talking to Maggie")
+	var calling := voice.stream
+	check(await until(func() -> bool: return not voice.playing, 10.0) and voice.stream == calling, "her call is heard to the end")
 	var front: Node3D = past.get_node("House/Doors/FrontDoor")
 	check(front.get("_open") > 0.9, "the front door stands open")
 
@@ -105,6 +111,7 @@ func _run() -> void:
 	var talk: Interactable = past.get_node("Eleanor/Talk")
 	check(await until(func() -> bool: return talk.enabled, 8.0), "Grandma can be talked to")
 	talk.press()
+	check(await until(func() -> bool: return subtitle() == past.TALK[0], 4.0) and voice.stream.resource_path.ends_with("s03_004_child_grandma.mp3"), "Grandma? spoken aloud, in his child's voice")
 	check(await until(func() -> bool: return subtitle() == "Grandma: Hello, Danny.", 6.0), "Grandma: Hello, Danny.")
 	check(await until(func() -> bool: return subtitle() == "Grandma: You can stay, if you like.", 50.0), "she makes room for him")
 	var look: Interactable = past.get_node("Garden/SeedTin/Look")
@@ -210,6 +217,11 @@ func _run() -> void:
 	check(await until(func() -> bool: return story.reunited and not player.input_locked, 10.0), "he gets up; done")
 	check(await until(func() -> bool: return (reunion.get_node("Eleanor/Talk") as Interactable).enabled, 30.0), "Grandma back at her pots, a word from her on E")
 	check(portrait.get_node_or_null("AfterLook") != null, "the portrait gives a thought now")
+	voice = (main.get_node("Stage") as VoicedStage).voice
+	voice.stop()
+	(reunion.get_node("Eleanor/Talk") as Interactable).press()
+	await frames(2)
+	check(voice.playing and voice.stream.resource_path.ends_with("_take_your_time_love.mp3") and subtitle() == reunion.LATER[0], "a recorded thought is spoken: %s" % [voice.stream.resource_path if voice.stream else null])
 	player.global_position = Vector3(-3.2, 0.0, 3.4)
 	check(await until(func() -> bool: return subtitle().begins_with("Grandpa used to ask"), 4.0), "inside, Grandpa's figure catches his eye")
 	Engine.time_scale = 1.0
