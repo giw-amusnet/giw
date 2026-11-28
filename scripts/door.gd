@@ -21,6 +21,8 @@ extends Node3D
 @onready var _body: Node3D = $LeafBody  # collision + Interactable; laid out in the leaf's own space
 @onready var _own_interactable: Interactable = $LeafBody/Interactable
 @onready var _rest := leaf.basis
+@onready var _creak: AudioStreamPlayer3D = get_node_or_null(^"Hinge/Creak")  # optional: plays as it swings
+@onready var _shut: AudioStreamPlayer3D = get_node_or_null(^"Shut")  # optional: plays when it closes
 var _open := 0.0
 var _tween: Tween
 
@@ -53,6 +55,10 @@ func interact() -> void:
 		return
 	var target := 0.0 if _open > 0.5 else 1.0
 	_tween.tween_method(_set_open, _open, target, swing_time).set_trans(Tween.TRANS_SINE)
+	if _creak:
+		_creak.play()
+	if _shut and target == 0.0:
+		_tween.tween_callback(_shut.play)
 
 
 func _set_open(v: float) -> void:

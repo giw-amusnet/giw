@@ -25,7 +25,7 @@ Full design of the opening: `docs/superpowers/specs/2026-11-28-intro-design.md`.
 | First-person walking (WASD/arrows + mouse); third person for the memories, with the animated heir character |  Only grandma's photo can be focused; the other 33 pictures aren't hooked up yet |
 | The opening: outside on a foggy morning, the locked door, grandma's photo, hold-to-focus, the pull into the memory | Grandma's memory is a placeholder screen ("50 years earlier") |
 | The outside: yard, path, porch, roof, chimney, fence, bare trees, mist; the player can't leave the yard | The past ("then") version of the house: no clean/cozy dressing or daytime lighting yet |
-| Now/then era switch (`Era` autoload + `era_now`/`era_then` groups) | Sounds are synthesized placeholders (door, wind, clock, pull-in); no music or footsteps |
+| Now/then era switch (`Era` autoload + `era_now`/`era_then` groups) | Sound effects are recorded CC0 (wind, chimney, creaks, doors, footsteps); the clock tick and pull-in are still synthesized; no music |
 | Interaction system (`Interactable` + the player's `Interactor`), minimal prompt, subtitles; room doors open and close with E | No menus or saving; the attic hatch doesn't open; you can't get inside the house in the present |
 
 ## Getting started
@@ -44,7 +44,7 @@ assets/
   models/player/      the heir (player character): heir.glb, editable source in source/heir.blend
   animations/         Quaternius Universal Animation Library (CC0) + humanoid bone maps for retargeting
   textures/<id>/      CC0 textures (Poly Haven, ambientCG) + our cobweb, dust and grandma photo placeholder
-  audio/<id>/         sounds (door, wind, clock, pull-in): synthesized placeholders for now
+  audio/<id>/         sound effects (CC0 from Freesound; clock and pull-in synthesized). A .tres AudioStreamRandomizer in a folder mixes its takes
   CREDITS.md          where every third-party asset came from
 scenes/
   main.tscn           entry point: house + player + vignette + HUD + Intro (runs the opening)
@@ -64,8 +64,9 @@ scripts/
   intro.gd            the opening's logic: door → photo → focus → pull → memory
   bare_tree.gd        @tool leafless tree built from code; change its seed for a new tree
   lamp.gd             attach to lamp/lantern/bulb models (extends no_shadow.gd); goes out in the present
-  player.gd           walking, mouse look, first/third person (set_view_mode), input_locked for cutscenes
-  door.gd             hinged door (both door scenes): opens with its Interactable, locked doors rattle, per-door tint
+  player.gd           walking, footsteps, mouse look, first/third person (set_view_mode), input_locked for cutscenes
+  door.gd             hinged door (both door scenes): opens with its Interactable, locked doors rattle, per-door tint; plays Hinge/Creak and Shut if present
+  random_sound.gd     on an AudioStreamPlayer3D: replays it after random pauses (house creaks, the gate's hinge)
   flicker_light.gd    attach to a light to make it waver like a dying bulb or fire (no lights use it right now)
   no_shadow.gd        stops a model blocking the light inside it (lamp.gd builds on it)
   hud/                HUD scripts: key prompt, centre dot, HUD controller
@@ -126,7 +127,7 @@ The house has **no light sources**: the lamps, lanterns, candles and bulbs are o
   - `FrontDoor`: the door's Interactable and its locked sound.
   - `Now`: the present only (dead trees, weeds, broken fence, boarded and broken windows, fallen slates, ground mist, wind).
   - `Then`: grandma's era. It's empty for now.
-- **Neglect** (present only, group `era_now`): `Cobwebs`, `DustMotes`, `Dust` (decals) and `Decay` (the instance of `decay/ground_floor_decay.tscn`).
+- **Neglect** (present only, group `era_now`): `Cobwebs`, `DustMotes`, `Dust` (decals), `Decay` (the instance of `decay/ground_floor_decay.tscn`) and `Sounds` (wind moaning down the cold fireplace's chimney, random floor and ceiling creaks). Looping or ambient sounds go in the `ambience` group so the intro silences them when it pulls you into a photo.
 - **Doors:** the front door and the four ground-floor room doors (`upstairs.tscn` has its own `Doors` node for the four upstairs rooms).
 - **Upstairs / Basement:** instances of `upstairs.tscn` and `basement.tscn`, organised the same way (Structure, one node per room, Neglect). Open those scenes to edit those floors.
 
@@ -235,9 +236,8 @@ The player's `Interactor` (a ray from the camera) finds it. Walls and window fra
 - **Grandma's memory (next):** the house in her day (tag the present-day dust sheets, moving boxes, packed suitcases and so on as `era_now`; add warm daytime lighting and cozy dressing as `era_then`), her gameplay, and how the player returns. It replaces `scenes/memory_grandma.tscn`.
 - Hook up the other memory pictures with the same `Interactable` (hold) setup as `scenes/props/grandma_photo.tscn`.
 - Decide the story: who the man is, why he came back, and what the butterfly effect changes.
-- Sound: replace the synthesized placeholders with recorded CC0 sounds, and add footsteps, house creaks and music.
+- Sound: music, a crackling fire for grandma's era, and recorded clock/pull-in sounds. Footsteps pick wood/grass/concrete from where the player stands (`_floor_sound` in `player.gd`); tag floors instead if rugs or tiles need their own sound.
 - Real photos for the pictures, including grandma's, the darkroom prints and the turned frames in the box room.
 - Present-day mess for upstairs and the basement (only the ground floor has a `Decay` scene so far).
-- Door sounds (creak, latch) for the room doors.
 - The attic: make the hatch open and build the attic.
 - Check performance on weaker machines (Forward+ with fog and shadows is fairly heavy).

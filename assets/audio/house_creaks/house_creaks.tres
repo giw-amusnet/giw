@@ -1,0 +1,15 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" uid="uid://l50qtfhmm3an" path="res://assets/audio/house_creaks/creak_1.ogg" id="1"]
+[ext_resource type="AudioStream" uid="uid://b5jurqe3c7vdd" path="res://assets/audio/house_creaks/creak_2.ogg" id="2"]
+[ext_resource type="AudioStream" uid="uid://culdpi81q3f04" path="res://assets/audio/house_creaks/creak_3.ogg" id="3"]
+[ext_resource type="AudioStream" uid="uid://by22xyv4utfo" path="res://assets/audio/house_creaks/creak_4.ogg" id="4"]
+
+[resource]
+random_pitch = 1.15
+random_volume_offset_db = 4.0
+streams_count = 4
+stream_0/stream = ExtResource("1")
+stream_1/stream = ExtResource("2")
+stream_2/stream = ExtResource("3")
+stream_3/stream = ExtResource("4")
