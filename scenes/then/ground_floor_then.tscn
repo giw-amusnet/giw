@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" path="res://assets/models/potted_plant_01/potted_plant_01.gltf" id="15_potted_plant"]
 [ext_resource type="PackedScene" path="res://assets/models/potted_plant_02/potted_plant_02.gltf" id="16_potted_plant"]
 [ext_resource type="PackedScene" path="res://assets/models/rubber_boots/rubber_boots.gltf" id="17_rubber_boots"]
-[ext_resource type="AudioStream" path="res://assets/audio/clock_tick_loop/clock_tick_loop.wav" id="18_clock_tick_l"]
 [ext_resource type="PackedScene" path="res://assets/models/painted_wooden_chair_02/painted_wooden_chair_02.gltf" id="19_painted_wood"]
 [ext_resource type="PackedScene" path="res://assets/models/brass_candleholders/brass_candleholders.gltf" id="20_brass_candle"]
 [ext_resource type="PackedScene" path="res://assets/models/wooden_bowl_01/wooden_bowl_01.gltf" id="21_wooden_bowl_"]
@@ -219,13 +218,6 @@ transform = Transform3D(0.173648, 0, 0.984808, 0, 1, 0, -0.984808, 0, 0.173648, 
 
 [node name="potted_plant_02" parent="Hallway" instance=ExtResource("16_potted_plant")]
 transform = Transform3D(0.69282, 0, -0.4, 0, 0.8, 0, 0.4, 0, 0.69282, 1, 0.1, -5.3)
-
-[node name="ClockTick" type="AudioStreamPlayer3D" parent="Hallway" groups=["ambience"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -5.5)
-stream = ExtResource("18_clock_tick_l")
-unit_size = 3.0
-volume_db = -10.0
-autoplay = true
 
 [node name="Study" type="Node3D" parent="."]
 

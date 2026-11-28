@@ -71,10 +71,9 @@ func _run() -> void:
 	var read: Interactable = main.get_node("Hall/Letter/Read")
 	var stage: VoicedStage = main.get_node("Stage")
 	var portrait := get_first_node_in_group("family_portrait") as FamilyPortrait
-	check(main.get_node_or_null("House/Neglect") == null, "no dust or debris in the mended house")
-	check(main.get_node_or_null("House/Exterior/Now/WindowDamage") == null, "no boarded or broken windows")
-	check(main.get_node_or_null("House/Exterior/Shed/Neglect") == null, "the shed is in use")
-	check(main.get_node_or_null("Garden/FrontGarden") != null, "Grandma's garden is there")
+	check(main.get("restorations") == 3, "origin's house map for this stage: the garden and Grandpa's repairs to the outside")
+	check(main.get_node_or_null("House/Garden/Bench") != null and main.get_node_or_null("House/RestoredGarden") != null, "Grandma's garden is there")
+	check((main.get_node("Eleanor") as Node3D).global_position.distance_to((main.get_node("House/Garden/Bench") as Node3D).global_position) < 0.6, "and she is on its bench")
 	check(portrait.colour_of(FamilyPortrait.Part.ELEANOR) > 0.99, "Grandma in colour in the portrait")
 	check(not main.get_node("House/Doors/FrontDoor").locked, "front door unlocked")
 	check(SitPose.on(main.get_node("Eleanor")).influence > 0.99, "Grandma sits on her bench")
@@ -127,5 +126,14 @@ func _run() -> void:
 	player.global_position = Vector3(-3.0, 0.0, 3.0)
 	await frames(10)
 	check(beat.beat == beat.Beat.EMPTY and not girl.visible, "she's gone when he enters the portrait room")
+	check(await skip_until(func() -> bool: return portrait.use.prompt == "Touch your parents' faces", 20.0), "his parents, still grey: the portrait can be touched")
+	portrait.use.press()
+	var past := false
+	for i in 900:
+		if current_scene != null and current_scene.name == "PastAugust2001":
+			past = true
+			break
+		await process_frame
+	check(past and root.get_node("Era").current == 1, "the touch takes him into 24 August 2001")
 	print("\n%d failure(s)" % fails)
 	quit(fails)

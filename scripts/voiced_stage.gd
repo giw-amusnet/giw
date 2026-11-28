@@ -17,12 +17,25 @@ const TAIL := 0.3
 @export var scenes: PackedStringArray
 
 var _clips := {}  # spoken text (see _key) -> Array of clip paths, in script order
-var _voice := AudioStreamPlayer.new()
+## The player the clips are heard through (a scene can turn it down: voices behind a door).
+var voice := AudioStreamPlayer.new()
+## The audio bus line() and say() speak through (a scene can muffle it).
+var bus := &"Master"
+## Stops the line's clock and its clip for a moment (the voices behind a door falling silent); the line carries on
+## from where it stopped when it's cleared.
+var hush := false:
+	set(v):
+		if hush and not v and _text != "":
+			hud.say([_text], maxf(0.5, _left - 0.9))  # its subtitle may have gone meanwhile
+		hush = v
+		voice.stream_paused = v
 var _skip := false
+var _text := ""
+var _left := 0.0
 
 
 func _ready() -> void:
-	add_child(_voice)
+	add_child(voice)
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
 	for cue: Dictionary in manifest.cues:
 		if cue.scene in scenes and cue.status == "exported":
@@ -45,23 +58,25 @@ func speak(text: String, bus := &"Master") -> float:
 	if takes.is_empty():
 		push_warning("No voice line for: " + text)
 		return 0.0
-	_voice.stream = load(takes[0])
-	_voice.bus = bus
+	voice.stream = load(takes[0])
+	voice.bus = bus
 	if takes.size() > 1:
 		takes.pop_front()  # the next time it's said, the next take; the last one repeats
-	_voice.play()
-	return _voice.stream.get_length()
+	voice.play()
+	return voice.stream.get_length()
 
 
 ## One line: spoken, shown, and waited for. "" is a beat of silence.
 func line(text: String) -> void:
 	var up := READ_BASE + text.length() * READ_PER_CHAR
 	if text != "":
-		var heard := speak(text)
+		var heard := speak(text, bus)
 		if heard > 0.0:
 			up = heard + TAIL
 		hud.say([text], up - text.length() * 0.02)  # say() adds 0.02 s per character itself
+		_text = text
 	await _hold(up + 0.9)
+	_text = ""
 
 
 ## The guide girl's line (Stage.ghost_line): her clip through the echoing "Ghost" bus and an echoing subtitle. With
@@ -79,18 +94,18 @@ func ghost_line(text: String, voice: AudioStream = null) -> void:
 ## Waits `seconds` of unpaused game time, or until the line is skipped (Space, debug builds).
 func _hold(seconds: float) -> void:
 	_skip = false
-	var left := seconds
-	while left > 0.0 and not _skip:
+	_left = seconds
+	while _left > 0.0 and not _skip:
 		await get_tree().process_frame
-		if not get_tree().paused:
-			left -= get_process_delta_time()
+		if not get_tree().paused and not hush:
+			_left -= get_process_delta_time()
 	if _skip:
-		_voice.stop()
+		voice.stop()
 
 
 ## A line in passing (a thought, a hint): spoken and shown, not waited for.
 func say(text: String) -> void:
-	hud.say([text], maxf(2.8, speak(text) + TAIL))
+	hud.say([text], maxf(2.8, speak(text, bus) + TAIL))
 
 
 func _takes(text: String) -> Array:

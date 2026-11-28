@@ -1,18 +1,21 @@
 extends Node
 ## The present after the second visit (Story_Script.md, S09 "Honey" and S10 "You Didn't Tell Us"). Grandpa is alive
-## too: the house is looked after (FamilyHouse.mend), Grandma's garden is where reunion.gd left it, and the two of
-## them are out there, she on her bench, he beside Henry's old chair. Daniel comes back in front of the portrait and
+## too. The scene is origin's house map for this stage (scenes/stages/03_grandfather.tscn: house_map.gd builds the
+## House with Grandma's garden and Grandpa's repairs to the outside), and the two of them are out there, she on her
+## bench, he beside Henry's old chair. Daniel comes back in front of the portrait and
 ## Grandpa's part of it fills with colour; a ring he doesn't remember is on his hand; his phone rings ("Honey":
 ## Audrey, his wife, with Lily at home). The estate notice on the hall table is now a note from Grandpa asking him
 ## over; the mended bird is on the mantel. In the garden he speaks to Grandpa and learns Audrey is Henry Mercer's
 ## granddaughter; then Lily comes out of the house with her cosmos, runs back in, waits at the portrait-room doorway
 ## and is gone when he gets there. memory_grandpa.tscn loads it when Danny touches the portrait.
-## Not staged yet: the hug (a beat of silence instead), her fading (she's gone in a frame), and the touch that
-## opens the third visit (S11 isn't built).
+## Then *Touch your parents' faces* takes him into the third visit (past_august_2001.tscn).
+## Not staged yet: the hug (a beat of silence instead) and her fading (she's gone in a frame).
 ## Lines: "Name: ..." is spoken, Daniel's own words are in quotes, the rest is his inner voice; "" is a beat of
 ## silence. The Stage is a VoicedStage, so each line plays its clip.
 
 const LETTER_SCENE := preload("res://scenes/letter.tscn")
+const PAST_SCENE := "res://scenes/past_august_2001.tscn"
+const PULL_TIME := 1.6
 ## Story_Script.md, S09.3, word for word.
 const LETTER := """[i]November 2026
 
@@ -109,7 +112,7 @@ var beat := Beat.ARRIVED
 @onready var _interactor: Interactor = $"../Player/Camera3D/Interactor"
 @onready var _hud: CanvasLayer = $"../HUD"
 @onready var _stage: VoicedStage = $"../Stage"
-@onready var _front: Node3D = $"../House/Doors/FrontDoor"
+var _front: Node3D
 @onready var _eleanor: Node3D = $"../Eleanor"
 @onready var _arthur: Node3D = $"../Arthur"
 @onready var _talk: Interactable = $"../Arthur/Talk"
@@ -118,7 +121,7 @@ var beat := Beat.ARRIVED
 @onready var _read: Interactable = $"../Hall/Letter/Read"
 @onready var _bird: Node3D = $"../Bird"
 @onready var _ring: AudioStreamPlayer = $Ring
-@onready var _portrait: FamilyPortrait = get_tree().get_first_node_in_group(&"family_portrait")
+var _portrait: FamilyPortrait
 
 var _letter: CanvasLayer
 var _letter_read := false
@@ -128,7 +131,9 @@ var _hinted := false
 
 
 func _ready() -> void:
-	FamilyHouse.mend($"../House", FamilyHouse.KEEP_IN_AUTUMN)
+	await get_parent().ready  # house_map.gd builds the House in its own _ready, after ours
+	_front = $"../House/Doors/FrontDoor"
+	_portrait = get_tree().get_first_node_in_group(&"family_portrait")
 	Cast.dress(_arthur)
 	_portrait.set_dust(0.0)
 	_portrait.set_colour(FamilyPortrait.Part.ELEANOR, 1.0)
@@ -137,7 +142,7 @@ func _ready() -> void:
 	_portrait.use.one_shot = false
 	_portrait.use.max_distance = 2.8
 	_portrait.use.enabled = false
-	_portrait.use.interacted.connect(func() -> void: if beat < Beat.TALKING: _stage.say(GRANDPA_FIRST))
+	_portrait.use.interacted.connect(_on_portrait)
 	_front.locked = false
 	_front.set_open(1.0)  # the grandparents left it open; Lily runs in and out through it
 	$"../House/Doors/LivingRoomDoor".set_open(1.0)  # her way to the portrait
@@ -160,7 +165,6 @@ func _ready() -> void:
 	_talk.enabled = false
 	_talk.interacted.connect(_on_talk)
 	_ring.finished.connect(func() -> void: if beat == Beat.RINGING: _ring.play())
-	_hud.watch(_interactor)
 	_stage.stand(_player, &"PortraitSpot")
 	_camera.rotation.x = 0.22
 	_lock(true)
@@ -287,6 +291,32 @@ func _room_empty() -> void:
 	for text: String in GONE:
 		await _stage.line(text)
 	_hud.set_objective("Look at your parents in the portrait.")
+	_portrait.use.prompt = "Touch your parents' faces"
+
+
+## Before the garden it only gives a line; at the end it pulls him into the third visit, as in intro.gd.
+func _on_portrait() -> void:
+	if beat < Beat.TALKING:
+		_stage.say(GRANDPA_FIRST)
+	if beat != Beat.EMPTY or _portrait.use.prompt != "Touch your parents' faces":
+		return
+	_portrait.use.enabled = false
+	_hud.set_objective("")
+	_lock(true)
+	_hud.set_cutscene(true)
+	var from := _camera.global_transform
+	var to := _portrait.focus_point.global_transform
+	var pull := create_tween()
+	pull.tween_method(func(k: float) -> void: _camera.global_transform = from.interpolate_with(to, k),
+		0.0, 1.0, PULL_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_hud.set_fade_colour(Color(1.0, 0.97, 0.9))
+	_hud.fade_to_black(PULL_TIME + 0.4)
+	await _stage.wait(PULL_TIME + 0.8)
+	for n in get_tree().get_nodes_in_group(&"ambience"):
+		if n.has_method("stop"):
+			n.stop()
+	Era.current = Era.Period.THEN
+	get_tree().change_scene_to_file(PAST_SCENE)
 
 
 ## The two of them chatting with each other: they take turns, one talks while the other listens.
