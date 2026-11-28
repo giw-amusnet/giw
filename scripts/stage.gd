@@ -34,6 +34,23 @@ func line(text: String) -> void:
 	await wait(read + 0.9)
 
 
+## A line from the guide girl, whom only Daniel sees: her voice goes through the echoing "Ghost" audio bus
+## (default_bus_layout.tres), inside his head rather than from where she stands, and her subtitle echoes. A
+## VoicedStage plays her recorded line; here `voice` is played if given.
+func ghost_line(text: String, voice: AudioStream = null) -> void:
+	if voice:
+		var p := AudioStreamPlayer.new()
+		p.stream = voice
+		p.bus = &"Ghost"
+		p.volume_db = -3.0
+		add_child(p)
+		p.play()
+		p.finished.connect(p.queue_free)
+	var read := READ_BASE + text.length() * READ_PER_CHAR
+	hud.say([text], read - text.length() * 0.02, true)
+	await wait(read + 0.9)
+
+
 func stand(who: Node3D, at: StringName) -> void:
 	who.global_position = mark(at).global_position
 	facing(who).global_rotation.y = mark(at).global_rotation.y

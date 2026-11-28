@@ -104,7 +104,7 @@ func _ready() -> void:
 	await _stage.wait(1.2)
 	await _stage.line(FLOWER)
 	_stage.face(_girl, _camera.global_position, 0.4)
-	await _stage.line(COME)
+	await _stage.ghost_line(COME)
 	_girl.set_meta(&"hand", _stage.reach(_girl, "Left", $"../Player/Camera3D/HandHold", $"../Player/Camera3D/HandElbow", 0.8))
 	_take.prompt = "Take her hand"
 	_take.enabled = true

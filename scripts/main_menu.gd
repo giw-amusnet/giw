@@ -1,7 +1,8 @@
 extends Node3D
 ## The main menu (scenes/main_menu.tscn): the house in Bellwash at night, empty and cold, seen from the lane
 ## by a camera that drifts slowly along it, with the menu music and the wind. Play pushes in towards the house
-## while everything fades to black, then starts the game in Daniel's flat (the prologue). Quit closes the game.
+## while everything fades to black, then starts the game in Daniel's flat (the prologue). Graphics steps through the
+## quality levels (the Graphics autoload). Quit closes the game.
 
 const FIRST_SCENE := "res://scenes/apartment.tscn"
 
@@ -24,6 +25,7 @@ const FIRST_SCENE := "res://scenes/apartment.tscn"
 @onready var _black: ColorRect = $UI/Black
 @onready var _play: Button = $UI/Menu/Buttons/Play
 @onready var _quit: Button = $UI/Menu/Buttons/Quit
+@onready var _graphics: Button = $UI/Menu/Buttons/Graphics
 
 var _home: Transform3D
 var _target: Vector3
@@ -44,6 +46,8 @@ func _ready() -> void:
 	_t = drift_period * 0.25  # start mid-sway, already moving
 	_play.pressed.connect(_on_play)
 	_quit.pressed.connect(_on_quit)
+	_graphics.text = Graphics.label()
+	_graphics.pressed.connect(_on_graphics)
 	$UI/Menu/Title.text = str(ProjectSettings.get_setting("application/config/name")).to_upper()
 	_ui.modulate.a = 0.0
 	_black.color.a = 1.0
@@ -72,11 +76,17 @@ func _process(delta: float) -> void:
 	_camera.look_at_from_position(pos, look)
 
 
+func _on_graphics() -> void:
+	Graphics.cycle()
+	_graphics.text = Graphics.label()
+
+
 func _on_play() -> void:
 	if _leaving:
 		return
 	_leaving = true
 	_play.disabled = true
+	_graphics.disabled = true
 	_quit.disabled = true
 	_play.release_focus()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
@@ -97,6 +107,7 @@ func _on_quit() -> void:
 		return
 	_leaving = true
 	_play.disabled = true
+	_graphics.disabled = true
 	_quit.disabled = true
 	var t := create_tween().set_parallel()
 	t.tween_property(_black, "color:a", 1.0, 0.8)

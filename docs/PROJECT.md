@@ -43,7 +43,7 @@ Older specs in `docs/superpowers/` (the apartment prologue, the opening prototyp
 | 12 May 2001: Grandma on her bench, Maggie's packet, the magazine reader, showing her the cosmos, holding the pot, the pot by the door, the portrait only after her thanks | The basement has no past dressing (the visit doesn't go there) |
 | The changed present: Grandma's colour in the portrait, the girl leading him out and slipping away, Grandma's garden (the team's front garden), the hug with *Let go*, sitting on her bench, Grandpa in the portrait | The house is still worn on purpose; it's repaired a little at a time in later visits |
 | The outside: yard, path, porch, roof, chimney, fence, bare trees, mist, grimy windows, the shed, the lane with Daniel's car; the player can't leave the yard | Most sound effects are recorded CC0; the clock tick, the pull-in and the prologue's own sounds are synthesized; the only music is the menu theme (synthesized too) |
-| Now/then era switch (`Era` autoload + `era_now`/`era_then` groups); `Story` autoload for how far the story has got; scene changes over black (`Transition` autoload) | No saving (Exit to the menu starts over) and no settings; the attic hatch doesn't open |
+| Now/then era switch (`Era` autoload + `era_now`/`era_then` groups); `Story` autoload for how far the story has got; scene changes over black (`Transition` autoload) | No saving (Exit to the menu starts over); the only setting is graphics quality; the attic hatch doesn't open |
 | Footsteps that follow the floor (wood, grass, concrete); interaction system (`Interactable` + the player's `Interactor`), minimal prompt, subtitles; doors open and close with E | |
 | Main menu over the house at night, with music; pause menu on Esc | |
 
@@ -76,7 +76,7 @@ assets/
   CREDITS.md          where every third-party asset came from
 scenes/
   main_menu.tscn      where the game starts: the house at night (house.tscn, its own night, moon and snow), a drifting camera, music, Play / Quit
-  pause_menu.tscn     autoload "Pause": the pause menu (blur, where and when, Resume / Exit)
+  pause_menu.tscn     autoload "Pause": the pause menu (blur, where and when, Resume / Graphics / Exit)
   menu_theme.tres     the look of both menus' buttons and text
   apartment.tscn      the prologue: Daniel's flat in Brinport + player + HUD + Letter + Prologue (runs it)
   letter.tscn         the letter and the deed, read full screen (the text is in the two pages' RichTextLabels)
@@ -105,6 +105,7 @@ scenes/
   debug/              character viewers, and portrait_studio.tscn (renders the family portrait and the small photos)
 scripts/
   era.gd              autoload "Era": now/then; frees nodes of the other era as they load
+  graphics.gd         autoload "Graphics": quality Low / Medium / High (menus' Graphics button, user://settings.cfg)
   transition.gd       autoload "Transition": travel(scene, sound) frees this scene, plays the journey over black, loads the next
   interactable.gd     put on an Area3D to make something usable (press or hold); Prompt = text under the key
   thought.gd          an Interactable that only gives Daniel a thought (its lines show as subtitles)
@@ -162,16 +163,16 @@ Three levels, all the same 14 × 12 m footprint except the smaller basement. Hei
    |  room     |  (attic |           |     |           |  | main |           |
    +-----------+  hatch) +-----------+     +-----------+  stairs +-----------+
    |  Child's  |         |  Box room |     |  Living   |  |      | Kitchen   |
-   |  room     |         |           |     |  room     |         | (cellar   |
-   +-----------+-window--+-----------+     +-----------+--door---+  stairs)  +
+   |  room     |         |           |     |  room     |         |           |
+   +-----------+-window--+-----------+     +-----------+--door---+-----------+
                                                  north is up, x = -7 .. 7, z = -6 .. 6
- BASEMENT (x -5.5..7, z -4.5..4.5)
-   Darkroom in the west (x -5.35..-0.5, z -2.5..2.5, door on its east side); storage
-   and boiler fill the rest. The cellar stairs come down from the kitchen at the east end.
+ BASEMENT (x -3.3..1.7, z -2.24..3.45): one room under the hall. The cellar stairs come
+   down under the main stairs, southwards, and land in the middle of it; the boiler stands
+   against the east wall.
 ```
 
 - **Main stairs** run along the hall's west wall between the doorways. They climb north from the front door to the landing, and some family photos hang beside them.
-- **Cellar stairs** go down from the kitchen's north wall, eastwards, behind a guard rail. The fridge was removed to make room.
+- **Cellar stairs** go down under the main stairs: a doorway in the back of the main staircase (from the hall, behind the stairs) opens onto them, and they descend southwards beneath it. The main stairs' steps are hollow from the fifth up (`Hallway/Staircase/Under` holds the side panel facing the hall, the soffit and the door frame), and the ground floor has its opening there (`Structure/Floor/CSGBox3D3`).
 
 The house has **no light sources**: the lamps, lanterns, candles and bulbs are only props, unlit, and the fireplace is cold. It's lit by daylight through the windows. The present-day mess on the ground floor (knocked-over stools and crates, fallen books and papers, plaster, broken glass and leaves under the broken windows, a cold fireplace) lives in `scenes/decay/ground_floor_decay.tscn`.
 
@@ -187,8 +188,7 @@ The house has **no light sources**: the lamps, lanterns, candles and bulbs are o
 | Sewing room (up) | Spinning wheel, a dress form facing the door, furniture under dust sheets, an oil lamp |
 | Bathroom (up) | Clawfoot tub with a little cold water and a rubber duck, a candle on the rim, an uncovered ornate mirror, a towel |
 | Box room (up) | Everything packed away: boxes, crates, a suitcase, a rolled rug, and four framed pictures turned to face the wall (a story hook) |
-| Darkroom (basement) | Red safelight, developing trays, an enlarger, a camera and chemical bottles, and 10 prints drying on two lines |
-| Storage (basement) | Rusty boiler with a pipe along the joists, a metal rack, crates, boxes, covered furniture, a bare pull-chain bulb |
+| Basement | Rusty gas boiler with its flue into the wall, a bare pull-chain bulb; in the present, rubbish: bin bags, cardboard boxes, old papers, a tin, a plank (plain low-poly shapes, `Neglect/Rubbish`) |
 
 ### Story routes in the house
 
@@ -270,7 +270,7 @@ The game is first person in the house and **third person inside the memories** (
 
 Story_Script.md S03–S04. It must be loaded with `Era.current` already set to `THEN` (`intro.gd` does that; in debug builds F9 at the house jumps straight in), or the past's dressing is missing.
 
-1. **Arriving:** Danny, eight, in front of the portrait, in third person (`Player.body_scene` is Ansel's model, its paper hat hidden; `walk_clip_speed` is lower for his short legs; the camera sits lower and closer). The scene fades in from daylight white; a caption says *12 May 2001*. Through the open front door Grandma talks to Maggie (`CALLING`), then puts her sister's photo down on the table.
+1. **Arriving:** Danny, eight, in front of the portrait, in third person (`Player.body_scene` is Ansel's model, its paper hat hidden and his dad's hair on (`Cast.dress`); first person sees from his eyes, not an adult's; `walk_clip_speed` is lower for his short legs; the camera sits lower and closer). The scene fades in from daylight white; a caption says *12 May 2001*. Through the open front door Grandma talks to Maggie (`CALLING`), then puts her sister's photo down on the table.
 2. **Grandma:** on her bench (`SitPose`), her hair darkened for her age then (`Cast.younger`). *Talk to Grandma* plays `TALK`; she shifts along the bench to make room.
 3. **The packet:** *Look in the tin* cuts to `Cameras/Packet` (the handwriting is a Label3D on `Garden/SeedTin/Packet`), then `PACKET`.
 4. **The magazine:** *Open the magazine* opens `Reader` (`scripts/magazine.gd`): A / D turn, E on the first two spreads gives a thought, E on the cosmos keeps it open there. He carries it open (`OpenMagazine`, both hands on its edges with IK). *Show her the page* puts it on her table; she touches the packet, reads, gets up (`Stage.stand_up`) and goes to the potting bench.
@@ -283,7 +283,7 @@ Story_Script.md S05–S06. The `Reunion` node in `main.tscn` frees itself (with 
 
 ### The family portrait (`scenes/props/family_portrait.tscn`)
 
-Grandpa (the ferryman's model, no cap) and Grandma (the grandmother's, hair darkened), Mom and Dad (Sive's and Tovin's models) and Danny at eight (Ansel's) in front, in a photographer's studio, early 2001. Danny's right hand is blurred: he moved just before the shutter (the studio averages frames of the hand moving). `scripts/portrait_studio.gd` renders it from the character models: `godot --path . res://scenes/debug/portrait_studio.tscn` writes `assets/textures/family_portrait/family_portrait.jpg` (in colour), `family_portrait_mask.png` (who is where: red Grandma, green Grandpa, blue Mom and Dad, white Danny, blurred), `parents_photo.jpg` (on the living-room nightstand) and `maggie_photo.jpg` (on Grandma's table in 2001), and prints where Grandma's face and Danny's hand are (`FamilyPortrait.FACE_UV`, `HAND_UV`). `shaders/portrait.gdshader` shows it as an old black-and-white print under dusty glass (`set_dust`, `set_wiped` clears a patch round her face) and brings each person's colour back on its own (`FamilyPortrait.set_colour(Part.ELEANOR, 1.0)` or `bloom(...)`). Re-render after changing a character's look.
+Grandpa (the ferryman's model, no cap) and Grandma (the grandmother's, hair darkened), Mom and Dad (Sive's and Bram's models) and Danny at eight (Ansel's, with Bram's short brown hair) in front, in a photographer's studio, early 2001. Danny's right hand is blurred: he moved just before the shutter (the studio averages frames of the hand moving). `scripts/portrait_studio.gd` renders it from the character models: `godot --path . res://scenes/debug/portrait_studio.tscn` writes `assets/textures/family_portrait/family_portrait.jpg` (in colour), `family_portrait_mask.png` (who is where: red Grandma, green Grandpa, blue Mom and Dad, white Danny, blurred), `parents_photo.jpg` (on the living-room nightstand) and `maggie_photo.jpg` (on Grandma's table in 2001), and prints where Grandma's face and Danny's hand are (`FamilyPortrait.FACE_UV`, `HAND_UV`). `shaders/portrait.gdshader` shows it as an old black-and-white print under dusty glass (`set_dust`, `set_wiped` clears a patch round her face) and brings each person's colour back on its own (`FamilyPortrait.set_colour(Part.ELEANOR, 1.0)` or `bloom(...)`). Re-render after changing a character's look.
 
 How the story scenes are put together:
 - **Positions are `Marker3D`s under `Marks`**; a marker's −Z is the way the person faces. Move a marker to restage a step. People walk in straight lines between marks (`Stage.walk`), with no pathfinding, so keep the lines clear of furniture.
@@ -292,7 +292,7 @@ How the story scenes are put together:
 
 ### Story characters (NPCs)
 
-**Who plays whom in the new story** (`scripts/cast.gd`): Daniel is the heir; Danny (Daniel at eight) is `ansel`; Grandma (Eleanor) is `grandmother`, in 2001 too, her hair darkened; Grandpa (Arthur) is `ferryman`, cap hidden; Mom (Claire) is `sive_venn`, Dad (Thomas) `tovin_pell`; the girl (Lily) is `lily`; Audrey is `audrey`; Maggie, only in a photo, is `senna_venn` in a straw hat. `lily_rig.glb` has its own bone names, mapped in `assets/animations/bone_maps/lily_bone_map.tres` (import settings like the others: bone map, fix silhouette).
+**Who plays whom in the new story** (`scripts/cast.gd`): Daniel is the heir; Danny (Daniel at eight) is `ansel` with Thomas's short brown hair in place of the curls (`Cast.dress` fits Bram's `short02` to his head); Grandma (Eleanor) is `grandmother`, in 2001 too, her hair darkened; Grandpa (Arthur) is `ferryman`, cap hidden; Mom (Claire) is `sive_venn`, Dad (Thomas) `bram_venn`; the girl (Lily) is `lily`: as the guide (S01–S06) she is a ghost only Daniel sees, a `Ghost` node under `Girl` in `main.tscn` (`scripts/ghost.gd`: 80% opaque, a faint edge glow, no shadow, wavering; what she carries stays solid), her recorded lines played through the echoing `Ghost` audio bus (`Stage.ghost_line`, `default_bus_layout.tres`) with echoing subtitles; the real Lily at the ending is the plain model; Audrey is `audrey`; Maggie, only in a photo, is `senna_venn` in a straw hat. `lily_rig.glb` has its own bone names, mapped in `assets/animations/bone_maps/lily_bone_map.tres` (import settings like the others: bone map, fix silhouette).
 
 Built the same way as the heir: MakeHuman/MPFB, with the same 52-bone Mixamo-named rig, retargeted with `heir_bone_map.tres`, "fix silhouette" on (as on the animation library), and the shared Mixamo animation library. Each one comes from its sheet in `docs/characters/`.
 
@@ -335,6 +335,30 @@ Built the same way as the heir: MakeHuman/MPFB, with the same 52-bone Mixamo-nam
 - **Re-exporting:** the same steps as the heir, including `straighten_spine.py` for Davor and for Leda (her teen skeleton has the same zigzag as the male one; Senna's is straight).
 - **After re-exporting a character over an existing `.glb`,** delete its extracted `.png` files (and their `.import` files) next to it before Godot reimports: Godot keeps the old extracted textures otherwise. Check that edited images were re-packed in Blender first: the exporter writes the packed bytes, not the pixels in memory. Make an export copy, bake modifiers and remove helpers, apply shape keys, then export a GLB without animations to `assets/models/characters/<name>/<name>.glb`.
 - **Known gaps:** Senna's checked blouse isn't a separate layer, because the pack has no cardigan-over-blouse outfit, so her top reads as one teal knit. Davor's wind-reddened ears aren't painted in. Leda's coat and school cardigan are one layer for the same reason; her eyebrow's pointed rise and the nicked coat button aren't modelled.
+
+## Graphics quality (`scripts/graphics.gd`)
+
+The `Graphics` autoload holds the quality, Low / Medium / High. The Graphics button in the main menu and the pause menu steps through them, and the choice is kept in `user://settings.cfg`. The first run picks Low on an integrated GPU and Medium otherwise. Scenes don't do anything for it: lights, meshes and environments are adjusted as they appear, and put back exactly as made for High.
+
+| | High | Medium | Low |
+|---|---|---|---|
+| Look | as made | the same, cheaper | for integrated GPUs |
+| Sun shadows | as each light is set (the yard's whole 100 m, 4 cascades) | 30 m, 2 cascades, 2048 map; grass, particles and props under 0.6 m cast none | as Medium, but 20 m and rougher shadow edges |
+| SSAO / SSIL | full resolution | half resolution, low | off |
+| Glow | on, smooth upscale | on, plain upscale | off |
+| Fog | volumetric | volumetric, coarser grid | plain distance fog in its place |
+| 3D resolution | 100% | 100% | 75%, FSR-sharpened |
+
+Measured on an AMD integrated GPU at 1920 × 1080, vsync off (fps):
+
+| | High | Medium | Low |
+|---|---|---|---|
+| Hall (2026) | 34 | 40 | 47 |
+| Living room (2026) | 34 | 40 | 72 |
+| Garden, looking at the house | 35 | 42 | 74 |
+| 2001 garden | 42 | 51 | 91 |
+
+Medium mostly saves on the sun's shadows: on High the shadow pass draws the whole yard (about 1,500 extra draw calls and 3 million triangles) even indoors. When you add something, keep in mind what Medium and Low drop: a small prop casts no shadow there, and Low has no volumetric fog, SSAO or glow, so don't make a moment depend on them.
 
 ## Visual rules (keep the mood consistent)
 
@@ -383,6 +407,7 @@ The player's `Interactor` (a ray from the camera) finds it. Walls and window fra
 - **Disabled interactables** don't block the look ray, so something behind one can be used.
 - **Dust sheets:** the covered furniture in the present (`Covered*` boxes, the living-room sofa, the bedroom sheet) uses `shaders/dust_sheet.gdshader`: cotton with folds down the sides, stains and dust on top, in world space, so any box can wear it.
 - **Window grime:** `Exterior/Now/WindowGrime` has one quad per pane, just outside the glass (the window_dust shader, no Interactable). A pane with no glass left gets one too, with `instance_shader_parameters/broken` set to a seed: that knocks a jagged hole through it. `Exterior/Now/LivingWindowDust` covers the strip of glass between the boards. A new window needs its own quad. Seen from inside, the grime glows a little with the daylight.
+- **Echo:** the `Ghost` audio bus (`default_bus_layout.tres`: delay taps, feedback and a large reverb) is for the guide girl: her voice lines (`VoicedStage.ghost_line` plays her clip on it) and her footsteps. The opening (`main.tscn`, S01–S02 and S05–S06) and the first visit (`past_may_2001.tscn`, S03–S04) speak their lines through `VoicedStage` like the later scenes.
 - **Footsteps:** `player.gd` plays one every stride. People a cutscene walks (the girl, Grandma, and Daniel while she leads him) get a `WalkerSteps` node (`scripts/walker_steps.gd`) that does the same from how far they move. Both ask `StepSurface` (`scripts/step_surface.gd`) which sound the floor makes. To give a floor its own sound, select its collider (a CSG with Use Collision, a StaticBody3D, or a parent of either) and add the metadata `surface` = `wood`, `stone` (concrete, gravel) or `grass` (Inspector → Add Metadata). Untagged floors fall back to a guess from where the player stands: wood in the house and on the porch, concrete in the basement, grass outside. The flat's floor is `wood`, its landing `stone`, the porch `wood` and the lane `stone`.
 - **Waiting in a cutscene:** use `get_tree().create_timer(seconds, false)`. The `false` makes the timer stop while the game is paused (Esc); without it the cutscene runs on behind the pause menu. Tweens made with `create_tween()` on a node already stop. A new scene the player walks around in needs a line in `PLACES` in `scripts/pause_menu.gd` for the pause menu's place and date.
 - **Moving to another place:** fade the HUD to black, then call `Transition.travel("res://scenes/next.tscn", journey_sound)`. It frees the current scene first (two places are never loaded at once), plays the sound, loads the next scene meanwhile and switches when both are done. The next scene fades itself in.
@@ -415,6 +440,6 @@ The player's `Interactor` (a ray from the camera) finds it. Walls and window fra
 - A younger model for Grandma in 2001, and hair for Mom (Sive) under her headscarf; sitting, hugging and gardening clips to replace the IK and SitPose.
 - Sound: music in the game itself (the menu has its theme); recorded versions of the clock, the pull-in and the prologue's synthesized sounds.
 - Real photos for the other pictures in the house.
-- Present-day mess for upstairs and the basement (only the ground floor has a `Decay` scene so far).
+- Present-day mess for upstairs (the ground floor has a `Decay` scene, the basement its rubbish).
 - The attic: make the hatch open and build the attic.
 - Check performance on weaker machines (Forward+ with fog and shadows is fairly heavy).

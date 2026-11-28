@@ -154,7 +154,7 @@ func _inside() -> void:
 	await _stage.face(_girl, _camera.global_position, 0.5).finished
 	var wave := _stage.reach(_girl, "Left", $"../Marks/GirlBeckon", $"../Marks/GirlBeckonElbow", 0.4)
 	await _stage.line(ASK)
-	await _stage.line(THIS_WAY)
+	await _stage.ghost_line(THIS_WAY)
 	_stage.release(wave, 0.4)
 	await _stage.walk(_girl, [&"GirlInside", &"GirlCabinet"], girl_speed * 0.8)
 	_watching = false
@@ -168,7 +168,7 @@ func _show_portrait() -> void:
 	beat = Beat.SHOWN
 	_stage.face(_girl, _portrait.global_position, 0.4)
 	var point := _stage.reach(_girl, "Right", $"../Marks/GirlPoint", $"../Marks/GirlPointElbow", 0.5)
-	await _stage.line(THERE)
+	await _stage.ghost_line(THERE)
 	await _stage.line(KNOW)
 	_stage.release(point, 0.6)
 	_portrait.use.mode = Interactable.Mode.PRESS

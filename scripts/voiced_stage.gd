@@ -39,13 +39,14 @@ func has_voice(text: String) -> bool:
 	return not _takes(text).is_empty()
 
 
-## Starts the clip for a line; returns its length in seconds, 0 if there is none.
-func speak(text: String) -> float:
+## Starts the clip for a line, on the audio bus `bus`; returns its length in seconds, 0 if there is none.
+func speak(text: String, bus := &"Master") -> float:
 	var takes := _takes(text)
 	if takes.is_empty():
 		push_warning("No voice line for: " + text)
 		return 0.0
 	_voice.stream = load(takes[0])
+	_voice.bus = bus
 	if takes.size() > 1:
 		takes.pop_front()  # the next time it's said, the next take; the last one repeats
 	_voice.play()
@@ -60,8 +61,25 @@ func line(text: String) -> void:
 		if heard > 0.0:
 			up = heard + TAIL
 		hud.say([text], up - text.length() * 0.02)  # say() adds 0.02 s per character itself
+	await _hold(up + 0.9)
+
+
+## The guide girl's line (Stage.ghost_line): her clip through the echoing "Ghost" bus and an echoing subtitle. With
+## no clip, `voice` (or only the subtitle) as in Stage.
+func ghost_line(text: String, voice: AudioStream = null) -> void:
+	var heard := speak(text, &"Ghost")
+	if heard <= 0.0:
+		await super(text, voice)
+		return
+	var up := heard + TAIL
+	hud.say([text], up - text.length() * 0.02, true)
+	await _hold(up + 0.9)
+
+
+## Waits `seconds` of unpaused game time, or until the line is skipped (Space, debug builds).
+func _hold(seconds: float) -> void:
 	_skip = false
-	var left := up + 0.9
+	var left := seconds
 	while left > 0.0 and not _skip:
 		await get_tree().process_frame
 		if not get_tree().paused:

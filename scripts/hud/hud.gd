@@ -4,6 +4,8 @@ extends CanvasLayer
 
 ## Height of each cinematic bar (top and bottom), in pixels of the 1920x1080 base size.
 const BAR_HEIGHT := 118.0
+## The guide girl's subtitles: a cold pale blue over the usual warm white.
+const GHOST_TINT := Color(0.78, 0.88, 1.0)
 
 @onready var _dot: Control = $Dot
 @onready var _prompt: Control = $Prompt
@@ -88,12 +90,17 @@ func set_letterbox(on: bool, seconds := 0.8) -> void:
 
 
 ## Shows the lines one after the other at the bottom of the screen. A new call replaces what's showing.
-func say(lines: PackedStringArray, seconds_per_line := 2.8) -> void:
+## `ghost`: the guide girl's words, paler, each leaving a fading echo of itself.
+func say(lines: PackedStringArray, seconds_per_line := 2.8, ghost := false) -> void:
 	_say_id += 1
 	var id := _say_id
+	_subtitle.self_modulate = GHOST_TINT if ghost else Color.WHITE
 	for line in lines:
 		_subtitle.text = line
 		_tween_subtitle(1.0, 0.35)
+		if ghost:
+			_echo(line, 0.35, 0.4)
+			_echo(line, 0.75, 0.22)
 		await get_tree().create_timer(seconds_per_line + line.length() * 0.02, false).timeout
 		if id != _say_id:
 			return
@@ -101,6 +108,22 @@ func say(lines: PackedStringArray, seconds_per_line := 2.8) -> void:
 		await _subtitle_tween.finished
 		if id != _say_id:
 			return
+
+
+## A copy of a subtitle that swells and fades after `delay`, like the words coming back off the walls.
+func _echo(text: String, delay: float, alpha: float) -> void:
+	var e := _subtitle.duplicate() as Label
+	e.text = text
+	e.modulate.a = 0.0
+	add_child(e)
+	move_child(e, _subtitle.get_index())  # behind the line itself
+	e.pivot_offset = _subtitle.size * 0.5
+	var t := create_tween()
+	t.tween_interval(delay)
+	t.tween_property(e, "modulate:a", alpha, 0.15)
+	t.tween_property(e, "scale", Vector2(1.09, 1.09), 1.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t.parallel().tween_property(e, "modulate:a", 0.0, 1.5)
+	t.tween_callback(e.queue_free)
 
 
 func _tween_subtitle(alpha: float, seconds: float) -> void:

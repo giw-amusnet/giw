@@ -45,13 +45,26 @@ func _ready() -> void:
 	_spring.add_excluded_object(get_rid())
 	if body_scene:
 		var old := _body.get_node("Heir")
+		var adult_head := _head_height(old)
 		var model := body_scene.instantiate() as Node3D
 		model.transform = old.transform
 		old.free()
 		model.name = "Heir"  # the AnimationPlayer and AnimationTree are rooted at ../Heir
 		_body.add_child(model)
 		model.find_child("GeneralSkeleton", true, false).add_child(PostureFix.new())  # as on the heir
+		# first person sees from this body's eyes: a child's are much lower than the heir's
+		if adult_head > 0.0:
+			camera.position.y *= _head_height(model) / adult_head
 	set_view_mode(view)
+
+
+## How high a body's head bone stands above the player's feet, at rest.
+func _head_height(model: Node3D) -> float:
+	var sk: Skeleton3D = model.find_child("GeneralSkeleton", true, false)
+	var head := sk.find_bone("Head") if sk else -1
+	if head < 0:
+		return 0.0
+	return (sk.global_transform * sk.get_bone_global_rest(head).origin).y - global_position.y
 
 
 ## Switch between first and third person. Keeps looking the same way across the switch.
