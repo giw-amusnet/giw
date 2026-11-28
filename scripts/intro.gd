@@ -91,7 +91,7 @@ func _process(delta: float) -> void:
 			if _player.global_position.z < 5.2 and absf(_player.global_position.x) < 1.4:
 				_inside()
 		Beat.FOLLOW:
-			if _player.global_position.x < -1.75:
+			if _portrait.near(_player.global_position):
 				_show_portrait()
 		Beat.LOOKED:
 			_idle = 0.0 if _portrait.use.progress > 0.0 else _idle + delta

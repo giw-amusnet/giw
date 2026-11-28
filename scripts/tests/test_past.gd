@@ -231,7 +231,7 @@ func _run() -> void:
 	check(await until(func() -> bool: return story.reunited and not player.input_locked, 10.0), "he gets up; done")
 	check(await until(func() -> bool: return (reunion.get_node("Eleanor/Talk") as Interactable).enabled, 30.0), "Grandma back at her pots, a word from her on E")
 	check(portrait.get_node_or_null("AfterLook") != null, "the portrait gives a thought now")
-	player.global_position = Vector3(-3.2, 0.0, 3.4)
+	player.global_position = Vector3(-4.1, 0.0, 1.6)
 	check(await until(func() -> bool: return subtitle().begins_with("Grandpa used to ask"), 4.0), "inside, Grandpa's figure catches his eye")
 	Engine.time_scale = 1.0
 	print("DONE fails=%d" % fails)

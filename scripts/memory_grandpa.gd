@@ -118,7 +118,6 @@ func _ready() -> void:
 	_portrait.use.mode = Interactable.Mode.PRESS
 	_portrait.use.prompt = "Touch family portrait"
 	_portrait.use.one_shot = false
-	_portrait.use.max_distance = 3.2
 	_portrait.use.enabled = true
 	_portrait.use.interacted.connect(_on_portrait)
 	$House/Doors/FrontDoor.locked = false

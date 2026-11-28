@@ -144,7 +144,6 @@ func _ready() -> void:
 	_portrait.use.mode = Interactable.Mode.PRESS
 	_portrait.use.prompt = "Look at the photograph"
 	_portrait.use.one_shot = false
-	_portrait.use.max_distance = 3.0
 	_portrait.use.enabled = false
 	_portrait.use.interacted.connect(_on_portrait)
 	var photo: MeshInstance3D = _portrait.get_node("Photo")
