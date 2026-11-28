@@ -30,7 +30,7 @@ var _tween: Tween
 
 
 func _ready() -> void:
-	_set_open(start_open)
+	set_open(start_open)
 	if use_interactable:
 		_own_interactable.enabled = false
 		use_interactable.interacted.connect(interact)
@@ -62,18 +62,19 @@ func interact() -> void:
 	if locked:
 		var from := _open
 		for to in [0.012, -0.006, 0.008, 0.0]:  # rattles against the lock
-			_tween.tween_method(_set_open, from, to, 0.05)
+			_tween.tween_method(set_open, from, to, 0.05)
 			from = to
 		return
 	var target := 0.0 if _open > 0.5 else 1.0
-	_tween.tween_method(_set_open, _open, target, swing_time).set_trans(Tween.TRANS_SINE)
+	_tween.tween_method(set_open, _open, target, swing_time).set_trans(Tween.TRANS_SINE)
 	if _creak:
 		_creak.play()
 	if _shut and target == 0.0:
 		_tween.tween_callback(_shut.play)
 
 
-func _set_open(v: float) -> void:
+## 0 = shut, 1 = fully open, without the swing (cutscenes use it to stage doors).
+func set_open(v: float) -> void:
 	_open = v
 	leaf.basis = _rest * Basis(hinge_axis, deg_to_rad(open_degrees) * v * swing)
 	_body.global_transform = leaf.global_transform

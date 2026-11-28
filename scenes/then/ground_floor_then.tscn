@@ -8,21 +8,22 @@
 [ext_resource type="Texture2D" path="res://assets/textures/pine_bark/pine_bark_diff.jpg" id="6_pine_bark_di"]
 [ext_resource type="Shader" path="res://shaders/flame.gdshader" id="7_flame"]
 [ext_resource type="Script" path="res://scripts/flicker_light.gd" id="8_flicker_ligh"]
-[ext_resource type="PackedScene" path="res://assets/models/sofa_03/sofa_03.gltf" id="9_sofa_03"]
-[ext_resource type="PackedScene" path="res://assets/models/throw_pillows_01/throw_pillows_01.gltf" id="10_throw_pillow"]
-[ext_resource type="PackedScene" path="res://assets/models/WoodenTable_01/WoodenTable_01.gltf" id="11_WoodenTable_"]
-[ext_resource type="PackedScene" path="res://assets/models/potted_plant_04/potted_plant_04.gltf" id="12_potted_plant"]
-[ext_resource type="PackedScene" path="res://assets/models/GreenChair_01/GreenChair_01.gltf" id="13_GreenChair_0"]
-[ext_resource type="PackedScene" path="res://assets/models/potted_plant_01/potted_plant_01.gltf" id="14_potted_plant"]
-[ext_resource type="PackedScene" path="res://assets/models/potted_plant_02/potted_plant_02.gltf" id="15_potted_plant"]
-[ext_resource type="PackedScene" path="res://assets/models/rubber_boots/rubber_boots.gltf" id="16_rubber_boots"]
-[ext_resource type="AudioStream" path="res://assets/audio/clock_tick_loop/clock_tick_loop.wav" id="17_clock_tick_l"]
-[ext_resource type="PackedScene" path="res://assets/models/painted_wooden_chair_02/painted_wooden_chair_02.gltf" id="18_painted_wood"]
-[ext_resource type="PackedScene" path="res://assets/models/brass_candleholders/brass_candleholders.gltf" id="19_brass_candle"]
-[ext_resource type="PackedScene" path="res://assets/models/wooden_bowl_01/wooden_bowl_01.gltf" id="20_wooden_bowl_"]
-[ext_resource type="PackedScene" path="res://assets/models/food_apple_01/food_apple_01.gltf" id="21_food_apple_0"]
-[ext_resource type="PackedScene" path="res://assets/models/jug_01/jug_01.gltf" id="22_jug_01"]
-[ext_resource type="PackedScene" path="res://assets/models/ornate_mirror_01/ornate_mirror_01.gltf" id="23_ornate_mirro"]
+[ext_resource type="AudioStream" path="res://assets/audio/fire_crackle/fire_crackle.ogg" id="9_fire_crackle"]
+[ext_resource type="PackedScene" path="res://assets/models/sofa_03/sofa_03.gltf" id="10_sofa_03"]
+[ext_resource type="PackedScene" path="res://assets/models/throw_pillows_01/throw_pillows_01.gltf" id="11_throw_pillow"]
+[ext_resource type="PackedScene" path="res://assets/models/WoodenTable_01/WoodenTable_01.gltf" id="12_WoodenTable_"]
+[ext_resource type="PackedScene" path="res://assets/models/potted_plant_04/potted_plant_04.gltf" id="13_potted_plant"]
+[ext_resource type="PackedScene" path="res://assets/models/GreenChair_01/GreenChair_01.gltf" id="14_GreenChair_0"]
+[ext_resource type="PackedScene" path="res://assets/models/potted_plant_01/potted_plant_01.gltf" id="15_potted_plant"]
+[ext_resource type="PackedScene" path="res://assets/models/potted_plant_02/potted_plant_02.gltf" id="16_potted_plant"]
+[ext_resource type="PackedScene" path="res://assets/models/rubber_boots/rubber_boots.gltf" id="17_rubber_boots"]
+[ext_resource type="AudioStream" path="res://assets/audio/clock_tick_loop/clock_tick_loop.wav" id="18_clock_tick_l"]
+[ext_resource type="PackedScene" path="res://assets/models/painted_wooden_chair_02/painted_wooden_chair_02.gltf" id="19_painted_wood"]
+[ext_resource type="PackedScene" path="res://assets/models/brass_candleholders/brass_candleholders.gltf" id="20_brass_candle"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_bowl_01/wooden_bowl_01.gltf" id="21_wooden_bowl_"]
+[ext_resource type="PackedScene" path="res://assets/models/food_apple_01/food_apple_01.gltf" id="22_food_apple_0"]
+[ext_resource type="PackedScene" path="res://assets/models/jug_01/jug_01.gltf" id="23_jug_01"]
+[ext_resource type="PackedScene" path="res://assets/models/ornate_mirror_01/ornate_mirror_01.gltf" id="24_ornate_mirro"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
 albedo_color = Color(0.72, 0.36, 0.26, 1)
@@ -219,8 +220,10 @@ strength = 0.15
 
 [node name="Crackle" type="AudioStreamPlayer3D" parent="LivingRoom/Fire" groups=["ambience"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.2)
+stream = ExtResource("9_fire_crackle")
 unit_size = 3.0
-volume_db = -6.0
+volume_db = -8.0
+autoplay = true
 
 [node name="Firewood1" type="CSGCylinder3D" parent="LivingRoom"]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -5.75, 0.06, 0.55)
@@ -279,25 +282,25 @@ material_override = SubResource("ShaderMaterial_8")
 cast_shadow = 0
 instance_shader_parameters/phase = 3
 
-[node name="sofa_03" parent="LivingRoom" instance=ExtResource("9_sofa_03")]
+[node name="sofa_03" parent="LivingRoom" instance=ExtResource("10_sofa_03")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -4.25, 0, 5.4)
 
-[node name="throw_pillows_01" parent="LivingRoom" instance=ExtResource("10_throw_pillow")]
+[node name="throw_pillows_01" parent="LivingRoom" instance=ExtResource("11_throw_pillow")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -5.15, 0.72, 5.3)
 
-[node name="CoffeeTable" parent="LivingRoom" instance=ExtResource("11_WoodenTable_")]
+[node name="CoffeeTable" parent="LivingRoom" instance=ExtResource("12_WoodenTable_")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0, 4.2)
 
-[node name="potted_plant_04" parent="LivingRoom" instance=ExtResource("12_potted_plant")]
+[node name="potted_plant_04" parent="LivingRoom" instance=ExtResource("13_potted_plant")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.55, 4.2)
 
-[node name="GreenChair_01" parent="LivingRoom" instance=ExtResource("13_GreenChair_0")]
+[node name="GreenChair_01" parent="LivingRoom" instance=ExtResource("14_GreenChair_0")]
 transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, -3.2, 0, 1.55)
 
-[node name="potted_plant_01" parent="LivingRoom" instance=ExtResource("14_potted_plant")]
+[node name="potted_plant_01" parent="LivingRoom" instance=ExtResource("15_potted_plant")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.35, 0, 5.3)
 
-[node name="potted_plant_02" parent="LivingRoom" instance=ExtResource("15_potted_plant")]
+[node name="potted_plant_02" parent="LivingRoom" instance=ExtResource("16_potted_plant")]
 transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, -6.3, 0.1, 0.85)
 
 [node name="WestCurtainPanel1" type="CSGBox3D" parent="LivingRoom"]
@@ -373,15 +376,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.33, 1.33, 4.85)
 size = Vector3(0.11, 0.82, 0.38)
 material = SubResource("StandardMaterial3D_4")
 
-[node name="rubber_boots" parent="Hallway" instance=ExtResource("16_rubber_boots")]
+[node name="rubber_boots" parent="Hallway" instance=ExtResource("17_rubber_boots")]
 transform = Transform3D(0.173648, 0, 0.984808, 0, 1, 0, -0.984808, 0, 0.173648, 1.2, 0, 5.35)
 
-[node name="potted_plant_02" parent="Hallway" instance=ExtResource("15_potted_plant")]
+[node name="potted_plant_02" parent="Hallway" instance=ExtResource("16_potted_plant")]
 transform = Transform3D(0.69282, 0, -0.4, 0, 0.8, 0, 0.4, 0, 0.69282, 1, 0.1, -5.3)
 
 [node name="ClockTick" type="AudioStreamPlayer3D" parent="Hallway" groups=["ambience"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -5.5)
-stream = ExtResource("17_clock_tick_l")
+stream = ExtResource("18_clock_tick_l")
 unit_size = 3.0
 volume_db = -10.0
 autoplay = true
@@ -397,7 +400,7 @@ shadow_enabled = true
 
 [node name="Kitchen" type="Node3D" parent="."]
 
-[node name="painted_wooden_chair_03" parent="Kitchen" instance=ExtResource("18_painted_wood")]
+[node name="painted_wooden_chair_03" parent="Kitchen" instance=ExtResource("19_painted_wood")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 2.05)
 
 [node name="Tablecloth" type="CSGBox3D" parent="Kitchen"]
@@ -405,7 +408,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0.963, 3)
 size = Vector3(1.5, 0.006, 1.16)
 material = SubResource("StandardMaterial3D_2")
 
-[node name="brass_candleholders" parent="Kitchen" instance=ExtResource("19_brass_candle")]
+[node name="brass_candleholders" parent="Kitchen" instance=ExtResource("20_brass_candle")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.966, 3)
 script = ExtResource("1_lamp")
 
@@ -418,19 +421,19 @@ shadow_enabled = true
 script = ExtResource("8_flicker_ligh")
 strength = 0.1
 
-[node name="wooden_bowl_01" parent="Kitchen" instance=ExtResource("20_wooden_bowl_")]
+[node name="wooden_bowl_01" parent="Kitchen" instance=ExtResource("21_wooden_bowl_")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0.966, 3.25)
 
-[node name="food_apple_1" parent="Kitchen" instance=ExtResource("21_food_apple_0")]
+[node name="food_apple_1" parent="Kitchen" instance=ExtResource("22_food_apple_0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 1, 3.27)
 
-[node name="food_apple_2" parent="Kitchen" instance=ExtResource("21_food_apple_0")]
+[node name="food_apple_2" parent="Kitchen" instance=ExtResource("22_food_apple_0")]
 transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, 3.36, 1, 3.22)
 
-[node name="food_apple_3" parent="Kitchen" instance=ExtResource("21_food_apple_0")]
+[node name="food_apple_3" parent="Kitchen" instance=ExtResource("22_food_apple_0")]
 transform = Transform3D(-0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, -0.766044, 3.3, 1, 3.32)
 
-[node name="jug_01" parent="Kitchen" instance=ExtResource("22_jug_01")]
+[node name="jug_01" parent="Kitchen" instance=ExtResource("23_jug_01")]
 transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 4.3, 0.966, 2.7)
 
 [node name="Bedroom" type="Node3D" parent="."]
@@ -442,5 +445,5 @@ light_energy = 1
 omni_range = 5
 shadow_enabled = true
 
-[node name="ornate_mirror_01" parent="Bedroom" instance=ExtResource("23_ornate_mirro")]
+[node name="ornate_mirror_01" parent="Bedroom" instance=ExtResource("24_ornate_mirro")]
 transform = Transform3D(-1.3, 0, 0, 0, 1.3, 0, -0, 0, -1.3, 4.6, 1.75, -0.11)
