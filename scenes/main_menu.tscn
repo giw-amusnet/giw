@@ -136,11 +136,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3, 4)
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_music")
-volume_db = -4.0
+volume_db = -5.0
+bus = &"Music"
 
 [node name="Wind" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_wind")
-volume_db = -17.0
+volume_db = -11.0
+bus = &"Ambience"
 
 [node name="UI" type="CanvasLayer" parent="."]
 

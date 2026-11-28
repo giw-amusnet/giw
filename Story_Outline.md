@@ -133,7 +133,7 @@ The guide is a temporary, tangible echo of the living Lily. She is visible to ot
 
 **S07: The unfinished bird.** In the second childhood visit, Daniel finds Arthur withdrawn beside his workshop. A broken wooden bird gives Daniel a way to ask for his grandfather's time: teach him to repair it.
 
-**S08: Someone to hold the other end.** The repair draws Arthur back to his bench. Henry speaks from the fence about a loose garden chair. Arthur invites him over and asks him to hold a piece while they work. One shared task becomes the start of a friendship.
+**S08: Someone to hold the other end.** The repair draws Arthur back to his bench. Danny answers the workshop phone. Henry asks about a loose garden chair, and Arthur invites him to bring it and his granddaughter Audrey tomorrow after lunch. Danny puts the red-handled clamp on the bench for that visit.
 
 **S09: Honey.** Returning to the present, Daniel finds repaired furniture and a wedding ring on his hand. His phone rings with the contact name “Honey.” Audrey explains that she is his wife and that Lily is at home with her. Arthur's estate notice has become his invitation to visit.
 
@@ -163,7 +163,7 @@ The guide is a temporary, tangible echo of the living Lily. She is visible to ot
 
 **S18: The diaries.** Arthur gives Daniel the notebooks from his old room. Selected entries show Eleanor's garden, Arthur's friendship with Henry, meeting Audrey, the parents' repeated efforts, and Daniel's early computer experiments. The entry for 17 November 2024 describes a different family day and a different journey. There is an entry after it. His parents continued living.
 
-**S19: This way.** Lily touches the portrait while holding a flower. The glass shows Daniel's original arrival in the neglected house. She hears his regret and wants to bring him inside. Her reflection moves into the earlier hall while the real child remains beside him. The opening gesture repeats. The connection closes. Someone calls them to dinner; Daniel takes his daughter's hand and goes.
+**S19: This way.** Lily touches the portrait. The glass shows Daniel's original arrival in the neglected house. She hears his regret and wants to bring him inside. Her reflection moves into the earlier hall while the real child remains beside him. The opening gesture repeats. The connection closes. Someone calls them to dinner, and Daniel takes his daughter's hand and goes.
 
 **Final movement:** He stops standing outside his own life.
 
@@ -187,7 +187,7 @@ The story presents one hopeful chain of possibilities. Daniel cannot calculate t
 | Front-door key | Access to an inheritance. | Access to a home where people expect him. |
 | Estate notice / Arthur's invitation | Proof that his grandfather is dead. | Proof that history has changed and his visit now has another reason. |
 | Family portrait | A record of people who are gone. | A connection between generations and versions of their lives. |
-| Cosmos flower | Maggie's favorite flower. | Eleanor's continuing remembrance, a gift for Claire, and the flower Lily holds when the loop closes. |
+| Cosmos flower | Maggie's favorite flower. | Eleanor's continuing remembrance, a gift for Claire, and the bloom in Lily's hand when Daniel first returns from helping Eleanor. |
 | Wooden bird | An unfinished or broken childhood object. | Time spent with Arthur; a repaired object that survives into Lily's childhood. |
 | Wedding ring | An unfamiliar object on Daniel's hand. | A relationship that developed while his original memories remained elsewhere. |
 | Childish note | An awkward attempt to create a moment of affection. | Something Claire understands, keeps, and later remembers with tenderness. |
@@ -209,7 +209,7 @@ Lily is a five-year-old with ordinary wants, curiosity, and impatience. She does
 
 The letter has two parts. The first invites the child to explore computers without expecting talent or immediate success. The second asks him to notice his family, keep a diary, and act on small opportunities for kindness. Its full wording is in scene S15 of the companion script.
 
-The ending uses a living family, selected diary pages, and a final ordinary invitation to dinner. It does not require an additional paragraph on screen explaining the theme. The title **No Beginning** follows Daniel's decision to join them.
+The ending uses a living family, selected diary pages, and a final ordinary invitation to dinner. When Daniel joins them, the camera retreats down the corridor and through the open front door. The house recedes into the distance, the image darkens, and **FIN** appears.
 
 Maggie's death remains part of the family's history. The diary contains awkwardness and arguments as well as happiness. These details keep the ending rooted in an inhabited life rather than a catalogue of perfect outcomes.
 

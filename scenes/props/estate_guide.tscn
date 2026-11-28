@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" path="res://scenes/characters/lily.tscn" id="11_r"]
 [ext_resource type="Script" path="res://scripts/walker_steps.gd" id="13_r"]
-[ext_resource type="PackedScene" path="res://scenes/props/flower.tscn" id="14_r"]
 [ext_resource type="Script" path="res://scripts/interactable.gd" id="15_r"]
 [ext_resource type="Script" path="res://scripts/ghost.gd" id="ghost_r"]
 
@@ -12,6 +11,12 @@ size = Vector3(0.55, 1.2, 0.55)
 [node name="Girl" instance=ExtResource("11_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.4)
 
+[node name="OfferHand" type="Marker3D" parent="."]
+position = Vector3(0.15, 0.62, -0.21)
+
+[node name="OfferElbow" type="Marker3D" parent="."]
+position = Vector3(0.3, 0.47, 0.08)
+
 [node name="Steps" type="AudioStreamPlayer3D" parent="."]
 script = ExtResource("13_r")
 stride = 0.5
@@ -20,9 +25,6 @@ bus = &"Ghost"
 
 [node name="Ghost" type="Node" parent="."]
 script = ExtResource("ghost_r")
-
-[node name="Flower" parent="." instance=ExtResource("14_r")]
-visible = true
 
 [node name="Talk" type="Area3D" parent="."]
 script = ExtResource("15_r")

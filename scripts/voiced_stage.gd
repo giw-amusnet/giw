@@ -16,11 +16,11 @@ const TAIL := 0.3
 ## Story_Script.md scenes this stage speaks ("S07", "S08").
 @export var scenes: PackedStringArray
 
-var _clips := {}  # spoken text (see _key) -> Array of clip paths, in script order
-## The player the clips are heard through (a scene can turn it down: voices behind a door).
+var _clips := {}  # spoken text (see _key) -> takes, in script order
+## Plays the current take at its measured dialogue level.
 var voice := AudioStreamPlayer.new()
 ## The audio bus line() and say() speak through (a scene can muffle it).
-var bus := &"Master"
+var bus := &"Dialogue"
 ## Stops the line's clock and its clip for a moment (the voices behind a door falling silent); the line carries on
 ## from where it stopped when it's cleared.
 var hush := false:
@@ -35,11 +35,15 @@ var _left := 0.0
 
 
 func _ready() -> void:
+	voice.bus = bus
 	add_child(voice)
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
 	for cue: Dictionary in manifest.cues:
 		if cue.scene in scenes and cue.status == "exported":
-			_clips.get_or_add(_key(cue.text), []).append(manifest.audio_root + cue.audio)
+			_clips.get_or_add(_key(cue.text), []).append({
+				"path": manifest.audio_root + cue.audio,
+				"gain_db": cue.get("gain_db", 0.0),
+			})
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -52,18 +56,20 @@ func has_voice(text: String) -> bool:
 	return not _takes(text).is_empty()
 
 
-## Starts the clip for a line, on the audio bus `bus`; returns its length in seconds, 0 if there is none.
-func speak(text: String, bus := &"Master") -> float:
+## Starts the clip at the requested offset and returns its remaining duration, or zero if there is no recording.
+func speak(text: String, output_bus := &"Dialogue", from_seconds := 0.0) -> float:
 	var takes := _takes(text)
 	if takes.is_empty():
 		push_warning("No voice line for: " + text)
 		return 0.0
-	voice.stream = load(takes[0])
-	voice.bus = bus
+	var take: Dictionary = takes[0]
+	voice.stream = load(take.path)
+	voice.volume_db = take.gain_db
+	voice.bus = output_bus
 	if takes.size() > 1:
 		takes.pop_front()  # the next time it's said, the next take; the last one repeats
-	voice.play()
-	return voice.stream.get_length()
+	voice.play(from_seconds)
+	return voice.stream.get_length() - from_seconds
 
 
 ## One line: spoken, shown, and waited for. "" is a beat of silence.
@@ -76,6 +82,22 @@ func line(text: String) -> void:
 		hud.say([text], up - text.length() * 0.02)  # say() adds 0.02 s per character itself
 		_text = text
 	await _hold(up + 0.9)
+	_text = ""
+
+
+## A phrase from an existing take, for dialogue that continues after a player's action.
+func line_part(take: String, caption: String, from_seconds: float, end_seconds := -1.0) -> void:
+	var duration := speak(take, bus, from_seconds)
+	if duration <= 0.0:
+		duration = READ_BASE + caption.length() * READ_PER_CHAR
+	elif end_seconds >= 0.0:
+		duration = minf(duration, end_seconds - from_seconds)
+	else:
+		duration += TAIL
+	hud.say([caption], maxf(0.0, duration - caption.length() * 0.02))
+	_text = caption
+	await _hold(duration)
+	voice.stop()
 	_text = ""
 
 

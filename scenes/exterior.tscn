@@ -37,7 +37,6 @@
 [ext_resource type="Script" path="res://scripts/random_sound.gd" id="90_rsnd"]
 [ext_resource type="AudioStream" path="res://assets/audio/hinge_squeak/hinge_squeak.tres" id="91_hinge"]
 [ext_resource type="PackedScene" path="res://scenes/then/exterior_then.tscn" id="95_then"]
-[ext_resource type="Material" path="res://assets/materials/snow_white_door_paint.tres" id="96_door_paint"]
 [ext_resource type="Shader" path="res://shaders/window_dust.gdshader" id="91_dust"]
 [ext_resource type="PackedScene" path="res://scenes/props/car.tscn" id="93_car"]
 
@@ -110,11 +109,17 @@ size = Vector3(34, 3, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_024ln"]
 size = Vector3(34, 3, 1)
 
+[sub_resource type="BoxShape3D" id="FenceWest"]
+size = Vector3(14.9, 3, 0.12)
+
+[sub_resource type="BoxShape3D" id="FenceEast"]
+size = Vector3(15.4, 3, 0.12)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_gygx6"]
-size = Vector3(1, 3, 36)
+size = Vector3(1, 3, 38)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cjbpw"]
-size = Vector3(1, 3, 36)
+size = Vector3(1, 3, 38)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_hnuny"]
 size = Vector3(1.1, 2.1, 0.24)
@@ -692,17 +697,17 @@ material = SubResource("StandardMaterial3D_adblu")
 [node name="CSGBox3D85" type="CSGBox3D" parent="Shell/Cladding" unique_id=1970437839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.17, 6.18)
 size = Vector3(1.42, 0.14, 0.04)
-material = ExtResource("96_door_paint")
+material = SubResource("StandardMaterial3D_adblu")
 
 [node name="CSGBox3D86" type="CSGBox3D" parent="Shell/Cladding" unique_id=2039644859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, 1.05, 6.18)
 size = Vector3(0.14, 2.2, 0.04)
-material = ExtResource("96_door_paint")
+material = SubResource("StandardMaterial3D_adblu")
 
 [node name="CSGBox3D87" type="CSGBox3D" parent="Shell/Cladding" unique_id=1188456857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, 1.05, 6.18)
 size = Vector3(0.14, 2.2, 0.04)
-material = ExtResource("96_door_paint")
+material = SubResource("StandardMaterial3D_adblu")
 
 [node name="CSGBox3D88" type="CSGBox3D" parent="Shell/Cladding" unique_id=1606564537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.13, 2.875, -6.13)
@@ -905,15 +910,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -15.5)
 shape = SubResource("BoxShape3D_hedui")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Boundary" unique_id=1649612814]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 19.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 21.5)
 shape = SubResource("BoxShape3D_024ln")
 
+[node name="FenceWest" type="CollisionShape3D" parent="Boundary"]
+position = Vector3(-8.55, 1.5, 19)
+shape = SubResource("FenceWest")
+
+[node name="FenceEast" type="CollisionShape3D" parent="Boundary"]
+position = Vector3(8.3, 1.5, 19)
+shape = SubResource("FenceEast")
+
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="Boundary" unique_id=1450087990]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 1.5, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.5, 1.5, 3)
 shape = SubResource("BoxShape3D_gygx6")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="Boundary" unique_id=1973492790]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 1.5, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 1.5, 3)
 shape = SubResource("BoxShape3D_cjbpw")
 
 [node name="FrontDoor" type="Area3D" parent="." unique_id=589208946 groups=["intro_door"]]
@@ -927,6 +940,9 @@ shape = SubResource("BoxShape3D_hnuny")
 [node name="LockedSound" type="AudioStreamPlayer3D" parent="FrontDoor" unique_id=1469740580]
 stream = ExtResource("20_b2iou")
 unit_size = 4.0
+bus = &"Effects"
+volume_db = 15.0
+max_db = 15.0
 
 [node name="Now" type="Node3D" parent="." unique_id=1794078417 groups=["era_now"]]
 
@@ -1708,10 +1724,12 @@ transform = Transform3D(-1.769793, 0, -0.16772279, 0, 1.7777228, 0, 0.16772279, 
 transform = Transform3D(1.0317241, 0, 1.1616554, 0, 1.5536724, 0, -1.1616554, 0, 1.0317241, 7.929672, -0.15, 5.670325)
 
 [node name="GateHinge" type="AudioStreamPlayer3D" parent="Now" groups=["ambience"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.45, 19)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 0.45, 19)
 stream = ExtResource("91_hinge")
-volume_db = -10.0
+volume_db = -9.0
 unit_size = 4.0
+bus = &"Ambience"
+max_db = -8.0
 script = ExtResource("90_rsnd")
 min_gap = 12.0
 max_gap = 35.0
@@ -1784,7 +1802,8 @@ material = SubResource("FogMaterial_op8gh")
 
 [node name="Wind" type="AudioStreamPlayer" parent="Now" unique_id=1179078751 groups=["ambience"]]
 stream = ExtResource("37_68nrq")
-volume_db = -9.0
+volume_db = -6.0
+bus = &"Ambience"
 autoplay = true
 
 [node name="LivingWindowDust" type="MeshInstance3D" parent="Now"]
@@ -1905,8 +1924,8 @@ size = Vector3(90, 0.03, 3.6)
 material = SubResource("StandardMaterial3D_lane")
 
 [node name="Driveway" type="CSGBox3D" parent="Lane/Road"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, -0.146, 19.95)
-size = Vector3(1.4, 0.026, 1.5)
+transform = Transform3D(0.9987591, 0, -0.04980214, 0, 1, 0, 0.04980214, 0, 0.9987591, -0.2977, -0.146, 19.95)
+size = Vector3(1.1891418, 0.026, 1.6)
 material = SubResource("StandardMaterial3D_15ucq")
 
 [node name="Sign" type="CSGCombiner3D" parent="Lane"]

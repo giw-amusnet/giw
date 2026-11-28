@@ -582,8 +582,10 @@ shape = SubResource("BoxShape3D_7wo38")
 [node name="Rain" type="AudioStreamPlayer3D" parent="Window" unique_id=93093280 groups=["ambience"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.5, -2.55)
 stream = ExtResource("13_alhl3")
-volume_db = -6.0
+volume_db = -12.0
 unit_size = 4.0
+bus = &"Ambience"
+max_db = -10.0
 autoplay = true
 
 [node name="Daylight" type="SpotLight3D" parent="Window" unique_id=381143810]
@@ -769,8 +771,10 @@ transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -2.42, 0
 [node name="FridgeHum" type="AudioStreamPlayer3D" parent="." unique_id=791020583 groups=["ambience"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.4, 0.82)
 stream = ExtResource("18_67jh8")
-volume_db = -16.0
+volume_db = -22.0
 unit_size = 1.5
+bus = &"Ambience"
+max_db = -21.0
 autoplay = true
 
 [node name="Calendar" type="Node3D" parent="." unique_id=1008457542]
@@ -990,8 +994,10 @@ shape = SubResource("BoxShape3D_600qy")
 [node name="Jingle" type="AudioStreamPlayer3D" parent="Table/CarKeys" unique_id=454710566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 stream = ExtResource("24_2vgag")
-volume_db = -4.0
+volume_db = 3.0
 unit_size = 2.0
+bus = &"Effects"
+max_db = 4.0
 
 [node name="Lamp" type="CSGCombiner3D" parent="Table" unique_id=1749937217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, -1.55)
@@ -1315,6 +1321,9 @@ shape = SubResource("BoxShape3D_8oj0a")
 [node name="Slide" type="AudioStreamPlayer3D" parent="Hall/Envelope" unique_id=509921333]
 stream = ExtResource("30_n5gvc")
 unit_size = 3.0
+bus = &"Effects"
+volume_db = -8.0
+max_db = -6.0
 
 [node name="Light" type="CSGCombiner3D" parent="Hall" unique_id=225417869]
 
@@ -1507,16 +1516,21 @@ journey = ExtResource("44_dg4fs")
 [node name="LandingSteps" type="AudioStreamPlayer3D" parent="Prologue" unique_id=1715572235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.3, 5)
 stream = ExtResource("45_heh31")
-volume_db = 2.0
+volume_db = 1.0
 unit_size = 4.0
+bus = &"Effects"
+max_db = -2.0
 
 [node name="HouseKey" type="AudioStreamPlayer" parent="Prologue"]
 stream = ExtResource("24_2vgag")
-volume_db = -6.0
+volume_db = 3.0
+bus = &"Effects"
 
 [node name="ChairScrape" type="AudioStreamPlayer3D" parent="Prologue" unique_id=218406414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.3, -0.95)
 stream = ExtResource("46_1td7u")
-volume_db = -4.0
+volume_db = -3.0
 unit_size = 3.0
+bus = &"Effects"
+max_db = -2.0
 

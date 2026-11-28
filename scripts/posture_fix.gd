@@ -10,6 +10,8 @@ extends SkeletonModifier3D
 @export_range(0.0, 1.0) var shoulder_amount := 1.0
 ## Degrees the torso is tilted forward at the waist.
 @export_range(-20.0, 20.0) var waist_forward_deg := 7.0
+## How much the neck cancels the waist tilt. Garden work lets the gaze follow the hands.
+@export_range(0.0, 1.0) var neck_counterbalance := 1.0
 
 
 func _process_modification_with_delta(_delta: float) -> void:
@@ -28,7 +30,7 @@ func _process_modification_with_delta(_delta: float) -> void:
 	var neck := sk.find_bone("Neck")
 	if spine >= 0 and neck >= 0:
 		_pitch(sk, spine, waist_forward_deg)
-		_pitch(sk, neck, -waist_forward_deg)
+		_pitch(sk, neck, -waist_forward_deg * neck_counterbalance)
 
 
 ## Turns a bone forward (+) or back (-) around the body's side-to-side axis. The skeleton faces +Z, X is to its left.

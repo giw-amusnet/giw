@@ -1,15 +1,12 @@
 class_name Ghost
 extends Node
-## Makes its parent a ghost. The girl who guides Daniel is an echo of Lily from the ending, and only he sees her:
-## every mesh under the parent turns a little see-through, glows faintly round its edges (shaders/ghost_rim.gdshader)
-## and casts no shadow, and she wavers, never quite there. What she carries (a Flower) stays solid: it's real. Only
-## the guide gets this node; the real Lily, at the ending, is solid. Her lines go through Stage.ghost_line (an
-## echoing whisper). Meshes added under the parent later are caught by calling haunt() again.
+## The translucent guide of the opening, the first return, and their image in the final portrait.
+## The flower stays solid. Lily in the present after Grandpa's memory uses her ordinary character materials.
 
 const RIM := preload("res://shaders/ghost_rim.gdshader")
 const DEPTH := preload("res://shaders/ghost_depth.gdshader")
 
-@export_range(0.0, 1.0) var opacity := 0.8
+@export_range(0.0, 1.0) var opacity := 0.38
 ## How far her opacity drifts either way, as a fraction of it.
 @export_range(0.0, 0.5) var waver := 0.08
 
@@ -81,4 +78,4 @@ func _apply(k: float) -> void:
 	for g in _others:
 		if is_instance_valid(g):
 			g.transparency = 1.0 - a
-	_rim.set_shader_parameter(&"fade", clampf(k, 0.0, 1.2))
+	_rim.set_shader_parameter(&"fade", a)

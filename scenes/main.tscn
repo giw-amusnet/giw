@@ -56,23 +56,32 @@ script = ExtResource("4_r")
 
 [node name="Tick" type="AudioStreamPlayer" parent="Intro"]
 stream = ExtResource("5_r")
+bus = &"Effects"
 
 [node name="Swell" type="AudioStreamPlayer" parent="Intro"]
 stream = ExtResource("6_r")
-volume_db = -3.0
+volume_db = -6.0
+bus = &"Effects"
 
 [node name="Garden" type="AudioStreamPlayer" parent="Intro"]
 stream = ExtResource("8_r")
-volume_db = -8.0
+volume_db = -4.0
+bus = &"Effects"
 
 [node name="Unlock" type="AudioStreamPlayer3D" parent="Intro"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 6.1)
 stream = ExtResource("7_r")
 unit_size = 3.0
+bus = &"Effects"
+volume_db = 3.0
+max_db = 4.0
 
 [node name="Paper" type="AudioStreamPlayer3D" parent="Intro"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.8, 4.7)
 stream = ExtResource("9_r")
-volume_db = -6.0
+volume_db = -5.0
+bus = &"Effects"
+max_db = -3.0
+unit_size = 3.0
 
 [node name="Search" parent="." instance=ExtResource("estate_observations")]

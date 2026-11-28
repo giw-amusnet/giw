@@ -4,7 +4,7 @@ extends Node
 ## and the boy, and the photograph becomes a recent one, seven people. He hears his parents in the kitchen, goes to
 ## them and holds on to them (hold E, as in August). Audrey arrives with the real Lily, who was at home until now.
 ## Grandpa gives him the box of notebooks his younger self kept: nine pages of the life he doesn't remember, the
-## seventeenth of November 2024 and the day after it. Grandma gives Lily a pink cosmos; Lily touches the portrait and
+## seventeenth of November 2024 and the day after it. Lily sets down the bird and touches the portrait and
 ## the glass shows the neglected house of the opening, Daniel alone in the hall: her echo goes in to him ("This
 ## way."), which is where the guide came from. Then they are called to dinner; he takes her hand and goes.
 ## past_august_2001.tscn loads it when Danny touches the portrait.
@@ -21,7 +21,6 @@ const MENU_SCENE := "res://scenes/main_menu.tscn"
 const HouseMap := preload("res://scripts/house_map.gd")
 const LETTER_SCENE := preload("res://scenes/letter.tscn")
 const RECENT_PHOTO := preload("res://assets/textures/family_portrait/family_recent.jpg")
-const FLOWER := preload("res://scenes/props/flower.tscn")
 const SPOON := ["Mom: Thomas, have you seen the serving spoon?", "Dad: Beside the plates.", "Mom: Of course it is.", "\"Mom?\""]
 const THERE_YOU_ARE := ["Mom: There you are. Your grandma said you were upstairs.", "", "Dad: Everything all right?"]
 ## Said while he holds on to them: [seconds held before it, the line].
@@ -72,7 +71,6 @@ const DIARY := [
 ## Said as these pages come up (by index in DIARY).
 const AT_PAGE := {7: "The seventeenth.", 8: "There's a next day."}
 const EVERYTHING := ["Grandpa: Everything there?", "\"More than I thought.\""]
-const PINK_ONE := ["Grandma: Would you like one for your room?", "Lily: The pink one.", "Grandma: Here you are."]
 const NOTES: PackedStringArray = ["Things to fix in the little game: The door opens the wrong way. The bird gets stuck. Ask Dad about sound."]
 const A_HOUSE := "I started with a house. Of course I did."
 const WHOLE_BOX := "Grandpa: Take the whole box. It's yours."
@@ -86,15 +84,16 @@ const COMING := "\"Yes. I'm coming.\""
 const COME_ON := "Lily: Come on, Daddy."
 ## Every line above, for the test that checks each has its clip.
 const SPOKEN := [SPOON, THERE_YOU_ARE, A_PLACE, [THAT_DAY, DANNY, WELL_BE_HERE, WE_MADE_IT, DADDY], SHOES, [SAME], DRIVE_HOME,
-	THE_BIRD, [A_BOX, IN_HERE, A_HAND], THE_BOX, [HE_DID], EVERYTHING, PINK_ONE, [A_HOUSE, WHOLE_BOX, COME_AND_LOOK, SOONER],
+	THE_BIRD, [A_BOX, IN_HERE, A_HAND], THE_BOX, [HE_DID], EVERYTHING, [A_HOUSE, WHOLE_BOX, COME_AND_LOOK, SOONER],
 	ON_YOUR_OWN, [THIS_WAY], DID_HE, GETTING_COLD, [COMING, COME_ON]]
 
 ## Seconds without progress before a fallback hint (Story_Script.md, "Shared interaction rules").
 const HINT_AFTER := 45.0
+const HugKneel = preload("res://scripts/hug_kneel.gd")
 ## How far behind Lily he walks while she leads him by the hand.
 const FOLLOW := 0.8
 
-enum Beat { ARRIVED, PHOTO, KITCHEN, PARENTS, DOOR, LILY, BOX, NOTEBOOKS, READING, FLOWER, JOIN, CONNECTION, HAND, DINNER, END }
+enum Beat { ARRIVED, PHOTO, KITCHEN, PARENTS, DOOR, LILY, BOX, NOTEBOOKS, READING, JOIN, CONNECTION, HAND, DINNER, END }
 const KITCHEN_FLOOR := AABB(Vector3(1.8, -0.15, 0.2), Vector3(5.1, 1.15, 5.7))
 var beat := Beat.ARRIVED
 
@@ -119,7 +118,6 @@ var _recent: MeshInstance3D  # the seven of them, over the old photograph
 var _glass: MeshInstance3D  # the old house, over that
 var _past: SubViewport
 var _echo: Node3D
-var _flower: Node3D
 var _reader: CanvasLayer
 var _page := -1
 var _read := false
@@ -300,6 +298,9 @@ func _parents() -> void:
 	_stage.walk(_thomas, [&"HugDad"], 0.9)
 	await _stage.walk(_claire, [&"CounterAisle", &"HugMom"], 0.9)
 	await _stage.walk(_player, route, 1.2)
+	while (_claire.global_position.distance_to(_stage.mark(&"HugMom").global_position) > 0.02
+			or _thomas.global_position.distance_to(_stage.mark(&"HugDad").global_position) > 0.02):
+		await get_tree().process_frame
 	_player.rotation.y = _stage.mark(&"DanielHug").global_rotation.y
 	for who: Node3D in [_claire, _thomas]:
 		_stage.face(who, _player.global_position, 0.4)
@@ -307,20 +308,12 @@ func _parents() -> void:
 	var mid := _player.global_position + Vector3(0, 1.3, 0)
 	_shot(mid + Vector3(1.85, 0.21, -0.70), mid, 50.0)
 	_hud.set_letterbox(true, 1.0)
-	var arms := func() -> Array:
-		var made: Array[TwoBoneIK3D] = []
-		for who: Node3D in [_claire, _thomas]:
-			var toward := who.global_position - _player.global_position
-			toward.y = 0.0
-			made.append_array(Hug.embrace(_stage, who, _body, -toward.normalized(), "Chest", "Spine", 0.7))
-		$"../Marks/HugLeft".global_position = Hug.bone_at(_claire.find_child("GeneralSkeleton", true, false), "Chest")
-		$"../Marks/HugRight".global_position = Hug.bone_at(_thomas.find_child("GeneralSkeleton", true, false), "Chest")
-		made.append(_stage.reach(_body, "Left", $"../Marks/HugLeft", $"../Player/Body/ElbowLeft", 0.6))
-		made.append(_stage.reach(_body, "Right", $"../Marks/HugRight", $"../Player/Body/ElbowRight", 0.6))
-		return made
-	await Hug.hold_on(_stage, "Hold to hug Mom and Dad", arms, HOLDING, func(text: String) -> void: _chatter([text]))
+	await Hug.hold_on(_stage, "Hold to hug Mom and Dad", _hold_parents, HOLDING, func(text: String) -> void: _chatter([text]))
 	while _chatting:
 		await get_tree().process_frame
+	var step := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	step.tween_property(_player, "global_position", _player.global_position - Vector3.RIGHT * 0.29, 0.65)
+	await step.finished
 	_hud.set_letterbox(false, 0.8)
 	_shot_end()
 	_player.set_view_mode(0)
@@ -329,10 +322,26 @@ func _parents() -> void:
 	_hud.set_cutscene(false)
 	_lock(false)
 	$"../Thomas/Talk".enabled = true
-	_stage.walk(_claire, [&"ClaireTable"], 0.9)
+	_stage.walk(_claire, [&"CounterAisle", &"ClaireTable"], 0.9)
 	_stage.walk(_thomas, [&"ThomasTable"], 0.9)
 	await _stage.wait(3.0)
 	_arrival()
+
+
+func _hold_parents() -> Array[Hug.Arm]:
+	var to_mom := (_claire.global_position - _player.global_position).normalized()
+	var to_dad := (_thomas.global_position - _player.global_position).normalized()
+	var back := _player.global_basis.z
+	# His parents' outside arms meet at different heights on his jacket. Their
+	# inside arms enclose the far side of the group across each other's backs.
+	return [
+		Hug.wrap_arm(_stage, _body, _claire, "Left", to_mom, "UpperChest", Vector3(0.085, -0.02, 0.066)),
+		Hug.wrap_arm(_stage, _body, _thomas, "Right", to_dad, "Chest", Vector3(0.14, 0.03, 0.148)),
+		Hug.wrap_arm(_stage, _claire, _body, "Right", back, "UpperChest", Vector3(0.13, 0.016, 0.146)),
+		Hug.wrap_arm(_stage, _thomas, _body, "Left", back, "Chest", Vector3(0.13, 0.035, 0.145)),
+		Hug.wrap_arm(_stage, _claire, _thomas, "Left", to_dad, "UpperChest", Vector3(0.105, 0.015, 0.138)),
+		Hug.wrap_arm(_stage, _thomas, _claire, "Right", to_mom, "Chest", Vector3(0.087, -0.035, 0.067)),
+	]
 
 
 # ---- S17: the girl at the door ----
@@ -371,27 +380,80 @@ func _hug_lily() -> void:
 	_lock(true)
 	_hud.set_cutscene(true)
 	_hud.set_letterbox(true, 1.0)
-	var dir := _lily.global_position - _player.global_position
-	dir.y = 0.0
-	dir = dir.normalized()
-	_player.global_position = _lily.global_position - dir * 0.42
-	_player.rotation.y = atan2(-dir.x, -dir.z)
+	var dir := (_lily.global_position - _player.global_position).slide(Vector3.UP).normalized()
+	if dir.is_zero_approx():
+		dir = -_player.global_basis.z
+	var yaw := atan2(-dir.x, -dir.z)
+	_player.rotation.y = yaw
 	_stage.face(_lily, _player.global_position, 0.2)
 	_player.set_view_mode(1)
-	var kneel := SitPose.on(_body)
-	create_tween().tween_property(kneel, "influence", 0.75, 0.8)
-	var mid := (_player.global_position + _lily.global_position) / 2.0 + Vector3(0, 0.75, 0)
-	_shot(_beside(mid, dir, 2.0) + Vector3(0, 0.35, 0), mid, 42.0)
-	await _stage.wait(0.8)
-	var arms: Array[TwoBoneIK3D] = Hug.embrace(_stage, _lily, _body, -dir, "Neck", "UpperChest", 0.6)
-	arms.append_array(Hug.embrace(_stage, _body, _lily, dir, "Chest", "Spine", 0.8))
+	var kneel_at := _lily.global_position - dir * 0.60
+	var contact := kneel_at + dir * 0.235 + dir.cross(Vector3.UP) * 0.02
+	var mid := kneel_at.lerp(contact, 0.5) + Vector3.UP * 1.06
+	var side := _beside(mid, dir, 1.90) - mid
+	var frame_hug := func(weight: float) -> void:
+		var aim := mid - Vector3.UP * 0.20 * weight
+		var offset := side * lerpf(1.0, 0.83, weight) + Vector3.UP * lerpf(0.24, 0.38, weight)
+		var half_height := lerpf(1.04, 0.57, weight)
+		_cam.fov = clampf(rad_to_deg(2.0 * atan(half_height / offset.length())), 33.0, 95.0)
+		_cam.look_at_from_position(aim + offset, aim)
+	frame_hug.call(0.0)
+	_cam.make_current()
+	if _player.global_position.distance_to(kneel_at) > 0.10:
+		await _stage.walk(_player, [kneel_at], 1.0)
+	await _stage.turn(_stage.facing(_player), yaw, 0.25).finished
+	var settle := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	settle.tween_method(frame_hug, 0.0, 1.0, 1.35)
+	var posture := _body.find_child("PostureFix", true, false) as PostureFix
+	var standing_lean := posture.waist_forward_deg
+	var standing_neck := posture.neck_counterbalance
+	var lean := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	lean.tween_property(posture, "waist_forward_deg", standing_lean + 20.0, 0.95)
+	lean.parallel().tween_property(posture, "neck_counterbalance", 0.18, 0.95)
+	await HugKneel.blend(_stage, _body, 1.0, 0.95, 0.455).finished
+	# Open her arms in front of his jacket before she leans into the last part of the step.
+	await _stage.walk(_lily, [contact + dir * 0.12], 1.12)
+	await _stage.turn(_lily, yaw + PI, 0.18).finished
+	var arms: Array[Hug.Arm] = [
+		_lilys_arm("Right", -dir, Vector3(0.133, 0.126, -0.119), 0.70),
+		_lilys_arm("Left", -dir, Vector3(0.132, 0.106, -0.151), 0.78),
+		Hug.wrap_arm(_stage, _body, _lily, "Right", dir, "Head", Vector3(0.108, 0.020, 0.120), 0.5, 0.84, Vector3(1.18, 0.02, 0.75)),
+		Hug.wrap_arm(_stage, _body, _lily, "Left", dir, "Spine", Vector3(0.084, 0.039, 0.096), 0.6, 0.91, Vector3(1.08, -0.34, 1.25)),
+	]
+	# His fingers follow the curve of her hair and cardigan back toward her body.
+	for i in [2, 3]:
+		var outward := dir.cross(Vector3.UP) * (1.0 if i == 2 else -1.0)
+		var over_back := -0.14 if i == 2 else 0.07
+		var fingers := (-outward + Vector3.UP * 0.51 + dir * over_back).normalized()
+		var palm := (-dir - outward * 0.25).slide(fingers).normalized()
+		arms[i].hand.global_basis = Basis(fingers.cross(palm), fingers, palm)
+	var close := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	close.tween_interval(0.21)
+	close.tween_property(_lily, "global_position", contact, 0.54)
 	_stage.walk(_audrey, [&"LilyHall", &"AudreyKitchen"], 1.0)
 	for text: String in SHOES:
 		await _stage.line(text)
-	for ik in arms:
-		_stage.release(ik, 0.6)  # she lets go and looks about her
-	create_tween().tween_property(kneel, "influence", 0.0, 0.8)
-	await _stage.wait(0.9)
+	# He opens the arm cradling her head before she steps through the gap.
+	var open := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	for i in 2:
+		var arm := arms[i]
+		open.tween_property(arm.hand, "position", arm.to_local(arm.hand.global_position + dir * 0.15), 0.4)
+	for i in [2, 3]:
+		var arm := arms[i]
+		var side_out := dir.cross(Vector3.UP) * (1.0 if i == 2 else -1.0)
+		var outside := arm.hand.global_position + side_out * 0.18
+		open.tween_property(arm.hand, "position", arm.to_local(outside), 0.46)
+	await open.finished
+	var apart := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	apart.tween_property(_lily, "global_position", contact + dir * 0.28, 0.65)
+	await Hug.release(_stage, arms, 0.68).finished
+	var straighten := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	straighten.tween_property(posture, "waist_forward_deg", standing_lean, 0.9)
+	straighten.parallel().tween_property(posture, "neck_counterbalance", standing_neck, 0.9)
+	# Raise the frame with Daniel as he stands back up.
+	var widen := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	widen.tween_method(frame_hug, 1.0, 0.0, 0.9)
+	await HugKneel.blend(_stage, _body, 0.0, 0.9).finished
 	_hud.set_letterbox(false, 0.8)
 	_shot_end()
 	_player.set_view_mode(0)
@@ -415,6 +477,19 @@ func _hug_lily() -> void:
 	while _lily.global_position.distance_to(_stage.mark(&"LilyMantel").global_position) > 0.1:
 		await get_tree().process_frame
 	_bird.carry(_lily)
+
+
+## Her short arms reach up between his, then her palms settle on the front of
+## his shoulders and her fingers hook gently over the jacket.
+func _lilys_arm(side: String, toward: Vector3, contact: Vector3, seconds: float) -> Hug.Arm:
+	var arm := Hug.wrap_arm(_stage, _lily, _body, side, toward, "UpperChest", contact,
+		0.25, seconds, Vector3(0.55, -0.36, -0.17))
+	var outward := toward.cross(Vector3.UP) * (1.0 if side == "Right" else -1.0)
+	arm.hand.global_position = arm.global_position + outward * 0.14 + Vector3.UP * 0.08 - toward * 0.24
+	var fingers := (Vector3.UP * 0.62 + toward * 0.76 + outward * 0.25).normalized()
+	var palm := toward.slide(fingers).normalized()
+	arm.hand.global_basis = Basis(fingers.cross(palm), fingers, palm)
+	return arm
 
 
 # ---- S18: the life in the notebooks ----
@@ -472,20 +547,13 @@ func _close_notebooks() -> void:
 	_hud.set_cutscene(true)
 	for text: String in EVERYTHING:
 		await _stage.line(text)
-	# Grandma passes the doorway with flowers for the table; one for Lily
+	# The family gathers for dinner as Lily brings Daniel back to the portrait.
 	_garden_id += 1
-	_flower = FLOWER.instantiate()
-	get_parent().add_child(_flower)
-	_flower.carry(_eleanor)
 	await _stage.walk(_eleanor, [&"HallDoor", &"HallMid", &"EleanorDoorway"], 1.3)
 	_bird.drop()
 	_bird.global_transform = _stage.mark(&"BirdOnTable").global_transform  # Lily sets the bird down
 	await _stage.walk(_lily, [&"RoomWest", &"LilyDoorway"], 1.2)
 	_stage.face(_eleanor, _lily.global_position, 0.5)
-	for text: String in PINK_ONE:
-		await _stage.line(text)
-	_flower.carry(_lily)
-	beat = Beat.FLOWER
 	# everyone but the two of them drifts to the table
 	_stage.walk(_eleanor, [&"HallMid", &"HallDoor", &"EleanorTable"], 1.0)
 	_stage.walk(_arthur, [&"LivingDoor", &"HallMid", &"HallDoor", &"ArthurTable"], 1.0)
@@ -532,9 +600,6 @@ func _build_past() -> void:
 	_past.add_child(_echo)
 	_echo.global_position = _stage.mark(&"PastPorch").global_position
 	_echo.add_child(Ghost.new())
-	var held: Node3D = FLOWER.instantiate()
-	_echo.add_child(held)
-	held.call("carry", _echo)
 	var view := Camera3D.new()
 	view.fov = 52.0
 	_past.add_child(view)
@@ -613,14 +678,40 @@ func _take_hand() -> void:
 	await _stage.walk(_lily, [&"RoomWest", &"RoomIn", &"LivingDoor", &"HallMid", &"HallDoor", &"TableEnd"], 1.0)
 	_leading = false
 	beat = Beat.END
-	_hud.fade_to_black(3.0)
-	await _stage.wait(3.6)
+	_stage.release(_lily.get_meta(&"hand"), 0.5)
+	await _pull_back()
 	var title: Label = $Title/Name
-	create_tween().tween_property(title, "modulate:a", 1.0, 2.5)
-	await _stage.wait(7.5)
-	create_tween().tween_property(title, "modulate:a", 0.0, 2.0)
-	await _stage.wait(2.4)
+	await _stage.wait(3.5)
+	await create_tween().tween_property(title, "modulate:a", 0.0, 1.8).finished
 	Transition.travel(MENU_SCENE)
+
+
+## Leave the family at dinner, back down the hall, then rise beyond the porch to reveal the house.
+func _pull_back() -> void:
+	const DURATION := 20.0
+	var path: Path3D = $"../EndingDolly"
+	var curve := path.curve.duplicate() as Curve3D
+	curve.set_point_position(0, path.to_local(_camera.global_position))
+	var length := curve.get_baked_length()
+	var first_look := _camera.global_basis.orthonormalized()
+	var first_fov := _camera.fov
+	_front.set_open(1.0)
+	_cam.global_transform = _camera.global_transform
+	_cam.fov = first_fov
+	_cam.make_current()
+	_hud.set_fade_colour(Color.BLACK)
+	var move_camera := func(distance: float) -> void:
+		var at := path.to_global(curve.sample_baked(distance, true))
+		var look := Vector3(4.3, 1.35, 3.3).lerp(Vector3(0, 1.5, 2.4), smoothstep(1.0, 4.2, distance))
+		look = look.lerp(Vector3(0, 3.4, 2.0), smoothstep(6.0, length, distance))
+		_cam.global_position = at
+		_cam.global_basis = first_look.slerp(Basis.looking_at(look - at), smoothstep(0.0, 1.2, distance))
+		_cam.fov = lerpf(first_fov, 57.0, smoothstep(0.0, 4.0, distance)) + 5.0 * smoothstep(7.0, length, distance)
+	var shot := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	shot.tween_method(move_camera, 0.0, length, DURATION)
+	shot.tween_callback(func() -> void: _hud.fade_to_black(4.5)).set_delay(DURATION - 4.5)
+	shot.tween_property($Title/Name, "modulate:a", 1.0, 2.8).set_delay(DURATION - 3.2)
+	await shot.finished
 
 
 # ---- shared ----
@@ -655,20 +746,34 @@ func _shot(from: Vector3, at: Vector3, fov: float) -> void:
 	_cam.make_current()
 
 
-## Where to watch two people from: `far` metres to one side of the line between them, whichever side has the room
-## (wherever he happened to be standing, a table or a wall may be on the other).
+## A three-quarter view from Lily's side shows her hand against his sleeve.
+## Test both shoulders and both heights as the camera lowers with Daniel.
 func _beside(mid: Vector3, along: Vector3, far: float) -> Vector3:
-	var side := along.cross(Vector3.UP).normalized()
 	var space := _player.get_world_3d().direct_space_state
 	var best := mid
-	for way: float in [1.0, -1.0]:
-		var to := mid + side * way * far
-		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(mid, to, 1, [_player.get_rid()]))
-		var at: Vector3 = to if hit.is_empty() else mid.lerp(hit.position, 0.85)
+	for angle: float in [54, -54, 70, -70, 38, -38, 100, -100, 123, -123, 16, -16, 155]:
+		var axis := along.rotated(Vector3.UP, deg_to_rad(angle))
+		var across := axis.cross(Vector3.UP)
+		var length := far
+		for height: float in [-0.28, 0.04]:
+			for width: float in [-0.23, 0.0, 0.23]:
+				var from := mid + Vector3.UP * height + across * width
+				var to := mid + Vector3.UP * (height + 0.30) + axis * far
+				var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, to, 1, [_player.get_rid()]))
+				if not hit.is_empty():
+					length = minf(length, maxf(0.0, (hit.position - from).dot(axis) - 0.12))
+		for person: Node3D in [_claire, _thomas, _audrey, _eleanor]:
+			var offset := (person.global_position - mid).slide(Vector3.UP)
+			var ahead := offset.dot(axis)
+			if person.visible and ahead > 0.35 and (offset - axis * ahead).length() < 0.37:
+				length = minf(length, maxf(0.0, ahead - 0.42))
+		var at := mid + axis * length
 		if at.distance_to(mid) > best.distance_to(mid):
 			best = at
-		if hit.is_empty():
-			break
+		if length >= 1.45:
+			return at
+	if best.is_equal_approx(mid):
+		return mid + along * 0.30
 	return best
 
 

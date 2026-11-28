@@ -173,6 +173,8 @@ const CRACK := 1.0
 const HARD := 4.2
 ## How fast he runs to Dad, in m/s (he walks at 1.0).
 const RUN_SPEED := 2.6
+const HugKneel = preload("res://scripts/hug_kneel.gd")
+const FamilyPose = preload("res://scripts/present_family_pose.gd")
 
 enum Beat { ARGUMENT, FLOWER, CUT, JAR, NOTE, WRITING, CARRY, PLACING, HIDE, PEEK, BED, MORNING, ASK, WASH, TRAY, HAND,
 	STIR, ICING, CAKE, TABLE, RUN, TALK, HUG, PIECE, LETTER, PAGE2, DRAWER, RETURN, LEAVING }
@@ -202,7 +204,6 @@ var beat := Beat.ARGUMENT
 @onready var _cake: Cake = $Kitchen/CakeHolder/Cake
 @onready var _cake_holder: Node3D = $Kitchen/CakeHolder  # careful_carry.gd
 @onready var _spatula: Node3D = $Kitchen/Spatula
-@onready var _hand: Marker3D = $Hand
 @onready var _cursor: Node3D = $Hand/Cursor
 @onready var _portrait: FamilyPortrait = get_tree().get_first_node_in_group(&"family_portrait")
 @onready var _their_door: Node3D = $House/Upstairs/Doors/BoxRoomDoor
@@ -217,11 +218,11 @@ var _upright_said := false
 var _in_kitchen := false
 var _pending: Array = []  # lines waiting to be said while he works
 var _chatting := false
-var _hand_ik: TwoBoneIK3D
 var _holds: Array[TwoBoneIK3D] = []  # his hands on what he carries
 var _grip: Grip  # and their shape round it
 var _hover: Node3D  # what his hand is over on the tray
 var _egg: Node3D  # the egg in his hand
+var _counter_lean: PostureFix
 var _base_speed := 1.0
 var _garden_id := 0  # bumped to stop Grandma's gardening loop
 
@@ -362,14 +363,15 @@ func _argue() -> void:
 		bus = AudioServer.bus_count
 		AudioServer.add_bus(bus)
 		AudioServer.set_bus_name(bus, &"Muffled")
+		AudioServer.set_bus_send(bus, &"Dialogue")
 		AudioServer.add_bus_effect(bus, AudioEffectLowPassFilter.new())
 	_stage.bus = &"Muffled"
 	for text: String in ARGUMENT:
 		await _stage.line(text)
 	_arguing = false
 	_stage.hush = false
-	_stage.bus = &"Master"
-	_stage.voice.volume_db = 0.0
+	_stage.bus = &"Dialogue"
+	AudioServer.set_bus_volume_db(bus, 0.0)
 	await _stage.wait(1.6)  # a silence; footsteps move away inside
 	for text: String in AFTER_ARGUMENT:
 		await _stage.line(text)
@@ -382,9 +384,10 @@ func _argue() -> void:
 ## Muffled from downstairs, clearer the higher he is. A hurried climb makes a tread creak: they stop, then go on lower.
 func _hear_argument(p: Vector3, delta: float) -> void:
 	var near := clampf(p.y / 3.0, 0.0, 1.0)
-	var filter := AudioServer.get_bus_effect(AudioServer.get_bus_index(&"Muffled"), 0) as AudioEffectLowPassFilter
+	var bus := AudioServer.get_bus_index(&"Muffled")
+	var filter := AudioServer.get_bus_effect(bus, 0) as AudioEffectLowPassFilter
 	filter.cutoff_hz = lerpf(1100.0, 9000.0, near * near)  # muffled, but still plainly two people talking
-	_stage.voice.volume_db = lerpf(-9.0, -2.0, near) - _lower
+	AudioServer.set_bus_volume_db(bus, lerpf(-9.0, -2.0, near) - _lower)
 	var on_stairs := p.y > 0.25 and p.y < 2.85 and p.x < -0.3
 	var moving := Vector2(_player.get_real_velocity().x, _player.get_real_velocity().z).length()
 	_stair_run = _stair_run + delta if (on_stairs and moving > 0.5) else 0.0
@@ -422,33 +425,66 @@ func _on_eleanor() -> void:
 	_stage.play(_eleanor, &"Interact", &"Idle")
 	await _stage.wait(1.6)
 	_flower.visible = true
-	_flower.carry(_eleanor)
 	var out := _stage.reach(_eleanor, "Right", $Marks/StemHeld, $Marks/StemElbow, 0.8)
+	var grip := HandGrip.on(_eleanor, "Right")
+	var rig := grip.get_skeleton()
+	var pinch_stem := func() -> void:
+		var thumb := Hug.bone_at(rig, "RightThumbDistal")
+		var finger := Hug.bone_at(rig, "RightIndexIntermediate")
+		_flower.global_position = thumb.lerp(finger, 0.5) - Vector3.UP * 0.09
+	rig.skeleton_updated.connect(pinch_stem)
+	pinch_stem.call()
 	await _stage.line(THIS_ONE)
-	# her scissors on the stem: hold E and pull
-	_shot(_stage.mark(&"StemHeld").global_position + Vector3(0.0, 0.25, 1.15), _stage.mark(&"StemHeld").global_position + Vector3(0, -0.05, 0), 32.0)
-	_scissors.global_position = _flower.global_position + Vector3(0, 0.03, 0)
+	while out.influence < 0.999:
+		await get_tree().process_frame
+	await rig.skeleton_updated
+	var stem := _flower.global_position
+	var frame_left := Vector3(-0.73, 0, 0.65) * 0.14
+	_tool_shot(stem + Vector3(0.58, 0.57, 0.65) + frame_left, stem + Vector3.UP * 0.10 + frame_left, 34.0)
+	_scissors.global_basis = Basis.looking_at(Vector3(-0.74, 0.05, -0.67), Vector3.UP)
+	_set_scissors(0.0)
 	_scissors.visible = true
 	_gesture.start()
-	_hud.show_prompt(true, "Hold and pull: cut the stem")
+	_hud.show_prompt(true, "Hold and drag to snip the stem")
 	var cut := 0.0
+	var full_pull := false
 	while cut < 1.0:
 		await get_tree().process_frame
-		cut = clampf(_gesture.pull.length() / 0.25, 0.0, 1.0) if _gesture.held else 0.0
-		_scissors.get_node("BladeA").rotation.y = 0.4 * (1.0 - cut)
-		_scissors.get_node("BladeB").rotation.y = -0.4 * (1.0 - cut)
+		var squeeze := clampf(_gesture.pull.length() / 0.25, 0.0, 1.0) if _gesture.held else 0.0
+		full_pull = full_pull or squeeze >= 1.0
+		cut = move_toward(cut, 1.0 if full_pull else squeeze, get_process_delta_time() * 7.0)
+		_set_scissors(cut)
 	$Sounds/Snip.play()
 	_gesture.stop()
 	_hud.show_prompt(false)
-	await _stage.wait(0.5)
+	var tip: Node3D = _flower.get_node("StemTip")
+	tip.reparent($Garden)
+	var follow := create_tween().set_parallel()
+	follow.tween_property(tip, "position:y", tip.position.y - 0.48, 0.32).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	follow.tween_property(tip, "rotation:z", 1.1, 0.32)
+	follow.tween_property(_scissors, "global_position", _scissors.global_position + _scissors.global_basis.z * 0.12, 0.35).set_trans(Tween.TRANS_SINE)
+	await follow.finished
+	tip.queue_free()
 	_scissors.visible = false
 	_stage.release(out, 0.6)
+	_stage.release(grip, 0.45)
+	rig.skeleton_updated.disconnect(pinch_stem)
 	_flower.carry(_body)
 	_shot_end()
 	_cutscene(false)
 	beat = Beat.JAR
 	$Garden/Jar/Take.enabled = true
 	_garden()
+
+
+func _set_scissors(squeeze: float) -> void:
+	# The stalk stays between the edges, midway along the blades. The hinge
+	# advances a little as the handles close, then the two blades pass each other.
+	var closed := smoothstep(0.0, 1.0, squeeze)
+	_scissors.global_position = _flower.global_position + _scissors.global_basis.z * lerpf(0.072, 0.050, closed)
+	var opening := lerpf(0.46, -0.035, closed)
+	_scissors.get_node("BladeA").rotation.y = opening
+	_scissors.get_node("BladeB").rotation.y = -opening
 
 
 ## The flower goes in the jar and he carries both, carefully.
@@ -486,7 +522,7 @@ func _on_write() -> void:
 	await _stage.walk(_player, [&"DannyDesk"], 1.0)
 	_stage.face(_player, _note.global_position, 0.4)
 	await _stage.line(SMILE)
-	_shot(_note.global_position + Vector3(0, 0.5, 0.0), _note.global_position, 36.0, Vector3.FORWARD)
+	_tool_shot(_note.global_position + Vector3(0, 0.5, 0.0), _note.global_position, 36.0, Vector3.FORWARD)
 	_pencil.visible = true
 	_gesture.start(Vector2(0.2, 0.2))
 	_gesture.stretch.y = _ink.size.x / _ink.size.y  # the page is wider than deep: the pencil goes as far down as across
@@ -494,11 +530,9 @@ func _on_write() -> void:
 	_gesture.sensitivity = quick * 0.6  # a pencil is finer work than a spoon
 	_hud.show_prompt(true, "Hold E or the mouse button: write over the words")
 	var prompted := true
-	_hand_ik = _stage.reach(_body, "Right", _hand, $Player/Body/ElbowRight, 0.4)
 	var done := false
 	while not done:
 		await get_tree().process_frame
-		_hand.global_position = _ink.point(_gesture.hand) + Vector3(0, 0.07, 0)
 		_pencil.global_position = _ink.point(_gesture.hand)  # the pencil's point is its origin: the line starts under it
 		if _gesture.held:
 			if prompted:
@@ -515,7 +549,6 @@ func _on_write() -> void:
 	_gesture.sensitivity = quick
 	_hud.show_prompt(false)
 	_pencil.visible = false
-	_stage.release(_hand_ik, 0.4)
 	for words: Label3D in $Upstairs/Note/Guide.get_children():
 		create_tween().tween_property(words, "modulate:a", 0.0, 1.2)  # only his own line is left
 	await _stage.wait(1.0)
@@ -643,8 +676,6 @@ func _on_claire() -> void:
 	_cutscene(true)
 	_stage.face(_player, _claire.global_position, 0.4)
 	for text: String in ASK_CAKE:
-		if text.begins_with("Mom: All right"):
-			_stage.play(_claire, &"Interact", &"Idle")  # she moves the morning's dishes aside
 		await _stage.line(text)
 	_bowl.visible = true
 	$Claire/Pocket.enabled = true
@@ -674,13 +705,19 @@ func _on_tray() -> void:
 	_stage.face(_player, _counter.global_position, 0.3)
 	_put_down(_tray, _stage.mark(&"TrayOnCounter").global_transform)
 	$Sounds/Plate.play()
-	_stage.face(_claire, _counter.global_position, 0.5)
+	_stage.face(_claire, _tray.global_position.lerp(_bowl.global_position, 0.35), 0.5)
+	_counter_lean = PostureFix.new()
+	_counter_lean.shoulder_amount = 0.0
+	_counter_lean.waist_forward_deg = 16.0
+	_counter_lean.neck_counterbalance = 0.3
+	_counter_lean.influence = 0.0
+	_claire.find_child("GeneralSkeleton", true, false).add_child(_counter_lean)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(_counter_lean, "influence", 1.0, 0.5)
 	await _step_to(&"DannyStool")  # the counter is as high as his shoulders: up on his stool, he can reach the bowl
 	beat = Beat.HAND
-	_shot(_counter.global_position + Vector3(-0.24, 1.08, 0.1), _counter.global_position + Vector3(0, 0.05, 0.05), 44.0)  # over his head
+	_tool_shot(_counter.global_position + Vector3(-0.24, 1.08, 0.1), _counter.global_position + Vector3(0, 0.05, 0.05), 44.0)
 	_cursor.visible = true
 	_gesture.start(Vector2(0.4, 0.6))
-	_hand_ik = _stage.reach(_body, "Right", _hand, $Player/Body/ElbowRight, 0.4)
 	for ask: Array in ASKS:
 		await _hand_over(ask[0], ask[1])
 	while _chatting:
@@ -693,9 +730,12 @@ func _on_tray() -> void:
 ## She asks for one thing; he hands things over until it's the right one (the wrong jar just goes back).
 func _hand_over(what: String, say: Array) -> void:
 	_hud.set_objective("Mom needs the %s" % ("flour" if what == "Flour" else ("sugar" if what == "Sugar" else "eggs")))
-	_hud.show_prompt(true, "Hand it to her")
 	while true:
+		_hud.show_prompt(true, "Hand it to her")
+		_cursor.show()
 		var picked: Node3D = await _pick()
+		_hud.show_prompt(false)
+		_cursor.hide()
 		if not picked.name.begins_with(what):
 			await _put_back(picked)
 			continue
@@ -713,7 +753,6 @@ func _pick() -> Node3D:
 	while true:
 		await get_tree().process_frame
 		var at := _on_area(_counter, Vector2(0.95, 0.5))
-		_hand.global_position = at + Vector3(0, 0.1, 0)
 		var over: Node3D = null
 		for item: Node3D in _tray.get_node("Things").get_children():
 			if item.visible and Vector2(item.global_position.x - at.x, item.global_position.z - at.z).length() < 0.07:
@@ -732,58 +771,144 @@ func _pick() -> Node3D:
 	return null
 
 
+class CounterHand extends Marker3D:
+	var reach: TwoBoneIK3D
+	var grip: HandGrip
+
+	func open() -> Tween:
+		var tween := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tween.tween_property(grip, "influence", 0.0, 0.22)
+		tween.tween_property(reach, "influence", 0.0, 0.32).set_delay(0.07)
+		tween.tween_callback(grip.queue_free).set_delay(0.40)
+		tween.tween_callback(reach.queue_free).set_delay(0.40)
+		return tween
+
+
+## Attach the wrist frame to the prop. The fingers settle before the prop starts
+## moving and follow its rotation all the way back to the counter.
+func _reach_at_counter(prop: Node3D, offset: Vector3, along: Vector3, palm: Vector3, curl: Vector3) -> CounterHand:
+	var hand := CounterHand.new()
+	hand.name = "MomsHand"
+	prop.add_child(hand)
+	along = along.normalized()
+	palm = palm.slide(along).normalized()
+	hand.global_transform = Transform3D(Basis(along.cross(palm), along, palm), prop.global_position + offset)
+	hand.reach = _stage.reach(_claire, "Right", hand, $Marks/ClaireElbowRight)
+	hand.reach.influence = 0.0
+	hand.grip = HandGrip.on(_claire, "Right", hand, false, curl)
+	hand.grip.influence = 0.0
+	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(hand.reach, "influence", 1.0, 0.44)
+	tween.tween_property(hand.grip, "influence", 1.0, 0.35).set_delay(0.12)
+	return hand
+
+
+func _hold_ingredient(item: Node3D) -> CounterHand:
+	var hand: CounterHand
+	if item is CSGSphere3D:
+		hand = _reach_at_counter(item, Vector3(-0.067, 0.105, 0.010), Vector3(0.44, -0.88, 0.12),
+			Vector3.DOWN, Vector3(55, 70, 40))
+		hand.grip.shape_finger("Right", "Index", Vector3(32, 48, 22))
+	else:
+		hand = _reach_at_counter(item, Vector3(-0.071, 0.095, 0.049), Vector3(1.0, -0.10, 0.08),
+			Vector3(0.1, -0.10, -1), Vector3(21, 42, 29))
+	await _stage.wait(0.50)
+	return hand
+
+
 func _put_back(item: Node3D) -> void:
-	var home := item.position
-	var t := create_tween()
-	t.tween_property(item, "global_position", (item.global_position + _bowl.global_position) / 2.0 + Vector3(0, 0.12, 0), 0.4)
-	t.tween_interval(0.3)
-	t.tween_property(item, "position", home, 0.4)  # she puts it back
-	_stage.play(_claire, &"Interact", &"Idle")
-	await t.finished
+	var home := item.global_position
+	var hand := await _hold_ingredient(item)
+	var move := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	move.tween_property(item, "global_position", home + Vector3(-0.035, 0.105, 0.012), 0.30)
+	move.tween_interval(0.22)
+	move.tween_property(item, "global_position", home, 0.32)
+	await move.finished
 	$Sounds/Plate.play()
+	await hand.open().finished
+	hand.queue_free()
 
 
 func _pour(jar: Node3D) -> void:
-	var home := jar.position
-	var t := create_tween()
-	t.tween_property(jar, "global_position", _bowl.global_position + Vector3(0, 0.3, -0.1), 0.5)
-	t.tween_property(jar, "rotation:x", -1.9, 0.4)
-	t.tween_callback($Sounds/Pour.play)
-	t.tween_interval(0.8)
-	t.tween_property(jar, "rotation:x", 0.0, 0.3)
-	t.tween_property(jar, "position", home + Vector3(0, 0, -0.12), 0.5)  # set aside, at the back
-	_stage.play(_claire, &"Interact", &"Idle")
-	await t.finished
-	_bowl.get_node("Batter").visible = true
-	_bowl.get_node("Batter").position.y += 0.012
+	var home := jar.global_transform
+	var hand := await _hold_ingredient(jar)
+	var over := _bowl.global_position + Vector3(-0.025, 0.23, -0.070)
+	var tilted := Transform3D(home.basis.rotated(Vector3.RIGHT, deg_to_rad(108.0)), over)
+	var move := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	move.tween_property(jar, "global_position", home.origin + Vector3(-0.015, 0.12, 0.0), 0.28)
+	move.tween_property(jar, "global_position", over, 0.42)
+	move.tween_property(jar, "global_transform", tilted, 0.38)
+	move.tween_callback($Sounds/Pour.play)
+	var batter: Node3D = _bowl.get_node("Batter")
+	move.tween_callback(batter.show)
+	move.tween_property(batter, "position:y", batter.position.y + 0.012, 0.52)
+	move.tween_callback(_bowl.get_node("Lumps").show)
+	move.tween_property(jar, "global_transform", Transform3D(home.basis, over), 0.35)
+	move.tween_property(jar, "global_position", home.origin + Vector3.UP * 0.11, 0.4)
+	move.tween_property(jar, "global_position", home.origin, 0.25)
+	await move.finished
+	await hand.open().finished
+	hand.queue_free()
 
 
 ## The egg in his hand: hold E and flick down on the rim. Too gentle is only a tap; too hard and she fishes out shell.
 func _crack(egg: Node3D) -> void:
 	_egg = egg
+	# The click that chose the egg, and the mouse movement that reached it, are over.
+	_gesture.start(_gesture.hand)
 	_hud.show_prompt(true, "Hold and flick down: crack it on the rim")
+	var picked_up := egg.global_position
+	var lift := 0.0
 	while true:
 		await get_tree().process_frame
-		var at := _on_area(_counter, Vector2(0.95, 0.5))
-		_hand.global_position = at + Vector3(0, 0.12, 0)
-		egg.global_position = at + Vector3(0, 0.08, 0)
-		if not _gesture.held and _gesture.peak > 0.0:
-			var hit := _gesture.peak
+		var angle := lerpf(-0.65, 0.75, _gesture.hand.x)
+		var rim := _bowl.global_position + Vector3(-cos(angle) * 0.134, 0.126, sin(angle) * 0.134)
+		var above := rim + Vector3.UP * lerpf(0.115, 0.015, _gesture.hand.y)
+		lift = minf(lift + get_process_delta_time() / 0.28, 1.0)
+		egg.global_position = picked_up.lerp(above, smoothstep(0.0, 1.0, lift))
+		if not _gesture.held and _gesture.peak_down > 0.0:
+			var hit := _gesture.peak_down
 			_gesture.reset()
 			if hit < CRACK:
 				continue
+			var tap := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			tap.tween_property(egg, "global_position", rim, 0.09)
+			await tap.finished
 			$Sounds/Egg.play()
 			egg.visible = false
+			_hud.show_prompt(false)
+			_hud.set_objective("")
 			var yolks: Node3D = _bowl.get_node("Yolks")
 			(yolks.get_child(1 if (yolks.get_child(0) as Node3D).visible else 0) as Node3D).visible = true
 			if hit > HARD:
-				var shell: Node3D = _bowl.get_node("Shell")
-				shell.visible = true
-				_stage.play(_claire, &"Interact", &"Idle")  # she fishes it out
-				await _stage.wait(1.5)
-				shell.visible = false
+				await _remove_shell(egg)
 			break
 	_egg = null
+
+
+## Pinch the shell at the surface and set it down on the tray before letting go.
+func _remove_shell(egg: Node3D) -> void:
+	var shell: Node3D = _bowl.get_node("Shell")
+	var home := shell.global_transform
+	shell.show()
+	var fingers := Vector3(0.44, -0.88, 0.12).normalized()
+	var hand := _reach_at_counter(shell, Vector3(-0.047, 0.118, 0.032), fingers, Vector3.DOWN, Vector3(55, 70, 40))
+	hand.grip.shape_finger("Right", "Index", Vector3(48, 52, 27))
+	await _stage.wait(0.52)
+	var discard := _tray.to_global(Vector3(-0.06 if egg.name == &"Egg1" else 0.06, 0.020, 0.105))
+	var lift := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	lift.tween_property(shell, "global_position", home.origin + Vector3.UP * 0.14, 0.3)
+	lift.tween_property(shell, "global_position", discard + Vector3.UP * 0.08, 0.40)
+	lift.tween_property(shell, "global_position", discard, 0.26)
+	await lift.finished
+	await hand.open().finished
+	shell.remove_child(hand)
+	hand.queue_free()
+	var chip := shell.duplicate() as Node3D
+	_tray.add_child(chip)
+	chip.global_transform = shell.global_transform
+	shell.hide()
+	shell.global_transform = home
 
 
 ## Lines waiting their turn while he keeps working.
@@ -806,21 +931,16 @@ func _stir() -> void:
 	_shot_to(_bowl.global_position + Vector3(-0.12, 0.8, 0.0), _bowl.global_position + Vector3(0.02, 0.05, 0), 42.0, 1.2)  # down into the bowl
 	_hud.set_objective("Stir")
 	_hud.show_prompt(true, "Hold and stir in circles")
+	_cursor.hide()
 	_spoon.visible = true
 	var lumps: Node3D = _bowl.get_node("Lumps")
-	var holding := [_stage.reach(_claire, "Right", _bowl.get_node("RimNear"), $Marks/ClaireElbowRight, 0.8)]  # she steadies the bowl
-	# his fist round the handle, reaching in from his side of the counter; her fingers over the rim, towards the middle
-	var fist := Vector3(1.0, -0.1, -0.35).normalized()
-	var palm := Vector3(0.0, 0.2, -1.0).normalized()
-	var grips := [_grip_one(_body, "Right", palm, fist, 70.0), _grip_one(_claire, "Right", Vector3.DOWN, Vector3(0.83, -0.3, 0.56), 22.0)]
-	var cover := Marker3D.new()  # where her wrist goes when her hand comes over his
-	_hand.add_child(cover)
-	cover.position = Vector3(0, 0.05, 0)
+	# Mom keeps the bowl steady while the player moves the spoon.
+	var rim: Marker3D = _bowl.get_node("RimNear")
+	var holding := _reach_at_counter(rim, Vector3.ZERO, Vector3(0.58, -0.10, -0.81), Vector3(0.81, 0, 0.58), Vector3(14, 35, 22))
 	_gesture.reset()
 	var said := 0
 	var next := TURNS_PER_LINE
 	var total := TURNS_PER_LINE * (STIRRING.size() + 1)
-	var over: TwoBoneIK3D
 	var was_chatting := false
 	while said < STIRRING.size() or _chatting or _gesture.turns < next:
 		await get_tree().process_frame
@@ -830,8 +950,6 @@ func _stir() -> void:
 		var low := ring * 0.065 + Vector3(0, 0.06, 0)
 		var held := ring * 0.03 + Vector3(-0.09, 0.225, 0.02)
 		_spoon.transform = Transform3D(Basis(Quaternion(Vector3.UP, (held - low).normalized())), low)
-		# his wrist behind the handle, so the curled fingers close round it
-		_hand.global_position = _bowl.to_global(held) - fist * 0.075 - palm * 0.025
 		_loop($Sounds/Stir, _gesture.held and _gesture.speed > 0.15)
 		lumps.scale = Vector3.ONE * (1.0 - clampf(_gesture.turns / total, 0.0, 1.0))
 		if was_chatting and not _chatting:
@@ -840,42 +958,14 @@ func _stir() -> void:
 		if not _chatting and said < STIRRING.size() and _gesture.turns >= next:
 			var text: String = STIRRING[said]
 			said += 1
-			if over:
-				_stage.release(over, 0.8)
-				over = null
-			if text.ends_with("You don't have to make it right."):
-				over = _stage.reach(_claire, "Right", cover, $Marks/ClaireElbowRight, 1.0)  # her hand over his
 			_chatter([text])
 			was_chatting = true
 	_loop($Sounds/Stir, false)
 	lumps.visible = false
-	for ik: TwoBoneIK3D in holding:
-		_stage.release(ik, 0.6)
-	if over:
-		_stage.release(over, 0.6)
-	for grip: Grip in grips:
-		grip.queue_free()
-	cover.queue_free()
+	await holding.open().finished
+	holding.queue_free()
 	_hud.set_objective("")
 	_hud.show_prompt(false)
-
-
-## One hand shaped round what it holds (see Grip): which way the palm faces and the fingers point, in the world, as
-## the person stands now. Free it to let go.
-func _grip_one(who: Node3D, side: String, palm: Vector3, fingers: Vector3, curl: float) -> Grip:
-	var bones: Node3D = who.find_child("GeneralSkeleton", true, false)
-	var grip := Grip.new()
-	grip.sides = [side]
-	grip.palm = bones.global_basis.inverse() * palm
-	grip.fingers = bones.global_basis.inverse() * fingers
-	if side == "Left":  # Grip's directions are the right hand's; it mirrors them for the left
-		grip.palm.x = -grip.palm.x
-		grip.fingers.x = -grip.fingers.x
-	grip.curl = curl
-	grip.influence = 0.0
-	bones.add_child(grip)  # after the reaches: it runs last
-	create_tween().tween_property(grip, "influence", 1.0, 0.5)
-	return grip
 
 
 ## A step up onto his stool at the counter, or back down to the floor (he is in a cutscene: nothing pulls him down).
@@ -888,8 +978,6 @@ func _step_to(mark: StringName) -> void:
 ## She pours it into the tin and sees to the oven: a short cut, no waiting.
 func _bake() -> void:
 	_gesture.stop()
-	_cursor.visible = false
-	_stage.release(_hand_ik, 0.4)
 	await _stage.wait(1.0)  # a small smile between them
 	_hud.fade_to_black(1.0)
 	await _stage.wait(1.6)
@@ -905,17 +993,15 @@ func _bake() -> void:
 func _ice() -> void:
 	beat = Beat.ICING
 	var icing := _cake.icing
-	_shot(_cake.global_position + Vector3(-0.12, 0.8, 0.0), _cake.global_position + Vector3(0.02, 0.05, 0), 42.0)  # as for the stirring
+	_tool_shot(_cake.global_position + Vector3(-0.12, 0.8, 0.0), _cake.global_position + Vector3(0.02, 0.05, 0), 42.0)
 	_hud.set_objective("Spread the icing")
 	_hud.show_prompt(true, "Hold and spread")
 	_spatula.visible = true
 	_gesture.start()
-	_hand_ik = _stage.reach(_body, "Right", _hand, $Player/Body/ElbowRight, 0.4)
 	while icing.coverage() < ICED:
 		await get_tree().process_frame
 		var at := icing.point(_gesture.hand)
 		_spatula.global_position = at
-		_hand.global_position = at + Vector3(0, 0.1, 0)
 		if _gesture.held:
 			icing.stroke(_gesture.hand)
 		else:
@@ -927,13 +1013,20 @@ func _ice() -> void:
 	_hud.set_objective("")
 	_hud.show_prompt(false)
 	$Marks/Missed.global_position = icing.point(icing.barest())
-	var point := _stage.reach(_claire, "Right", $Marks/Missed, $Marks/ClaireElbowRight, 0.7)
+	var along := Vector3(0.85, -0.48, 0.20).normalized()
+	var palm := Vector3.DOWN.slide(along).normalized()
+	var fingertip := Basis(along.cross(palm), along, palm) * Vector3(0.023, 0.159, 0.012)
+	var point := _reach_at_counter($Marks/Missed, Vector3.UP * 0.010 - fingertip, along, palm, Vector3(35, 55, 25))
+	point.grip.shape_finger("Right", "Index", Vector3(2, 4, 5))
+	await _stage.wait(0.60)
 	for text: String in MISSED:
 		await _stage.line(text)
 		if text == MISSED[0]:
-			_stage.release(point, 0.8)  # she leaves the patch as it is
+			await _stage.wait(0.12)
+			await point.open().finished
+			point.queue_free()
 	_spatula.visible = false
-	_stage.release(_hand_ik, 0.4)
+	_stage.release(_counter_lean, 0.5)
 	_shot_end()
 	await _step_to(&"DannyCounter")  # down off the stool
 	_cutscene(false)
@@ -989,26 +1082,82 @@ func _reach_dad() -> void:
 	_player.third_person_speed = _base_speed
 	_hud.set_objective("")
 	_cutscene(true)
-	var toward := (_thomas.global_position - _player.global_position)
-	toward.y = 0.0
-	toward = toward.normalized()
-	_stage.face(_player, _thomas.global_position, 0.2)
-	_stage.face(_thomas, _player.global_position, 0.3)
-	var arms := Hug.embrace(_stage, _body, _thomas, toward, "Hips", "Hips", 0.5)
-	arms.append_array(Hug.embrace(_stage, _thomas, _body, -toward, "Chest", "Chest", 0.9))
+	var toward := (_thomas.global_position - _player.global_position).slide(Vector3.UP).normalized()
+	if toward.is_zero_approx():
+		toward = Vector3.BACK
+	var side := toward.cross(Vector3.UP)
+	_settle_hug_idle(_thomas)
+	_stage.face(_thomas, _thomas.global_position - toward, 0.35)
+	HugKneel.blend(_stage, _thomas, 0.64, 0.85)
+	var mid := _thomas.global_position + Vector3.UP * 0.91
+	_shot(_stage.mark(&"DoorHugCamera").global_position, mid, 45.0)
+	_hud.set_letterbox(true, 0.65)
+	var contact := _thomas.global_position - toward * 0.342 + side * 0.005
+	var postures := _embrace_posture(_thomas, contact, 20.0)
+	# He gathers his hands to his chest before his last step past Dad's knees.
+	var gather := _welcome_arms(_body)
+	await _stage.walk(_player, [contact - toward * 0.16], 1.45)
+	await _stage.turn(_stage.facing(_player), atan2(-toward.x, -toward.z), 0.22).finished
+	_settle_hug_idle($Player/Body)
+	postures.append_array(_embrace_posture(_body, _thomas.global_position + side * 0.25, 17.0))
+	await _stage.wait(0.60)
+	var arms: Array[Hug.Arm] = [
+		_doorway_arm("Right", toward, Vector3(0.118, 0.058, -0.198)),
+		_doorway_arm("Left", toward, Vector3(0.109, 0.027, -0.194)),
+		Hug.wrap_arm(_stage, _thomas, _body, "Right", -toward, "Head", Vector3(0.139, 0.014, 0.083), 0.88, 0.9, Vector3(0.93, -0.47, 0.54)),
+		Hug.wrap_arm(_stage, _thomas, _body, "Left", -toward, "Spine", Vector3(0.160, 0.110, 0.086), 0.34, 0.9, Vector3(1.16, -0.62, 0.77)),
+	]
+	arms[3].enter_after(0.22)
+	_stage.release(gather, 0.75)
+	# His fingers curve over the back of Danny's hair.
+	arms[2].grip.wrist_limit = deg_to_rad(76.0)
+	var across := (side + Vector3.UP * 0.37 + toward * 0.63).normalized()
+	var against := (toward + side * 0.2).slide(across).normalized().rotated(across, deg_to_rad(11.0))
+	arms[2].hand.global_basis = Basis(across.cross(against), across, against)
+	var lean_in := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	lean_in.tween_interval(0.23)
+	lean_in.tween_property(_player, "global_position", contact, 0.50)
 	for text: String in DAD:
 		await _stage.line(text)
 	$House/Doors/KitchenDoor.set_open(1.0)
 	await _stage.walk(_claire, [&"CounterEnd", &"NorthAisle", &"NearDoor", &"ClaireDoorway"], 0.9)
 	await _stage.line(HELP[0])
-	for ik in arms:
-		_stage.release(ik, 0.7)
+	var open := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	for i in 2:
+		var arm := arms[i]
+		var outside := side * (1.0 if i == 0 else -1.0)
+		var low_elbow := _player.global_position + outside * 0.025 + Vector3.UP * 0.48 + toward * 0.095
+		open.tween_property(arm.elbow, "position", arm.shoulder.to_local(low_elbow), 0.28)
+		var lower := arm.hand.global_position - toward * 0.035 - Vector3.UP * 0.16
+		var withdraw := lower - toward * 0.08 - Vector3.UP * 0.08
+		open.tween_property(arm.hand, "position", arm.to_local(lower), 0.28)
+		open.tween_property(arm.hand, "position", arm.to_local(withdraw), 0.28).from(arm.to_local(lower)).set_delay(0.28)
+	for i in [2, 3]:
+		var arm := arms[i]
+		var outside := arm.hand.global_position + side * (-0.17 if i == 2 else 0.17)
+		if i == 3:
+			outside -= toward * 0.095 + Vector3.UP * 0.065
+		open.tween_property(arm.hand, "position", arm.to_local(outside), 0.46).set_delay(0.35)
+	await open.finished
+	var step_back := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	step_back.tween_property(_player, "global_position", contact - toward * 0.33, 0.62)
+	await Hug.release(_stage, arms).finished
+	for pose in postures:
+		_stage.release(pose, 0.7)
+	await HugKneel.blend(_stage, _thomas, 0.0, 0.8).finished
+	(_thomas.get_node("AnimationPlayer") as AnimationPlayer).play(&"Idle", 0.45)
+	($Player/Body/AnimationPlayer as AnimationPlayer).stop(true)
+	($Player/Body/AnimationTree as AnimationTree).active = true
+	_shot_end()
+	_hud.set_letterbox(false, 0.7)
 	for text: String in HELP.slice(1):
 		await _stage.line(text)
 	# to the table: he hangs up his coat and, instead of going back out, pulls out a chair
-	_stage.walk(_claire, [&"InsideTurn", &"ChairAisle", &"ClaireTalk"], 0.9)
-	_stage.walk(_player, [&"HallCorner", &"HallDoor", &"InsideTurn", &"ChairAisle", &"DannyTalk"], 1.2)
-	await _stage.walk(_thomas, [&"HallCorner", &"HallDoor", &"InsideTurn", &"ChairAisle", &"PastChair", &"ThomasTalk"], 0.9)
+	await _walk_together([
+		[_claire, [&"InsideTurn", &"ChairAisle", &"ClaireTalk"], 0.9],
+		[_player, [&"HallCorner", &"HallDoor", &"InsideTurn", &"ChairAisle", &"DannyTalk"], 1.2],
+		[_thomas, [&"HallCorner", &"HallDoor", &"InsideTurn", &"ChairAisle", &"PastChair", &"ThomasTalk"], 0.9],
+	])
 	await _stage.wait(1.2)
 	$Sounds/Chair.play()
 	_stage.face(_thomas, _claire.global_position, 0.6)
@@ -1019,41 +1168,221 @@ func _reach_dad() -> void:
 	_stage.face(_claire, _player.global_position, 0.6)
 	for text: String in SORRY:
 		await _stage.line(text)
-	_stage.walk(_thomas, [&"HugDad"], 0.8)
-	await _stage.walk(_claire, [&"HugMom"], 0.8)
-	for who: Node3D in [_thomas, _claire]:
-		_stage.face(who, _player.global_position, 0.4)
+	await _walk_together([[_thomas, [&"HugDad"], 0.8], [_claire, [&"HugMom"], 0.8]])
 	await _family_hug()
 	await _piece()
+
+
+func _walk_together(routes: Array) -> void:
+	var arrived: Array[Node3D] = []
+	var walk := func(who: Node3D, marks: Array, speed: float) -> void:
+		await _stage.walk(who, marks, speed)
+		arrived.append(who)
+	for route: Array in routes:
+		walk.callv(route)
+	while arrived.size() < routes.size():
+		await get_tree().process_frame
+
+
+## Ease out of the run and the shifting idle before their hands meet. Both
+## settle into the opening pose of their own idle, beneath the live hug IK.
+func _settle_hug_idle(who: Node3D) -> void:
+	var rig := who.find_child("GeneralSkeleton", true, false) as Skeleton3D
+	var player := who.get_node("AnimationPlayer") as AnimationPlayer
+	var idle := player.get_animation(&"Idle")
+	var settle := Animation.new()
+	settle.length = 0.55
+	for track in idle.get_track_count():
+		var type := idle.track_get_type(track)
+		if type != Animation.TYPE_ROTATION_3D and type != Animation.TYPE_POSITION_3D:
+			continue
+		var path := idle.track_get_path(track)
+		var bone := rig.find_bone(path.get_subname(0))
+		if bone < 0:
+			continue
+		var target := settle.add_track(type)
+		settle.track_set_path(target, path)
+		var current: Variant = rig.get_bone_pose_rotation(bone) if type == Animation.TYPE_ROTATION_3D else rig.get_bone_pose_position(bone) / rig.motion_scale
+		settle.track_insert_key(target, 0.0, current)
+		settle.track_insert_key(target, settle.length, idle.track_get_key_value(track, 0))
+	var library := AnimationLibrary.new()
+	library.add_animation(&"Settle", settle)
+	if player.has_animation_library(&"Embrace"):
+		player.remove_animation_library(&"Embrace")
+	player.add_animation_library(&"Embrace", library)
+	var locomotion := who.get_node_or_null("AnimationTree") as AnimationTree
+	if locomotion:
+		locomotion.active = false
+	player.play(&"Embrace/Settle")
+
+
+## Danny lifts his hands between Dad's open sleeves and hooks his fingers over
+## the front of the jacket. There is room for Dad's arms to gather him from outside.
+func _doorway_arm(which: String, toward: Vector3, contact: Vector3) -> Hug.Arm:
+	var arm := Hug.wrap_arm(_stage, _body, _thomas, which, toward, "UpperChest", contact,
+		0.3, 0.80, Vector3(0.06, -0.72, -0.28 if which == "Right" else -0.17))
+	var outward := toward.cross(Vector3.UP) * (1.0 if which == "Right" else -1.0)
+	var dad := arm.get_parent() as Skeleton3D
+	dad.skeleton_updated.connect(func() -> void:
+		arm.hand.global_position = _player.global_position + outward * 0.13 + Vector3.UP * 0.79 - toward * 0.02
+	, CONNECT_ONE_SHOT)
+	var fingers := (Vector3.UP * 0.64 + toward * 0.69 + outward * 0.25).normalized()
+	var palm := toward.slide(fingers).normalized()
+	arm.hand.global_basis = Basis(fingers.cross(palm), fingers, palm)
+	return arm
 
 
 ## Mom crouches beside Dad; Danny holds both of them for as long as E is held. His thoughts come while he holds on,
 ## and he lets go when he chooses. Letting go early loses nothing: he can hold on again.
 func _family_hug() -> void:
 	beat = Beat.HUG
+	_stage.turn(_stage.facing(_player), _stage.mark(&"DannyTalk").global_rotation.y, 0.4)
 	var parents: Array[Node3D] = [_thomas, _claire]
+	_settle_hug_idle($Player/Body)
+	var postures := _embrace_posture(_body, _thomas.global_position, 16.0, true)
 	for who in parents:
-		create_tween().tween_property(SitPose.on(who), "influence", 0.7, 0.9)  # down to his height
+		_settle_hug_idle(who)
+		_stage.face(who, _player.global_position + Vector3.LEFT * (0.06 if who == _thomas else 0.52), 0.4)
+		HugKneel.blend(_stage, who, 0.48 if who == _thomas else 1.0, 0.9)
+		postures.append_array(_embrace_posture(who, _player.global_position, 18.0 if who == _thomas else 7.0))
 	var mid := _player.global_position + Vector3(0, 0.85, 0)
 	_shot(mid + Vector3(1.78, 0.32, -0.70), mid, 48.0)
 	_hud.set_letterbox(true, 1.0)
-	var arms := func() -> Array:
-		var made: Array[TwoBoneIK3D] = []
-		for who in parents:
-			var toward := who.global_position - _player.global_position
-			toward.y = 0.0
-			made.append_array(Hug.embrace(_stage, who, _body, -toward.normalized(), "Chest", "Spine", 0.7))
-		$Marks/HugLeft.global_position = Hug.bone_at(_thomas.find_child("GeneralSkeleton", true, false), "Spine")
-		$Marks/HugRight.global_position = Hug.bone_at(_claire.find_child("GeneralSkeleton", true, false), "Spine")
-		made.append(_stage.reach(_body, "Left", $Marks/HugLeft, $Player/Body/ElbowLeft, 0.6))
-		made.append(_stage.reach(_body, "Right", $Marks/HugRight, $Player/Body/ElbowRight, 0.6))
-		return made
-	await Hug.hold_on(_stage, "Hold to hug Mom and Dad", arms, HOLDING, func(text: String) -> void: _chatter([text]))
+	await _stage.wait(0.95)
+	await Hug.hold_on(_stage, "Hold to hug Mom and Dad", _wrap_parents, HOLDING, func(text: String) -> void: _chatter([text]))
+	for pose in postures:
+		_stage.release(pose, 0.8)
 	for who in parents:
-		create_tween().tween_property(SitPose.on(who), "influence", 0.0, 0.9)
+		HugKneel.blend(_stage, who, 0.0, 0.9)
 	_hud.set_letterbox(false, 0.8)
 	await _stage.wait(0.9)
+	for who in parents:
+		(who.get_node("AnimationPlayer") as AnimationPlayer).play(&"Idle", 0.45)
+	($Player/Body/AnimationPlayer as AnimationPlayer).stop(true)
+	($Player/Body/AnimationTree as AnimationTree).active = true
 	_shot_end()
+
+
+## Parents offer both arms before Danny comes in and open them again on release.
+## He can lift his shorter arms inside theirs without brushing through their sleeves.
+class WelcomingArms extends SkeletonModifier3D:
+	var close_to_chest := false
+
+	func _process_modification_with_delta(_delta: float) -> void:
+		var sk := get_skeleton()
+		for side: String in ["Left", "Right"]:
+			var outward := 1.0 if side == "Left" else -1.0
+			var upper := sk.find_bone(side + "UpperArm")
+			var elbow := sk.find_bone(side + "LowerArm")
+			var hand := sk.find_bone(side + "Hand")
+			var shoulder := sk.get_bone_global_pose(upper).origin
+			var upper_direction := Vector3(outward * 0.14, -0.98, 0.1) if close_to_chest else Vector3(outward * 0.80, -0.56, 0.45)
+			SitPose.aim_bone(sk, upper, elbow, shoulder + upper_direction)
+			var bend := sk.get_bone_global_pose(elbow).origin
+			var forearm_direction := Vector3(-outward * 0.12, 0.86, 0.54) if close_to_chest else Vector3(outward * 0.20, 0.45, 0.86)
+			SitPose.aim_bone(sk, elbow, hand, bend + forearm_direction)
+
+
+func _embrace_posture(who: Node3D, partner: Vector3, lean: float, ready_arms := false) -> Array[SkeletonModifier3D]:
+	var sk: Skeleton3D = who.find_child("GeneralSkeleton", true, false)
+	var posture := PostureFix.new()
+	posture.shoulder_amount = 0.0
+	posture.waist_forward_deg = lean
+	posture.neck_counterbalance = 0.0
+	posture.influence = 0.0
+	sk.add_child(posture)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(posture, "influence", 1.0, 0.8)
+	var gaze := FamilyPose.new()
+	gaze.actor = who
+	gaze.turn_body = false
+	sk.add_child(gaze)
+	gaze.face(partner)
+	var layers: Array[SkeletonModifier3D] = [posture, gaze]
+	if who != _body or ready_arms:
+		layers.append(_welcome_arms(who))
+	return layers
+
+
+func _welcome_arms(who: Node3D) -> WelcomingArms:
+	var sk: Skeleton3D = who.find_child("GeneralSkeleton", true, false)
+	var welcome := WelcomingArms.new()
+	welcome.close_to_chest = who == _body
+	welcome.influence = 0.0
+	sk.add_child(welcome)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(welcome, "influence", 1.0, 0.45)
+	return welcome
+
+
+func _wrap_parents() -> Array[Hug.Arm]:
+	var behind_danny := _stage.facing(_player).global_basis.z
+	var behind_parents := -behind_danny
+	# Danny's cheek meets Dad's coat. Mom supports his back beneath Dad's
+	# hand at his crown; the parents' inside arms close around each other.
+	var arms: Array[Hug.Arm] = [
+		Hug.wrap_arm(_stage, _body, _thomas, "Left", (behind_danny + Vector3.FORWARD * 0.22).normalized(), "Spine",
+			Vector3(-0.012, 0.069, 0.211), 0.40, 0.85, Vector3(-0.68, -0.52, 1.10),
+			(behind_parents + Vector3.FORWARD).normalized()),
+		Hug.wrap_arm(_stage, _body, _claire, "Right", (behind_danny + Vector3.BACK * 0.5).normalized(), "UpperChest",
+			Vector3(0.071, 0.062, 0.124), 0.40, 0.85, Vector3(-0.88, -0.46, 0.12),
+			(behind_parents + Vector3.BACK).normalized()),
+		Hug.wrap_arm(_stage, _thomas, _body, "Right", behind_danny, "Head",
+			Vector3(0.093, 0.035, 0.087), 0.88, 0.9, Vector3(0.60, -0.64, 0.18)),
+		Hug.wrap_arm(_stage, _claire, _body, "Left", behind_danny, "Spine",
+			Vector3(0.130, -0.010, 0.060), 0.40, 0.85, Vector3(0.70, -1.02, 0.70)),
+		Hug.wrap_arm(_stage, _thomas, _claire, "Left", behind_parents, "UpperChest",
+			Vector3(0.060, 0.040, 0.095), 0.22, 0.95, Vector3(-0.48, -0.58, 0.29)),
+		Hug.wrap_arm(_stage, _claire, _thomas, "Right", behind_parents, "Spine",
+			Vector3(0.070, -0.045, 0.137), 0.28, 0.95, Vector3(-0.48, -0.60, 0.29)),
+	]
+	# Both jackets face him. His short reach opens across the front of his
+	# own chest before he settles a palm on each parent's nearer side.
+	for i in 2:
+		var arm := arms[i] as Hug.SideArm
+		var outside := Vector3.FORWARD if i == 0 else Vector3.BACK
+		var near := _player.global_position
+		# BoneAttachment exposes the unmodified standing pose here. Resolve the waypoints
+		# during skeleton_updated, when the parents have settled onto their knees.
+		var start := near + behind_parents * 0.055 + outside * 0.105 + Vector3.UP * (0.71 if i == 0 else 0.775)
+		var turn_at := near + behind_parents * (0.005 if i == 0 else 0.035) + outside * 0.215 + Vector3.UP * (0.68 if i == 0 else 0.805)
+		var rig := arm.get_parent() as Skeleton3D
+		rig.skeleton_updated.connect(func() -> void:
+			var bone := rig.global_transform * rig.get_bone_global_pose(rig.find_bone(arm.bone_name))
+			arm.outside = bone.affine_inverse() * start
+			arm.corner = bone.affine_inverse() * turn_at
+			arm.along_side = arm.around_back
+			arm.sweep(arm.progress)
+		, CONNECT_ONE_SHOT)
+	arms[2].hand.global_position += Vector3.UP * 0.055 + behind_danny * 0.035
+	for i in range(2, arms.size()):
+		arms[i].enter_after(0.26)
+		arms[i].open_delay = 0.22
+	return arms
+
+
+## Claire shifts her weight toward the tool and follows it with her gaze.
+## Her feet stay beside the table while the serving hand moves from cake to plate.
+class ServingPosture extends SkeletonModifier3D:
+	var tool: Node3D
+	var lean := Vector2.ZERO
+
+	func _process_modification_with_delta(delta: float) -> void:
+		var sk := get_skeleton()
+		var goal := sk.to_local(tool.global_position)
+		var shoulder := sk.get_bone_global_pose(sk.find_bone("RightUpperArm")).origin
+		var across := goal - shoulder
+		var desired := Vector2(clampf(0.26 + across.z * 0.65, 0.20, 0.52), clampf(-across.x * 1.05, -0.36, 0.36))
+		lean = lean.lerp(desired, 1.0 - exp(-12.0 * delta))
+		var spine := sk.find_bone("Spine")
+		var waist := sk.get_bone_global_pose(spine)
+		waist.basis = Basis.from_euler(Vector3(lean.x, 0, lean.y)) * waist.basis
+		sk.set_bone_global_pose(spine, waist)
+		var head := sk.find_bone("Head")
+		var face := sk.get_bone_global_pose(head)
+		var forward := (face.basis * sk.get_bone_global_rest(head).basis.inverse() * Vector3.BACK).normalized()
+		var look := Quaternion(forward, (goal - face.origin).normalized())
+		var blend := minf(1.0, deg_to_rad(36.0) / maxf(look.get_angle(), 0.001))
+		face.basis = Basis(Quaternion.IDENTITY.slerp(look, blend)) * face.basis
+		sk.set_bone_global_pose(head, face)
 
 
 ## They sit down; Mom cuts. He aims where her knife goes: his piece is as big as he makes it.
@@ -1063,37 +1392,119 @@ func _piece() -> void:
 	_stage.walk(_player, [&"ChairAisle", &"InsideTurn", &"TableEndAisle", &"DannyTable"], 1.0)
 	await _stage.walk(_thomas, [&"ThomasBeforeSeat"], 0.9)
 	await _stage.sit(_thomas, _stage.mark(&"ThomasSeat"), 1.2)
-	_stage.face(_claire, _cake.global_position, 0.4)
+	while _claire.global_position.distance_to(_stage.mark(&"ClaireCut").global_position) > 0.02:
+		await get_tree().process_frame
+	await _stage.face(_claire, _cake.global_position, 0.4).finished
 	_stage.face(_player, _cake.global_position, 0.4)
 	await _stage.line(CHOOSE)
 	var knife: Node3D = $Kitchen/Knife
+	# All slice sizes keep the handle on Claire's side of the table.
+	var first := 0.18
+	var angle := deg_to_rad(lerpf(25.0, 150.0, 0.35))
+	var top := _cake.icing.position.y
+	var blade_at := func(heading: float, stroke: float) -> void:
+		var radial := Basis(Vector3.UP, -heading)
+		var pitch := lerpf(deg_to_rad(10.0), deg_to_rad(3.5), stroke)
+		# The edge starts above the icing and rocks down to the plate. A short
+		# draw through the sponge keeps the tip on the chosen radial cut.
+		var tip := radial * Vector3(-0.009 * sin(PI * stroke), lerpf(top + 0.015, 0.011, stroke), 0)
+		knife.global_transform = _cake.global_transform * Transform3D(radial * Basis(Vector3.BACK, pitch), tip)
+	blade_at.call(first + angle, 0.0)
+	var wrist := Marker3D.new()
+	wrist.name = "ServingWrist"
+	knife.add_child(wrist)
+	# +X runs from the blade tip toward the handle. Her knuckles lie above
+	# the grip with her thumb on the far side of it.
+	var along := Vector3(-0.198, 0.139, 0.970).normalized()
+	var palm := Vector3(-0.112, -0.987, 0.118).slide(along).normalized()
+	wrist.basis = Basis(along.cross(palm), along, palm)
+	wrist.position = Vector3(0.2275, 0.0194, -0.0896)
+	var elbow := Marker3D.new()
+	_claire.add_child(elbow)
+	elbow.position = Vector3(0.31, 1.08, -0.08)
+	var rig := _claire.find_child("GeneralSkeleton", true, false) as Skeleton3D
+	var lean := ServingPosture.new()
+	lean.tool = knife
+	lean.influence = 0.0
+	rig.add_child(lean)
+	create_tween().tween_property(lean, "influence", 1.0, 0.55)
+	var reach := _stage.reach(_claire, "Right", wrist, elbow, 0.60)
+	var grasp := HandGrip.on(_claire, "Right", wrist, false, Vector3(55, 68, 37))
+	grasp.influence = 0.0
+	create_tween().tween_property(grasp, "influence", 1.0, 0.55)
+	await _stage.wait(0.65)
 	knife.visible = true
-	_shot(_cake.global_position + Vector3(0.0, 0.75, 0.42), _cake.global_position, 34.0)
+	_tool_shot(_cake.global_position + Vector3(0.18, 0.56, -0.60), _cake.global_position + Vector3(0, 0.085, 0.03), 40.0)
 	_gesture.start(Vector2(0.35, 0.5))
-	_hud.show_prompt(true, "Move to choose your piece, then cut")
-	var first := -2.4  # her first cut, already made: the mouse moves the second
-	var angle := 0.0
-	$Kitchen/FirstCut.global_transform = Transform3D(Basis(Vector3.UP, -first), _cake.global_position + Vector3(0, Cake.HEIGHT + 0.006, 0))
+	_hud.show_prompt(true, "Move left or right to choose a slice, then press to cut")
+	$Kitchen/FirstCut.global_transform = _cake.global_transform * Transform3D(Basis(Vector3.UP, -first), Vector3.UP * (top + 0.002))
 	$Kitchen/FirstCut.visible = true
 	while not _gesture.just_pressed:
 		await get_tree().process_frame
-		angle = deg_to_rad(lerpf(25.0, 150.0, _gesture.hand.x))
-		knife.global_transform = Transform3D(Basis(Vector3.UP, -(first + angle)), _cake.global_position + Vector3(0, Cake.HEIGHT + 0.01, 0))
+		var chosen := deg_to_rad(lerpf(25.0, 150.0, _gesture.hand.x))
+		angle = move_toward(angle, chosen, deg_to_rad(300.0) * get_process_delta_time())
+		blade_at.call(first + angle, 0.0)
+	var selected := deg_to_rad(lerpf(25.0, 150.0, _gesture.hand.x))
 	_gesture.stop()
 	_hud.show_prompt(false)
+	if absf(selected - angle) > 0.001:
+		var align := create_tween()
+		align.tween_method(func(a: float) -> void: blade_at.call(first + a, 0.0), angle, selected, absf(selected - angle) / deg_to_rad(300.0))
+		await align.finished
+	angle = selected
 	$Sounds/Knife.play()
-	_stage.play(_claire, &"Interact", &"Idle")
-	await _stage.wait(0.7)
-	knife.visible = false
-	$Kitchen/FirstCut.visible = false
+	var stroke := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	stroke.tween_method(func(depth: float) -> void: blade_at.call(first + angle, depth), 0.0, 1.0, 0.60)
+	await stroke.finished
 	var slice := _cake.cut(first, first + angle)
+	$Kitchen/FirstCut.visible = false
 	var plate: Vector3 = _stage.mark(&"DannyPlate").global_position
-	var t := create_tween()
-	t.tween_property(slice, "global_position", slice.global_position + Vector3(0, 0.1, 0), 0.4)
-	t.tween_property(slice, "global_position", plate - slice.global_basis * (Vector3(cos(first + angle / 2.0), 0, sin(first + angle / 2.0)) * Cake.RADIUS * 0.5), 0.9)
+	var plate_view := plate.lerp(_cake.global_position, 0.5) + Vector3(0.085, 0.07, 0.07)
+	_shot_to(plate_view + Vector3(0.15, 0.63, -0.68), plate_view, 48.0, 0.65)
+	# Draw the blade out along the cut, turn it flat beyond the rim, and slide
+	# it under the chosen piece. The slice travels on the blade to Danny's plate.
+	var cut_dir := Vector3(cos(first + angle), 0, sin(first + angle))
+	var middle := first + angle * 0.5
+	var serving_dir := Vector3(cos(middle), 0, sin(middle))
+	var flat := _cake.global_transform * Transform3D(Basis(Vector3.UP, -middle) * Basis(Vector3.BACK, deg_to_rad(14.0)) * Basis(Vector3.RIGHT, PI * 0.5), Vector3.UP * 0.003)
+	var withdraw := knife.global_position + Vector3.UP * 0.11 + _cake.global_basis * cut_dir * 0.04
+	var outside := flat.origin + _cake.global_basis * serving_dir * (Cake.RADIUS + 0.018)
+	var serve := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	serve.tween_property(knife, "global_position", withdraw, 0.28)
+	serve.tween_property(knife, "global_transform", Transform3D(flat.basis, outside + Vector3.UP * 0.09), 0.68)
+	serve.tween_property(knife, "global_position", outside, 0.24)
+	serve.tween_property(knife, "global_transform", flat, 0.28)
+	await serve.finished
+	var land := plate - slice.global_basis * serving_dir * Cake.RADIUS * 0.5
+	var blade_offset := knife.global_position - slice.global_position
+	var t := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	for move: Array in [[slice.global_position + Vector3.UP * 0.085, 0.25], [land + Vector3.UP * 0.085, 0.70], [land, 0.25]]:
+		t.tween_property(slice, "global_position", move[0], move[1])
+		t.parallel().tween_property(knife, "global_position", move[0] + blade_offset, move[1])
 	await t.finished
 	$Sounds/Plate.play()
+	var clear := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	clear.tween_property(knife, "global_position", knife.global_position + _cake.global_basis * serving_dir * (Cake.RADIUS + 0.025), 0.32)
+	var rest := _stage.mark(&"KnifeRest").global_transform
+	var on_tip := Transform3D(rest.basis * Basis(Vector3.UP, deg_to_rad(16.0)), rest.origin)
+	clear.tween_property(knife, "global_transform", on_tip.translated(Vector3.UP * 0.095), 0.55)
+	clear.tween_property(knife, "global_transform", on_tip, 0.32)
+	await clear.finished
+	wrist.top_level = true
+	_stage.release(grasp, 0.24)
+	var set_down := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	set_down.tween_property(knife, "global_transform", rest, 0.18)
+	set_down.tween_property(wrist, "global_position", wrist.global_position + Vector3.UP * 0.075, 0.30)
+	await set_down.finished
+	var retreat := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	retreat.tween_property(wrist, "global_position", _claire.to_global(Vector3(0.19, 1.04, -0.02)), 0.42)
+	await retreat.finished
+	_stage.release(reach, 0.35)
+	_stage.release(lean, 0.55)
 	_shot_end()
+	await _stage.wait(0.45)
+	wrist.queue_free()
+	elbow.queue_free()
 	for text: String in BIG_ONE:
 		await _stage.line(text)
 	await _stage.wait(1.5)  # a shared, ordinary laugh
@@ -1249,6 +1660,12 @@ func _shot(from: Vector3, at: Vector3, fov: float, up := Vector3.UP) -> void:
 	_cam.make_current()
 
 
+## The pencil or utensil shows exactly where input lands in a close-up.
+func _tool_shot(from: Vector3, at: Vector3, fov: float, up := Vector3.UP) -> void:
+	_body.hide()
+	_shot(from, at, fov, up)
+
+
 ## Moves the hands-on view somewhere else, smoothly (in on the bowl for the stirring).
 func _shot_to(from: Vector3, at: Vector3, fov: float, seconds: float) -> void:
 	var start := _cam.global_transform
@@ -1259,6 +1676,7 @@ func _shot_to(from: Vector3, at: Vector3, fov: float, seconds: float) -> void:
 
 
 func _shot_end() -> void:
+	_body.show()
 	(_player.find_child("ThirdPersonCamera", true, false) as Camera3D).make_current()
 
 

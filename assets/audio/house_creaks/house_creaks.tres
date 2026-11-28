@@ -5,11 +5,16 @@
 [ext_resource type="AudioStream" uid="uid://culdpi81q3f04" path="res://assets/audio/house_creaks/creak_3.ogg" id="3"]
 [ext_resource type="AudioStream" uid="uid://by22xyv4utfo" path="res://assets/audio/house_creaks/creak_4.ogg" id="4"]
 
+[sub_resource type="AudioStreamSynchronized" id="DistantCreak"]
+stream_count = 1
+stream_0/stream = ExtResource("4")
+stream_0/volume = 8.0
+
 [resource]
 random_pitch = 1.15
-random_volume_offset_db = 4.0
+random_volume_offset_db = 1.5
 streams_count = 4
 stream_0/stream = ExtResource("1")
 stream_1/stream = ExtResource("2")
 stream_2/stream = ExtResource("3")
-stream_3/stream = ExtResource("4")
+stream_3/stream = SubResource("DistantCreak")

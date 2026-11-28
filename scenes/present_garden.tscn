@@ -36,12 +36,6 @@ story_chapter = true
 [node name="Steps" type="AudioStreamPlayer3D" parent="Player"]
 script = ExtResource("13_r")
 
-[node name="HandHold" type="Marker3D" parent="Player/Camera3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, -0.72, -0.5)
-
-[node name="HandElbow" type="Marker3D" parent="Player/Camera3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, -1.1, -0.7)
-
 [node name="Marks" parent="." instance=ExtResource("arrival_marks")]
 
 [node name="Stage" type="Node" parent="." node_paths=PackedStringArray("marks", "hud")]
@@ -91,6 +85,11 @@ offset = Vector3(0.04, -0.3, 0.02)
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
 
 [node name="Garden" type="Node3D" parent="Reunion"]
+
+[node name="BenchCamera" type="Camera3D" parent="Reunion/Garden"]
+position = Vector3(-0.12, 1.34, -2.15)
+rotation = Vector3(-0.17, -3.086, 0)
+fov = 43.0
 
 [node name="SitSpot" type="Area3D" parent="Reunion/Garden"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.47, 0.43, 9.6)
