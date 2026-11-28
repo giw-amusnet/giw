@@ -1,0 +1,62 @@
+Audrey Reed
+Search for a cue ID, filename, or words from the script.
+
+S09_004  s09_004_hi_what_time_will_you_be_home.mp3  [pending]
+  Honey · Story_Script.md line 1006 · spoken · phone
+  Hi. What time will you be home?
+
+S09_006  s09_006_daniel_its_audrey_your_wife_can_you.mp3  [pending]
+  Honey · Story_Script.md line 1014 · spoken · phone
+  Daniel? It's Audrey. Your wife. Can you hear me?
+
+S09_008  s09_008_yes_are_you_all_right.mp3  [pending]
+  Honey · Story_Script.md line 1022 · spoken · phone
+  Yes. Are you all right?
+
+S09_010  s09_010_okay_take_a_minute_lily_wants_to.mp3  [exported]
+  Honey · Story_Script.md line 1030 · spoken · phone
+  Okay. Take a minute. Lily wants to show you her drawing.
+
+S09_012  s09_012_yes_here_at_home_shes_been_asking.mp3  [pending]
+  Honey · Story_Script.md line 1038 · spoken · phone
+  Yes, here at home. She's been asking when Daddy's coming back.
+
+S09_014  s09_014_im_asking_him.mp3  [pending]
+  Honey · Story_Script.md line 1046 · spoken · phone, slightly away from the receiver
+  I'm asking him.
+
+S09_016  s09_016_she_wants_you_to_see_it_before.mp3  [pending]
+  Honey · Story_Script.md line 1054 · spoken · phone
+  She wants you to see it before she adds anything else.
+
+S09_018  s09_018_if_youre_going_to_be_a_while.mp3  [pending]
+  Honey · Story_Script.md line 1062 · spoken · phone
+  If you're going to be a while, we can come over later.
+
+S09_020  s09_020_all_right_keep_your_phone_on.mp3  [pending]
+  Honey · Story_Script.md line 1070 · spoken · phone
+  All right. Keep your phone on.
+
+S17_001  s17_001_hello_we_made_it.mp3  [pending]
+  The Girl at the Door · Story_Script.md line 2015 · spoken · from the doorway
+  Hello? We made it.
+
+S17_007  s17_007_they_were_in_the_toy_box_both.mp3  [pending]
+  The Girl at the Door · Story_Script.md line 2045 · spoken
+  They were in the toy box. Both of them, somehow.
+
+S17_009  s17_009_you_sounded_strange_on_the_phone_are.mp3  [pending]
+  The Girl at the Door · Story_Script.md line 2057 · spoken
+  You sounded strange on the phone. Are you all right?
+
+S17_011  s17_011_all_right_we_have_the_drive_home.mp3  [pending]
+  The Girl at the Door · Story_Script.md line 2065 · spoken
+  All right. We have the drive home.
+
+S17_016  s17_016_ill_give_your_grandma_a_hand.mp3  [pending]
+  The Girl at the Door · Story_Script.md line 2085 · repeat
+  I'll give your grandma a hand.
+
+S19_010  s19_010_that_includes_you_lily.mp3  [pending]
+  This Way · Story_Script.md line 2350 · spoken · nearby
+  That includes you, Lily.

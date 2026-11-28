@@ -1,0 +1,50 @@
+Henry Mercer
+Search for a cue ID, filename, or words from the script.
+
+S07_021  s07_021_arthur_have_you_got_a_minute.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 750 · spoken · offscreen
+  Arthur? Have you got a minute?
+
+S07_023  s07_023_a_chair_i_thought_id_start_small.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 758 · spoken · offscreen
+  A chair. I thought I'd start small.
+
+S08_001  s08_001_heard_you_working_thought_you_might_have.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 805 · spoken
+  Heard you working. Thought you might have a look at this.
+
+S08_002  s08_002_it_wobbles_whenever_anyone_sits_down.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 809 · spoken
+  It wobbles whenever anyone sits down.
+
+S08_004  s08_004_very_helpful_shall_i_take_it_home.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 817 · spoken
+  Very helpful. Shall I take it home?
+
+S08_007  s08_007_here.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 831 · spoken
+  Here?
+
+S08_010  s08_010_i_havent_moved.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 853 · spoken
+  I haven't moved.
+
+S08_013  s08_013_i_was_trying_to_get_the_garden.mp3  [pending]
+  Someone to Hold the Other End · Story_Script.md line 867 · spoken
+  I was trying to get the garden ready before my granddaughter comes round.
+
+S08_015  s08_015_audrey_shes_seven_shell_want_to_know.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 875 · spoken
+  Audrey. She's seven. She'll want to know who broke her chair.
+
+S08_018  s08_018_you_dont_mind.mp3  [pending]
+  Someone to Hold the Other End · Story_Script.md line 891 · spoken
+  You don't mind?
+
+S08_021  s08_021_shell_like_that.mp3  [pending]
+  Someone to Hold the Other End · Story_Script.md line 903 · spoken
+  She'll like that.
+
+S08_023  s08_023_after_lunch_ill_bring_something_for_tea.mp3  [pending]
+  Someone to Hold the Other End · Story_Script.md line 911 · spoken
+  After lunch. I'll bring something for tea.
