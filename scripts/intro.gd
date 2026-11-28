@@ -1,10 +1,11 @@
 extends Node
-## The opening. Outside the locked house before dawn: try the front door, find grandma's photo through
-## the study window (the only light left on), hold E to focus on it, and get pulled into her memory.
+## The opening. Outside the locked house on a foggy morning: try the front door, find Senna's portrait above
+## the mantel through the boarded living-room window, hold E to focus on it, and get pulled into her memory.
+## Once the memory has been played (Story.memory_done), return_2008.gd runs the present instead.
 ## Finds the door and the photo by group: "intro_door" (an Interactable) and "intro_photo" (the photo,
 ## with an Interactable child and a FocusPoint marker where the camera ends up).
 
-const MEMORY_SCENE := "res://scenes/memory_grandma.tscn"
+const MEMORY_SCENE := "res://scenes/memory_1977.tscn"
 const DOOR_LINES: PackedStringArray = ["It's locked...", "Maybe I can see inside through one of the windows."]
 const DOOR_AGAIN_LINES: PackedStringArray = ["Still locked."]
 
@@ -31,6 +32,8 @@ var _door_tried := false
 
 
 func _ready() -> void:
+	if Story.memory_done:
+		return
 	_door = get_tree().get_first_node_in_group(&"intro_door") as Interactable
 	var photo_root := get_tree().get_first_node_in_group(&"intro_photo")
 	_photo = photo_root.find_child("Interactable", true, false) as Interactable
@@ -42,6 +45,13 @@ func _ready() -> void:
 	_photo.interacted.connect(_on_photo_focused)
 	_hud.watch(_interactor)
 	_hud.fade_from_black(fade_in_time)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	# debug builds: F9 jumps straight into the memory
+	if OS.is_debug_build() and event is InputEventKey and event.pressed and event.keycode == KEY_F9 and not Story.memory_done:
+		Era.current = Era.Period.THEN
+		get_tree().change_scene_to_file(MEMORY_SCENE)
 
 
 func _on_door_tried() -> void:

@@ -1,0 +1,255 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/floral_jacquard/floral_jacquard_diff.jpg" id="1_floral_jacqu"]
+[ext_resource type="Texture2D" path="res://assets/textures/floral_jacquard/floral_jacquard_nor.jpg" id="2_floral_jacqu"]
+[ext_resource type="Texture2D" path="res://assets/textures/cotton_jersey/cotton_jersey_diff.jpg" id="3_cotton_jerse"]
+[ext_resource type="Texture2D" path="res://assets/textures/cotton_jersey/cotton_jersey_nor.jpg" id="4_cotton_jerse"]
+[ext_resource type="PackedScene" path="res://assets/models/potted_plant_04/potted_plant_04.gltf" id="5_potted_plant"]
+[ext_resource type="PackedScene" path="res://assets/models/small_wooden_table_01/small_wooden_table_01.gltf" id="6_small_wooden"]
+[ext_resource type="PackedScene" path="res://assets/models/alarm_clock_01/alarm_clock_01.gltf" id="7_alarm_clock_"]
+[ext_resource type="Shader" path="res://shaders/flame.gdshader" id="8_flame"]
+[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="9_flicker_ligh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.55, 0.42, 0.62, 1)
+albedo_texture = ExtResource("1_floral_jacqu")
+normal_enabled = true
+normal_texture = ExtResource("2_floral_jacqu")
+roughness = 0.95
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.3, 0.2, 0.12, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.7, 0.45, 0.35, 1)
+albedo_texture = ExtResource("1_floral_jacqu")
+normal_enabled = true
+normal_texture = ExtResource("2_floral_jacqu")
+roughness = 0.95
+uv1_scale = Vector3(1, 1, 1)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.55, 0.2, 0.2, 1)
+albedo_texture = ExtResource("3_cotton_jerse")
+normal_enabled = true
+normal_texture = ExtResource("4_cotton_jerse")
+roughness = 0.95
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(0.2, 0.35, 0.3, 1)
+albedo_texture = ExtResource("3_cotton_jerse")
+normal_enabled = true
+normal_texture = ExtResource("4_cotton_jerse")
+roughness = 0.95
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(0.8, 0.7, 0.45, 1)
+albedo_texture = ExtResource("3_cotton_jerse")
+normal_enabled = true
+normal_texture = ExtResource("4_cotton_jerse")
+roughness = 0.95
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(0.25, 0.25, 0.45, 1)
+albedo_texture = ExtResource("3_cotton_jerse")
+normal_enabled = true
+normal_texture = ExtResource("4_cotton_jerse")
+roughness = 0.95
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.4, 1)
+emission_enabled = true
+emission = Color(1, 0.72, 0.4, 1)
+emission_energy_multiplier = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_9"]
+radius = 0.07
+height = 0.14
+radial_segments = 12
+rings = 6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(0.92, 0.53, 0.44)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_11"]
+shader = ExtResource("8_flame")
+
+[sub_resource type="QuadMesh" id="QuadMesh_12"]
+size = Vector2(0.05, 0.09)
+
+[sub_resource type="QuadMesh" id="QuadMesh_13"]
+size = Vector2(0.05, 0.09)
+
+[sub_resource type="SphereMesh" id="SphereMesh_14"]
+radius = 0.05
+height = 0.1
+radial_segments = 12
+rings = 6
+
+[sub_resource type="QuadMesh" id="QuadMesh_15"]
+size = Vector2(0.035, 0.07)
+
+[node name="UpstairsThen" type="Node3D" groups=["era_then"]]
+
+[node name="Landing" type="Node3D" parent="."]
+
+[node name="BulbGlow" type="MeshInstance3D" parent="Landing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4, -3.8)
+mesh = SubResource("SphereMesh_9")
+material_override = SubResource("StandardMaterial3D_8")
+cast_shadow = 0
+
+[node name="BulbLight" type="OmniLight3D" parent="Landing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, -3.8)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 1.2
+omni_range = 6
+shadow_enabled = true
+
+[node name="LanternLight" type="OmniLight3D" parent="Landing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.85, 1.9)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 0.9
+omni_range = 4.5
+shadow_enabled = true
+
+[node name="potted_plant_04" parent="Landing" instance=ExtResource("5_potted_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.13, 3.53, 1.6)
+
+[node name="ChildsRoom" type="Node3D" parent="."]
+
+[node name="NightLight" type="OmniLight3D" parent="ChildsRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.45, 4.05, 4.4)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 1.4
+omni_range = 6
+shadow_enabled = true
+
+[node name="Desk" parent="ChildsRoom" instance=ExtResource("6_small_wooden")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 3, 0.42)
+
+[node name="Collision" type="StaticBody3D" parent="ChildsRoom/Desk"]
+
+[node name="Shape" type="CollisionShape3D" parent="ChildsRoom/Desk/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.265, 0)
+shape = SubResource("BoxShape3D_10")
+
+[node name="alarm_clock_01" parent="ChildsRoom" instance=ExtResource("7_alarm_clock_")]
+transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, -6.6, 3.77, 4.15)
+
+[node name="CurtainPanel1" type="CSGBox3D" parent="ChildsRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.84, 4.42, 2.1)
+size = Vector3(0.07, 1.75, 0.42)
+material = SubResource("StandardMaterial3D_1")
+
+[node name="CurtainPanel2" type="CSGBox3D" parent="ChildsRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.84, 4.42, 3.9)
+size = Vector3(0.07, 1.75, 0.42)
+material = SubResource("StandardMaterial3D_1")
+
+[node name="CurtainRod" type="CSGBox3D" parent="ChildsRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.84, 5.32, 3)
+size = Vector3(0.03, 0.03, 2.4)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="SewingRoom" type="Node3D" parent="."]
+
+[node name="LampLight" type="OmniLight3D" parent="SewingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 4.1, -5.35)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 1.5
+omni_range = 6
+shadow_enabled = true
+
+[node name="LampFlame" type="MeshInstance3D" parent="SewingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 3.975, -5.5)
+mesh = SubResource("QuadMesh_12")
+material_override = SubResource("ShaderMaterial_11")
+cast_shadow = 0
+instance_shader_parameters/phase = 1
+
+[node name="LampFlameb" type="MeshInstance3D" parent="SewingRoom"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.3, 3.975, -5.5)
+mesh = SubResource("QuadMesh_13")
+material_override = SubResource("ShaderMaterial_11")
+cast_shadow = 0
+instance_shader_parameters/phase = 1
+
+[node name="Rug" type="CSGBox3D" parent="SewingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 3.022, -3.2)
+size = Vector3(2.2, 0.012, 1.6)
+material = SubResource("StandardMaterial3D_3")
+
+[node name="FabricBolt1" type="CSGCylinder3D" parent="SewingRoom"]
+transform = Transform3D(0.994522, -0.104528, 0, 0.104274, 0.992099, 0.069756, -0.007292, -0.069374, 0.997564, -6.6, 3.55, -5.6)
+radius = 0.075
+height = 1.1
+material = SubResource("StandardMaterial3D_4")
+
+[node name="FabricBolt2" type="CSGCylinder3D" parent="SewingRoom"]
+transform = Transform3D(0.987688, -0.156434, 0, 0.156053, 0.985282, 0.069756, -0.010912, -0.068898, 0.997564, -6.46, 3.55, -5.4)
+radius = 0.075
+height = 1.1
+material = SubResource("StandardMaterial3D_5")
+
+[node name="FabricBolt3" type="CSGCylinder3D" parent="SewingRoom"]
+transform = Transform3D(0.978148, -0.207912, 0, 0.207405, 0.975765, 0.069756, -0.014503, -0.068232, 0.997564, -6.6, 3.55, -5.2)
+radius = 0.075
+height = 1.1
+material = SubResource("StandardMaterial3D_6")
+
+[node name="FabricBolt4" type="CSGCylinder3D" parent="SewingRoom"]
+transform = Transform3D(0.965926, -0.258819, 0, 0.258189, 0.963573, 0.069756, -0.018054, -0.06738, 0.997564, -6.46, 3.55, -5)
+radius = 0.075
+height = 1.1
+material = SubResource("StandardMaterial3D_7")
+
+[node name="BoxRoom" type="Node3D" parent="."]
+
+[node name="BulbCord" type="CSGBox3D" parent="BoxRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 5.5, 3)
+size = Vector3(0.008, 0.4, 0.008)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="BulbGlow" type="MeshInstance3D" parent="BoxRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 5.28, 3)
+mesh = SubResource("SphereMesh_14")
+material_override = SubResource("StandardMaterial3D_8")
+cast_shadow = 0
+
+[node name="BulbLight" type="OmniLight3D" parent="BoxRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 5.1, 3)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 1.5
+omni_range = 6
+shadow_enabled = true
+
+[node name="Bathroom" type="Node3D" parent="."]
+
+[node name="CandleLight" type="OmniLight3D" parent="Bathroom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 4.15, -5)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 0.8
+omni_range = 4.5
+script = ExtResource("9_flicker_ligh")
+strength = 0.1
+
+[node name="CandleFlame" type="MeshInstance3D" parent="Bathroom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.72, 4.005, -5.06)
+mesh = SubResource("QuadMesh_15")
+material_override = SubResource("ShaderMaterial_11")
+cast_shadow = 0
+instance_shader_parameters/phase = 2

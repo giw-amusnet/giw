@@ -59,6 +59,7 @@ fov = 70.0
 
 [node name="Interactor" type="RayCast3D" parent="Camera3D"]
 script = ExtResource("4_interactor")
+reach = 9.0
 
 [node name="Body" type="Node3D" parent="." unique_id=119213856]
 visible = false

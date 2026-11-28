@@ -45,6 +45,7 @@ size = Vector3(0.92, 2.05, 0.085)
 
 [node name="RoomDoor" type="Node3D" unique_id=1282530739 node_paths=PackedStringArray("leaf")]
 script = ExtResource("1_460au")
+paint_ages = true
 leaf = NodePath("Hinge")
 hinge_axis = Vector3(0, -1, 0)
 

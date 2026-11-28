@@ -6,6 +6,7 @@ extends CanvasLayer
 @onready var _subtitle: Label = $Subtitle
 @onready var _focus: ColorRect = $Focus
 @onready var _fade: ColorRect = $Fade
+@onready var _timer: Label = $Timer
 
 var _interactor: Interactor
 var _prompt_tween: Tween
@@ -17,6 +18,7 @@ var _say_id := 0
 func _ready() -> void:
 	_prompt.modulate.a = 0.0
 	_subtitle.modulate.a = 0.0
+	_timer.visible = false
 	set_focus(0.0)
 
 
@@ -88,6 +90,28 @@ func fade_from_black(seconds: float) -> void:
 	_fade.color.a = 1.0
 	_fade_tween = create_tween()
 	_fade_tween.tween_property(_fade, "color:a", 0.0, seconds).set_ease(Tween.EASE_IN)
+
+
+func fade_to_black(seconds: float) -> void:
+	_kill_fade()
+	_fade_tween = create_tween()
+	_fade_tween.tween_property(_fade, "color:a", 1.0, seconds)
+
+
+## Seconds left, as a small number at the top of the screen.
+func show_timer(seconds: float) -> void:
+	_timer.visible = true
+	_timer.text = str(ceili(seconds))
+
+
+func hide_timer() -> void:
+	_timer.visible = false
+
+
+## Shows the key prompt without anything being looked at (a timed press in a cutscene).
+func show_prompt(on: bool) -> void:
+	_prompt.hold = false
+	_tween_prompt(1.0 if on else 0.0)
 
 
 ## Cut straight to black.
