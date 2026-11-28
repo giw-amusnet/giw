@@ -74,4 +74,5 @@ toggle_view={
 
 [rendering]
 
+anti_aliasing/quality/use_taa=true
 rendering_device/driver.windows="d3d12"

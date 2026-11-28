@@ -11,7 +11,7 @@ var _last_exposure := -1.0
 func apply_to(house: Node3D, furnishings: Node3D, keep_arrival_weather := false) -> void:
 	super(house, furnishings, keep_arrival_weather)
 	furnishings.apply_garden_reflections($WindowReflections.reflection_mask)
-	_light_corridor_lamp(house)
+	_light_corridor_lamp(house, keep_arrival_weather)
 	if keep_arrival_weather:
 		$IndoorDust.hide()
 		set_process(false)
@@ -34,21 +34,25 @@ func apply_to(house: Node3D, furnishings: Node3D, keep_arrival_weather := false)
 		present.get_node(opening).add_child(WINDOW_SKYLIGHT.instantiate())
 
 
-func _light_corridor_lamp(house: Node3D) -> void:
+func _light_corridor_lamp(house: Node3D, keep_oil_lamp := false) -> void:
 	var oil_lamp: Node3D = house.get_node("LivingRoom/vintage_oil_lamp")
 	var light: OmniLight3D = oil_lamp.get_node("DimLamplight")
 	var bulb: CSGCombiner3D = house.get_node("Hallway/DimBulb")
+	if keep_oil_lamp:
+		# Under the arrival weather the sitting room stays lit by its oil lamp, as on the arrival map.
+		light = light.duplicate()
+		bulb.add_child(light)
+	else:
+		light.owner = null
+		light.reparent(bulb, false)
+		# On the story return the oil lamp has already made its glass transparent for the wick.
+		var chimney: MeshInstance3D = oil_lamp.get_node("vintage_oil_lamp_glass")
+		chimney.set_surface_override_material(0, null)
 	light.get_node("Wick").free()
-	light.owner = null
-	light.reparent(bulb, false)
 	light.position = Vector3.ZERO
 	light.light_color = Color(1.0, 0.75, 0.43)
 	light.light_energy = 1.65
 	light.omni_range = 3.15
-
-	# On the story return the oil lamp has already made its glass transparent for the wick.
-	var chimney: MeshInstance3D = oil_lamp.get_node("vintage_oil_lamp_glass")
-	chimney.set_surface_override_material(0, null)
 	var globe: CSGBox3D = bulb.get_node("CSGBox3D")
 	var glass := globe.material.duplicate() as StandardMaterial3D
 	glass.emission_enabled = true
