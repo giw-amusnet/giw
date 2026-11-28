@@ -46,9 +46,14 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	check(ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/apartment.tscn", "the game starts in the apartment")
+	check(load("res://scripts/main_menu.gd").FIRST_SCENE == "res://scenes/apartment.tscn", "Play in the main menu starts in the apartment")
 	check(root.get_node_or_null("Transition") != null, "Transition autoload present")
 	change_scene_to_file("res://scenes/apartment.tscn")
+	# the swap happens on a later frame; after a slow load several physics steps can run before it
+	for i in 300:
+		if current_scene != null:
+			break
+		await process_frame
 	await frames(5)
 	var apt := current_scene
 	check(apt != null and apt.name == "Apartment", "apartment loaded")

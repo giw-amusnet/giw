@@ -52,7 +52,7 @@ func _ready() -> void:
 	_photo.interacted.connect(_on_photo_focused)
 	_hud.watch(_interactor)
 	_hud.fade_from_black(fade_in_time)
-	await get_tree().create_timer(1.2).timeout
+	await get_tree().create_timer(1.2, false).timeout
 	_hud.caption("Bellwash", 3.0)
 
 
@@ -105,6 +105,6 @@ func _on_photo_focused() -> void:
 	for n in get_tree().get_nodes_in_group(&"ambience"):
 		if n.has_method("stop"):
 			n.stop()
-	await get_tree().create_timer(black_time).timeout
+	await get_tree().create_timer(black_time, false).timeout
 	Era.current = Era.Period.THEN
 	get_tree().change_scene_to_file(MEMORY_SCENE)

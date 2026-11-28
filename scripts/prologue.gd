@@ -200,4 +200,4 @@ func _lock(on: bool) -> void:
 
 
 func _wait(seconds: float) -> Signal:
-	return get_tree().create_timer(seconds).timeout
+	return get_tree().create_timer(seconds, false).timeout

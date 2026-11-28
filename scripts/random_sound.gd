@@ -12,4 +12,4 @@ func _ready() -> void:
 
 
 func _wait() -> void:
-	get_tree().create_timer(randf_range(min_gap, max_gap)).timeout.connect(play)
+	get_tree().create_timer(randf_range(min_gap, max_gap), false).timeout.connect(play)

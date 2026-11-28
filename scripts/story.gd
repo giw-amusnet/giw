@@ -7,3 +7,10 @@ var memory_done := false
 var door_locked := true
 ## What she carried downstairs: &"schoolbooks", &"application", &"blanket".
 var items: Array[StringName] = []
+
+
+## Back to how a new game starts (the main menu calls it on Play).
+func reset() -> void:
+	memory_done = false
+	door_locked = true
+	items.clear()
