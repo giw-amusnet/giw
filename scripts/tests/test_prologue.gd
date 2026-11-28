@@ -225,15 +225,11 @@ func _run() -> void:
 	check(player.input_locked, "leaving: player locked")
 	await create_timer(1.6).timeout
 	check((hud.get_node("Fade") as ColorRect).color.a > 0.99 if is_instance_valid(hud) else true, "screen black")
-	await frames(5)
-	check(root.get_node("Transition").busy, "on the road")
-	check(current_scene == null and not is_instance_valid(apt), "apartment freed before the house loads")
-	var tr_audio: AudioStreamPlayer = root.get_node("Transition").get("_audio")
-	check(tr_audio.playing and tr_audio.stream != null and tr_audio.stream.get_length() > 10.0, "the drive is playing (%.1f s long)" % (tr_audio.stream.get_length() if tr_audio.stream else 0.0))
-	await create_timer(1.0).timeout
-	check(tr_audio.get_playback_position() > 0.3, "the drive sound advances (%.2f s)" % tr_audio.get_playback_position())
+	# the street: he walks to his car and drives off (brinport_street.gd), then Bellwash
+	check(await _until_scene("BrinportStreet", 10.0), "out in the street")
+	check(not is_instance_valid(apt), "the flat is gone")
 	Engine.time_scale = 4.0
-	await create_timer(15.5).timeout
+	check(await _until_scene("Main", 40.0), "drove off to Bellwash")
 	Engine.time_scale = 1.0
 	await frames(10)
 	check(current_scene != null and current_scene.name == "Main", "arrived: the house scene (%s)" % (current_scene.name if current_scene else "none"))
@@ -247,3 +243,14 @@ func _run() -> void:
 		check((current_scene.get_node("HUD/Caption") as Label).text == "Bellwash", "Bellwash caption")
 	print("DONE fails=%d" % fails)
 	quit(fails)
+
+
+## Waits (game time, so Engine.time_scale speeds it up) until the current scene is `scene_name`, or `limit` seconds.
+func _until_scene(scene_name: String, limit: float) -> bool:
+	var waited := 0.0
+	while waited < limit:
+		if current_scene != null and current_scene.name == scene_name:
+			return true
+		await create_timer(0.25).timeout
+		waited += 0.25
+	return false

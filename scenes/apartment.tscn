@@ -44,7 +44,6 @@
 [ext_resource type="Script" path="res://scripts/letter.gd" id="42_4256f"]
 [ext_resource type="Script" path="res://scripts/prologue.gd" id="43_y8j1y"]
 [ext_resource type="Script" path="res://scripts/voiced_stage.gd" id="voice_stage"]
-[ext_resource type="AudioStream" path="res://assets/audio/drive_to_bellwash/drive_to_bellwash.wav" id="44_dg4fs"]
 [ext_resource type="AudioStream" path="res://assets/audio/landing_steps/landing_steps.wav" id="45_heh31"]
 [ext_resource type="AudioStream" path="res://assets/audio/chair_scrape/chair_scrape.wav" id="46_1td7u"]
 [ext_resource type="PackedScene" path="res://assets/models/wool_coat/wool_coat.gltf" id="47_woolcoat"]
@@ -1522,7 +1521,6 @@ front_door = NodePath("../Hall/FrontDoor")
 door_use = NodePath("../Hall/DoorUse")
 car_keys = NodePath("../Table/CarKeys")
 chair = NodePath("../Table/Chair")
-journey = ExtResource("44_dg4fs")
 
 [node name="LandingSteps" type="AudioStreamPlayer3D" parent="Prologue" unique_id=1715572235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.3, 5)

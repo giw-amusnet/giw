@@ -14,6 +14,8 @@ var grandpa_saved := false
 var parents_saved := false
 ## The reunion with Grandma in her garden has played (the hug, the bench).
 var reunited := false
+## Set by the drive from Brinport (brinport_street.gd): the house opens with the car pulling up (arrival.gd).
+var arriving := false
 ## Set by the past just before it sends him back: the present starts at the portrait instead of the gate.
 var back_from_past := false
 
@@ -37,4 +39,5 @@ func reset() -> void:
 	grandpa_saved = false
 	parents_saved = false
 	reunited = false
+	arriving = false
 	back_from_past = false

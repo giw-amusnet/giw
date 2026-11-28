@@ -8,7 +8,8 @@ extends Node
 ## the car keys from the table Daniel stops ("I'm forgetting something..."); with them it fades out and
 ## travels to the house (scenes/main.tscn) with the drive heard over black (Transition).
 
-const NEXT_SCENE := "res://scenes/main.tscn"
+## Out of the flat: the street, where he drives off (brinport_street.gd), then Bellwash.
+const NEXT_SCENE := "res://scenes/brinport_street.tscn"
 const START_LINES: PackedStringArray = ["Post? Nobody writes to me."]
 const LANDING_LINES: PackedStringArray = ["No one's there."]
 const AFTER_LETTER_LINES: PackedStringArray = [
@@ -31,8 +32,6 @@ const NO_KEYS_AGAIN_LINES: PackedStringArray = ["The car keys. I left them on th
 @export var car_keys: Node3D
 ## The chair Daniel sits on at the start.
 @export var chair: Node3D
-## Heard over black on the way to Bellwash.
-@export var journey: AudioStream
 @export var sit_eye_height := 1.12
 ## When he turns round in the chair he leans this far (world space) to look past the chair back.
 @export var lean := Vector3(0.42, 0.0, 0.1)
@@ -188,6 +187,7 @@ func _on_door() -> void:
 
 
 func _leave() -> void:
+
 	_lock(true)
 	front_door.interact()
 	_hud.fade_to_black(1.3)
@@ -195,7 +195,7 @@ func _leave() -> void:
 		if n is AudioStreamPlayer3D or n is AudioStreamPlayer:
 			create_tween().tween_property(n, "volume_db", -60.0, 1.3)
 	await _wait(1.5)
-	Transition.travel(NEXT_SCENE, journey)
+	Transition.travel(NEXT_SCENE)
 
 
 func _lock(on: bool) -> void:
