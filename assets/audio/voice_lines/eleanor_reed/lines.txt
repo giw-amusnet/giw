@@ -1,5 +1,5 @@
 Eleanor Reed
-Search for a cue ID, filename, or words from the script.
+Search for words, a cue ID, or a filename.
 
 S03_003  s03_003_i_nearly_phoned_you_this_morning_maggie.mp3  [exported]
   The Name on the Packet · Story_Script.md line 257 · spoken
@@ -129,42 +129,42 @@ S06_020  s06_020_take_your_time_love.mp3  [exported]
   An Ordinary Visit · Story_Script.md line 617 · repeat
   Take your time, love.
 
-S09_026  s09_026_on_the_little_table.mp3  [pending]
+S09_026  s09_026_on_the_little_table.mp3  [exported]
   Honey · Story_Script.md line 1127 · spoken · offscreen
   On the little table.
 
-S10_009  s10_009_i_told_him_youd_come_today.mp3  [pending]
+S10_009  s10_009_i_told_him_youd_come_today.mp3  [exported]
   You Didn't Tell Us · Story_Script.md line 1190 · spoken
   I told him you'd come today.
 
-S10_017  s10_017_weve_photographs_somewhere_you_children_painted_ever.mp3  [pending]
+S10_017  s10_017_weve_photographs_somewhere_you_children_painted_ever.mp3  [exported]
   You Didn't Tell Us · Story_Script.md line 1224 · spoken
   We've photographs somewhere. You children painted everything you could reach.
 
-S10_022  s10_022_you_didnt_tell_us_lily_was_with.mp3  [pending]
+S10_022  s10_022_you_didnt_tell_us_lily_was_with.mp3  [exported]
   You Didn't Tell Us · Story_Script.md line 1250 · spoken
   You didn't tell us Lily was with you.
 
-S11_012  s11_012_who_is_it_for.mp3  [pending]
+S11_012  s11_012_who_is_it_for.mp3  [exported]
   Upstairs Voices · Story_Script.md line 1393 · spoken
   Who is it for?
 
-S11_014  s11_014_this_one_then_theres_a_little_jar.mp3  [pending]
+S11_014  s11_014_this_one_then_theres_a_little_jar.mp3  [exported]
   Upstairs Voices · Story_Script.md line 1403 · spoken
   This one, then. There's a little jar on the table.
 
-S11_015  s11_015_from_that_first_little_pot_theyve_done.mp3  [pending]
+S11_015  s11_015_from_that_first_little_pot_theyve_done.mp3  [exported]
   Upstairs Voices · Story_Script.md line 1411 · spoken
   From that first little pot. They've done rather well, haven't they?
 
-S11_021  s11_021_keep_it_upright_love.mp3  [pending]
+S11_021  s11_021_keep_it_upright_love.mp3  [exported]
   Upstairs Voices · Story_Script.md line 1431 · repeat
   Keep it upright, love.
 
-S18_010  s18_010_would_you_like_one_for_your_room.mp3  [pending]
+S18_010  s18_010_would_you_like_one_for_your_room.mp3  [exported]
   The Life in the Notebooks · Story_Script.md line 2256 · spoken · to Lily
   Would you like one for your room?
 
-S18_012  s18_012_here_you_are.mp3  [pending]
+S18_012  s18_012_here_you_are.mp3  [exported]
   The Life in the Notebooks · Story_Script.md line 2264 · spoken
   Here you are.

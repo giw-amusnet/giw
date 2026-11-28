@@ -1831,7 +1831,7 @@
       "context": "2. Pass the clamp",
       "text": "I was trying to get the garden ready before my granddaughter comes round.",
       "audio": "henry_mercer/s08_013_i_was_trying_to_get_the_garden.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_014",
@@ -1906,7 +1906,7 @@
       "context": "3. Make room for another visit",
       "text": "You don't mind?",
       "audio": "henry_mercer/s08_018_you_dont_mind.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_019",
@@ -1921,7 +1921,7 @@
       "context": "3. Make room for another visit",
       "text": "Wouldn't have asked if I did.",
       "audio": "arthur_reed/s08_019_wouldnt_have_asked_if_i_did.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_020",
@@ -1936,7 +1936,7 @@
       "context": "3. Make room for another visit",
       "text": "She can paint the wings.",
       "audio": "daniel_reed/s08_020_child_she_can_paint_the_wings.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_021",
@@ -1951,7 +1951,7 @@
       "context": "3. Make room for another visit",
       "text": "She'll like that.",
       "audio": "henry_mercer/s08_021_shell_like_that.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_022",
@@ -1966,7 +1966,7 @@
       "context": "3. Make room for another visit",
       "text": "After lunch?",
       "audio": "arthur_reed/s08_022_after_lunch.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_023",
@@ -1981,7 +1981,7 @@
       "context": "3. Make room for another visit",
       "text": "After lunch. I'll bring something for tea.",
       "audio": "henry_mercer/s08_023_after_lunch_ill_bring_something_for_tea.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_024",
@@ -1996,7 +1996,7 @@
       "context": "3. Make room for another visit",
       "text": "Then we're agreed.",
       "audio": "arthur_reed/s08_024_then_were_agreed.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_025",
@@ -2011,7 +2011,7 @@
       "context": "3. Make room for another visit",
       "text": "You were a help today, Danny.",
       "audio": "arthur_reed/s08_025_you_were_a_help_today_danny.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_026",
@@ -2026,7 +2026,7 @@
       "context": "3. Make room for another visit",
       "text": "Can we make something else?",
       "audio": "daniel_reed/s08_026_child_can_we_make_something_else.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_027",
@@ -2041,7 +2041,7 @@
       "context": "3. Make room for another visit",
       "text": "We can. Let's finish one thing at a time.",
       "audio": "arthur_reed/s08_027_we_can_lets_finish_one_thing_at.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_028",
@@ -2056,7 +2056,7 @@
       "context": "4. Return",
       "text": "Tomorrow. He had something planned for tomorrow.",
       "audio": "daniel_reed/s08_028_tomorrow_he_had_something_planned_for_tomorrow.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_029",
@@ -2071,7 +2071,7 @@
       "context": "Fallback hint",
       "text": "The clamp's on the lower shelf, Danny. Red handle.",
       "audio": "arthur_reed/s08_029_the_clamps_on_the_lower_shelf_danny.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_030",
@@ -2086,7 +2086,7 @@
       "context": "Completed-repeat interaction",
       "text": "We'll let the glue dry now. Thank you, lad.",
       "audio": "arthur_reed/s08_030_well_let_the_glue_dry_now_thank.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S08_031",
@@ -2101,7 +2101,7 @@
       "context": "Early portrait interaction",
       "text": "They're still waiting for me at the bench.",
       "audio": "daniel_reed/s08_031_theyre_still_waiting_for_me_at_the.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_001",
@@ -2116,7 +2116,7 @@
       "context": "1. The changed house",
       "text": "Grandpa, too.",
       "audio": "daniel_reed/s09_001_grandpa_too.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_002",
@@ -2131,7 +2131,7 @@
       "context": "1. The changed house",
       "text": "I don't remember a wedding.",
       "audio": "daniel_reed/s09_002_i_dont_remember_a_wedding.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_003",
@@ -2146,7 +2146,7 @@
       "context": "2. The call",
       "text": "Hello?",
       "audio": "daniel_reed/s09_003_hello.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_004",
@@ -2161,7 +2161,7 @@
       "context": "2. The call",
       "text": "Hi. What time will you be home?",
       "audio": "audrey_reed/s09_004_hi_what_time_will_you_be_home.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_005",
@@ -2176,7 +2176,7 @@
       "context": "2. The call",
       "text": "I'm sorry—who is this?",
       "audio": "daniel_reed/s09_005_im_sorrywho_is_this.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_006",
@@ -2191,7 +2191,7 @@
       "context": "2. The call",
       "text": "Daniel? It's Audrey. Your wife. Can you hear me?",
       "audio": "audrey_reed/s09_006_daniel_its_audrey_your_wife_can_you.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_007",
@@ -2206,7 +2206,7 @@
       "context": "2. The call",
       "text": "Audrey.",
       "audio": "daniel_reed/s09_007_audrey.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_008",
@@ -2221,7 +2221,7 @@
       "context": "2. The call",
       "text": "Yes. Are you all right?",
       "audio": "audrey_reed/s09_008_yes_are_you_all_right.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_009",
@@ -2236,7 +2236,7 @@
       "context": "2. The call",
       "text": "I am. I found some old things. I'm a bit lost in my head.",
       "audio": "daniel_reed/s09_009_i_am_i_found_some_old_things.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_010",
@@ -2266,7 +2266,7 @@
       "context": "2. The call",
       "text": "Lily's there with you?",
       "audio": "daniel_reed/s09_011_lilys_there_with_you.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_012",
@@ -2281,7 +2281,7 @@
       "context": "2. The call",
       "text": "Yes, here at home. She's been asking when Daddy's coming back.",
       "audio": "audrey_reed/s09_012_yes_here_at_home_shes_been_asking.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_013",
@@ -2296,7 +2296,7 @@
       "context": "2. The call",
       "text": "Mom! Ask Dad if he's coming!",
       "audio": "lily_reed/s09_013_mom_ask_dad_if_hes_coming.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_014",
@@ -2311,7 +2311,7 @@
       "context": "2. The call",
       "text": "I'm asking him.",
       "audio": "audrey_reed/s09_014_im_asking_him.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_015",
@@ -2326,7 +2326,7 @@
       "context": "2. The call",
       "text": "I can hear her.",
       "audio": "daniel_reed/s09_015_i_can_hear_her.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_016",
@@ -2341,7 +2341,7 @@
       "context": "2. The call",
       "text": "She wants you to see it before she adds anything else.",
       "audio": "audrey_reed/s09_016_she_wants_you_to_see_it_before.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_017",
@@ -2356,7 +2356,7 @@
       "context": "2. The call",
       "text": "Tell her I'd like that.",
       "audio": "daniel_reed/s09_017_tell_her_id_like_that.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_018",
@@ -2371,7 +2371,7 @@
       "context": "2. The call",
       "text": "If you're going to be a while, we can come over later.",
       "audio": "audrey_reed/s09_018_if_youre_going_to_be_a_while.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_019",
@@ -2386,7 +2386,7 @@
       "context": "2. The call",
       "text": "Yes. Please.",
       "audio": "daniel_reed/s09_019_yes_please.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_020",
@@ -2401,7 +2401,7 @@
       "context": "2. The call",
       "text": "All right. Keep your phone on.",
       "audio": "audrey_reed/s09_020_all_right_keep_your_phone_on.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_021",
@@ -2416,7 +2416,7 @@
       "context": "2. The call",
       "text": "I will.",
       "audio": "daniel_reed/s09_021_i_will.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_022",
@@ -2446,7 +2446,7 @@
       "context": "3. An invitation instead of an inheritance",
       "text": "He was expecting a visit. This is still their house.",
       "audio": "daniel_reed/s09_023_he_was_expecting_a_visit_this_is.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_024",
@@ -2461,7 +2461,7 @@
       "context": "3. An invitation instead of an inheritance",
       "text": "The same dent in the beak. The wing we repaired.",
       "audio": "daniel_reed/s09_024_the_same_dent_in_the_beak_the.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_025",
@@ -2476,7 +2476,7 @@
       "context": "3. An invitation instead of an inheritance",
       "text": "Ellie, did you put the cups out?",
       "audio": "arthur_reed/s09_025_ellie_did_you_put_the_cups_out.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S09_026",
@@ -2491,7 +2491,7 @@
       "context": "3. An invitation instead of an inheritance",
       "text": "On the little table.",
       "audio": "eleanor_reed/s09_026_on_the_little_table.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_001",
@@ -2506,7 +2506,7 @@
       "context": "1. Arthur",
       "text": "Grandpa.",
       "audio": "daniel_reed/s10_001_grandpa.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_002",
@@ -2521,7 +2521,7 @@
       "context": "1. Arthur",
       "text": "Danny. There you are.",
       "audio": "arthur_reed/s10_002_danny_there_you_are.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_003",
@@ -2536,7 +2536,7 @@
       "context": "1. Arthur",
       "text": "I thought…",
       "audio": "daniel_reed/s10_003_i_thought.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_004",
@@ -2551,7 +2551,7 @@
       "context": "1. Arthur",
       "text": "What's the matter?",
       "audio": "arthur_reed/s10_004_whats_the_matter.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_005",
@@ -2566,7 +2566,7 @@
       "context": "1. Arthur",
       "text": "Can I hug you?",
       "audio": "daniel_reed/s10_005_can_i_hug_you.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_006",
@@ -2581,7 +2581,7 @@
       "context": "1. Arthur",
       "text": "Course you can.",
       "audio": "arthur_reed/s10_006_course_you_can.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_007",
@@ -2596,7 +2596,7 @@
       "context": "1. Arthur",
       "text": "Good to see you, lad.",
       "audio": "arthur_reed/s10_007_good_to_see_you_lad.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_008",
@@ -2611,7 +2611,7 @@
       "context": "1. Arthur",
       "text": "You too.",
       "audio": "daniel_reed/s10_008_you_too.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_009",
@@ -2626,7 +2626,7 @@
       "context": "1. Arthur",
       "text": "I told him you'd come today.",
       "audio": "eleanor_reed/s10_009_i_told_him_youd_come_today.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_010",
@@ -2641,7 +2641,7 @@
       "context": "1. Arthur",
       "text": "I had it in writing.",
       "audio": "arthur_reed/s10_010_i_had_it_in_writing.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_011",
@@ -2656,7 +2656,7 @@
       "context": "2. The connection",
       "text": "You fixed the house.",
       "audio": "daniel_reed/s10_011_you_fixed_the_house.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_012",
@@ -2686,7 +2686,7 @@
       "context": "2. The connection",
       "text": "Henry Mercer?",
       "audio": "daniel_reed/s10_013_henry_mercer.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_014",
@@ -2701,7 +2701,7 @@
       "context": "2. The connection",
       "text": "Audrey's grandpa. Still claims that chair introduced the two of you.",
       "audio": "arthur_reed/s10_014_audreys_grandpa_still_claims_that_chair_introduced.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_015",
@@ -2716,7 +2716,7 @@
       "context": "2. The connection",
       "text": "Audrey is Henry's granddaughter.",
       "audio": "daniel_reed/s10_015_audrey_is_henrys_granddaughter.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_016",
@@ -2731,7 +2731,7 @@
       "context": "2. The connection",
       "text": "That's right. They used to come over on Sundays.",
       "audio": "arthur_reed/s10_016_thats_right_they_used_to_come_over.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_017",
@@ -2746,7 +2746,7 @@
       "context": "2. The connection",
       "text": "We've photographs somewhere. You children painted everything you could reach.",
       "audio": "eleanor_reed/s10_017_weve_photographs_somewhere_you_children_painted_ever.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_018",
@@ -2761,7 +2761,7 @@
       "context": "2. The connection",
       "text": "I'd like to see them.",
       "audio": "daniel_reed/s10_018_id_like_to_see_them.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_019",
@@ -2776,7 +2776,7 @@
       "context": "2. The connection",
       "text": "We'll dig them out.",
       "audio": "arthur_reed/s10_019_well_dig_them_out.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_020",
@@ -2791,7 +2791,7 @@
       "context": "3. Lily",
       "text": "Lily! Come and show us that flower.",
       "audio": "arthur_reed/s10_020_lily_come_and_show_us_that_flower.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_021",
@@ -2806,7 +2806,7 @@
       "context": "3. Lily",
       "text": "I picked the pink one.",
       "audio": "lily_reed/s10_021_i_picked_the_pink_one.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_022",
@@ -2821,7 +2821,7 @@
       "context": "3. Lily",
       "text": "You didn't tell us Lily was with you.",
       "audio": "eleanor_reed/s10_022_you_didnt_tell_us_lily_was_with.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_023",
@@ -2836,7 +2836,7 @@
       "context": "3. Lily",
       "text": "Lily?",
       "audio": "daniel_reed/s10_023_lily.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_024",
@@ -2851,7 +2851,7 @@
       "context": "3. Lily",
       "text": "Dad, come on. I want to show you something.",
       "audio": "lily_reed/s10_024_dad_come_on_i_want_to_show.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_025",
@@ -2866,7 +2866,7 @@
       "context": "3. Lily",
       "text": "Audrey said she was at home. I heard her.",
       "audio": "daniel_reed/s10_025_audrey_said_she_was_at_home_i.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_026",
@@ -2881,7 +2881,7 @@
       "context": "3. Lily",
       "text": "Lily—wait.",
       "audio": "daniel_reed/s10_026_lilywait.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_027",
@@ -2896,7 +2896,7 @@
       "context": "4. The empty room",
       "text": "Dad, look.",
       "audio": "lily_reed/s10_027_dad_look.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_028",
@@ -2911,7 +2911,7 @@
       "context": "4. The empty room",
       "text": "Lily?",
       "audio": "daniel_reed/s10_028_lily.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_029",
@@ -2926,7 +2926,7 @@
       "context": "4. The empty room",
       "text": "Mom. Dad.",
       "audio": "daniel_reed/s10_029_mom_dad.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_030",
@@ -2941,7 +2941,7 @@
       "context": "Fallback hint while following",
       "text": "Dad? In here.",
       "audio": "lily_reed/s10_030_dad_in_here.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_031",
@@ -2956,7 +2956,7 @@
       "context": "Completed-repeat interaction with Arthur before touching the portrait",
       "text": "We'll be here when you're ready.",
       "audio": "arthur_reed/s10_031_well_be_here_when_youre_ready.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S10_032",
@@ -2971,7 +2971,7 @@
       "context": "If the portrait is touched before the garden conversation",
       "text": "I heard Grandpa outside. I need to see him.",
       "audio": "daniel_reed/s10_032_i_heard_grandpa_outside_i_need_to.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_001",
@@ -2986,7 +2986,7 @@
       "context": "Playable beats",
       "text": "You said you'd be home by six.",
       "audio": "claire_reed/s11_001_you_said_youd_be_home_by_six.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_002",
@@ -3001,7 +3001,7 @@
       "context": "Playable beats",
       "text": "The job wasn't finished.",
       "audio": "thomas_reed/s11_002_the_job_wasnt_finished.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_003",
@@ -3016,7 +3016,7 @@
       "context": "Playable beats",
       "text": "I know. I needed you to call.",
       "audio": "claire_reed/s11_003_i_know_i_needed_you_to_call.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_004",
@@ -3031,7 +3031,7 @@
       "context": "Playable beats",
       "text": "And tell you what? That I was late again?",
       "audio": "thomas_reed/s11_004_and_tell_you_what_that_i_was.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_005",
@@ -3046,7 +3046,7 @@
       "context": "Playable beats",
       "text": "Yes. So I wasn't standing at the window.",
       "audio": "claire_reed/s11_005_yes_so_i_wasnt_standing_at_the.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_006",
@@ -3061,7 +3061,7 @@
       "context": "Playable beats",
       "text": "Claire, I'm tired.",
       "audio": "thomas_reed/s11_006_claire_im_tired.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_007",
@@ -3076,7 +3076,7 @@
       "context": "Playable beats",
       "text": "So am I.",
       "audio": "claire_reed/s11_007_so_am_i.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_008",
@@ -3091,7 +3091,7 @@
       "context": "Playable beats",
       "text": "I used to count the quiet seconds. Wait to see if it was over.",
       "audio": "daniel_reed/s11_008_i_used_to_count_the_quiet_seconds.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_009",
@@ -3106,7 +3106,7 @@
       "context": "Playable beats",
       "text": "They were arguing when they left the day of the crash. Seventeenth of November. Two years ago.",
       "audio": "daniel_reed/s11_009_they_were_arguing_when_they_left_the.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_010",
@@ -3121,7 +3121,7 @@
       "context": "Playable beats",
       "text": "I can't know what changes that. But I can do something here.",
       "audio": "daniel_reed/s11_010_i_cant_know_what_changes_that_but.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_011",
@@ -3136,7 +3136,7 @@
       "context": "Playable beats",
       "text": "Grandma, can I have one of these?",
       "audio": "daniel_reed/s11_011_child_grandma_can_i_have_one_of_these.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_012",
@@ -3151,7 +3151,7 @@
       "context": "Playable beats",
       "text": "Who is it for?",
       "audio": "eleanor_reed/s11_012_who_is_it_for.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_013",
@@ -3166,7 +3166,7 @@
       "context": "Playable beats",
       "text": "Mom.",
       "audio": "daniel_reed/s11_013_child_mom.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_014",
@@ -3181,7 +3181,7 @@
       "context": "Playable beats",
       "text": "This one, then. There's a little jar on the table.",
       "audio": "eleanor_reed/s11_014_this_one_then_theres_a_little_jar.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_015",
@@ -3196,7 +3196,7 @@
       "context": "Playable beats",
       "text": "From that first little pot. They've done rather well, haven't they?",
       "audio": "eleanor_reed/s11_015_from_that_first_little_pot_theyve_done.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_016",
@@ -3211,7 +3211,7 @@
       "context": "Playable beats",
       "text": "They have.",
       "audio": "daniel_reed/s11_016_child_they_have.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_017",
@@ -3226,7 +3226,7 @@
       "context": "Playable beats",
       "text": "I wouldn't have had this to give her.",
       "audio": "daniel_reed/s11_017_i_wouldnt_have_had_this_to_give.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_018",
@@ -3241,7 +3241,7 @@
       "context": "Optional inspections",
       "text": "August. The garden's had a summer.",
       "audio": "daniel_reed/s11_018_august_the_gardens_had_a_summer.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_019",
@@ -3256,7 +3256,7 @@
       "context": "Optional inspections",
       "text": "I'll give them a minute.",
       "audio": "daniel_reed/s11_019_ill_give_them_a_minute.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_020",
@@ -3271,7 +3271,7 @@
       "context": "Fallback hint",
       "text": "Grandma might let me take one of her flowers.",
       "audio": "daniel_reed/s11_020_grandma_might_let_me_take_one_of.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S11_021",
@@ -3286,7 +3286,7 @@
       "context": "Completed repeat, at Eleanor",
       "text": "Keep it upright, love.",
       "audio": "eleanor_reed/s11_021_keep_it_upright_love.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S12_001",
@@ -3301,7 +3301,7 @@
       "context": "Playable beats",
       "text": "Something to make her smile.",
       "audio": "daniel_reed/s12_001_something_to_make_her_smile.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S12_002",
@@ -3316,7 +3316,7 @@
       "context": "Playable beats",
       "text": "That's probably enough pretending to be Dad.",
       "audio": "daniel_reed/s12_002_thats_probably_enough_pretending_to_be_dad.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S12_003",
@@ -3331,7 +3331,7 @@
       "context": "Playable beats",
       "text": "She'll know it was me.",
       "audio": "daniel_reed/s12_003_shell_know_it_was_me.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S12_004",
@@ -3346,7 +3346,7 @@
       "context": "Playable beats",
       "text": "Maybe that's all right.",
       "audio": "daniel_reed/s12_004_maybe_thats_all_right.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S12_005",
@@ -3361,7 +3361,7 @@
       "context": "Playable beats",
       "text": "Mrs. Wife.",
       "audio": "claire_reed/s12_005_mrs_wife.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S12_006",
@@ -3376,7 +3376,7 @@
       "context": "Optional inspections",
       "text": "Definitely my handwriting.",
       "audio": "daniel_reed/s12_006_definitely_my_handwriting.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S12_007",
@@ -3391,7 +3391,7 @@
       "context": "Optional inspections",
       "text": "I used about three pages of this. Mostly drawings.",
       "audio": "daniel_reed/s12_007_i_used_about_three_pages_of_this.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S12_008",
@@ -3406,7 +3406,7 @@
       "context": "Fallback hint",
       "text": "She keeps her book beside the bed. She'll see it there.",
       "audio": "daniel_reed/s12_008_she_keeps_her_book_beside_the_bed.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S12_009",
@@ -3421,7 +3421,7 @@
       "context": "Early portrait interaction",
       "text": "I want to see her in the morning.",
       "audio": "daniel_reed/s12_009_i_want_to_see_her_in_the.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_001",
@@ -3436,7 +3436,7 @@
       "context": "Playable beats",
       "text": "No shouting.",
       "audio": "daniel_reed/s13_001_no_shouting.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_002",
@@ -3451,7 +3451,7 @@
       "context": "Playable beats",
       "text": "Morning, sleepyhead.",
       "audio": "claire_reed/s13_002_morning_sleepyhead.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_003",
@@ -3466,7 +3466,7 @@
       "context": "Playable beats",
       "text": "Mom, can we make a cake?",
       "audio": "daniel_reed/s13_003_child_mom_can_we_make_a_cake.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_004",
@@ -3481,7 +3481,7 @@
       "context": "Playable beats",
       "text": "A cake?",
       "audio": "claire_reed/s13_004_a_cake.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_005",
@@ -3496,7 +3496,7 @@
       "context": "Playable beats",
       "text": "Together. For when Dad gets home.",
       "audio": "daniel_reed/s13_005_child_together_for_when_dad_gets_home.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_006",
@@ -3511,7 +3511,7 @@
       "context": "Playable beats",
       "text": "All right. Wash your hands. I'll find the big bowl.",
       "audio": "claire_reed/s13_006_all_right_wash_your_hands_ill_find.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_007",
@@ -3526,7 +3526,7 @@
       "context": "Playable beats",
       "text": "The tray's beside the cupboard. Can you bring it over?",
       "audio": "claire_reed/s13_007_the_trays_beside_the_cupboard_can_you.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_008",
@@ -3541,7 +3541,7 @@
       "context": "Playable beats",
       "text": "Did you leave something in my room last night?",
       "audio": "claire_reed/s13_008_did_you_leave_something_in_my_room.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_009",
@@ -3556,7 +3556,7 @@
       "context": "Playable beats",
       "text": "Maybe.",
       "audio": "daniel_reed/s13_009_child_maybe.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_010",
@@ -3571,7 +3571,7 @@
       "context": "Playable beats",
       "text": "Your father doesn't usually call me Mrs. Wife.",
       "audio": "claire_reed/s13_010_your_father_doesnt_usually_call_me_mrs.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_011",
@@ -3586,7 +3586,7 @@
       "context": "Playable beats",
       "text": "I thought you might like it.",
       "audio": "daniel_reed/s13_011_child_i_thought_you_might_like_it.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_012",
@@ -3601,7 +3601,7 @@
       "context": "Playable beats",
       "text": "I did. Thank you.",
       "audio": "claire_reed/s13_012_i_did_thank_you.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_013",
@@ -3616,7 +3616,7 @@
       "context": "Playable beats",
       "text": "Are you still angry with Dad?",
       "audio": "daniel_reed/s13_013_child_are_you_still_angry_with_dad.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_014",
@@ -3631,7 +3631,7 @@
       "context": "Playable beats",
       "text": "We've been finding it hard to talk to each other.",
       "audio": "claire_reed/s13_014_weve_been_finding_it_hard_to_talk.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_015",
@@ -3676,7 +3676,7 @@
       "context": "Playable beats",
       "text": "Can we still have cake?",
       "audio": "daniel_reed/s13_017_child_can_we_still_have_cake.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_018",
@@ -3691,7 +3691,7 @@
       "context": "Playable beats",
       "text": "Oh, absolutely.",
       "audio": "claire_reed/s13_018_oh_absolutely.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_019",
@@ -3706,7 +3706,7 @@
       "context": "Playable beats",
       "text": "You missed a bit.",
       "audio": "claire_reed/s13_019_you_missed_a_bit.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_020",
@@ -3721,7 +3721,7 @@
       "context": "Playable beats",
       "text": "That's the design.",
       "audio": "daniel_reed/s13_020_child_thats_the_design.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_021",
@@ -3736,7 +3736,7 @@
       "context": "Playable beats",
       "text": "Of course. My mistake.",
       "audio": "claire_reed/s13_021_of_course_my_mistake.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_022",
@@ -3751,7 +3751,7 @@
       "context": "Optional inspection",
       "text": "She kept it.",
       "audio": "daniel_reed/s13_022_she_kept_it.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_023",
@@ -3766,7 +3766,7 @@
       "context": "Fallback hint",
       "text": "Come on, chef. I need someone to stir.",
       "audio": "claire_reed/s13_023_come_on_chef_i_need_someone_to.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S13_024",
@@ -3781,7 +3781,7 @@
       "context": "Completed repeat, at the cake",
       "text": "Save a piece for your dad.",
       "audio": "claire_reed/s13_024_save_a_piece_for_your_dad.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_001",
@@ -3796,7 +3796,7 @@
       "context": "Playable beats",
       "text": "Hello?",
       "audio": "thomas_reed/s14_001_hello.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_002",
@@ -3811,7 +3811,7 @@
       "context": "Playable beats",
       "text": "Dad! Mom made you a cake!",
       "audio": "daniel_reed/s14_002_child_dad_mom_made_you_a_cake.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_003",
@@ -3826,7 +3826,7 @@
       "context": "Playable beats",
       "text": "Did she now?",
       "audio": "thomas_reed/s14_003_did_she_now.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_004",
@@ -3841,7 +3841,7 @@
       "context": "Playable beats",
       "text": "I had help.",
       "audio": "claire_reed/s14_004_i_had_help.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_005",
@@ -3856,7 +3856,7 @@
       "context": "Playable beats",
       "text": "Important help?",
       "audio": "thomas_reed/s14_005_important_help.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_006",
@@ -3871,7 +3871,7 @@
       "context": "Playable beats",
       "text": "I did the design.",
       "audio": "daniel_reed/s14_006_child_i_did_the_design.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_007",
@@ -3886,7 +3886,7 @@
       "context": "Playable beats",
       "text": "I can see that.",
       "audio": "thomas_reed/s14_007_i_can_see_that.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_008",
@@ -3901,7 +3901,7 @@
       "context": "Playable beats",
       "text": "I was unfair to you last night.",
       "audio": "thomas_reed/s14_008_i_was_unfair_to_you_last_night.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_009",
@@ -3916,7 +3916,7 @@
       "context": "Playable beats",
       "text": "You asked for a phone call. I acted like you'd given me another job.",
       "audio": "thomas_reed/s14_009_you_asked_for_a_phone_call_i.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_010",
@@ -3931,7 +3931,7 @@
       "context": "Playable beats",
       "text": "I wanted to know what was happening. I don't like spending the evening worrying.",
       "audio": "claire_reed/s14_010_i_wanted_to_know_what_was_happening.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_011",
@@ -3961,7 +3961,7 @@
       "context": "Playable beats",
       "text": "Thank you. But we still need to talk.",
       "audio": "claire_reed/s14_012_thank_you_but_we_still_need_to.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_013",
@@ -3976,7 +3976,7 @@
       "context": "Playable beats",
       "text": "After dinner? Just us. I won't find something urgent to do in the shed.",
       "audio": "thomas_reed/s14_013_after_dinner_just_us_i_wont_find.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_014",
@@ -3991,7 +3991,7 @@
       "context": "Playable beats",
       "text": "I'd like that.",
       "audio": "claire_reed/s14_014_id_like_that.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_015",
@@ -4006,7 +4006,7 @@
       "context": "Playable beats",
       "text": "I'm sorry we upset you, Danny.",
       "audio": "thomas_reed/s14_015_im_sorry_we_upset_you_danny.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_016",
@@ -4021,7 +4021,7 @@
       "context": "Playable beats",
       "text": "Can we all sit here?",
       "audio": "daniel_reed/s14_016_child_can_we_all_sit_here.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_017",
@@ -4036,7 +4036,7 @@
       "context": "Playable beats",
       "text": "Yes. We can.",
       "audio": "thomas_reed/s14_017_yes_we_can.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_018",
@@ -4051,7 +4051,7 @@
       "context": "Playable beats",
       "text": "Dad's coat still smells the same.",
       "audio": "daniel_reed/s14_018_dads_coat_still_smells_the_same.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_019",
@@ -4066,7 +4066,7 @@
       "context": "Playable beats",
       "text": "I'd forgotten that.",
       "audio": "daniel_reed/s14_019_id_forgotten_that.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_020",
@@ -4081,7 +4081,7 @@
       "context": "Playable beats",
       "text": "The designer gets to choose his piece.",
       "audio": "claire_reed/s14_020_the_designer_gets_to_choose_his_piece.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_021",
@@ -4096,7 +4096,7 @@
       "context": "Playable beats",
       "text": "The big one.",
       "audio": "daniel_reed/s14_021_child_the_big_one.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_022",
@@ -4111,7 +4111,7 @@
       "context": "Playable beats",
       "text": "Excellent design decision.",
       "audio": "thomas_reed/s14_022_excellent_design_decision.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_023",
@@ -4126,7 +4126,7 @@
       "context": "Optional inspection",
       "text": "I want to remember this one.",
       "audio": "daniel_reed/s14_023_i_want_to_remember_this_one.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_024",
@@ -4141,7 +4141,7 @@
       "context": "Fallback hint",
       "text": "There's paper upstairs. And something I want that boy to know.",
       "audio": "daniel_reed/s14_024_theres_paper_upstairs_and_something_i_want.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S14_025",
@@ -4156,7 +4156,7 @@
       "context": "Completed repeat, at Thomas",
       "text": "Leave me a bit of that corner, will you?",
       "audio": "thomas_reed/s14_025_leave_me_a_bit_of_that_corner.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S15_001",
@@ -4171,7 +4171,7 @@
       "context": "Playable beats",
       "text": "I spent years thinking computers were for people cleverer than me.",
       "audio": "daniel_reed/s15_001_i_spent_years_thinking_computers_were_for.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S15_002",
@@ -4186,7 +4186,7 @@
       "context": "Playable beats",
       "text": "Maybe we can start a little earlier.",
       "audio": "daniel_reed/s15_002_maybe_we_can_start_a_little_earlier.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S15_003",
@@ -4201,7 +4201,7 @@
       "context": "Letter to his younger self, second page",
       "text": "To the boy I used to be,\n\nPlease keep a diary.\n\nWrite about Grandma's flowers and the things Grandpa teaches you. Write about the people you meet, the questions you ask, and whatever makes Mom and Dad laugh at dinner.\n\nWrite about the difficult days too. You don't owe these pages a happy story. Just an honest one.\n\nI used to think the important moments would announce themselves. Most of them don't. They look like someone asking you to hold a flowerpot, or offering you a chair, or calling you downstairs.\n\nWhen you have something kind to say, say it. When you want to spend a little longer with someone, stay. You won't always know what those moments mean to them.\n\nYou don't have to put everyone's life right. Be curious. Let people help you. Make a little room for them when you can.\n\nAnd write it down, even when nothing extraordinary happens.\n\nOne day, I'd like to know the life you lived.\n\nWhen someone calls you downstairs, go. There will be time to finish the page afterward.\n\nWith love,\nYou, a little older.",
       "audio": "daniel_reed/s15_003_to_the_boy_i_used_to_be.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S15_004",
@@ -4216,7 +4216,7 @@
       "context": "Playable beats",
       "text": "I hope you write back.",
       "audio": "daniel_reed/s15_004_i_hope_you_write_back.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S15_005",
@@ -4231,7 +4231,7 @@
       "context": "Optional inspection",
       "text": "I was always making things. I just didn't know what to call it.",
       "audio": "daniel_reed/s15_005_i_was_always_making_things_i_just.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S15_006",
@@ -4246,7 +4246,7 @@
       "context": "Fallback hint",
       "text": "If I want him to find this, it needs to stay here.",
       "audio": "daniel_reed/s15_006_if_i_want_him_to_find_this.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S15_007",
@@ -4261,7 +4261,7 @@
       "context": "Early portrait interaction",
       "text": "One more thing. For me.",
       "audio": "daniel_reed/s15_007_one_more_thing_for_me.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_001",
@@ -4276,7 +4276,7 @@
       "context": "Playable beats",
       "text": "Thomas, have you seen the serving spoon?",
       "audio": "claire_reed/s16_001_thomas_have_you_seen_the_serving_spoon.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_002",
@@ -4291,7 +4291,7 @@
       "context": "Playable beats",
       "text": "Beside the plates.",
       "audio": "thomas_reed/s16_002_beside_the_plates.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_003",
@@ -4306,7 +4306,7 @@
       "context": "Playable beats",
       "text": "Of course it is.",
       "audio": "claire_reed/s16_003_of_course_it_is.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_004",
@@ -4321,7 +4321,7 @@
       "context": "Playable beats",
       "text": "Mom?",
       "audio": "daniel_reed/s16_004_mom.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_005",
@@ -4336,7 +4336,7 @@
       "context": "Playable beats",
       "text": "There you are. Your grandma said you were upstairs.",
       "audio": "claire_reed/s16_005_there_you_are_your_grandma_said_you.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_006",
@@ -4351,7 +4351,7 @@
       "context": "Playable beats",
       "text": "Everything all right?",
       "audio": "thomas_reed/s16_006_everything_all_right.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_007",
@@ -4366,7 +4366,7 @@
       "context": "Playable beats",
       "text": "You're shaking.",
       "audio": "claire_reed/s16_007_youre_shaking.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_008",
@@ -4381,7 +4381,7 @@
       "context": "Playable beats",
       "text": "Just give me a second.",
       "audio": "daniel_reed/s16_008_just_give_me_a_second.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_009",
@@ -4396,7 +4396,7 @@
       "context": "Playable beats",
       "text": "Take your time.",
       "audio": "thomas_reed/s16_009_take_your_time.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_010",
@@ -4411,7 +4411,7 @@
       "context": "Playable beats",
       "text": "We've saved you a place.",
       "audio": "claire_reed/s16_010_weve_saved_you_a_place.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_011",
@@ -4426,7 +4426,7 @@
       "context": "Playable beats",
       "text": "Thank you.",
       "audio": "daniel_reed/s16_011_thank_you.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_012",
@@ -4441,7 +4441,7 @@
       "context": "Optional inspection",
       "text": "I don't remember that day. I want to hear about it.",
       "audio": "daniel_reed/s16_012_i_dont_remember_that_day_i_want.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_013",
@@ -4456,7 +4456,7 @@
       "context": "Fallback hint · Claire calls from the kitchen once",
       "text": "Danny?",
       "audio": "claire_reed/s16_013_danny.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S16_014",
@@ -4471,7 +4471,7 @@
       "context": "Completed repeat, at the table",
       "text": "We'll be here.",
       "audio": "thomas_reed/s16_014_well_be_here.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_001",
@@ -4486,7 +4486,7 @@
       "context": "Playable beats",
       "text": "Hello? We made it.",
       "audio": "audrey_reed/s17_001_hello_we_made_it.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_002",
@@ -4501,7 +4501,7 @@
       "context": "Playable beats",
       "text": "Daddy!",
       "audio": "lily_reed/s17_002_daddy.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_003",
@@ -4516,7 +4516,7 @@
       "context": "Playable beats",
       "text": "There you are.",
       "audio": "daniel_reed/s17_003_there_you_are.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_004",
@@ -4531,7 +4531,7 @@
       "context": "Playable beats",
       "text": "You went without me.",
       "audio": "lily_reed/s17_004_you_went_without_me.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_005",
@@ -4546,7 +4546,7 @@
       "context": "Playable beats",
       "text": "Have you been here today? Before now?",
       "audio": "daniel_reed/s17_005_have_you_been_here_today_before_now.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_006",
@@ -4576,7 +4576,7 @@
       "context": "Playable beats",
       "text": "They were in the toy box. Both of them, somehow.",
       "audio": "audrey_reed/s17_007_they_were_in_the_toy_box_both.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_008",
@@ -4591,7 +4591,7 @@
       "context": "Playable beats",
       "text": "Same ribbon. Same voice.",
       "audio": "daniel_reed/s17_008_same_ribbon_same_voice.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_009",
@@ -4606,7 +4606,7 @@
       "context": "Playable beats",
       "text": "You sounded strange on the phone. Are you all right?",
       "audio": "audrey_reed/s17_009_you_sounded_strange_on_the_phone_are.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_010",
@@ -4621,7 +4621,7 @@
       "context": "Playable beats",
       "text": "I think so. There's a lot I want to catch up on.",
       "audio": "daniel_reed/s17_010_i_think_so_theres_a_lot_i.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_011",
@@ -4636,7 +4636,7 @@
       "context": "Playable beats",
       "text": "All right. We have the drive home.",
       "audio": "audrey_reed/s17_011_all_right_we_have_the_drive_home.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_012",
@@ -4666,7 +4666,7 @@
       "context": "Playable beats",
       "text": "It's where you left it.",
       "audio": "arthur_reed/s17_013_its_where_you_left_it.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_014",
@@ -4681,7 +4681,7 @@
       "context": "Playable beats",
       "text": "Danny. I've got a box for you.",
       "audio": "arthur_reed/s17_014_danny_ive_got_a_box_for_you.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_015",
@@ -4696,7 +4696,7 @@
       "context": "Fallback hint",
       "text": "In here. Before I forget again.",
       "audio": "arthur_reed/s17_015_in_here_before_i_forget_again.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S17_016",
@@ -4711,7 +4711,7 @@
       "context": "Completed repeat, at Audrey",
       "text": "I'll give your grandma a hand.",
       "audio": "audrey_reed/s17_016_ill_give_your_grandma_a_hand.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_001",
@@ -4726,7 +4726,7 @@
       "context": "Playable beats",
       "text": "You left the last box here when you moved. I've been meaning to give it back.",
       "audio": "arthur_reed/s18_001_you_left_the_last_box_here_when.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_002",
@@ -4741,7 +4741,7 @@
       "context": "Playable beats",
       "text": "I kept all of these?",
       "audio": "daniel_reed/s18_002_i_kept_all_of_these.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_003",
@@ -4756,7 +4756,7 @@
       "context": "Playable beats",
       "text": "You told me they were important. So I put them somewhere sensible.",
       "audio": "arthur_reed/s18_003_you_told_me_they_were_important_so.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_004",
@@ -4771,7 +4771,7 @@
       "context": "Playable beats",
       "text": "Took me a while to remember where.",
       "audio": "arthur_reed/s18_004_took_me_a_while_to_remember_where.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_005",
@@ -4786,7 +4786,7 @@
       "context": "Playable beats",
       "text": "He did. He wrote it down.",
       "audio": "daniel_reed/s18_005_he_did_he_wrote_it_down.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_006",
@@ -4801,7 +4801,7 @@
       "context": "Playable beats",
       "text": "The seventeenth.",
       "audio": "daniel_reed/s18_006_the_seventeenth.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_007",
@@ -4816,7 +4816,7 @@
       "context": "Playable beats",
       "text": "There's a next day.",
       "audio": "daniel_reed/s18_007_theres_a_next_day.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_008",
@@ -4831,7 +4831,7 @@
       "context": "Playable beats",
       "text": "Everything there?",
       "audio": "arthur_reed/s18_008_everything_there.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_009",
@@ -4846,7 +4846,7 @@
       "context": "Playable beats",
       "text": "More than I thought.",
       "audio": "daniel_reed/s18_009_more_than_i_thought.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_010",
@@ -4861,7 +4861,7 @@
       "context": "Playable beats",
       "text": "Would you like one for your room?",
       "audio": "eleanor_reed/s18_010_would_you_like_one_for_your_room.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_011",
@@ -4876,7 +4876,7 @@
       "context": "Playable beats",
       "text": "The pink one.",
       "audio": "lily_reed/s18_011_the_pink_one.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_012",
@@ -4891,7 +4891,7 @@
       "context": "Playable beats",
       "text": "Here you are.",
       "audio": "eleanor_reed/s18_012_here_you_are.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_013",
@@ -4906,7 +4906,7 @@
       "context": "Optional inspection",
       "text": "I started with a house. Of course I did.",
       "audio": "daniel_reed/s18_013_i_started_with_a_house_of_course.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S18_014",
@@ -4921,7 +4921,7 @@
       "context": "Completed repeat, at Arthur",
       "text": "Take the whole box. It's yours.",
       "audio": "arthur_reed/s18_014_take_the_whole_box_its_yours.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S19_001",
@@ -4936,7 +4936,7 @@
       "context": "Playable beats",
       "text": "Daddy, come and look.",
       "audio": "lily_reed/s19_001_daddy_come_and_look.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S19_002",
@@ -4967,7 +4967,7 @@
       "context": "Playable beats",
       "text": "Why are you on your own?",
       "audio": "lily_reed/s19_003_why_are_you_on_your_own.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S19_004",
@@ -4982,7 +4982,7 @@
       "context": "Playable beats",
       "text": "I didn't know you were here yet.",
       "audio": "daniel_reed/s19_004_i_didnt_know_you_were_here_yet.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S19_005",
@@ -5013,7 +5013,7 @@
       "context": "Playable beats",
       "text": "Did he see me?",
       "audio": "lily_reed/s19_006_did_he_see_me.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S19_007",
@@ -5028,7 +5028,7 @@
       "context": "Playable beats",
       "text": "He did.",
       "audio": "daniel_reed/s19_007_he_did.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S19_008",
@@ -5043,7 +5043,7 @@
       "context": "Playable beats",
       "text": "Good.",
       "audio": "lily_reed/s19_008_good.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S19_009",
@@ -5058,7 +5058,7 @@
       "context": "Playable beats",
       "text": "Danny? It's getting cold.",
       "audio": "claire_reed/s19_009_danny_its_getting_cold.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S19_010",
@@ -5073,7 +5073,7 @@
       "context": "Playable beats",
       "text": "That includes you, Lily.",
       "audio": "audrey_reed/s19_010_that_includes_you_lily.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S19_011",
@@ -5088,7 +5088,7 @@
       "context": "Playable beats",
       "text": "You're coming, aren't you?",
       "audio": "lily_reed/s19_011_youre_coming_arent_you.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S19_012",
@@ -5103,7 +5103,7 @@
       "context": "Playable beats",
       "text": "Yes. I'm coming.",
       "audio": "daniel_reed/s19_012_yes_im_coming.mp3",
-      "status": "pending"
+      "status": "exported"
     },
     {
       "id": "S19_013",
@@ -5118,7 +5118,7 @@
       "context": "Fallback hint",
       "text": "Come on, Daddy.",
       "audio": "lily_reed/s19_013_come_on_daddy.mp3",
-      "status": "pending"
+      "status": "exported"
     }
   ]
 }
