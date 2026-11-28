@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvhehsytdvynp"
-path="res://.godot/imported/sive_venn_sive_skin_diffuse.jpg-96c2fdde8aab234b54301e090a31a3f7.ctex"
+path.s3tc="res://.godot/imported/sive_venn_sive_skin_diffuse.jpg-96c2fdde8aab234b54301e090a31a3f7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "ef173afa94f0cacea074433a98a01140"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/sive_venn/sive_venn_sive_skin_diffuse.jpg"
-dest_files=["res://.godot/imported/sive_venn_sive_skin_diffuse.jpg-96c2fdde8aab234b54301e090a31a3f7.ctex"]
+dest_files=["res://.godot/imported/sive_venn_sive_skin_diffuse.jpg-96c2fdde8aab234b54301e090a31a3f7.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

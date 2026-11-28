@@ -1,9 +1,9 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/character_viewer.gd" id="1_viewer"]
-[ext_resource type="PackedScene" path="res://scenes/characters/neris_venn.tscn" id="c0"]
+[ext_resource type="PackedScene" path="res://scenes/characters/audrey.tscn" id="c0"]
 [ext_resource type="PackedScene" path="res://scenes/characters/tovin_pell.tscn" id="c1"]
-[ext_resource type="PackedScene" path="res://scenes/characters/ansel.tscn" id="c2"]
+[ext_resource type="PackedScene" path="res://scenes/characters/daughter.tscn" id="c2"]
 [ext_resource type="PackedScene" path="res://scenes/characters/depot_porter.tscn" id="c3"]
 
 [sub_resource type="Environment" id="Environment_studio"]
@@ -49,13 +49,13 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
 mesh = SubResource("CylinderMesh_floor")
 
-[node name="NerisVenn" parent="Turntable" instance=ExtResource("c0")]
+[node name="Audrey" parent="Turntable" instance=ExtResource("c0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, 0)
 
 [node name="TovinPell" parent="Turntable" instance=ExtResource("c1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, 0)
 
-[node name="Ansel" parent="Turntable" instance=ExtResource("c2")]
+[node name="Daughter" parent="Turntable" instance=ExtResource("c2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
 
 [node name="DepotPorter" parent="Turntable" instance=ExtResource("c3")]

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3wesbfdl82e0"
-path="res://.godot/imported/bram_venn_bram_lashes_diffuse.png-cf4c3aec630b4f1d79d3b1f8588eb1c8.ctex"
+path.s3tc="res://.godot/imported/bram_venn_bram_lashes_diffuse.png-cf4c3aec630b4f1d79d3b1f8588eb1c8.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "95b65a0d75e981c13d27c1081294645c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/bram_venn/bram_venn_bram_lashes_diffuse.png"
-dest_files=["res://.godot/imported/bram_venn_bram_lashes_diffuse.png-cf4c3aec630b4f1d79d3b1f8588eb1c8.ctex"]
+dest_files=["res://.godot/imported/bram_venn_bram_lashes_diffuse.png-cf4c3aec630b4f1d79d3b1f8588eb1c8.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

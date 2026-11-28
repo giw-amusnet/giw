@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cursddb61jtp4"
-path="res://.godot/imported/mill_foreman_foreman_eye_diffuse.png-a66dac871fd4740d7a4742e99b723bcd.ctex"
+path.s3tc="res://.godot/imported/mill_foreman_foreman_eye_diffuse.png-a66dac871fd4740d7a4742e99b723bcd.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "f3a821aced159fe3f1082c73cd22a47a"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/characters/mill_foreman/mill_foreman_foreman_eye_diffuse.png"
-dest_files=["res://.godot/imported/mill_foreman_foreman_eye_diffuse.png-a66dac871fd4740d7a4742e99b723bcd.ctex"]
+dest_files=["res://.godot/imported/mill_foreman_foreman_eye_diffuse.png-a66dac871fd4740d7a4742e99b723bcd.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +41,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0
