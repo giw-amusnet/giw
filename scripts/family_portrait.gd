@@ -24,6 +24,13 @@ func _ready() -> void:
 	_photo.set_instance_shader_parameter(&"colour", _colour)
 
 
+## Standing in the living room in front of the portrait: on the ground floor, on the photo's side of the wall
+## (so not in the study behind it), and within `limit` metres of it across the floor.
+func near(pos: Vector3, limit := 2.0) -> bool:
+	var to := pos - global_position
+	return pos.y < 1.0 and to.dot(global_basis.z) > 0.0 and Vector2(to.x, to.z).length() < limit
+
+
 ## 0 black and white .. 1 in colour, straight away.
 func set_colour(part: Part, amount: float) -> void:
 	_colour[part] = amount

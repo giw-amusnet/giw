@@ -85,7 +85,6 @@ func _ready() -> void:
 	_portrait.use.mode = Interactable.Mode.PRESS
 	_portrait.use.prompt = "Touch the glass"
 	_portrait.use.one_shot = false
-	_portrait.use.max_distance = 3.2
 	_portrait.use.enabled = true
 	_portrait.use.interacted.connect(_on_portrait)
 	_front.locked = false
@@ -130,7 +129,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not _called and _player.global_position.x > -1.9:
 		_call_maggie()
-	if beat == Beat.THANKED and not _look_again_said and _player.global_position.z < 6.0:
+	if beat == Beat.THANKED and not _look_again_said and _portrait.near(_player.global_position):
 		_look_again_said = true
 		_hud.say(LOOK_AGAIN)
 	# a nudge if he's stuck
