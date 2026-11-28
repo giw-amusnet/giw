@@ -85,7 +85,7 @@ scenes/
   return_2008.tscn    the present after the memory: spawn point, side window, keys on the hall table, what Senna left upstairs (the loose stone is in exterior.tscn)
   characters/         one scene per story character (senna_venn, bram_venn, neris_venn…): model + AnimationPlayer, to drop into a scene
   player.tscn         the player: first-person camera + Interactor, third-person spring-arm camera, Body (heir model + animation)
-  props/              reusable pieces: front_door, room_door, cobweb, dust_motes, dust_decal, senna_portrait, house_keys, car (Orin's hatchback, CSG)
+  props/              reusable pieces: front_door, room_door, cobweb, dust_motes, dust_decal, senna_portrait, house_keys, car (Orin's hatchback, CSG), yard_fence (rail fence + gate)
 scripts/
   era.gd              autoload "Era": now/then; frees nodes of the other era as they load
   transition.gd       autoload "Transition": travel(scene, sound) frees this scene, plays the journey over black, loads the next
@@ -187,9 +187,10 @@ The study desk displays the shared chapter keepsakes once both related family en
   - `Shell`: outer wall cladding, roof, chimney and porch, which exist in both eras. The cladding's window and door holes are subtraction boxes, and must match the windows in the floor scenes.
   - `Ground`: the yard and the path, with a hole cut where the house stands, so it doesn't poke into the basement.
   - `Boundary`: invisible walls along the fence line.
+  - `Fence`: the rail fence and the gate, standing open (an instance of `props/yard_fence.tscn`), in both eras.
   - `FrontDoor`: the door's Interactable and its locked sound.
-  - `Now`: the present only (dead trees, weeds, broken fence, boarded and broken windows, fallen slates, ground mist, wind).
-  - `Then`: 1977 only: an instance of `then/exterior_then.tscn` (moon, porch light, intact fence with the gate open, bare trees).
+  - `Now`: the present only (dead trees, weeds, the gate's creak, boarded and broken windows, fallen slates, ground mist, wind).
+  - `Then`: 1977 only: an instance of `then/exterior_then.tscn` (moon, porch light, bare trees).
 - **Neglect** (present only, group `era_now`): `Cobwebs`, `DustMotes`, `Dust` (decals), `Decay` (the instance of `decay/ground_floor_decay.tscn`) and `Sounds` (wind moaning down the cold fireplace's chimney, random floor and ceiling creaks). Looping or ambient sounds go in the `ambience` group so the intro silences them when it pulls you into a photo.
 - **Doors:** the front door and the four ground-floor room doors (`upstairs.tscn` has its own `Doors` node for the four upstairs rooms).
 - **Then:** an instance of `then/ground_floor_then.tscn` (1977 only; `upstairs.tscn` has its own).

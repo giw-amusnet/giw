@@ -2,7 +2,7 @@ extends SceneTree
 ## The main menu and the pause menu, played through: the menu over the house (music, the car gone, Play in
 ## focus, Esc does nothing there), Play fading into the flat with Story reset, then Esc in the flat: the game
 ## stops (the cutscene's tweens and timers wait), shows Brinport and the date, Resume carries on from where it
-## stopped, and Exit goes back to the menu. Prints PASS/FAIL lines and exits with the number of failures (~40 s).
+## stopped, and Exit goes back to the menu, which is always the house in 2008 (one fence, one gate). Prints PASS/FAIL lines and exits with the number of failures (~40 s).
 ## Run: godot --headless --path . -s res://scripts/tests/test_menus.gd
 
 const MENU := "res://scenes/main_menu.tscn"
@@ -62,6 +62,8 @@ func _run() -> void:
 	check((music.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD, "menu music loops")
 	check(menu.get_node("Wind").playing, "wind plays under it")
 	check(not menu.get_node("House/Exterior/Now/Car").visible, "Orin's car isn't at the house yet")
+	check(menu.find_children("Gate", "", true, false).size() == 1, "one gate")
+	check(menu.get_node_or_null("House/Exterior/Fence/Gate") != null, "the fence and its gate are there in 2008")
 	check(menu.get_node("House/WorldEnvironment").environment == menu.menu_environment, "night over the house")
 	check(menu.get_node("UI/Menu/Title").text == "GIW", "title from the project name")
 	var play: Button = menu.get_node("UI/Menu/Buttons/Play")
@@ -118,12 +120,15 @@ func _run() -> void:
 	await wait(0.4)
 	check(not paused and not pause.visible, "Resume carries on")
 	await esc()
+	root.get_node("Era").current = 1  # as if leaving from a memory (1977)
 	(pause.get_node("Card/Buttons/Exit") as Button).pressed.emit()
 	await wait(0.3)
 	check(paused, "the game stays paused while Exit fades out")
 	check(await arrive(MENU, 15.0), "Exit goes back to the main menu")
 	check(not paused and Engine.time_scale == 1.0, "not paused and normal speed in the menu")
 	check(not pause.visible, "the pause menu is hidden in the menu")
+	check(root.get_node("Era").current == 0 and is_instance_valid(current_scene.get_node_or_null("House/Exterior/Now")), "the menu is in 2008 after leaving a memory")
+	check(current_scene.get_node_or_null("House/Exterior/Then") == null, "no 1977 dressing in the menu")
 	await wait(1.0)
 	check(current_scene.get_node("Music").playing, "the menu music plays again")
 

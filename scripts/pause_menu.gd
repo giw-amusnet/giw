@@ -104,6 +104,7 @@ func _on_exit() -> void:
 	Engine.time_scale = 1.0
 	get_tree().paused = false
 	is_open = false
+	Era.current = Era.Period.NOW  # the menu is the house in 2008, also when leaving from a memory
 	Transition.travel(MENU_SCENE)  # its own black is up straight away, and the game is freed under it
 	visible = false
 	_black.visible = false
