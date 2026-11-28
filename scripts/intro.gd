@@ -264,7 +264,6 @@ func _pull() -> void:
 		if n.has_method("stop"):
 			n.stop()
 	await _stage.wait(0.3)
-	Story.visited_past = true
 	Era.current = Era.Period.THEN
 	get_tree().change_scene_to_file(PAST_SCENE)
 

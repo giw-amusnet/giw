@@ -186,7 +186,7 @@ func _run() -> void:
 	check(player.input_locked and portrait.wiped() > 0.99, "the hold completes: her face is clean, and he's pulled in")
 	check(await wait_scene("Past2001"), "12 May 2001 loads")
 	var past := current_scene
-	check(era.current == 1 and story.visited_past, "era: the past; visited_past set")
+	check(era.current == 1, "era: the past")
 	check(past.find_child("Ansel_paperhat_export", true, false).visible == false, "Danny has no paper hat")
 	check((past.get_node("Player") as Node).get("view") == 1, "the past is played in third person")
 	print("DONE fails=%d" % fails)

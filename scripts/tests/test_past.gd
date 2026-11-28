@@ -70,7 +70,6 @@ func _run() -> void:
 	var era := root.get_node("Era")
 	story.reset()
 	story.door_unlocked = true
-	story.visited_past = true
 	era.current = 1
 	change_scene_to_file("res://scenes/past_may_2001.tscn")
 	check(await wait_scene("Past2001"), "12 May 2001 loaded")

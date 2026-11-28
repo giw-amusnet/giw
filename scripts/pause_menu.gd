@@ -69,6 +69,9 @@ func open() -> void:
 	var place: Array = PLACES.get(get_tree().current_scene.scene_file_path, ["", "", ""])
 	_place.text = place[0]
 	_date.text = place[1]
+	var day := get_tree().current_scene.get_node_or_null("Calendar/Day") as Label3D
+	if day:  # past_august_2001 turns its calendar to the 25th in the morning
+		_date.text = "%s August 2001" % day.text
 	_note.text = place[2]
 	_note.visible = place[2] != ""
 	_graphics.text = Graphics.label()

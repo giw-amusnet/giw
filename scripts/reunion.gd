@@ -83,7 +83,6 @@ func _ready() -> void:
 	_garden()
 	_take.enabled = false
 	_take.interacted.connect(_on_take)
-	Story.back_from_past = false
 	_stage.stand(_player, &"PortraitSpot")
 	_camera.rotation.x = 0.22
 	_lock(true)

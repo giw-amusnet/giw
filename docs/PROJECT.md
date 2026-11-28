@@ -96,7 +96,7 @@ assets/
   models/player/      the heir (player character): heir.glb, editable source in source/heir.blend
   models/characters/  story characters, one folder each; editable sources in source/ (venn_couple, lower_bell, red_parcel .blend)
   models/car_saloon/  a 1970s saloon, modelled for this project (source/car_saloon.blend); not used at the moment
-  animations/         Mixamo motion-capture clips (mixamo/), old Quaternius UAL pack (ual/), humanoid bone maps for retargeting
+  animations/         Mixamo motion-capture clips (mixamo/), humanoid bone maps for retargeting
   textures/<id>/      CC0 textures (Poly Haven, ambientCG) + our cobweb, dust, wall crack and the family portrait
   audio/<id>/         sound effects (CC0 from Freesound, footsteps from Kenney; the clock, the pull-in and the prologue's sounds synthesized). A .tres AudioStreamRandomizer in a folder mixes its takes. menu_theme/ is the menu music (synthesized, loops)
   CREDITS.md          where every third-party asset came from
@@ -139,7 +139,7 @@ scripts/
   interactable.gd     put on an Area3D to make something usable (press or hold); Prompt = text under the key
   thought.gd          an Interactable that only gives Daniel a thought (its lines show as subtitles)
   interactor.gd       the player's look-check: finds the Interactable at the centre of the screen
-  story.gd            autoload "Story": how far the story has got (door_unlocked, visited_past, grandma_saved, reunited, back_from_past); reset() for a new game
+  story.gd            autoload "Story": how far the story has got (door_unlocked, grandma_saved, reunited); reset() for a new game
   stage.gd            Stage: cutscene staging (people stand on and walk between Marker3Ds, turn, reach with IK, play clips, lines)
   main_menu.gd        the main menu: the camera drift, fading in, Play (push in, fade out, Story.reset(), the flat), Quit
   pause_menu.gd       autoload "Pause": Esc pauses the tree in any scene with a Player; where and when per scene (PLACES); Exit
@@ -291,7 +291,6 @@ The game is first person in the house and **third person inside the memories** (
   - **To change him:** open the `.blend`, edit the `Heir` character (MPFB panel), then re-export. The export steps are: make an export copy, bake modifiers and remove helpers, apply shape keys, then export a GLB with skinning, `+Y up`, and no animations, to `heir.glb`. **Before exporting, run the `straighten_spine.py` text block** (stored in the .blend, Scripting tab) with the export rig selected. Also: the eyebrow material's bump map must stay disconnected. The glTF exporter turns it into a normal map made from the brow colour image, and Godot then compresses that image as a normal map, so the brows render yellow-green. MakeHuman's male skeleton zigzags in the middle of the spine (Spine1 leans back 24°, Spine2 forward 17°). Godot reads bone directions from joint positions, so without this every animation gives him a hunchback. The script moves those two joints onto a straight line without moving the mesh. In `player.tscn` the model is turned 180° inside `Body`, because MakeHuman characters face +Z.
 - **Animations:** realistic motion capture from **Mixamo**, merged into one file, `assets/animations/mixamo/mixamo.glb`, imported as an *animation library*. Clips: `Idle` (Breathing Idle), `Walk`, `Sad_Idle`, `Sad_Walk`, `Standing_Idle`, `Talking`, `Interact` (Picking Up Object).
   - **Source files:** the original Mixamo downloads are in `mixamo/source/` (Godot ignores that folder). To add a clip, download it from mixamo.com (FBX Binary, Without Skin, 30 fps, "In Place" for walks), put it there, then in Blender import every FBX, rename each action to the clip name, put them as NLA tracks on one armature and export a GLB with animation mode "NLA tracks". Set its loop mode in `mixamo.glb.import`.
-  - The old Quaternius UAL pack is still in `assets/animations/ual/`, but nothing uses it now: its clips looked stylised and goofy for this game.
   - **How the clips fit him:** both skeletons are retargeted to Godot's humanoid profile using the bone maps in `assets/animations/bone_maps/`. That gives them the same bone names, so the clips play on the heir.
   - **His import has "fix silhouette" on (threshold 2°).** It straightens his A-pose rest pose to the T-pose the clips were made for. Without it his arms and legs come out wrong. Keep it on if you re-export him. **The animation library has it on too** (`mixamo.glb.import`), so both sides share the same reference pose. Both use the same **filter, `LeftShoulder, RightShoulder`**: Mixamo's collarbones are level, MakeHuman's slope down 29° like real ones. Without the filter Godot lifts them to level, and every character walks around in a permanent shrug with boxy shoulders. If only the characters have it, every pose comes out offset (hunchback, chest leaning back).
   - **`Body/AnimationTree`** blends Idle and Walk by speed, and plays Interact once when E is pressed in third person.
@@ -311,7 +310,7 @@ Story_Script.md S03–S04. It must be loaded with `Era.current` already set to `
 3. **The packet:** *Look in the tin* cuts to `Cameras/Packet` (the handwriting is a Label3D on `Garden/SeedTin/Packet`), then `PACKET`.
 4. **The magazine:** *Open the magazine* opens `Reader` (`scripts/magazine.gd`): A / D turn, E on the first two spreads gives a thought, E on the cosmos keeps it open there. He carries it open (`OpenMagazine`, both hands on its edges with IK). *Show her the page* puts it on her table; she touches the packet, reads, gets up (`Stage.stand_up`) and goes to the potting bench.
 5. **The pot:** *Hold it steady* walks him to the bench and puts both hands on the pot (IK to `ChosenPot/LeftSide`, `RightSide`); compost rises (`FlowerPot.soil`) as she works, she sows Maggie's seeds, carries the pot to the door, stops at the photo ("I wish I could tell her."), thanks him and sits back down (`Stage.sit`).
-6. **Back:** before her thanks the portrait says "I'm not ready to go."; after, his hand reaches up to the glass, the garden fades, and `main.tscn` loads with `Story.grandma_saved` and `Story.back_from_past`. A hint comes after about 45 seconds stuck on the magazine or the pot.
+6. **Back:** before her thanks the portrait says "I'm not ready to go."; after, his hand reaches up to the glass, the garden fades, and `main.tscn` loads with `Story.grandma_saved` set. A hint comes after about 45 seconds stuck on the magazine or the pot.
 
 ### The changed present (`scripts/reunion.gd`)
 
@@ -324,51 +323,43 @@ Grandpa (the ferryman's model, no cap) and Grandma (the grandmother's, hair dark
 How the story scenes are put together:
 - **Positions are `Marker3D`s under `Marks`**; a marker's −Z is the way the person faces. Move a marker to restage a step. People walk in straight lines between marks (`Stage.walk`), with no pathfinding, so keep the lines clear of furniture.
 - **`Stage`** (`scripts/stage.gd`, a node in each story scene) does the staging: `stand`, `walk`, `turn`, `face`, `reach` / `release` (two-bone IK for hands), `play` (a clip), `line` (a subtitle, waited until read) and `wait` (stops while paused).
-- **`Story` autoload** carries the outcome between scenes: `door_unlocked`, `visited_past`, `grandma_saved`, `reunited` and `back_from_past`.
+- **`Story` autoload** carries the outcome between scenes: `door_unlocked`, `grandma_saved` and `reunited`.
 
 ### Story characters (NPCs)
 
 **Who plays whom in the new story** (`scripts/cast.gd`): Daniel is the heir; Danny (Daniel at eight) is `ansel` with Thomas's short brown hair in place of the curls (`Cast.dress` fits Bram's `short02` to his head); Grandma (Eleanor) is `grandmother`, in 2001 too, her hair darkened; Grandpa (Arthur) is `ferryman`, cap hidden; Mom (Claire) is `sive_venn`, Dad (Thomas) `bram_venn`; the girl (Lily) is `lily`: as the guide (S01–S06) she is a ghost only Daniel sees, a `Ghost` node under `Girl` in `main.tscn` (`scripts/ghost.gd`: 80% opaque, a faint edge glow, no shadow, wavering; what she carries stays solid), her recorded lines played through the echoing `Ghost` audio bus (`Stage.ghost_line`, `default_bus_layout.tres`) with echoing subtitles; the real Lily at the ending is the plain model; Audrey is `audrey`; Maggie, only in a photo, is `senna_venn` in a straw hat. `lily_rig.glb` has its own bone names, mapped in `assets/animations/bone_maps/lily_bone_map.tres` (import settings like the others: bone map, fix silhouette).
 
-Built the same way as the heir: MakeHuman/MPFB, with the same 52-bone Mixamo-named rig, retargeted with `heir_bone_map.tres`, "fix silhouette" on (as on the animation library), and the shared Mixamo animation library. Each one comes from its sheet in `docs/characters/`.
+Built the same way as the heir: MakeHuman/MPFB, with the same 52-bone Mixamo-named rig, retargeted with `heir_bone_map.tres`, "fix silhouette" on (as on the animation library), and the shared Mixamo animation library.
 
 | Character | Scene to drop into a level | Model | Look |
 |---|---|---|---|
 | Senna Venn | `scenes/characters/senna_venn.tscn` | `assets/models/characters/senna_venn/` | 1977: late thirties, sturdy, broad face with high round cheeks, light skin (changed from the sheet's medium-brown on request), beauty mark under the left cheekbone, almost-black hair pinned back low, dark teal knit cardigan, brown skirt, black boots |
-| Leda Venn | `scenes/characters/leda_venn.tscn` | `assets/models/characters/leda_venn/` | 1977: fourteen, lanky, warm olive-brown skin, dark hair with a heavy side fringe and a braid, dull mulberry top, dark skirt and stockings, lace-up boots |
-| Davor Venn | `scenes/characters/davor_venn.tscn` | `assets/models/characters/davor_venn/` | 1977: late thirties, wiry, long face, strong straight nose, slightly downturned eyes, light olive skin, dark hair receding at the temples, tobacco-brown work jacket over a pale shirt, charcoal trousers |
 
-**The Lower Bell (1946)** — source `assets/models/characters/source/lower_bell.blend`, viewer `scenes/debug/lower_bell_cast.tscn`:
+**The Lower Bell (1946)** — source `assets/models/characters/source/lower_bell.blend`:
 
 | Character | Scene | Look |
 |---|---|---|
 | Bram Venn | `scenes/characters/bram_venn.tscn` | late twenties, broad shoulders, short neck, wide jaw, dense low brows, chestnut hair, smoke-brown work jacket, grey shirt, charcoal trousers, heavy boots (dry, as in the rehearsal) |
 | Sive Venn | `scenes/characters/sive_venn.tscn` | about thirty, broad jaw, dense brows, faded indigo work coat with the cream blouse at the neck, dark skirt, thick stockings, laced boots, plain headscarf (`Sive_headscarf` mesh) |
 | Ferryman | `scenes/characters/ferryman.tscn` | fifties, broad hips, grey moustache, weather-red nose, blue-grey eyes, low dark cap, mustard-brown oilskin, dark trousers, river boots |
-| Mill foreman | `scenes/characters/mill_foreman.tscn` | early fifties, thick waist, narrow chin, flattened dark hair, dark wool vest over a pale shirt, ink on the right cuff |
-| Relieved mill worker | `scenes/characters/relieved_mill_worker.tscn` | early forties, lean, high cheekbones, fair-brown hair, close cap, brown twill coat with a stitched patch on one elbow |
-| Ridge watchkeeper | `scenes/characters/ridge_watchkeeper.tscn` | forties, tall and long-limbed, grey-green coat with a pale shoulder patch, knit cap, scarf at the neck, brown gloves |
 
-**The Red Parcel (1960)** — source `assets/models/characters/source/red_parcel.blend`, viewer `scenes/debug/red_parcel_cast.tscn`:
+**The Red Parcel (1960)** — source `assets/models/characters/source/red_parcel.blend`:
 
 | Character | Scene | Look |
 |---|---|---|
 | Audrey (the protagonist's wife) | `scenes/characters/audrey.tscn` | about twenty-three, short, light olive-brown skin, honey-blonde bob, chalk-blue shirt, utility apron with a pocket, charcoal skirt, round-toed lace-ups |
-| Tovin Pell | `scenes/characters/tovin_pell.tscn` | about twenty-five, tall and narrow, brown skin, black tightly curled hair, sand shirt, asphalt-grey jacket, slate trousers, old lace-ups |
-| Daughter (the blonde girl) | `scenes/characters/daughter.tscn` | about five, very fair skin, rosy cheeks, light blue eyes, long bright-blonde hair, cream blouse, cornflower skirt, white socks, red shoes |
 | Lily (the blonde girl, Daniel's daughter) | `scenes/characters/lily.tscn` | about five, fair, blonde with a blue ribbon, yellow cardigan over a cream dress, red shoes (`lily_rig.glb`, its own rig and bone map) |
 | Ansel (Danny, Daniel at eight, in the past and the portrait) | `scenes/characters/ansel.tscn` | five, round cheeks, dark curls, oatmeal shirt, ink-blue shorts with braces, pale socks; his red paper hat (`Ansel_paperhat_export`) is hidden in the game. Restored from git history for the new story |
 | Grandmother | `scenes/characters/grandmother.tscn` | mid-sixties, fair skin (like the protagonist and his daughter), short grey hair, plum top, dark skirt, dark stockings |
-| Depot porter | `scenes/characters/depot_porter.tscn` | late thirties, compact, flushed light-brown skin, cropped hair, navy depot jacket, soft-brimmed cap, grey cloth at one wrist |
 
-- **These eleven are generated by script.** Each `.blend` holds two text blocks: `character_tools.py` (build, recolour, headwear, export) and `character_specs.py` (one entry per character: body sliders, face targets, outfit, colours). To change a character, edit its entry, run both blocks in Blender's Scripting tab, then `build(SPECS['Audrey']); dress(SPECS['Audrey']); export('Audrey', '<path>.glb')`. Texture work files go to the `TEX` folder named at the top of the tools block (a temp path: change it on another machine). The script needs the MPFB add-on with the MakeHuman system assets, and macOS `sips`.
+- **These are generated by script.** Each `.blend` holds two text blocks: `character_tools.py` (build, recolour, headwear, export) and `character_specs.py` (one entry per character: body sliders, face targets, outfit, colours). To change a character, edit its entry, run both blocks in Blender's Scripting tab, then `build(SPECS['Audrey']); dress(SPECS['Audrey']); export('Audrey', '<path>.glb')`. Texture work files go to the `TEX` folder named at the top of the tools block (a temp path: change it on another machine). The script needs the MPFB add-on with the MakeHuman system assets, and macOS `sips`.
 - **How their look is made with one outfit mesh each:** colours are painted through the UVs by position (sleeves, apron, braces, patches), and stockings, socks, gloves, the moustache, cropped hair and the blouse or scarf in a neckline are painted onto the skin texture. Caps and the headscarf are simple fitted shells that follow the head bone.
 - **Their opaque textures are JPEG** (about 3–5 MB per model instead of 12). They are converted with `sips`, because Godot's loader rejects the JPEG files Blender writes itself.
-- **Not modelled for these ten:** Bram's flood-soaked state and the ferry-steps photo pose, Sive in 1994, Neris and Tovin's later ages, the watchkeeper's chin scarf, Neris's workbag and grey coat, the porter's metal button, the foreman's tie-less collar (the suit mesh has a tie, painted as shirt). The foreman, worker and watchkeeper sheets are "if shown" references, so those three are first passes.
+- **Not modelled:** Bram's flood-soaked state and the ferry-steps photo pose, Sive in 1994.
 - **Using a character scene:** each one is the model, turned to face −Z, plus an `AnimationPlayer` that autoplays `Idle`. Call `$AnimationPlayer.play("Talking")` (or `Sad_Idle`, `Sad_Walk`, `Walk`, `Standing_Idle`…) for other clips.
-- **Editable source (Venn family, 1977):** Senna, Davor and Leda are in `assets/models/characters/source/venn_couple.blend`, with textures packed in.
+- **Editable source (Senna, 1977):** `assets/models/characters/source/venn_couple.blend`, with textures packed in (it still holds Davor and Leda from the old story; they are no longer exported).
 - **Recoloured outfits and skin** are packed images inside that file (`senna_outfit_diffuse`, `davor_outfit_diffuse`, `senna_skin_diffuse` with the beauty mark, and so on). The original MakeHuman pack files are untouched.
-- **Re-exporting:** the same steps as the heir, including `straighten_spine.py` for Davor and for Leda (her teen skeleton has the same zigzag as the male one; Senna's is straight).
+- **Re-exporting:** the same steps as the heir; Senna's skeleton is straight, so she needs no `straighten_spine.py`.
 - **After re-exporting a character over an existing `.glb`,** delete its extracted `.png` files (and their `.import` files) next to it before Godot reimports: Godot keeps the old extracted textures otherwise. Check that edited images were re-packed in Blender first: the exporter writes the packed bytes, not the pixels in memory. Make an export copy, bake modifiers and remove helpers, apply shape keys, then export a GLB without animations to `assets/models/characters/<name>/<name>.glb`.
 - **Known gaps:** Senna's checked blouse isn't a separate layer, because the pack has no cardigan-over-blouse outfit, so her top reads as one teal knit. Davor's wind-reddened ears aren't painted in. Leda's coat and school cardigan are one layer for the same reason; her eyebrow's pointed rise and the nicked coat button aren't modelled.
 

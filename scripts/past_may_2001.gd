@@ -332,7 +332,6 @@ func _on_portrait() -> void:
 	await _stage.wait(1.6)
 	_hud.set_focus(0.0)
 	Story.grandma_saved = true
-	Story.back_from_past = true
 	Era.current = Era.Period.NOW
 	get_tree().change_scene_to_file(PRESENT_SCENE)
 

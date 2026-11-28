@@ -225,6 +225,11 @@ func _run() -> void:
 	main.get_node("Upstairs/Bed/Sleep").press()
 	check(await until(func() -> bool: return main.beat == B.MORNING and not player.input_locked, 30.0), "the next morning")
 	check((main.get_node("Calendar/Day") as Label3D).text == "25", "25 August")
+	var pause := root.get_node("Pause")
+	pause.open()
+	check(pause.get_node("Card/Text/Date").text == "25 August 2001", "the pause menu says 25 August 2001 too")
+	pause.close()
+	await create_timer(0.5, true).timeout
 
 	# S13: the cake
 	player.global_position = Vector3(3.0, 0.0, 4.6)

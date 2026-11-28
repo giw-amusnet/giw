@@ -103,7 +103,6 @@ func _run() -> void:
 	# --- Play: fade to black, then the flat ---
 	var story := root.get_node("Story")
 	story.grandma_saved = true
-	story.visited_past = true
 	story.door_unlocked = true
 	var black: ColorRect = menu.get_node("UI/Black")
 	play.pressed.emit()
@@ -111,7 +110,7 @@ func _run() -> void:
 	check(black.color.a > 0.15 and black.color.a < 0.95, "Play fades to black gradually (%.2f after 1.5 s)" % black.color.a)
 	check(play.disabled, "the menu can't be used again while it fades")
 	check(await arrive(FLAT, 15.0), "Play arrives in the flat")
-	check(not story.grandma_saved and not story.visited_past and not story.door_unlocked, "a new game starts with Story reset")
+	check(not story.grandma_saved and not story.door_unlocked, "a new game starts with Story reset")
 
 	# --- pause in the flat, during the opening cutscene ---
 	var flat := current_scene
