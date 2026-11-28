@@ -293,7 +293,7 @@ If you move or resize a staircase, move its `Ramp` with it, and keep the matchin
 The game is first person in the house and **third person inside the memories** (the pictures). One `Player` scene handles both views:
 
 - **Switching:** call `player.set_view_mode(player.View.THIRD_PERSON)` in the past, and `View.FIRST_PERSON` back in the present. The direction the player faces carries over between views. In debug builds, V toggles it for testing.
-- **Third-person camera:** sits over the right shoulder on a `SpringArm3D`, so it pulls in instead of going through walls. Mouse look orbits it, and WASD moves relative to the camera.
+- **Third-person camera:** sits over the right shoulder on a `SpringArm3D`, so it pulls in instead of going through walls. Mouse look orbits it, and WASD moves relative to the camera. Its height and length are the scene's (`CameraPivot`, `SpringArm3D.spring_length`): 1.55 m and 2.2 m for Daniel; the past sets Danny's to 1.0 m and 1.8 m. A cutscene's framed shot (`frame_subject` with an offset) moves the boom to the subject and puts it back on his shoulder afterwards.
 - **`Body`:** where the character model lives. It's only visible in third person and turns smoothly towards the walking direction (its front is −Z).
 - **The character, "the heir":** a man around 30 in an olive jacket over a striped shirt, jeans and worn brown shoes, with short messy brown hair. He was built with MakeHuman (the MPFB plugin in Blender), so he's CC0.
   - **In-game model:** `assets/models/player/heir.glb` (1.80 m tall, 52-bone skeleton with Mixamo names, so Mixamo animations fit directly).

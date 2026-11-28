@@ -138,6 +138,8 @@ class StoolFooting extends SkeletonModifier3D:
 func _ready() -> void:
 	Cast.dress(_player)
 	Cast.dress(_arthur)
+	$Player/CameraPivot.position.y = 1.0  # an eight-year-old: the camera lower and closer
+	$Player/CameraPivot/SpringArm3D.spring_length = 1.8
 	_hud.watch(_interactor)
 	_portrait.set_dust(0.0)
 	_portrait.set_colour(FamilyPortrait.Part.ELEANOR, 1.0)  # the first visit; Grandpa is still grey

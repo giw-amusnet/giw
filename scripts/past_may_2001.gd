@@ -80,6 +80,8 @@ var _holding: Array[TwoBoneIK3D] = []  # his hands on the open magazine
 func _ready() -> void:
 	Cast.dress(_player)
 	Cast.younger(_eleanor)
+	$Player/CameraPivot.position.y = 1.0  # an eight-year-old: the camera lower and closer
+	$Player/CameraPivot/SpringArm3D.spring_length = 1.8
 	_hud.watch(_interactor)
 	_portrait.set_dust(0.0)  # new, and on the wall where it'll hang for twenty-five years
 	_portrait.use.mode = Interactable.Mode.PRESS

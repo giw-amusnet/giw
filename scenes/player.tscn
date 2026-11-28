@@ -11,9 +11,6 @@ resource_local_to_scene = true
 radius = 0.3
 height = 1.75
 
-[sub_resource type="SphereShape3D" id="SphereShape_camera"]
-radius = 0.14
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tuyoq"]
 animation = &"Idle"
 
@@ -81,12 +78,10 @@ parameters/locomotion/blend_position = 0.0
 parameters/locomotion/walk/pace/scale = 1.0
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=1116639007]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.665, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=856650420]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0, 0)
-shape = SubResource("SphereShape_camera")
-collision_mask = 1
 spring_length = 2.2
 margin = 0.15
 

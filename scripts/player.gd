@@ -46,8 +46,10 @@ var _subject: Node3D
 var _subject_height := 0.0
 var _shot_offset := Vector3.ZERO
 var _manual_look := false
+## Third person: where the boom was before a framed shot moved it (frame_subject with an offset), to go back to.
 var _shoulder_home := Vector3.ZERO
 var _arm_length := 0.0
+var _boom_moved := false
 
 
 func _ready() -> void:
@@ -69,12 +71,8 @@ func _ready() -> void:
 	if walk_clip_speed <= 0.0:
 		walk_clip_speed = Stage.walk_clip_speed(_body)
 	camera.position.y = eye_height
-	_pivot.position.y = eye_height
-	_shoulder_home = _pivot.position
+	# The third-person boom stays as the scene has it (CameraPivot, SpringArm3D): the past sets Danny's lower and closer.
 	var stature := eye_height / 1.665
-	_spring.position.x *= stature
-	_arm_length = 2.2 * sqrt(stature)
-	_spring.spring_length = _arm_length
 	var collider: CollisionShape3D = $CollisionShape3D
 	var capsule := collider.shape as CapsuleShape3D
 	capsule.radius = 0.3 * stature
@@ -200,10 +198,18 @@ func _update_camera(delta: float) -> void:
 	var aim := Vector3.ZERO
 	if tracking:
 		aim = _subject.global_position + Vector3.UP * _subject_height
-	if third:
+	if dolly or (third and _boom_moved):
+		if not _boom_moved:
+			_boom_moved = true
+			_shoulder_home = _pivot.position
+			_arm_length = _spring.spring_length
 		var centre := to_local(aim) if dolly else _shoulder_home
 		_pivot.position = _pivot.position.lerp(centre, blend)
 		_spring.spring_length = lerpf(_spring.spring_length, _shot_offset.length() if dolly else _arm_length, blend)
+		if not dolly and _pivot.position.distance_to(_shoulder_home) < 0.005 and absf(_spring.spring_length - _arm_length) < 0.005:
+			_pivot.position = _shoulder_home  # back on his shoulder: the ordinary camera again
+			_spring.spring_length = _arm_length
+			_boom_moved = false
 	if tracking and not _manual_look:
 		var active_camera := _tp_camera if third else camera
 		var direction := aim - active_camera.global_position
@@ -215,12 +221,8 @@ func _update_camera(delta: float) -> void:
 			var swivel := _pivot if third else self
 			swivel.global_rotation.y = lerp_angle(swivel.global_rotation.y, yaw, blend)
 			var tilt: Node3D = _pivot if third else camera
-			tilt.rotation.x = lerpf(tilt.rotation.x, clampf(pitch, -1.2, 1.25), blend)
-	if third:
-		# Tilt the lens freely while keeping the walking boom near shoulder height.
-		var boom_pitch := _pivot.rotation.x if dolly else clampf(_pivot.rotation.x * 0.15, -0.09, 0.08)
-		_spring.rotation.x = lerpf(_spring.rotation.x, boom_pitch - _pivot.rotation.x, blend) if dolly else boom_pitch - _pivot.rotation.x
-		_tp_camera.rotation.x = -_spring.rotation.x
+			# third person orbits the shoulder, so it stays within the mouse's range (_unhandled_input)
+			tilt.rotation.x = lerpf(tilt.rotation.x, clampf(pitch, -1.2, 0.6 if third else 1.25), blend)
 
 
 func _update_locomotion(ground_speed: float, delta: float, full_stride := false) -> void:
