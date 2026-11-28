@@ -1150,9 +1150,11 @@ func _reach_dad() -> void:
 	for text: String in HELP.slice(1):
 		await _stage.line(text)
 	# to the table: he hangs up his coat and, instead of going back out, pulls out a chair
-	_stage.walk(_claire, [&"ClaireTalk"], 0.9)
-	_stage.walk(_thomas, [&"HallDoor", &"ThomasTalk"], 0.9)
-	await _stage.walk(_player, [&"HallDoor", &"DannyTalk"], 1.2)
+	await _walk_together([
+		[_claire, [&"ClaireTalk"], 0.9],
+		[_thomas, [&"HallDoor", &"ThomasTalk"], 0.9],
+		[_player, [&"HallDoor", &"DannyTalk"], 1.2],
+	])
 	await _stage.wait(1.2)
 	$Sounds/Chair.play()
 	_stage.face(_thomas, _claire.global_position, 0.6)
@@ -1163,10 +1165,20 @@ func _reach_dad() -> void:
 	_stage.face(_claire, _player.global_position, 0.6)
 	for text: String in SORRY:
 		await _stage.line(text)
-	_stage.walk(_thomas, [&"HugDad"], 0.8)
-	await _stage.walk(_claire, [&"HugMom"], 0.8)
+	await _walk_together([[_thomas, [&"HugDad"], 0.8], [_claire, [&"HugMom"], 0.8]])
 	await _family_hug()
 	await _piece()
+
+
+func _walk_together(routes: Array) -> void:
+	var arrived: Array[Node3D] = []
+	var walk := func(who: Node3D, marks: Array, speed: float) -> void:
+		await _stage.walk(who, marks, speed)
+		arrived.append(who)
+	for route: Array in routes:
+		walk.callv(route)
+	while arrived.size() < routes.size():
+		await get_tree().process_frame
 
 
 ## Ease out of the run and the shifting idle before their hands meet. Both
