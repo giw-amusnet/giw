@@ -1,0 +1,202 @@
+Arthur Reed
+Search for words, a cue ID, or a filename.
+
+S07_003  s07_003_in_here_danny_mind_the_box_by.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 646 · spoken
+  In here, Danny. Mind the box by your feet.
+
+S07_007  s07_007_every_crooked_inch.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 678 · spoken
+  Every crooked inch.
+
+S07_009  s07_009_i_suppose_i_could.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 686 · spoken
+  I suppose I could.
+
+S07_011  s07_011_you_want_to_mend_it.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 696 · spoken
+  You want to mend it?
+
+S07_013  s07_013_all_right_bring_it_here_assistants_do.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 704 · spoken
+  All right. Bring it here. Assistants do the sweeping, though.
+
+S07_015  s07_015_especially_then.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 712 · spoken
+  Especially then.
+
+S07_016  s07_016_line_these_edges_up_thats_it_hold.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 722 · spoken
+  Line these edges up. That's it. Hold it there.
+
+S07_017  s07_017_good_let_go_slowly.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 730 · spoken
+  Good. Let go slowly.
+
+S07_019  s07_019_we_did_leave_it_flat_while_the.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 740 · spoken
+  We did. Leave it flat while the glue sets.
+
+S07_022  s07_022_depends_what_youve_broken.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 754 · spoken
+  Depends what you've broken.
+
+S07_024  s07_024_theres_a_little_wooden_bird_on_that.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 768 · fallback
+  There's a little wooden bird on that bottom shelf. I wondered where its wing had gone.
+
+S07_025  s07_025_have_a_look_around_danny_just_mind.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 774 · conditional
+  Have a look around, Danny. Just mind the bench.
+
+S07_026  s07_026_leave_it_flat_while_the_glue_sets.mp3  [exported]
+  The Wooden Bird · Story_Script.md line 780 · repeat
+  Leave it flat while the glue sets.
+
+S08_003  s08_003_and_youve_tried_sitting_somewhere_else.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 813 · spoken
+  And you've tried sitting somewhere else?
+
+S08_005  s08_005_no_bring_it_through_lets_have_a.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 821 · spoken
+  No, bring it through. Let's have a look.
+
+S08_006  s08_006_stay_a_moment_henry_hold_this_end.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 827 · spoken
+  Stay a moment, Henry. Hold this end for me.
+
+S08_008  s08_008_a_little_higher_there_danny_pass_us.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 835 · spoken
+  A little higher. There. Danny, pass us that clamp.
+
+S08_009  s08_009_thank_you_keep_holding_it_henry.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 849 · spoken
+  Thank you. Keep holding it, Henry.
+
+S08_011  s08_011_good_youve_a_talent_for_it.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 857 · spoken
+  Good. You've a talent for it.
+
+S08_012  s08_012_thatll_do_well_leave_it_overnight.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 863 · spoken
+  That'll do. We'll leave it overnight.
+
+S08_014  s08_014_whats_her_name.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 871 · spoken
+  What's her name?
+
+S08_016  s08_016_tell_her_the_truth_furniture_leads_a.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 879 · spoken
+  Tell her the truth. Furniture leads a difficult life.
+
+S08_017  s08_017_bring_audrey_over_tomorrow_dannys_here_they.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 887 · spoken
+  Bring Audrey over tomorrow. Danny's here. They can paint this bird while we sort out the rest of that chair.
+
+S08_019  s08_019_wouldnt_have_asked_if_i_did.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 895 · spoken
+  Wouldn't have asked if I did.
+
+S08_022  s08_022_after_lunch.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 907 · spoken
+  After lunch?
+
+S08_024  s08_024_then_were_agreed.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 915 · spoken
+  Then we're agreed.
+
+S08_025  s08_025_you_were_a_help_today_danny.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 921 · spoken
+  You were a help today, Danny.
+
+S08_027  s08_027_we_can_lets_finish_one_thing_at.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 929 · spoken
+  We can. Let's finish one thing at a time.
+
+S08_029  s08_029_the_clamps_on_the_lower_shelf_danny.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 951 · fallback
+  The clamp's on the lower shelf, Danny. Red handle.
+
+S08_030  s08_030_well_let_the_glue_dry_now_thank.mp3  [exported]
+  Someone to Hold the Other End · Story_Script.md line 957 · repeat
+  We'll let the glue dry now. Thank you, lad.
+
+S09_025  s09_025_ellie_did_you_put_the_cups_out.mp3  [exported]
+  Honey · Story_Script.md line 1123 · spoken · offscreen
+  Ellie, did you put the cups out?
+
+S10_002  s10_002_danny_there_you_are.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1160 · spoken
+  Danny. There you are.
+
+S10_004  s10_004_whats_the_matter.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1168 · spoken
+  What's the matter?
+
+S10_006  s10_006_course_you_can.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1176 · spoken
+  Course you can.
+
+S10_007  s10_007_good_to_see_you_lad.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1182 · spoken
+  Good to see you, lad.
+
+S10_010  s10_010_i_had_it_in_writing.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1194 · spoken
+  I had it in writing.
+
+S10_012  s10_012_henry_and_i_did_a_bit_each.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1204 · spoken
+  Henry and I did a bit each week. Fix a door, you notice a window. Kept us busy.
+
+S10_014  s10_014_audreys_grandpa_still_claims_that_chair_introduced.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1212 · spoken
+  Audrey's grandpa. Still claims that chair introduced the two of you.
+
+S10_016  s10_016_thats_right_they_used_to_come_over.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1220 · spoken
+  That's right. They used to come over on Sundays.
+
+S10_019  s10_019_well_dig_them_out.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1232 · spoken
+  We'll dig them out.
+
+S10_020  s10_020_lily_come_and_show_us_that_flower.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1242 · spoken
+  Lily! Come and show us that flower.
+
+S10_031  s10_031_well_be_here_when_youre_ready.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1310 · repeat
+  We'll be here when you're ready.
+
+S17_013  s17_013_its_where_you_left_it.mp3  [exported]
+  The Girl at the Door · Story_Script.md line 2075 · spoken · from the sitting room
+  It's where you left it.
+
+S17_014  s17_014_danny_ive_got_a_box_for_you.mp3  [exported]
+  The Girl at the Door · Story_Script.md line 2081 · spoken
+  Danny. I've got a box for you.
+
+S17_015  s17_015_in_here_before_i_forget_again.mp3  [exported]
+  The Girl at the Door · Story_Script.md line 2084 · fallback
+  In here. Before I forget again.
+
+S18_001  s18_001_you_left_the_last_box_here_when.mp3  [exported]
+  The Life in the Notebooks · Story_Script.md line 2104 · spoken
+  You left the last box here when you moved. I've been meaning to give it back.
+
+S18_003  s18_003_you_told_me_they_were_important_so.mp3  [exported]
+  The Life in the Notebooks · Story_Script.md line 2112 · spoken
+  You told me they were important. So I put them somewhere sensible.
+
+S18_004  s18_004_took_me_a_while_to_remember_where.mp3  [exported]
+  The Life in the Notebooks · Story_Script.md line 2118 · spoken
+  Took me a while to remember where.
+
+S18_008  s18_008_everything_there.mp3  [exported]
+  The Life in the Notebooks · Story_Script.md line 2246 · spoken
+  Everything there?
+
+S18_014  s18_014_take_the_whole_box_its_yours.mp3  [exported]
+  The Life in the Notebooks · Story_Script.md line 2277 · repeat
+  Take the whole box. It's yours.
