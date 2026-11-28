@@ -68,6 +68,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/senna_portrait.tscn" id="91_portrait"]
 [ext_resource type="Texture2D" path="res://assets/textures/crack/crack.png" id="93_crack"]
 [ext_resource type="Script" path="res://scripts/era_environment.gd" id="94_eraenv"]
+[ext_resource type="PackedScene" path="res://scenes/then/ground_floor_then.tscn" id="96_then"]
 [ext_resource type="Environment" path="res://scenes/then/night_environment.tres" id="95_night"]
 [ext_resource type="PackedScene" path="res://scenes/decay/ground_floor_decay.tscn" id="92_decay"]
 [ext_resource type="AudioStream" uid="uid://c4tp85f806mr" path="res://assets/audio/chimney_wind/chimney_wind.ogg" id="93_chimney"]
@@ -1773,7 +1774,7 @@ shape = SubResource("BoxShape3D_u8l67")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.7, 2.6)
 script = ExtResource("43_l6yao")
 
-[node name="WoodenTable_01" parent="LivingRoom" unique_id=1975343000 instance=ExtResource("43_gvsfs")]
+[node name="WoodenTable_01" parent="LivingRoom" unique_id=1975343000 groups=["era_now"] instance=ExtResource("43_gvsfs")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.5, 0, 4.4)
 
 [node name="Collision" type="StaticBody3D" parent="LivingRoom/WoodenTable_01" unique_id=92696128]
@@ -3179,6 +3180,8 @@ transform = Transform3D(0.96189713, 0, 0.2734116, 0, 1, 0, -0.2734116, 0, 0.9618
 size = Vector3(2, 0.3, 2)
 
 [node name="Decay" parent="Neglect" instance=ExtResource("92_decay")]
+
+[node name="Then" parent="." instance=ExtResource("96_then")]
 
 [node name="Upstairs" parent="." unique_id=1186774086 instance=ExtResource("67_dlt11")]
 

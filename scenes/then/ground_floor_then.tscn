@@ -1,0 +1,446 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lamp.gd" id="1_lamp"]
+[ext_resource type="Texture2D" path="res://assets/textures/floral_jacquard/floral_jacquard_diff.jpg" id="2_floral_jacqu"]
+[ext_resource type="Texture2D" path="res://assets/textures/floral_jacquard/floral_jacquard_nor.jpg" id="3_floral_jacqu"]
+[ext_resource type="Texture2D" path="res://assets/textures/cotton_jersey/cotton_jersey_diff.jpg" id="4_cotton_jerse"]
+[ext_resource type="Texture2D" path="res://assets/textures/cotton_jersey/cotton_jersey_nor.jpg" id="5_cotton_jerse"]
+[ext_resource type="Texture2D" path="res://assets/textures/pine_bark/pine_bark_diff.jpg" id="6_pine_bark_di"]
+[ext_resource type="Shader" path="res://shaders/flame.gdshader" id="7_flame"]
+[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="8_flicker_ligh"]
+[ext_resource type="PackedScene" path="res://assets/models/sofa_03/sofa_03.gltf" id="9_sofa_03"]
+[ext_resource type="PackedScene" path="res://assets/models/throw_pillows_01/throw_pillows_01.gltf" id="10_throw_pillow"]
+[ext_resource type="PackedScene" path="res://assets/models/WoodenTable_01/WoodenTable_01.gltf" id="11_WoodenTable_"]
+[ext_resource type="PackedScene" path="res://assets/models/potted_plant_04/potted_plant_04.gltf" id="12_potted_plant"]
+[ext_resource type="PackedScene" path="res://assets/models/GreenChair_01/GreenChair_01.gltf" id="13_GreenChair_0"]
+[ext_resource type="PackedScene" path="res://assets/models/potted_plant_01/potted_plant_01.gltf" id="14_potted_plant"]
+[ext_resource type="PackedScene" path="res://assets/models/potted_plant_02/potted_plant_02.gltf" id="15_potted_plant"]
+[ext_resource type="PackedScene" path="res://assets/models/rubber_boots/rubber_boots.gltf" id="16_rubber_boots"]
+[ext_resource type="AudioStream" path="res://assets/audio/clock_tick_loop/clock_tick_loop.wav" id="17_clock_tick_l"]
+[ext_resource type="PackedScene" path="res://assets/models/painted_wooden_chair_02/painted_wooden_chair_02.gltf" id="18_painted_wood"]
+[ext_resource type="PackedScene" path="res://assets/models/brass_candleholders/brass_candleholders.gltf" id="19_brass_candle"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_bowl_01/wooden_bowl_01.gltf" id="20_wooden_bowl_"]
+[ext_resource type="PackedScene" path="res://assets/models/food_apple_01/food_apple_01.gltf" id="21_food_apple_0"]
+[ext_resource type="PackedScene" path="res://assets/models/jug_01/jug_01.gltf" id="22_jug_01"]
+[ext_resource type="PackedScene" path="res://assets/models/ornate_mirror_01/ornate_mirror_01.gltf" id="23_ornate_mirro"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.72, 0.36, 0.26, 1)
+albedo_texture = ExtResource("2_floral_jacqu")
+normal_enabled = true
+normal_texture = ExtResource("3_floral_jacqu")
+roughness = 0.95
+uv1_scale = Vector3(1.5, 1.5, 1.5)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.93, 0.88, 0.76, 1)
+albedo_texture = ExtResource("4_cotton_jerse")
+normal_enabled = true
+normal_texture = ExtResource("5_cotton_jerse")
+roughness = 0.95
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.36, 0.25, 0.17, 1)
+albedo_texture = ExtResource("4_cotton_jerse")
+normal_enabled = true
+normal_texture = ExtResource("5_cotton_jerse")
+roughness = 0.95
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4"]
+albedo_color = Color(0.16, 0.2, 0.3, 1)
+albedo_texture = ExtResource("4_cotton_jerse")
+normal_enabled = true
+normal_texture = ExtResource("5_cotton_jerse")
+roughness = 0.95
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(0.3, 0.2, 0.12, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6"]
+albedo_color = Color(0.75, 0.62, 0.5, 1)
+albedo_texture = ExtResource("6_pine_bark_di")
+roughness = 0.95
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7"]
+albedo_color = Color(0.9, 0.3, 0.05, 1)
+emission_enabled = true
+emission = Color(1, 0.35, 0.05, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8"]
+shader = ExtResource("7_flame")
+
+[sub_resource type="QuadMesh" id="QuadMesh_9"]
+size = Vector2(0.2, 0.34)
+
+[sub_resource type="QuadMesh" id="QuadMesh_10"]
+size = Vector2(0.2, 0.34)
+
+[sub_resource type="QuadMesh" id="QuadMesh_11"]
+size = Vector2(0.26, 0.46)
+
+[sub_resource type="QuadMesh" id="QuadMesh_12"]
+size = Vector2(0.26, 0.46)
+
+[sub_resource type="QuadMesh" id="QuadMesh_13"]
+size = Vector2(0.2, 0.32)
+
+[sub_resource type="QuadMesh" id="QuadMesh_14"]
+size = Vector2(0.2, 0.32)
+
+[sub_resource type="QuadMesh" id="QuadMesh_15"]
+size = Vector2(0.18, 0.3)
+
+[sub_resource type="QuadMesh" id="QuadMesh_16"]
+size = Vector2(0.18, 0.3)
+
+[sub_resource type="QuadMesh" id="QuadMesh_17"]
+size = Vector2(0.05, 0.09)
+
+[sub_resource type="QuadMesh" id="QuadMesh_18"]
+size = Vector2(0.05, 0.09)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_19"]
+shading_mode = 0
+albedo_color = Color(1, 0.72, 0.4, 1)
+emission_enabled = true
+emission = Color(1, 0.72, 0.4, 1)
+emission_energy_multiplier = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_20"]
+radius = 0.075
+height = 0.15
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_21"]
+radius = 0.075
+height = 0.15
+radial_segments = 12
+rings = 6
+
+[node name="GroundFloorThen" type="Node3D" groups=["era_then"]]
+
+[node name="LivingRoom" type="Node3D" parent="."]
+
+[node name="Fire" type="Node3D" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0, 0.5)
+
+[node name="Log1" type="CSGCylinder3D" parent="LivingRoom/Fire"]
+transform = Transform3D(0, -0.990268, 0.139173, 1, 0, 0, -0, 0.139173, 0.990268, -0.05, 0.16, 0.02)
+radius = 0.055
+height = 0.5
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Log2" type="CSGCylinder3D" parent="LivingRoom/Fire"]
+transform = Transform3D(0.195373, -0.919158, -0.34202, 0.978148, 0.207912, 0, 0.07111, -0.334546, 0.939693, 0.06, 0.24, -0.03)
+radius = 0.05
+height = 0.46
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Embers" type="CSGBox3D" parent="LivingRoom/Fire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.105, 0)
+size = Vector3(0.5, 0.02, 0.2)
+material = SubResource("StandardMaterial3D_7")
+
+[node name="Flame1" type="MeshInstance3D" parent="LivingRoom/Fire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, 0.29, 0.02)
+mesh = SubResource("QuadMesh_9")
+material_override = SubResource("ShaderMaterial_8")
+cast_shadow = 0
+instance_shader_parameters/phase = 0
+
+[node name="Flame1b" type="MeshInstance3D" parent="LivingRoom/Fire"]
+transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, -0.16, 0.29, 0.02)
+mesh = SubResource("QuadMesh_10")
+material_override = SubResource("ShaderMaterial_8")
+cast_shadow = 0
+instance_shader_parameters/phase = 1
+
+[node name="Flame2" type="MeshInstance3D" parent="LivingRoom/Fire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.05)
+mesh = SubResource("QuadMesh_11")
+material_override = SubResource("ShaderMaterial_8")
+cast_shadow = 0
+instance_shader_parameters/phase = 2.1
+
+[node name="Flame2b" type="MeshInstance3D" parent="LivingRoom/Fire"]
+transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, 0, 0.35, 0.05)
+mesh = SubResource("QuadMesh_12")
+material_override = SubResource("ShaderMaterial_8")
+cast_shadow = 0
+instance_shader_parameters/phase = 3.1
+
+[node name="Flame3" type="MeshInstance3D" parent="LivingRoom/Fire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.28, 0.08)
+mesh = SubResource("QuadMesh_13")
+material_override = SubResource("ShaderMaterial_8")
+cast_shadow = 0
+instance_shader_parameters/phase = 4.3
+
+[node name="Flame3b" type="MeshInstance3D" parent="LivingRoom/Fire"]
+transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, 0.15, 0.28, 0.08)
+mesh = SubResource("QuadMesh_14")
+material_override = SubResource("ShaderMaterial_8")
+cast_shadow = 0
+instance_shader_parameters/phase = 5.3
+
+[node name="Flame4" type="MeshInstance3D" parent="LivingRoom/Fire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.27, 0.11)
+mesh = SubResource("QuadMesh_15")
+material_override = SubResource("ShaderMaterial_8")
+cast_shadow = 0
+instance_shader_parameters/phase = 6.2
+
+[node name="Flame4b" type="MeshInstance3D" parent="LivingRoom/Fire"]
+transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, -0.06, 0.27, 0.11)
+mesh = SubResource("QuadMesh_16")
+material_override = SubResource("ShaderMaterial_8")
+cast_shadow = 0
+instance_shader_parameters/phase = 7.2
+
+[node name="FireLight" type="OmniLight3D" parent="LivingRoom/Fire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.5)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 1.6
+omni_range = 6
+shadow_enabled = true
+script = ExtResource("8_flicker_ligh")
+strength = 0.15
+
+[node name="Crackle" type="AudioStreamPlayer3D" parent="LivingRoom/Fire" groups=["ambience"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.2)
+unit_size = 3.0
+volume_db = -6.0
+
+[node name="Firewood1" type="CSGCylinder3D" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -5.75, 0.06, 0.55)
+radius = 0.06
+height = 0.42
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Firewood2" type="CSGCylinder3D" parent="LivingRoom"]
+transform = Transform3D(0.997564, 0.069756, 0, 0, 0, -1, -0.069756, 0.997564, 0, -5.62, 0.06, 0.57)
+radius = 0.06
+height = 0.42
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Firewood3" type="CSGCylinder3D" parent="LivingRoom"]
+transform = Transform3D(0.996195, -0.087156, -0, 0, 0, -1, 0.087156, 0.996195, 0, -5.88, 0.06, 0.54)
+radius = 0.06
+height = 0.42
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Firewood4" type="CSGCylinder3D" parent="LivingRoom"]
+transform = Transform3D(0.999391, 0.034899, 0, 0, 0, -1, -0.034899, 0.999391, 0, -5.69, 0.17, 0.55)
+radius = 0.06
+height = 0.42
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Firewood5" type="CSGCylinder3D" parent="LivingRoom"]
+transform = Transform3D(0.99863, -0.052336, -0, 0, 0, -1, 0.052336, 0.99863, 0, -5.82, 0.17, 0.56)
+radius = 0.06
+height = 0.42
+material = SubResource("StandardMaterial3D_6")
+
+[node name="Firewood6" type="CSGCylinder3D" parent="LivingRoom"]
+transform = Transform3D(0.994522, 0.104528, 0, 0, 0, -1, -0.104528, 0.994522, 0, -5.75, 0.28, 0.55)
+radius = 0.06
+height = 0.42
+material = SubResource("StandardMaterial3D_6")
+
+[node name="LampLight" type="OmniLight3D" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.3, 2.6)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 1.4
+omni_range = 5.5
+shadow_enabled = true
+
+[node name="LampFlame" type="MeshInstance3D" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.145, 2.6)
+mesh = SubResource("QuadMesh_17")
+material_override = SubResource("ShaderMaterial_8")
+cast_shadow = 0
+instance_shader_parameters/phase = 3
+
+[node name="LampFlameb" type="MeshInstance3D" parent="LivingRoom"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.5, 1.145, 2.6)
+mesh = SubResource("QuadMesh_18")
+material_override = SubResource("ShaderMaterial_8")
+cast_shadow = 0
+instance_shader_parameters/phase = 3
+
+[node name="sofa_03" parent="LivingRoom" instance=ExtResource("9_sofa_03")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -4.25, 0, 5.4)
+
+[node name="throw_pillows_01" parent="LivingRoom" instance=ExtResource("10_throw_pillow")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, -0, 0, -1, -5.15, 0.72, 5.3)
+
+[node name="CoffeeTable" parent="LivingRoom" instance=ExtResource("11_WoodenTable_")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0, 4.2)
+
+[node name="potted_plant_04" parent="LivingRoom" instance=ExtResource("12_potted_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.55, 4.2)
+
+[node name="GreenChair_01" parent="LivingRoom" instance=ExtResource("13_GreenChair_0")]
+transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, -3.2, 0, 1.55)
+
+[node name="potted_plant_01" parent="LivingRoom" instance=ExtResource("14_potted_plant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.35, 0, 5.3)
+
+[node name="potted_plant_02" parent="LivingRoom" instance=ExtResource("15_potted_plant")]
+transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, -6.3, 0.1, 0.85)
+
+[node name="WestCurtainPanel1" type="CSGBox3D" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.84, 1.42, 2.1)
+size = Vector3(0.07, 1.75, 0.42)
+material = SubResource("StandardMaterial3D_1")
+
+[node name="WestCurtainPanel2" type="CSGBox3D" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.84, 1.42, 3.9)
+size = Vector3(0.07, 1.75, 0.42)
+material = SubResource("StandardMaterial3D_1")
+
+[node name="WestCurtainRod" type="CSGBox3D" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.84, 2.32, 3)
+size = Vector3(0.03, 0.03, 2.4)
+material = SubResource("StandardMaterial3D_5")
+
+[node name="SouthCurtainPanel1" type="CSGBox3D" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.15, 1.42, 5.84)
+size = Vector3(0.42, 1.75, 0.07)
+material = SubResource("StandardMaterial3D_1")
+
+[node name="SouthCurtainPanel2" type="CSGBox3D" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.35, 1.42, 5.84)
+size = Vector3(0.42, 1.75, 0.07)
+material = SubResource("StandardMaterial3D_1")
+
+[node name="SouthCurtainRod" type="CSGBox3D" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 2.32, 5.84)
+size = Vector3(2.4, 0.03, 0.03)
+material = SubResource("StandardMaterial3D_5")
+
+[node name="Hallway" type="Node3D" parent="."]
+
+[node name="BulbGlow" type="MeshInstance3D" parent="Hallway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, 2)
+mesh = SubResource("SphereMesh_20")
+material_override = SubResource("StandardMaterial3D_19")
+cast_shadow = 0
+
+[node name="BulbLight" type="OmniLight3D" parent="Hallway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 2)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 1.2
+omni_range = 6
+shadow_enabled = true
+
+[node name="DimBulbGlow" type="MeshInstance3D" parent="Hallway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -3)
+mesh = SubResource("SphereMesh_21")
+material_override = SubResource("StandardMaterial3D_19")
+cast_shadow = 0
+
+[node name="DimBulbLight" type="OmniLight3D" parent="Hallway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -3)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 1.2
+omni_range = 6
+shadow_enabled = true
+
+[node name="CoatRail" type="CSGBox3D" parent="Hallway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.385, 1.72, 4.55)
+size = Vector3(0.025, 0.1, 1.1)
+material = SubResource("StandardMaterial3D_5")
+
+[node name="Coat1" type="CSGBox3D" parent="Hallway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.32, 1.27, 4.25)
+size = Vector3(0.13, 0.95, 0.42)
+material = SubResource("StandardMaterial3D_3")
+
+[node name="Coat2" type="CSGBox3D" parent="Hallway"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.33, 1.33, 4.85)
+size = Vector3(0.11, 0.82, 0.38)
+material = SubResource("StandardMaterial3D_4")
+
+[node name="rubber_boots" parent="Hallway" instance=ExtResource("16_rubber_boots")]
+transform = Transform3D(0.173648, 0, 0.984808, 0, 1, 0, -0.984808, 0, 0.173648, 1.2, 0, 5.35)
+
+[node name="potted_plant_02" parent="Hallway" instance=ExtResource("15_potted_plant")]
+transform = Transform3D(0.69282, 0, -0.4, 0, 0.8, 0, 0.4, 0, 0.69282, 1, 0.1, -5.3)
+
+[node name="ClockTick" type="AudioStreamPlayer3D" parent="Hallway" groups=["ambience"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -5.5)
+stream = ExtResource("17_clock_tick_l")
+unit_size = 3.0
+volume_db = -10.0
+autoplay = true
+
+[node name="Study" type="Node3D" parent="."]
+
+[node name="LampLight" type="OmniLight3D" parent="Study"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 1.5, -5.45)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 1.1
+omni_range = 5
+shadow_enabled = true
+
+[node name="Kitchen" type="Node3D" parent="."]
+
+[node name="painted_wooden_chair_03" parent="Kitchen" instance=ExtResource("18_painted_wood")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 2.05)
+
+[node name="Tablecloth" type="CSGBox3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0.963, 3)
+size = Vector3(1.5, 0.006, 1.16)
+material = SubResource("StandardMaterial3D_2")
+
+[node name="brass_candleholders" parent="Kitchen" instance=ExtResource("19_brass_candle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 0.966, 3)
+script = ExtResource("1_lamp")
+
+[node name="CandleLight" type="OmniLight3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55, 1.75, 3)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 1.2
+omni_range = 5
+shadow_enabled = true
+script = ExtResource("8_flicker_ligh")
+strength = 0.1
+
+[node name="wooden_bowl_01" parent="Kitchen" instance=ExtResource("20_wooden_bowl_")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0.966, 3.25)
+
+[node name="food_apple_1" parent="Kitchen" instance=ExtResource("21_food_apple_0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 1, 3.27)
+
+[node name="food_apple_2" parent="Kitchen" instance=ExtResource("21_food_apple_0")]
+transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, 3.36, 1, 3.22)
+
+[node name="food_apple_3" parent="Kitchen" instance=ExtResource("21_food_apple_0")]
+transform = Transform3D(-0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, -0.766044, 3.3, 1, 3.32)
+
+[node name="jug_01" parent="Kitchen" instance=ExtResource("22_jug_01")]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 4.3, 0.966, 2.7)
+
+[node name="Bedroom" type="Node3D" parent="."]
+
+[node name="LampLight" type="OmniLight3D" parent="Bedroom"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.65, 1.3, -3.1)
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 1
+omni_range = 5
+shadow_enabled = true
+
+[node name="ornate_mirror_01" parent="Bedroom" instance=ExtResource("23_ornate_mirro")]
+transform = Transform3D(-1.3, 0, 0, 0, 1.3, 0, -0, 0, -1.3, 4.6, 1.75, -0.11)

@@ -39,6 +39,7 @@
 [ext_resource type="AudioStream" uid="uid://o8mqr04nigji" path="res://assets/audio/wind_loop/wind_loop.ogg" id="37_68nrq"]
 [ext_resource type="Script" path="res://scripts/random_sound.gd" id="90_rsnd"]
 [ext_resource type="AudioStream" path="res://assets/audio/hinge_squeak/hinge_squeak.tres" id="91_hinge"]
+[ext_resource type="PackedScene" path="res://scenes/then/exterior_then.tscn" id="95_then"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lerav"]
 albedo_color = Color(0.55, 0.55, 0.53, 1)
@@ -1881,3 +1882,5 @@ min_gap = 12.0
 max_gap = 35.0
 
 [node name="Then" type="Node3D" parent="." unique_id=138306092 groups=["era_then"]]
+
+[node name="Dressing" parent="Then" instance=ExtResource("95_then")]

@@ -10,6 +10,8 @@ extends Node3D
 @export var locked := false
 ## Stain/darken this door's wood (white = as downloaded).
 @export var tint := Color.WHITE
+## The paint's grime texture only belongs to the present: in the past it is dropped, so the paint looks fresh.
+@export var paint_ages := false
 @export var swing_time := 0.9
 ## The node that swings; its origin must sit on the hinge line.
 @export var leaf: Node3D
@@ -34,13 +36,23 @@ func _ready() -> void:
 		use_interactable.interacted.connect(interact)
 	else:
 		_own_interactable.interacted.connect(interact)
-	if tint != Color.WHITE:  # tints every MeshInstance3D (fittings are CSG, so they keep their colour)
+	var fresh := paint_ages and not Era.is_now()
+	if tint != Color.WHITE or fresh:  # tints every MeshInstance3D (fittings are CSG, so they keep their colour)
 		for m: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
 			var src := m.material_override if m.material_override else m.mesh.surface_get_material(0)
 			if src:
 				var mat := src.duplicate() as BaseMaterial3D
 				mat.albedo_color = mat.albedo_color * tint
+				if fresh:
+					mat.albedo_texture = null
 				m.material_override = mat
+	if fresh:  # the frame is CSG; copies, because the material is shared with the present-day doors
+		for c: CSGPrimitive3D in find_children("*", "CSGPrimitive3D", true, false):
+			var paint := c.material as BaseMaterial3D
+			if paint and paint.albedo_texture:
+				paint = paint.duplicate()
+				paint.albedo_texture = null
+				c.material = paint
 
 
 func interact() -> void:

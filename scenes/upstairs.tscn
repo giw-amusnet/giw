@@ -53,6 +53,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/cobweb.tscn" id="59_0wjwp"]
 [ext_resource type="PackedScene" path="res://scenes/props/dust_motes.tscn" id="61_wfas8"]
 [ext_resource type="PackedScene" path="res://scenes/props/dust_decal.tscn" id="62_w2fde"]
+[ext_resource type="PackedScene" path="res://scenes/then/upstairs_then.tscn" id="90_then"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_32sev"]
 albedo_color = Color(0.7, 0.62, 0.55, 1)
@@ -1881,6 +1882,8 @@ size = Vector3(2, 0.3, 2)
 [node name="DustDecal8" parent="Neglect/Dust" unique_id=1038116645 instance=ExtResource("62_w2fde")]
 transform = Transform3D(-0.7960459, 0, -0.6052363, 0, 1, 0, 0.6052363, 0, -0.7960459, 0.6, 3.05, -5.3)
 size = Vector3(2, 0.3, 2)
+
+[node name="Then" parent="." instance=ExtResource("90_then")]
 
 [node name="Doors" type="Node3D" parent="." unique_id=473538066]
 
