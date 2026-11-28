@@ -7,7 +7,7 @@ extends Node
 ## Looking at the photograph (E): Mom always said he moved just before the shutter, and his hand is a blur. Then
 ## holding E wipes the dust from Grandma's face; regret takes over and the portrait pulls him into his childhood
 ## (past_may_2001.tscn), into daylight. Things to look at around the house give him a thought (Search).
-## Once the past has changed (Story.grandma_saved), reunion.gd runs the present instead.
+## Completing the May visit leads to present_garden.tscn.
 
 const PAST_SCENE := "res://scenes/past_may_2001.tscn"
 const SOONER := "\"I should have come sooner.\""
@@ -44,9 +44,9 @@ const HINT_AFTER := 45.0
 @onready var _hud: CanvasLayer = $"../HUD"
 @onready var _stage: Stage = $"../Stage"
 @onready var _girl: Node3D = $"../Girl"
-@onready var _front: Node3D = $"../House/Doors/FrontDoor"
-@onready var _door: Interactable = get_tree().get_first_node_in_group(&"intro_door")
-@onready var _portrait: FamilyPortrait = get_tree().get_first_node_in_group(&"family_portrait")
+var _front: Node3D
+var _door: Interactable
+var _portrait: FamilyPortrait
 @onready var _letter: Node3D = $"../Search/HallTable/Letter"
 @onready var _where: Thought = $"../Search/Doorway"
 @onready var _tick: AudioStreamPlayer = $Tick
@@ -64,20 +64,20 @@ var _hinted := false
 
 
 func _ready() -> void:
+	# The stage root builds the house, its front door, and the portrait in _ready.
+	await get_parent().ready
+	_front = $"../House/Doors/FrontDoor"
+	_door = get_tree().get_first_node_in_group(&"intro_door")
+	_portrait = get_tree().get_first_node_in_group(&"family_portrait")
 	_girl.visible = false
 	_letter.visible = false
 	_where.enabled = false
 	_base_fov = _camera.fov
 	_setup_front_door()
-	if Story.grandma_saved:
-		set_process(false)
-		set_physics_process(false)
-		return  # the present has changed: reunion.gd
 	_portrait.set_dust(1.0)
 	_portrait.use.enabled = false
 	_portrait.use.progress_changed.connect(_on_touch_progress)
 	_portrait.use.interacted.connect(_on_portrait)
-	_hud.watch(_interactor)
 	_hud.fade_from_black(fade_in_time)
 	await _stage.wait(1.2)
 	_hud.caption("Bellwash", 3.0)

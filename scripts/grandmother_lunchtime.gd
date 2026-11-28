@@ -8,9 +8,14 @@ var _last_exposure := -1.0
 @onready var _lens: MeshInstance3D = $EveningSun/LensGlare
 
 
-func apply_to(house: Node3D, furnishings: Node3D) -> void:
-	super(house, furnishings)
+func apply_to(house: Node3D, furnishings: Node3D, keep_arrival_weather := false) -> void:
+	super(house, furnishings, keep_arrival_weather)
 	furnishings.apply_garden_reflections($WindowReflections.reflection_mask)
+	_light_corridor_lamp(house)
+	if keep_arrival_weather:
+		$IndoorDust.hide()
+		set_process(false)
+		return
 	# Diffuse skylight reveals the rooms around the directional sun patches.
 	_indoor_sky = house.get_node("Neglect/IndoorAmbient")
 	_indoor_sky.ambient_color = Color(0.80, 0.85, 0.91)
@@ -28,6 +33,8 @@ func apply_to(house: Node3D, furnishings: Node3D) -> void:
 	for opening in ["LivingWindowDust", "WindowGrime/Glass", "WindowGrime/Glass6", "WindowGrime/Glass7Broken"]:
 		present.get_node(opening).add_child(WINDOW_SKYLIGHT.instantiate())
 
+
+func _light_corridor_lamp(house: Node3D) -> void:
 	var oil_lamp: Node3D = house.get_node("LivingRoom/vintage_oil_lamp")
 	var light: OmniLight3D = oil_lamp.get_node("DimLamplight")
 	var bulb: CSGCombiner3D = house.get_node("Hallway/DimBulb")

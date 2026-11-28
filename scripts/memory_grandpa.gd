@@ -1,4 +1,4 @@
-extends Node3D
+extends "res://scripts/house_map.gd"
 ## Saturday 9 June 2001: the second visit (Story_Script.md, S07 "The Wooden Bird" and S08 "Someone to Hold the Other
 ## End"). Danny again, in third person as on 12 May (past_may_2001.gd). Grandma has kept planting: more pots by the
 ## front door. Grandpa sits idle on his stool in the shed. Danny takes the broken wooden bird from the bench's bottom
@@ -12,7 +12,6 @@ extends Node3D
 signal wing_fitted
 
 const Kneel = preload("res://scripts/hug_kneel.gd")
-const PRESENT_SCENE := "res://scenes/present_honey.tscn"
 const PLANTING := "She kept planting."
 const GREETING := ["\"Grandpa?\"", "Grandpa: In here, Danny. Mind the box by your feet."]
 const CALENDAR := "Only a few weeks after the flowers."
@@ -87,6 +86,7 @@ var beat := Beat.FIND
 @onready var _stage: VoicedStage = $Stage
 @onready var _arthur: Node3D = $Arthur
 @onready var _talk: Interactable = $Arthur/Talk
+@onready var _workshop: Node3D = $Workshop
 @onready var _bird: Node3D = $Workshop/Bird  # carried.gd
 @onready var _bird_take: Interactable = $Workshop/Bird/Take
 @onready var _place: Interactable = $Workshop/Place
@@ -150,13 +150,15 @@ func _ready() -> void:
 	$House/Doors/FrontDoor.set_open(1.0)
 	$House/Doors/LivingRoomDoor.set_open(1.0)
 	var shed: Node3D = $House/Exterior/Shed
+	# The actors, shelf pickups and both hands use coordinates local to the workshop floor.
+	_workshop.global_transform = shed.global_transform
 	shed.get_node("DoorLeft").set_open(1.0)  # the workshop door stands open
 	shed.get_node("DoorRight").set_open(1.0)
 	# Arthur has set the long sawhorse outside for the day. Danny can now get
 	# alongside him at the bench. The stool faces across the open aisle.
 	shed.get_node("Sawhorse").position = Vector3(1.47, 0, 2.70)
 	shed.get_node("Sawhorse").rotation.y = PI * 0.5
-	shed.get_node("Stool").global_position = _stage.mark(&"ArthurStool").global_position + Vector3(0, -0.024, 0)
+	shed.get_node("Stool").position = _stage.mark(&"ArthurStool").position + Vector3.DOWN * 0.024
 	_player.set_collision_mask_value(3, true)  # Arthur blocks feet without blocking the interaction ray.
 	shed.get_node("Workbench/UnfinishedBird").visible = false  # in 2001 it's the bird on the shelf, its wing off
 	$Workshop/Calendar/Month.text = "JUNE"
@@ -184,7 +186,6 @@ func _ready() -> void:
 	_stool_footing = StoolFooting.new()
 	seated.get_skeleton().add_child(_stool_footing)
 	_stage.play(_arthur, &"Sad_Idle", &"")
-	_stage.stand(_player, &"ChildStart")
 	_hud.set_fade_colour(Color(1.0, 0.97, 0.9))
 	_hud.fade_from_black(2.4)
 	await _stage.wait(1.2)
@@ -417,7 +418,7 @@ func _walk_to_bench_mark(destination: StringName) -> bool:
 	var graph := AStar3D.new()
 	graph.add_point(0, start)
 	graph.add_point(1, goal)
-	for marker: Marker3D in $Marks/Aisle.get_children():
+	for marker: Marker3D in _stage.marks.get_node("Aisle").get_children():
 		graph.add_point(graph.get_available_point_id(), marker.global_position)
 	var collider: CollisionShape3D = $Player/CollisionShape3D
 	var sweep := PhysicsShapeQueryParameters3D.new()
@@ -453,7 +454,7 @@ func _begin_reach(at_shelf := false) -> void:
 		rig.to_global(rig.get_bone_global_pose(wrist).origin))
 	var knuckle := rig.get_bone_global_rest(wrist).affine_inverse() * rig.get_bone_global_rest(finger).origin
 	_wrist_to_grip = _hand.global_basis * knuckle * rig.global_basis.y.length()
-	$Workshop/Elbow.global_position = _player.global_position + Vector3(0.30, 0.46 if at_shelf else 0.80, 0.34)
+	$Workshop/Elbow.global_position = _player.global_position + _workshop.global_basis * Vector3(0.30, 0.46 if at_shelf else 0.80, 0.34)
 	_lean = PostureFix.new()
 	_lean.shoulder_amount = 0.0
 	_lean.waist_forward_deg = 20.0
@@ -494,13 +495,13 @@ func _take_from_shelf(prop: Node3D, spot: StringName) -> bool:
 	_cutscene(true)
 	if not await _walk_to_bench_mark(spot):
 		return false
-	_player.frame_subject(prop, 0.27, Vector3(0.95, 0.48, 1.08))
+	_player.frame_subject(prop, 0.27, _workshop.global_basis * Vector3(0.95, 0.48, 1.08))
 	await _stage.face(_player, prop.grip.global_position, 0.30).finished
 	await Kneel.blend(_stage, _body, 1.0, 0.62, 0.34).finished
 	_begin_reach(true)
 	var grasp: Vector3 = prop.grip.global_position - _wrist_to_grip
 	var approach := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	approach.tween_property(_hand, "global_position", grasp + Vector3(0, 0.025, 0.12), 0.40)
+	approach.tween_property(_hand, "global_position", grasp + _workshop.global_basis * Vector3(0, 0.025, 0.12), 0.40)
 	approach.tween_property(_hand, "global_position", grasp, 0.32)
 	await approach.finished
 	await _settle_grip(prop.grip.global_position)
@@ -508,11 +509,11 @@ func _take_from_shelf(prop: Node3D, spot: StringName) -> bool:
 	prop.carry(_body)
 	var withdraw := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	withdraw.tween_property(_hand, "global_position", grasp + Vector3(0, 0.038, 0), 0.18)
-	withdraw.tween_property(_hand, "global_position", grasp + Vector3(0, 0.06, 0.34), 0.45)
+	withdraw.tween_property(_hand, "global_position", grasp + _workshop.global_basis * Vector3(0, 0.06, 0.34), 0.45)
 	await withdraw.finished
 	if prop == _clamp:
 		# Turn the long bar along his leg once it is clear of the lower shelf.
-		var upright := _body.global_basis.orthonormalized().inverse() * Basis(Vector3.RIGHT, PI / 2.0)
+		var upright := _body.global_basis.orthonormalized().inverse() * _workshop.global_basis * Basis(Vector3.RIGHT, PI / 2.0)
 		create_tween().set_trans(Tween.TRANS_SINE).tween_method(
 			func(turn: Quaternion) -> void: prop.grip_rotation = Basis(turn),
 			prop.grip_rotation.get_rotation_quaternion(), upright.get_rotation_quaternion(), 0.42)
@@ -525,13 +526,14 @@ func _take_from_shelf(prop: Node3D, spot: StringName) -> bool:
 
 ## The actual finger carries the prop over the lip, even while the elbow bends.
 func _lay_on_bench(prop: Node3D, place: Marker3D) -> void:
-	_player.frame_subject(place, 0.02, Vector3(0.92, 0.52, 1.02))
+	_player.frame_subject(place, 0.02, _workshop.global_basis * Vector3(0.92, 0.52, 1.02))
 	await _stage.face(_player, place.global_position, 0.35).finished
 	_begin_reach()
 	var grip_at_rest: Vector3 = place.global_transform * prop.grip.position
 	var wrist_at_rest := grip_at_rest - _wrist_to_grip
-	var outside := _hand.global_position
-	outside.z = maxf(outside.z, -2.42)  # clearance for the projecting jaws as the clamp turns flat
+	var clearance := _hand.position
+	clearance.z = maxf(clearance.z, -0.22)  # clearance for the projecting jaws as the clamp turns flat
+	var outside := _workshop.to_global(clearance)
 	var lift := outside
 	lift.y = wrist_at_rest.y + 0.030
 	var move := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -548,7 +550,7 @@ func _lay_on_bench(prop: Node3D, place: Marker3D) -> void:
 	prop.drop()
 	prop.global_transform = place.global_transform
 	var out := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	out.tween_property(_hand, "global_position", wrist_at_rest + Vector3(0, 0.05, 0.13), 0.30)
+	out.tween_property(_hand, "global_position", wrist_at_rest + _workshop.global_basis * Vector3(0, 0.05, 0.13), 0.30)
 	await out.finished
 	await _release_reach()
 
@@ -576,8 +578,9 @@ func _on_portrait() -> void:
 			create_tween().tween_property(n, "volume_db", -60.0, 1.2)
 	await _stage.wait(1.6)
 	_hud.set_focus(0.0)
+	Story.grandpa_saved = true
 	Era.current = Era.Period.NOW
-	get_tree().change_scene_to_file(PRESENT_SCENE)
+	get_tree().change_scene_to_file(Story.present_house_scene())
 
 
 func _lines(lines: Array) -> void:

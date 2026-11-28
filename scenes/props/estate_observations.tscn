@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/thought.gd" id="16_r"]
+[ext_resource type="Script" path="res://scripts/photo_frame.gd" id="20_r"]
+[ext_resource type="Texture2D" path="res://assets/textures/family_portrait/parents_photo.jpg" id="21_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/coat_hooks.tscn" id="22_r"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5"]
+albedo_color = Color(0.94, 0.93, 0.9, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
+size = Vector3(0.6, 0.35, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7"]
+size = Vector3(0.21, 0.003, 0.28)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
+size = Vector3(0.7, 0.7, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_9"]
+size = Vector3(0.25, 0.35, 0.95)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(0.6, 2, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_11"]
+size = Vector3(0.15, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(0.5, 0.25, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_13"]
+size = Vector3(0.7, 1.1, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
+size = Vector3(0.35, 0.15, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_15"]
+size = Vector3(0.8, 1.1, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
+size = Vector3(0.25, 0.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_17"]
+size = Vector3(0.3, 2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_18"]
+size = Vector3(2.2, 0.35, 0.6)
+
+[node name="Search" type="Node3D"]
+
+[node name="HallTable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.95, 4.7)
+script = ExtResource("16_r")
+max_distance = 2.4
+lines = PackedStringArray("I'll deal with the papers later.")
+
+[node name="Shape" type="CollisionShape3D" parent="HallTable"]
+shape = SubResource("BoxShape3D_6")
+
+[node name="Letter" type="MeshInstance3D" parent="HallTable"]
+transform = Transform3D(0.9703, 0, 0.24192, 0, 1, 0, -0.24192, 0, 0.9703, 0.03, -0.183, 0.02)
+mesh = SubResource("BoxMesh_7")
+material_override = SubResource("StandardMaterial3D_5")
+
+[node name="Suitcases" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.26, 0.35, 4.4)
+script = ExtResource("16_r")
+max_distance = 2.4
+lines = PackedStringArray("Packed and waiting by the door. He never went anywhere.")
+
+[node name="Shape" type="CollisionShape3D" parent="Suitcases"]
+shape = SubResource("BoxShape3D_8")
+
+[node name="CoatHooks" parent="." instance=ExtResource("22_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.47, 1.72, 4.5)
+
+[node name="Coats" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.36, 1.68, 4.5)
+script = ExtResource("16_r")
+max_distance = 2.4
+lines = PackedStringArray("Grandpa's coat used to cover three of these.")
+
+[node name="Shape" type="CollisionShape3D" parent="Coats"]
+shape = SubResource("BoxShape3D_9")
+
+[node name="Clock" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -5.5)
+script = ExtResource("16_r")
+max_distance = 2.4
+lines = PackedStringArray("Stopped at twenty past four.")
+
+[node name="Shape" type="CollisionShape3D" parent="Clock"]
+shape = SubResource("BoxShape3D_10")
+
+[node name="HallPhotos" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.75, 4.65)
+script = ExtResource("16_r")
+max_distance = 2.4
+lines = PackedStringArray("School photos. Dad, and then me, missing a tooth.")
+
+[node name="Shape" type="CollisionShape3D" parent="HallPhotos"]
+shape = SubResource("BoxShape3D_11")
+
+[node name="TeaSet" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 1.05, 3.05)
+script = ExtResource("16_r")
+max_distance = 2.4
+lines = PackedStringArray("Two cups. He kept setting out two.")
+
+[node name="Shape" type="CollisionShape3D" parent="TeaSet"]
+shape = SubResource("BoxShape3D_12")
+
+[node name="RockingChair" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.6, -1.3)
+script = ExtResource("16_r")
+max_distance = 2.4
+lines = PackedStringArray("A rocking chair, turned to face the bed.")
+
+[node name="Shape" type="CollisionShape3D" parent="RockingChair"]
+shape = SubResource("BoxShape3D_13")
+
+[node name="Spectacles" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 1, -5.35)
+script = ExtResource("16_r")
+max_distance = 2.4
+lines = PackedStringArray("Grandpa's reading glasses, folded on a letter he never finished.")
+
+[node name="Shape" type="CollisionShape3D" parent="Spectacles"]
+shape = SubResource("BoxShape3D_14")
+
+[node name="Armchair" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0.6, 2.2)
+script = ExtResource("16_r")
+max_distance = 2.4
+lines = PackedStringArray("One chair, pulled up to a cold fireplace.")
+
+[node name="Shape" type="CollisionShape3D" parent="Armchair"]
+shape = SubResource("BoxShape3D_15")
+
+[node name="ParentsPhoto" type="Node3D" parent="."]
+transform = Transform3D(0.85717, 0, -0.51504, 0, 1, 0, 0.51504, 0, 0.85717, -3.62, 0.7, 2.5)
+script = ExtResource("20_r")
+photo = ExtResource("21_r")
+size = Vector2(0.17, 0.13)
+faded = 0.15
+
+[node name="MomAndDad" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.62, 0.78, 2.5)
+script = ExtResource("16_r")
+max_distance = 2.4
+lines = PackedStringArray("Two years. I still reach for the phone sometimes.")
+
+[node name="Shape" type="CollisionShape3D" parent="MomAndDad"]
+shape = SubResource("BoxShape3D_16")
+
+[node name="Doorway" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1, 3)
+script = ExtResource("16_r")
+max_distance = 2.4
+enabled = false
+lines = PackedStringArray("\"Where did you go?\"")
+
+[node name="Shape" type="CollisionShape3D" parent="Doorway"]
+shape = SubResource("BoxShape3D_17")
+
+[node name="Workbench" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.606, 0.93, -8.954)
+script = ExtResource("16_r")
+max_distance = 2.4
+lines = PackedStringArray("Grandpa's workshop. The tools are still on their hooks.", "A little wooden bird, half carved.")
+
+[node name="Shape" type="CollisionShape3D" parent="Workbench"]
+shape = SubResource("BoxShape3D_18")

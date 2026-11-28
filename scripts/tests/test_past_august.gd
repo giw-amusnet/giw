@@ -259,6 +259,9 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	var story := root.get_node("Story")
+	story.grandma_saved = true
+	story.grandpa_saved = true
 	root.get_node("Era").current = 1
 	change_scene_to_file("res://scenes/past_august_2001.tscn")
 	await frames(30)
@@ -274,6 +277,18 @@ func _run() -> void:
 	check(claire.scene_file_path == Cast.CLAIRE and thomas.scene_file_path == Cast.THOMAS, "Mom and Dad are the cast's models (as in the portrait)")
 	check(not claire.visible and not thomas.visible, "they're behind their door")
 	check(main.get_node_or_null("House/Upstairs/BoxRoom/cardboard_box_01") == null and main.get_node_or_null("Upstairs/TheirRoom/Bed") != null, "the box room is their bedroom in 2001")
+	var house := main.get_node("House")
+	check(house.has_node("Exterior/Yard/Terrain/Collision") and house.has_node("Exterior/Yard/Fence/Gate"), "August uses the authored terrain and fence")
+	check(main.restorations == 3 and house.has_node("Exterior/Shell/Porch/PorchRail")
+		and not house.has_node("RestoredInterior"), "the parents' visit begins at Grandpa's exterior stage")
+	var garden := house.get_node("RestoredGarden")
+	check(house.get_node("WorldEnvironment").environment == garden.garden_environment
+		and garden.get_node("EveningSun").is_visible_in_tree(), "the August memory uses the stage's sky and sunlight")
+	check(house.has_node("Garden/FrontGarden") and main.find_children("PottingBench", "", true, false).size() == 1, "the scissors and jar share Grandma's planted garden")
+	var table: Node3D = house.get_node("Garden/SideTable")
+	var jar_at_start: Vector3 = main.get_node("Garden/Jar").global_position
+	var tabletop_offset := table.to_local(jar_at_start)
+	check(Vector2(tabletop_offset.x, tabletop_offset.z).length() < 0.3 and tabletop_offset.y > 0.4, "the flower jar is on the garden side table")
 	var silent: Array[String] = []
 	for group: Array in main.SPOKEN:
 		for text: String in group:
@@ -525,6 +540,12 @@ func _run() -> void:
 	check(await skip_until(func() -> bool: return main.beat == B.HUG, 90.0), "they talk at the table; Can we all sit here?")
 	var prompt: Control = main.get_node("HUD/Prompt")
 	check(await until(func() -> bool: return prompt.modulate.a > 0.9 and prompt.label == "Hold to hug Mom and Dad", 10.0), "prompt: hold to hug Mom and Dad")
+	var chair: Node3D = house.get_node("Kitchen/painted_wooden_chair_03")
+	check(chair.global_basis.y.normalized().is_equal_approx(Vector3.UP), "the kitchen chair stands upright during the hug")
+	for who: Node3D in [player, thomas, claire]:
+		var feet := Transform3D(Basis.IDENTITY, Vector3(who.global_position.x, 0.06, who.global_position.z))
+		check(absf(who.global_position.y) < 0.06 and not player.test_move(feet, Vector3.ZERO, null, 0.001, true),
+			"%s has clear floor for the hug" % who.name)
 	watch_hug_clearance(player, [thomas, claire], 28, "Family approach, hold and release")
 	await hold(true)
 	var settled := func() -> bool:
@@ -603,6 +624,7 @@ func _run() -> void:
 	portrait.use.press()
 	await frames(5)
 	check(subtitle() == main.ONE_MORE and main.beat == B.LETTER, "the portrait: one more thing, for himself")
+	check(not story.parents_saved, "touching the portrait before leaving the letter keeps the interior unrestored")
 	var desk: Interactable = main.get_node("Upstairs/Desk/Letter")
 	desk.press()
 	var reader := func() -> Node:  # the page being read, if one is up
@@ -629,6 +651,7 @@ func _run() -> void:
 			break
 		await process_frame
 	check(back and root.get_node("Era").current == 0, "the portrait takes him back to the present, for the last time")
+	check(back and story.parents_saved and current_scene.get("restorations") == 7 and current_scene.has_node("House/RestoredInterior"), "finishing the parents' quest returns to the furnished family home")
 	Engine.time_scale = 1.0
 	print("\n%d failure(s)" % fails)
 	quit(fails)

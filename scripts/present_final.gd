@@ -12,13 +12,13 @@ extends Node
 ## the garden, the repaired outside and the restored, furnished inside).
 ## The sitting room is origin's (sitting_room.tscn, in the living room): Grandpa's wingback by the fire, the box on
 ## the rug beside it, the bird on the mantel.
-## The old house in the glass is a second copy of house.tscn in its own SubViewport, built while he reads.
+## The glass shows the arrival-stage house in its own SubViewport, built while he reads.
 ## Not staged: Audrey squeezing his hand, the montage of the echo's other appearances, credits beyond the title.
 ## Lines: "Name: ..." is spoken, Daniel's own words are in quotes, the rest is his inner voice; "" is a beat of
 ## silence. The Stage is a VoicedStage, so each line plays its clip.
 
 const MENU_SCENE := "res://scenes/main_menu.tscn"
-const HOUSE := preload("res://scenes/house.tscn")
+const HouseMap := preload("res://scripts/house_map.gd")
 const LETTER_SCENE := preload("res://scenes/letter.tscn")
 const RECENT_PHOTO := preload("res://assets/textures/family_portrait/family_recent.jpg")
 const SPOON := ["Mom: Thomas, have you seen the serving spoon?", "Dad: Beside the plates.", "Mom: Of course it is.", "\"Mom?\""]
@@ -94,6 +94,7 @@ const HugKneel = preload("res://scripts/hug_kneel.gd")
 const FOLLOW := 0.8
 
 enum Beat { ARRIVED, PHOTO, KITCHEN, PARENTS, DOOR, LILY, BOX, NOTEBOOKS, READING, JOIN, CONNECTION, HAND, DINNER, END }
+const KITCHEN_FLOOR := AABB(Vector3(1.8, -0.15, 0.2), Vector3(5.1, 1.15, 5.7))
 var beat := Beat.ARRIVED
 
 @onready var _player: CharacterBody3D = $"../Player"
@@ -147,6 +148,7 @@ func _ready() -> void:
 	_recent = _over_photo(photo, RECENT_PHOTO, 0.002)
 	_glass = _over_photo(photo, null, 0.004)
 	_front.locked = false
+	$"../House/Doors/KitchenDoor".open_degrees = 165.0
 	for door in ["LivingRoomDoor", "KitchenDoor"]:
 		$"../House/Doors".get_node(door).set_open(1.0)
 	(_bird.get_node("Wing") as Node3D).transform = (_bird.get_node("WingMended") as Node3D).transform
@@ -207,7 +209,7 @@ func _fade(over: MeshInstance3D, to: float, seconds: float) -> void:
 
 func _process(delta: float) -> void:
 	var p := _player.global_position
-	if beat == Beat.KITCHEN and p.x > 1.8 and p.z > 0.2 and p.y < 1.0:
+	if beat == Beat.KITCHEN and KITCHEN_FLOOR.has_point(p):
 		_parents()
 	if beat == Beat.JOIN and p.distance_to(_lily.global_position) < 1.4:
 		_connection()
@@ -260,19 +262,42 @@ func _on_portrait() -> void:
 	_hud.set_objective("Go to the kitchen")
 
 
+## Daniel can approach from either side. Join the first aisle his body can actually reach.
+func _route_to_parents() -> Array:
+	var from := _player.global_transform
+	from.origin.y += 0.05 # Clear the floor while checking horizontal clearance.
+	for path: Array in [
+		[&"DanielHug"],
+		[&"ChairAisle", &"DanielHug"],
+		[&"CounterAisle", &"DanielHug"],
+		[&"InsideTurn", &"ChairAisle", &"DanielHug"],
+		[&"TableEndAisle", &"InsideTurn", &"ChairAisle", &"DanielHug"],
+		[&"CounterEnd", &"CounterAisle", &"DanielHug"],
+	]:
+		var motion := _stage.mark(path[0]).global_position - _player.global_position
+		motion.y = 0.0
+		if not _player.test_move(from, motion):
+			return path
+	return []
+
+
 ## They are there. He goes to them and holds on (hold E); nothing interrupts it.
 func _parents() -> void:
+	var route := _route_to_parents()
+	if route.is_empty():
+		return
 	beat = Beat.PARENTS
 	_hud.set_objective("")
 	_lock(true)
 	_hud.set_cutscene(true)
+	$"../House/Doors/KitchenDoor".set_open(1.0)
 	_stage.face(_claire, _player.global_position, 0.8)
 	_stage.face(_thomas, _player.global_position, 0.8)
 	for text: String in THERE_YOU_ARE:
 		await _stage.line(text)
-	_stage.walk(_claire, [&"HugMom"], 0.9)
 	_stage.walk(_thomas, [&"HugDad"], 0.9)
-	await _stage.walk(_player, [&"DanielHug"], 1.2)
+	await _stage.walk(_claire, [&"CounterAisle", &"HugMom"], 0.9)
+	await _stage.walk(_player, route, 1.2)
 	while (_claire.global_position.distance_to(_stage.mark(&"HugMom").global_position) > 0.02
 			or _thomas.global_position.distance_to(_stage.mark(&"HugDad").global_position) > 0.02):
 		await get_tree().process_frame
@@ -280,8 +305,8 @@ func _parents() -> void:
 	for who: Node3D in [_claire, _thomas]:
 		_stage.face(who, _player.global_position, 0.4)
 	_player.set_view_mode(1)  # his body shows; the view is the one below
-	var mid := _player.global_position + Vector3(0.1, 1.34, 0)
-	_shot(mid + Vector3(-1.78, 0.23, 0.69), mid, 43.0)
+	var mid := _player.global_position + Vector3(0, 1.3, 0)
+	_shot(mid + Vector3(1.85, 0.21, -0.70), mid, 50.0)
 	_hud.set_letterbox(true, 1.0)
 	await Hug.hold_on(_stage, "Hold to hug Mom and Dad", _hold_parents, HOLDING, func(text: String) -> void: _chatter([text]))
 	while _chatting:
@@ -297,7 +322,7 @@ func _parents() -> void:
 	_hud.set_cutscene(false)
 	_lock(false)
 	$"../Thomas/Talk".enabled = true
-	_stage.walk(_claire, [&"ClaireTable"], 0.9)
+	_stage.walk(_claire, [&"CounterAisle", &"ClaireTable"], 0.9)
 	_stage.walk(_thomas, [&"ThomasTable"], 0.9)
 	await _stage.wait(3.0)
 	_arrival()
@@ -559,7 +584,7 @@ func _build_past() -> void:
 	_past.size = Vector2i(960, 720)
 	_past.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_past)
-	var house := HOUSE.instantiate()
+	var house := HouseMap.make_house(0)
 	_past.add_child(house)
 	for n in house.find_children("*", "AudioStreamPlayer3D", true, false) + house.find_children("*", "AudioStreamPlayer", true, false):
 		n.set("autoplay", false)

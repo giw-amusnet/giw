@@ -5,7 +5,7 @@ extends Node3D
 ## part of it fills with colour. The girl crosses the hall with a cosmos ("Come and see."), takes his hand and leads
 ## him out, lets go at the garden and slips away round the house before Grandma looks up. Grandma thinks it's an
 ## ordinary visit: E hugs her, E lets go; then he sits with her on the bench a while, and goes back in to the portrait,
-## where Grandpa is still grey. Frees itself (and Grandma, her garden) until the past has changed (Story.grandma_saved).
+## where Grandpa is still grey. This chapter opens on the restored garden.
 
 const FamilyPose = preload("res://scripts/present_family_pose.gd")
 const BLOOM_LINES: PackedStringArray = ["Her blouse is plum. I'd forgotten that.", "I was there."]
@@ -39,9 +39,9 @@ const HUG_MIN := 4.0
 @onready var _stage: Stage = $"../Stage"
 @onready var _girl: Node3D = $"../Girl"
 @onready var _take: Interactable = $"../Girl/Talk"
-@onready var _front: Node3D = $"../House/Doors/FrontDoor"
-@onready var _door: Interactable = get_tree().get_first_node_in_group(&"intro_door")
-@onready var _portrait: FamilyPortrait = get_tree().get_first_node_in_group(&"family_portrait")
+var _front: Node3D
+var _door: Interactable
+var _portrait: FamilyPortrait
 @onready var _eleanor: Node3D = $Eleanor
 @onready var _hug_her: Interactable = $Eleanor/Hug
 @onready var _later: Thought = $Eleanor/Talk
@@ -55,10 +55,15 @@ var _grandpa_said := false
 
 
 func _ready() -> void:
-	if not Story.grandma_saved:
-		queue_free()
-		return
-	_hud.watch(_interactor)
+	# The stage root builds the house, its front door, and the portrait in _ready.
+	await get_parent().ready
+	_front = $"../House/Doors/FrontDoor"
+	_door = get_tree().get_first_node_in_group(&"intro_door")
+	_portrait = get_tree().get_first_node_in_group(&"family_portrait")
+	_girl.visible = false
+	_front.locked = false
+	_door.prompt = "Open"
+	_door.interacted.connect(_on_door_used)
 	_portrait.set_dust(1.0)
 	_portrait.set_wiped(1.0)  # where he wiped her face
 	_portrait.set_colour(FamilyPortrait.Part.ELEANOR, 1.0 if Story.reunited else 0.0)
@@ -69,7 +74,11 @@ func _ready() -> void:
 	_sit_spot.enabled = false
 	_sit_spot.interacted.connect(_sit)
 	_stage.stand(_eleanor, &"EleanorPots")
+	_stage.stand(_player, &"PortraitSpot")
+	_camera.rotation.x = 0.22
+	Story.back_from_past = false
 	if Story.reunited:
+		_hud.fade_from_black(0.5)
 		beat = Beat.DONE
 		_put_can_down()
 		_after()
@@ -78,9 +87,6 @@ func _ready() -> void:
 	_garden()
 	_take.enabled = false
 	_take.interacted.connect(_on_take)
-	Story.back_from_past = false
-	_stage.stand(_player, &"PortraitSpot")
-	_camera.rotation.x = 0.22
 	_lock(true)
 	_hud.fade_from_black(2.5)
 	await _stage.wait(1.6)
@@ -105,6 +111,10 @@ func _ready() -> void:
 	_take.prompt = "Take her hand"
 	_take.enabled = true
 	_lock(false)
+
+
+func _on_door_used() -> void:
+	_door.prompt = "Open" if _front._open > 0.5 else "Close"
 
 
 func _process(_delta: float) -> void:
@@ -247,8 +257,8 @@ func _hug() -> void:
 		await _stage.line(line)
 	_hud.set_cutscene(false)
 	_lock(false)
-	await _stage.walk(_eleanor, [&"EleanorBeforeSeat"], 0.8)
-	await _stage.sit(_eleanor, _stage.mark(&"EleanorSeat"), 1.2)
+	await _stage.walk(_eleanor, [&"EleanorClearPots", &"EleanorBeforeSeat"], 0.8)
+	await _stage.sit(_eleanor, $"../House/Garden/Bench/Seat1", 1.2)
 	_sit_spot.enabled = true
 
 
@@ -263,8 +273,9 @@ func _sit() -> void:
 	_player.clear_focus()
 	_player.set_view_mode(1)
 	_stage.stand(_player, &"StoodUp")
-	var seat := _stage.mark(&"DanielSeat")
-	var shot: Camera3D = $Garden/Bench/BenchCamera
+	var seat: Marker3D = $"../House/Garden/Bench/Seat2"
+	var shot: Camera3D = $Garden/BenchCamera
+	shot.global_transform = seat.get_parent_node_3d().global_transform * shot.transform
 	var close := shot.position
 	shot.position += shot.basis.z * 0.32
 	shot.make_current()
@@ -272,11 +283,18 @@ func _sit() -> void:
 	push_in.tween_property(shot, "position", close, 2.4)
 	await _stage.sit(_player, seat, 1.2)
 	var daniel_look := _seated_look(_stage.facing(_player), _eleanor)
-	var grandma_look := _seated_look(_eleanor, $Garden/BenchPot/Stem)
+	var grandma_look := _seated_look(_eleanor, $"../House/Garden/BenchPot/Stem")
 	await _stage.wait(0.8)
-	var reach := _stage.reach(_eleanor, "Left", $Garden/BenchPot/Stem, $"../Marks/StemElbow", 0.9)
+	# She shifts toward the table end and leans over the arm of the bench to reach the stem.
+	var seated := _eleanor.global_transform
+	var leaning := seated.translated_local(Vector3(-0.17, 0, -0.07)).rotated_local(Vector3.BACK, deg_to_rad(8))
+	var lean := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	lean.tween_property(_eleanor, "global_transform", leaning, 0.9)
+	var reach := _stage.reach(_eleanor, "Left", $"../House/Garden/BenchPot/Stem", $"../Marks/StemElbow", 0.9)
 	await _stage.wait(2.0)
 	_stage.release(reach, 0.8)
+	var settle := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	settle.tween_property(_eleanor, "global_transform", seated, 0.8)
 	grandma_look.face(_player.global_position)
 	for line: String in ON_THE_BENCH:
 		await _stage.line(line)
@@ -298,7 +316,8 @@ func _sit() -> void:
 	_lock(false)
 	await _stage.wait(6.0)
 	await _stage.stand_up(_eleanor, 1.2)
-	await _stage.walk(_eleanor, [&"EleanorPots"], 0.7)
+	await _stage.walk(_eleanor, [&"EleanorBeforeSeat", &"EleanorClearPots", &"EleanorPots"], 0.7)
+	await _stage.turn(_eleanor, _stage.mark(&"EleanorPots").global_rotation.y, 0.5).finished
 	_after()
 
 

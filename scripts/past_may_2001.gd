@@ -1,15 +1,13 @@
-extends Node3D
+extends "res://scripts/house_map.gd"
 ## Saturday 12 May 2001 (Story_Script.md, S03 "The Name on the Packet" and S04 "One Pot"). Daniel is eight again,
 ## Danny, played in third person (Ansel's model), and comes to in front of the portrait at a child's height. Grandma
-## sits out in the front garden by her untended pots, talking to her sister Maggie, who died this spring. He talks to
+## sits on her garden bench, talking to her sister Maggie, who died this spring. He talks to
 ## her (Talk), looks in her seed tin (Maggie's packet, "Cosmos"), finds the cosmos in her gardening magazine (a
 ## full-screen reader: A / D turn, E keeps it open there) and puts the open page on her table. She chooses one pot;
 ## he holds it steady while she fills it and sows the seeds, and she sets it by the front door. Once she has thanked
 ## him, touching the portrait takes him back to the present, changed (Story.grandma_saved); before that the glass
-## stays solid ("I'm not ready to go."). Load it with Era.current already set to THEN (intro.gd does), or the past's
-## dressing is missing.
+## stays solid ("I'm not ready to go.").
 
-const PRESENT_SCENE := "res://scenes/main.tscn"
 const ARRIVE: PackedStringArray = ["Grandma?"]
 const HANDS: PackedStringArray = ["These are my hands. When I was little."]
 const CALLING := "Grandma: I nearly phoned you this morning, Maggie."
@@ -55,22 +53,22 @@ var beat := Beat.ARRIVED
 @onready var _stage: Stage = $Stage
 @onready var _eleanor: Node3D = $Eleanor
 @onready var _talk: Interactable = $Eleanor/Talk
-@onready var _tin: Node3D = $Garden/SeedTin
-@onready var _packet: Node3D = $Garden/SeedTin/Packet
-@onready var _photo: Node3D = $Garden/MaggiePhoto
+@onready var _tin: Node3D = $QuestProps/SeedTin
+@onready var _packet: Node3D = $QuestProps/SeedTin/Packet
+@onready var _photo: Node3D = $QuestProps/MaggiePhoto
 @onready var _magazine: Node3D = $LivingRoom/Magazine
 @onready var _open: Node3D = $OpenMagazine
 @onready var _reader: Magazine = $Reader
-@onready var _place: Interactable = $Garden/PlaceSpot
-@onready var _chosen: Node3D = $Garden/ChosenPot
-@onready var _pot: FlowerPot = $Garden/ChosenPot/Pot
-@onready var _steady: Interactable = $Garden/ChosenPot/Steady
+@onready var _place: Interactable = $QuestProps/PlaceSpot
+@onready var _chosen: Node3D = $QuestProps/ChosenPot
+@onready var _pot: FlowerPot = $QuestProps/ChosenPot/Pot
+@onready var _steady: Interactable = $QuestProps/ChosenPot/Steady
 @onready var _portrait: FamilyPortrait = get_tree().get_first_node_in_group(&"family_portrait")
 @onready var _front: Node3D = $House/Doors/FrontDoor
 
 @onready var _socket: RemoteTransform3D = $Eleanor/PotSocket
 @onready var _anim: AnimationPlayer = $Eleanor/AnimationPlayer
-@onready var _planting_hand: Marker3D = $Garden/PlantingHand
+@onready var _planting_hand: Marker3D = $QuestProps/PlantingHand
 var _stoop := PostureFix.new()
 var _idle := 0.0
 var _hinted := false
@@ -350,8 +348,8 @@ func _on_steady() -> void:
 ## The wrist crosses the bucket wall only above the rim. Inside the mouth both
 ## the descent into the earth and the lift out are vertical.
 func _scoop_compost() -> void:
-	var bucket: Node3D = $Garden/Compost
-	var handful: MeshInstance3D = $Garden/PlantingHand/Handful
+	var bucket: Node3D = $House/Garden/Compost
+	var handful: MeshInstance3D = $QuestProps/PlantingHand/Handful
 	var rig: Skeleton3D = _eleanor.find_child("GeneralSkeleton", true, false)
 	var rest := rig.global_transform * rig.get_bone_global_pose(rig.find_bone("RightHand"))
 	var socket := BoneAttachment3D.new()
@@ -476,7 +474,7 @@ func _walk_to_workspot(destination: StringName) -> bool:
 	graph.add_point(1, Vector2(goal.x, goal.z))
 	var boxes: Array[AABB] = []
 	var radius: float = $Player/CollisionShape3D.shape.radius
-	for collider: CollisionShape3D in [$Garden/SideTable/CollisionShape3D, $Garden/Bench/Shape, $Garden/PottingBench/Shape]:
+	for collider: CollisionShape3D in [$House/Garden/SideTable/CollisionShape3D, $House/Garden/Bench/Shape, $House/Garden/PottingBench/Shape]:
 		var size: Vector3 = collider.shape.size
 		var box: AABB = collider.global_transform * AABB(-size * 0.5, size)
 		box = box.grow(radius - 0.015)
@@ -630,7 +628,7 @@ func _on_portrait() -> void:
 	Story.grandma_saved = true
 	Story.back_from_past = true
 	Era.current = Era.Period.NOW
-	get_tree().change_scene_to_file(PRESENT_SCENE)
+	get_tree().change_scene_to_file(Story.present_house_scene())
 
 
 func _lock(on: bool) -> void:
