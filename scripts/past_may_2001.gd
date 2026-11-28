@@ -44,6 +44,8 @@ const LATER: PackedStringArray = ["Grandma: I'm going to sit out here a little l
 const HINT_MAGAZINE: PackedStringArray = ["Cosmos. There was a picture of them in the magazine."]
 const HINT_HOLD: PackedStringArray = ["Grandma: Just hold the sides for me."]
 const HINT_AFTER := 45.0
+const MAGAZINE_REACH_DISTANCE := 0.8
+const POT_HAND_BLEND := 0.24
 
 enum Beat { ARRIVED, TALKED, PACKET_SEEN, KEPT, SHOWN, HOLDING, PLANTED, THANKED, LEAVING }
 var beat := Beat.ARRIVED
@@ -73,6 +75,8 @@ var _hinted := false
 var _called := false
 var _look_again_said := false
 var _holding: Array[TwoBoneIK3D] = []  # his hands on the open magazine
+var _seated_right: TwoBoneIK3D
+var _seated_left: TwoBoneIK3D
 
 
 func _ready() -> void:
@@ -108,10 +112,10 @@ func _ready() -> void:
 	for t: Thought in [$Search/Photo, $Search/Pot, $Search/Can]:
 		t.enabled = t.name == "Can"
 	_open.visible = false
-	# Grandma on the bench, Maggie's photo in her hand
-	_photo.carry(_eleanor)
+	# Grandma on the bench beside the table with Maggie's photo.
 	_stage.stand(_eleanor, &"EleanorSeat")
 	SitPose.on(_eleanor).influence = 1.0
+	_rest_seated_hands(0.0)
 	_stage.play(_eleanor, &"Sad_Idle", &"")
 	_stage.stand(_player, &"ChildStart")
 	_hud.set_fade_colour(Color(1.0, 0.97, 0.9))
@@ -143,15 +147,13 @@ func _process(delta: float) -> void:
 				Highlight.set_on(_magazine, 0.45)
 
 
-## Through the open front door: she's talking to her sister. Then she puts the photograph down on her table.
+## Through the open front door: she's talking to her sister.
 func _call_maggie() -> void:
 	if _called:
 		return
 	_called = true
 	_hud.say([CALLING], 3.4)
 	await _stage.wait(4.0)
-	_photo.drop()
-	_photo.global_transform = $Marks/PhotoOnTable.global_transform
 	_talk.enabled = true
 
 
@@ -224,24 +226,25 @@ func _on_place() -> void:
 	_place.enabled = false
 	_lock(true)
 	_hud.set_cutscene(true)
+	await _put_magazine_on_table()
 	for ik in _holding:
-		_stage.release(ik, 0.3)
+		_stage.release(ik, 0.45, Tween.TRANS_SINE)
 	_holding.clear()
-	_open.drop()
-	_open.global_transform = $Marks/MagazineOpen.global_transform
 	$Sounds/Paper.play()
 	await _stage.line(SHOW[0])
 	_stage.face(_eleanor, _open.global_position, 0.6)
 	var touch := _stage.reach(_eleanor, "Right", $Marks/PacketReach, $Marks/PacketElbow, 0.8)
 	await _stage.line(SHOW[1])
+	_stage.release(_seated_right, 0.25, Tween.TRANS_SINE)
 	await _stage.wait(2.4)  # she reads a moment
 	_stage.release(touch, 0.5)
+	_stage.release(_seated_left, 0.5, Tween.TRANS_SINE)
 	_packet.bone = &"LeftHand"
 	_packet.carry(_eleanor)
 	await _stage.stand_up(_eleanor, 1.2)
 	await _stage.walk(_eleanor, [&"EleanorBench"], 0.8)
 	_stage.face(_eleanor, _pot.global_position, 0.4)
-	_stage.play(_eleanor, &"Interact", &"Idle")
+	_reach_over_pot()
 	await _stage.wait(1.6)
 	await _stage.line(ONE_POT)
 	_stage.face(_eleanor, _player.global_position, 0.6)
@@ -253,6 +256,48 @@ func _on_place() -> void:
 	_idle = 0.0
 	_hinted = false
 	_steady.enabled = true
+
+
+func _rest_seated_hands(ease_in: float) -> void:
+	_seated_right = _stage.reach(_eleanor, "Right", $Eleanor/LapRight, $Eleanor/LapRightElbow, ease_in)
+	_seated_left = _stage.reach(_eleanor, "Left", $Eleanor/LapLeft, $Eleanor/LapLeftElbow, ease_in)
+
+
+func _put_magazine_on_table() -> void:
+	var table: Transform3D = $Marks/MagazineOpen.global_transform
+	var to_table := table.origin - _player.global_position
+	if _player.view == _player.View.THIRD_PERSON and Vector2(to_table.x, to_table.z).length() <= MAGAZINE_REACH_DISTANCE:
+		await _stage.face(_player, table.origin, 0.25).finished
+		_open.drop()
+		var anim := $Player/Body/AnimationPlayer as AnimationPlayer
+		_player.play_reach()
+		var place := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		place.tween_property(_open, "global_transform", table, _reach_contact(anim))
+		await place.finished
+	else:
+		_open.drop()
+		_open.global_transform = table
+
+
+## Fits the last part of the reach to the pot so the hand arrives as the compost goes in.
+func _reach_over_pot() -> float:
+	var anim := _eleanor.get_node("AnimationPlayer") as AnimationPlayer
+	var contact := _reach_contact(anim)
+	_stage.play(_eleanor, &"Interact", &"Idle")
+	_guide_pot_hand(contact)
+	return contact
+
+
+func _guide_pot_hand(contact: float) -> void:
+	await _stage.wait(contact - POT_HAND_BLEND)
+	var hand := _stage.reach(_eleanor, "Right", $Garden/ChosenPot/SoilReach, $Eleanor/PotElbow, POT_HAND_BLEND)
+	await _stage.wait(POT_HAND_BLEND + 0.21)
+	_stage.release(hand, 0.45, Tween.TRANS_SINE)
+
+
+func _reach_contact(anim: AnimationPlayer) -> float:
+	var clip := anim.get_animation(&"Interact")
+	return clip.get_marker_time(&"contact") if clip.has_marker(&"contact") else 0.95
 
 
 ## Both hands on the pot while she fills it and sows Maggie's seeds.
@@ -267,10 +312,10 @@ func _on_steady() -> void:
 	await _stage.wait(0.8)
 	_stage.face(_eleanor, _pot.global_position, 0.4)
 	for i in 2:  # two scoops of compost
-		_stage.play(_eleanor, &"Interact", &"Idle")
-		create_tween().tween_property(_pot, "soil", 0.5 * (i + 1), 1.6).set_delay(1.0)
+		var contact := _reach_over_pot()
+		create_tween().tween_property(_pot, "soil", 0.5 * (i + 1), 0.65).set_delay(contact)
 		await _stage.wait(2.8)
-	_stage.play(_eleanor, &"Interact", &"Idle")  # the seeds, from Maggie's packet
+	_reach_over_pot()  # the seeds, from Maggie's packet
 	await _stage.wait(3.0)
 	await _stage.line(LET_GO)
 	for ik: TwoBoneIK3D in hands:
@@ -290,9 +335,8 @@ func _on_steady() -> void:
 	$Search/Pot.global_position = _pot.global_position + Vector3(0, 0.15, 0)
 	$Search/Pot.enabled = true
 	await _stage.wait(0.8)
-	await _stage.walk(_eleanor, [&"EleanorPath", &"EleanorTable"], 0.8)
+	await _stage.walk(_eleanor, [&"EleanorPath", &"EleanorTable"], 0.7, &"Sad_Walk", &"Sad_Idle")
 	_stage.face(_eleanor, _photo.global_position, 0.6)
-	_stage.play(_eleanor, &"Sad_Idle", &"")
 	await _stage.line(WISH)
 	await _stage.wait(3.5)
 	_stage.face(_eleanor, _player.global_position, 0.8)
@@ -300,6 +344,7 @@ func _on_steady() -> void:
 	await _stage.line(THANKS)
 	await _stage.walk(_eleanor, [&"EleanorBeforeSeat"], 0.8)
 	await _stage.sit(_eleanor, _stage.mark(&"EleanorSeat"), 1.2)
+	_rest_seated_hands(0.35)
 	beat = Beat.THANKED
 	_talk.enabled = true
 	_lock(false)

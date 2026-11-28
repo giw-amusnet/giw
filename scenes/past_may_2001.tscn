@@ -82,7 +82,6 @@ script = ExtResource("1_r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, 2.9)
 view = 1
 third_person_speed = 1.0
-walk_clip_speed = 0.85
 body_scene = ExtResource("4_r")
 
 [node name="Steps" type="AudioStreamPlayer3D" parent="Player"]
@@ -135,9 +134,6 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.66, -0.15, 8.97)
 [node name="EleanorBeforeSeat" type="Marker3D" parent="Marks"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.2, -0.15, 9.1)
 
-[node name="PhotoOnTable" type="Marker3D" parent="Marks"]
-transform = Transform3D(0.81915, 0, 0.57358, 0, 1, 0, -0.57358, 0, 0.81915, -4.3, 0.38, 8.12)
-
 [node name="PacketReach" type="Marker3D" parent="Marks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 0.47, 8.08)
 
@@ -154,7 +150,7 @@ transform = Transform3D(-1, 0, 0, 0, 0.20791, -0.97815, 0, -0.97815, -0.20791, -
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.15, 8.45)
 
 [node name="EleanorBench" type="Marker3D" parent="Marks"]
-transform = Transform3D(0.90631, 0, 0.42262, 0, 1, 0, -0.42262, 0, 0.90631, -3.8, -0.15, 7.12)
+transform = Transform3D(0.90631, 0, 0.42262, 0, 1, 0, -0.42262, 0, 0.90631, -4.12, -0.15, 6.98)
 
 [node name="DannyPot" type="Marker3D" parent="Marks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55, -0.15, 6.9)
@@ -186,6 +182,21 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.66, -0.15, 9.15)
 script = ExtResource("8_r")
 volume_db = -4.0
 
+[node name="PotElbow" type="Marker3D" parent="Eleanor"]
+position = Vector3(0.38, 0.92, 0.02)
+
+[node name="LapRight" type="Marker3D" parent="Eleanor"]
+position = Vector3(0.20, 0.66, -0.30)
+
+[node name="LapLeft" type="Marker3D" parent="Eleanor"]
+position = Vector3(-0.19, 0.61, -0.28)
+
+[node name="LapRightElbow" type="Marker3D" parent="Eleanor"]
+position = Vector3(0.37, 0.65, 0.03)
+
+[node name="LapLeftElbow" type="Marker3D" parent="Eleanor"]
+position = Vector3(-0.37, 0.65, 0.03)
+
 [node name="Talk" type="Area3D" parent="Eleanor"]
 script = ExtResource("10_r")
 prompt = "Talk to Grandma"
@@ -209,9 +220,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55, -0.15, 8.05)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.75, 0.38, 8.05)
 
 [node name="MaggiePhoto" type="Node3D" parent="Garden"]
-transform = Transform3D(0.81915, 0, 0.57358, 0, 1, 0, -0.57358, 0, 0.81915, -4.3, 0.38, 8.12)
-script = ExtResource("12_r")
-offset = Vector3(-0.02, -0.06, -0.06)
+position = Vector3(-4.3, 0.38, 8.12)
 
 [node name="Frame" type="Node3D" parent="Garden/MaggiePhoto"]
 script = ExtResource("14_r")
@@ -250,6 +259,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.095, 0.08, 0.01)
 
 [node name="RightSide" type="Marker3D" parent="Garden/ChosenPot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095, 0.08, 0.01)
+
+[node name="SoilReach" type="Marker3D" parent="Garden/ChosenPot"]
+position = Vector3(0.076, 0.19, 0.029)
 
 [node name="Steady" type="Area3D" parent="Garden/ChosenPot"]
 script = ExtResource("10_r")

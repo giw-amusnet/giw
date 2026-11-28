@@ -32,7 +32,6 @@ const GONE: PackedStringArray = ["She's not here.", "Gone again. Just like the f
 ## Reading time for a line: this much, plus READ_PER_CHAR seconds per character (as in memory_1977.gd).
 const READ_BASE := 1.6
 const READ_PER_CHAR := 0.055
-const WALK_CLIP_SPEED := 1.4  # m/s the Mixamo "Walk" clip covers at normal speed
 const GIRL_WALK := 1.0
 const GIRL_RUN := 2.4  # faster than the player (2.0), so she's out of sight before he catches up
 
@@ -112,7 +111,7 @@ func _on_talk() -> void:
 	for who: Node3D in [_grandma, _grandpa]:
 		_face(who, _player.global_position)
 		_listen(who)
-	await _lines(TALK)
+	await _lines(TALK, true)
 	# the girl comes round the corner of the house
 	_girl.global_position = $Marks/GirlCorner.global_position
 	_girl.visible = true
@@ -120,7 +119,7 @@ func _on_talk() -> void:
 	_face(_girl, _player.global_position)
 	for who: Node3D in [_grandma, _grandpa]:
 		_face(who, _girl.global_position)
-	await _lines(GIRL)
+	await _lines(GIRL, true)
 	# and runs back into the house
 	_player.input_locked = false
 	_interactor.locked = false
@@ -140,30 +139,39 @@ func _gossip() -> void:
 	var talker := _grandma
 	while id == _chat_id:
 		var listener := _grandpa if talker == _grandma else _grandma
-		_speak(talker)
+		_speak(talker, true)
 		_listen(listener)
 		await _wait(randf_range(3.0, 6.5))
 		talker = listener
 
 
-func _speak(who: Node3D) -> void:
+func _speak(who: Node3D, vary_phase := false) -> void:
 	var anim: AnimationPlayer = who.get_node("AnimationPlayer")
-	anim.play(&"Talking", 0.5, randf_range(0.9, 1.1))
-	anim.seek(randf() * anim.current_animation_length)  # don't start every turn on the same gesture
+	if anim.current_animation == &"Talking":
+		return
+	anim.play(&"Talking", 0.5, randf_range(0.9, 1.1) if vary_phase else 1.0)
+	if vary_phase:
+		anim.seek(randf() * anim.current_animation_length)
 
 
 func _listen(who: Node3D) -> void:
 	var anim: AnimationPlayer = who.get_node("AnimationPlayer")
-	anim.play(&"Idle" if who == _grandpa else &"Standing_Idle", 0.6, randf_range(0.85, 1.0))
-	anim.seek(randf() * anim.current_animation_length)
+	var clip := &"Idle" if who == _grandpa else &"Standing_Idle"
+	if anim.current_animation != clip:
+		anim.play(clip, 0.6)
 
 
-func _lines(lines: PackedStringArray) -> void:
+func _lines(lines: PackedStringArray, stage_speakers := false) -> void:
 	for text in lines:
-		if text.begins_with("Grandma:") or text.begins_with("Grandpa:"):  # whoever has the line gestures
-			var talker := _grandma if text.begins_with("Grandma:") else _grandpa
-			_speak(talker)
-			_listen(_grandpa if talker == _grandma else _grandma)
+		if stage_speakers:
+			if text.begins_with("Grandma:"):
+				_speak(_grandma)
+			else:
+				_listen(_grandma)
+			if text.begins_with("Grandpa:"):
+				_speak(_grandpa)
+			else:
+				_listen(_grandpa)
 		var read := READ_BASE + text.length() * READ_PER_CHAR
 		_hud.say([text], read - text.length() * 0.02)  # say() adds 0.02 s per character itself
 		_skip = false
@@ -183,7 +191,7 @@ func _face(who: Node3D, at: Vector3) -> void:
 
 func _walk(who: Node3D, marks: Array, speed: float) -> void:
 	var anim: AnimationPlayer = who.get_node("AnimationPlayer")
-	anim.play(&"Walk", 0.2, speed / WALK_CLIP_SPEED)
+	anim.play(&"Walk", 0.2, speed / Stage.walk_clip_speed(who))
 	for mark: Node3D in marks:
 		_face(who, mark.global_position)
 		var step := create_tween()

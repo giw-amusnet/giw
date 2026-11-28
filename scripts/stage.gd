@@ -4,11 +4,13 @@ extends Node
 ## marker's -Z is the way they face), turn, put a hand somewhere (two-bone IK) and play clips; lines of dialogue
 ## show as subtitles and wait until they've been read.
 ## "Who" is a character scene's root (scenes/characters/*.tscn, with an AnimationPlayer), or the Player: it is
-## moved by setting cutscene_walk, and turns its Body in third person or itself in first person.
+## moved by setting cutscene_walk_speed, and turns its Body in third person or itself in first person.
 
 const WALK_SPEED := 1.2
-const WALK_CLIP_SPEED := 1.4  # m/s the Mixamo "Walk" clip covers at normal speed, on an adult
-const ADULT_HIPS := 0.95  # metres from the ground to an adult's hips
+## Planted-foot travel per second in Mixamo Walk, relative to the humanoid's hip height.
+const WALK_SPEED_PER_HIP_METRE := 1.8
+const SAD_WALK_SPEED_PER_HIP_METRE := 0.8
+const DEFAULT_WALK_CLIP_SPEED := 1.7
 ## Reading time for a line: this much, plus READ_PER_CHAR seconds per character.
 const READ_BASE := 1.6
 const READ_PER_CHAR := 0.055
@@ -76,11 +78,11 @@ func reach(who: Node3D, side: String, target: Node3D, elbow: Node3D, ease_in := 
 	return ik
 
 
-func release(ik: TwoBoneIK3D, seconds: float) -> void:
+func release(ik: TwoBoneIK3D, seconds: float, transition := Tween.TRANS_LINEAR) -> void:
 	if not is_instance_valid(ik):
 		return
 	var out := create_tween()
-	out.tween_property(ik, "influence", 0.0, seconds)
+	out.tween_property(ik, "influence", 0.0, seconds).set_trans(transition).set_ease(Tween.EASE_IN_OUT)
 	out.tween_callback(ik.queue_free)
 
 
@@ -115,8 +117,8 @@ func play(who: Node3D, clip: StringName, then := &"Idle", speed := 1.0) -> void:
 
 
 ## Walks someone through the marks, a straight line to each. Await it, or call it bare to let it run alongside.
-func walk(who: Node3D, to: Array, speed := WALK_SPEED) -> void:
-	_set_walking(who, true, speed)
+func walk(who: Node3D, to: Array, speed := WALK_SPEED, clip := &"Walk", settle := &"Idle") -> void:
+	_set_walk_pose(who, clip, speed)
 	for m: StringName in to:
 		if not is_instance_valid(who):
 			return
@@ -128,30 +130,23 @@ func walk(who: Node3D, to: Array, speed := WALK_SPEED) -> void:
 		step.tween_property(who, "global_position", at, who.global_position.distance_to(at) / speed)
 		await step.finished
 	if is_instance_valid(who):
-		_set_walking(who, false, speed)
+		_set_walk_pose(who, settle, 0.0)
 
 
-func _set_walking(who: Node3D, on: bool, speed: float) -> void:
+func _set_walk_pose(who: Node3D, clip: StringName, speed: float) -> void:
 	if who.has_method(&"set_view_mode"):
-		who.cutscene_walk = 1.0 if on else 0.0
+		who.cutscene_walk_speed = speed
 		return
 	var anim: AnimationPlayer = who.get_node("AnimationPlayer")
-	if on:
-		anim.play(&"Walk", 0.3, speed / (WALK_CLIP_SPEED * _leg_scale(who)))
-	else:
-		anim.play(&"Idle", 0.3)
+	var rate := speed / walk_clip_speed(who, clip) if speed > 0.0 else 1.0
+	anim.play(clip, 0.3, rate)
 
 
-## How long someone's legs are next to an adult's (hip height / ADULT_HIPS): a child's stride is shorter, so the
-## walk clip has to run faster for the same speed or the feet slide.
-func _leg_scale(who: Node3D) -> float:
-	if who.has_meta(&"leg_scale"):
-		return who.get_meta(&"leg_scale")
-	var k := 1.0
-	var sk: Skeleton3D = who.find_child("GeneralSkeleton", true, false)
-	var hips := sk.find_bone("Hips") if sk else -1
-	if hips >= 0:
-		var y := (sk.global_transform * sk.get_bone_global_rest(hips).origin).y - who.global_position.y
-		k = clampf(y / ADULT_HIPS, 0.4, 1.3)
-	who.set_meta(&"leg_scale", k)
-	return k
+## Godot's humanoid retarget scales the clip by hip height. Use that same scale for stride speed.
+static func walk_clip_speed(who: Node3D, clip := &"Walk") -> float:
+	var ratio := SAD_WALK_SPEED_PER_HIP_METRE if clip == &"Sad_Walk" else WALK_SPEED_PER_HIP_METRE
+	var skeleton := who.find_child("GeneralSkeleton", true, false) as Skeleton3D
+	if skeleton == null:
+		return DEFAULT_WALK_CLIP_SPEED * ratio / WALK_SPEED_PER_HIP_METRE
+	var hip_height := skeleton.motion_scale * skeleton.global_basis.y.length()
+	return maxf(ratio * hip_height, 0.01)

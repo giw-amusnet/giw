@@ -98,13 +98,15 @@ func _ready() -> void:
 	_girl.visible = true
 	_flower.carry(_girl)
 	_stage.stand(_girl, &"GirlHall")
-	_stage.walk(_girl, [&"HallTurn", &"GirlDoorway"], 1.2)
+	_stage.walk(_girl, [&"HallTurn", &"GirlDoorway"], 1.2, &"Walk", &"Standing_Idle")
 	await _stage.wait(0.6)
 	await _turn_to(_girl.global_position + Vector3(0, 0.8, 0), 1.6)
 	await _stage.wait(1.2)
 	await _stage.line(FLOWER)
 	_stage.face(_girl, _camera.global_position, 0.4)
+	_stage.play(_girl, &"Talking", &"", 0.85)
 	await _stage.line(COME)
+	_stage.play(_girl, &"Standing_Idle", &"")
 	_girl.set_meta(&"hand", _stage.reach(_girl, "Left", $"../Player/Camera3D/HandHold", $"../Player/Camera3D/HandElbow", 0.8))
 	_take.prompt = "Take her hand"
 	_take.enabled = true

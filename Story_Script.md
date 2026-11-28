@@ -256,7 +256,7 @@ Two thousand and one. I was eight.
 
 I nearly phoned you this morning, Maggie.
 
-[The player can see her sitting beside untended pots. She holds a small photograph, then sets it on the table.]
+[The player can see her sitting beside untended pots. A small photograph stands on the table beside her.]
 
 **2. Speak to her.**
 
