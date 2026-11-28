@@ -1,7 +1,7 @@
 extends CharacterBody3D
 ## The player. First person in the house; third person inside memories (call set_view_mode).
 ## Esc frees the mouse, click captures it again. V toggles the view in debug builds.
-## E uses whatever the active camera looks at: any node with interact() (and optionally prompt()) above the hit collider.
+## Interaction (E) is done by the Interactor under the active camera; in third person it moves to the third-person camera.
 
 enum View { FIRST_PERSON, THIRD_PERSON }
 
@@ -16,20 +16,21 @@ enum View { FIRST_PERSON, THIRD_PERSON }
 
 const WALK_ANIM_SPEED := 0.97  # m/s the UAL "Walk" clip travels at normal speed (measured from its root-motion version)
 
+## On during cutscenes: no walking or looking.
+var input_locked := false
+
 @onready var camera: Camera3D = $Camera3D
 @onready var _tp_camera: Camera3D = $CameraPivot/SpringArm3D/ThirdPersonCamera
 @onready var _pivot: Node3D = $CameraPivot
 @onready var _body: Node3D = $Body  # the character model (Body/Heir) and its animation nodes live here
 @onready var _anim: AnimationTree = $Body/AnimationTree
-@onready var _prompt: Label = $HUD/Prompt
-@onready var _rays: Array[RayCast3D] = [$Camera3D/InteractRay, $CameraPivot/SpringArm3D/ThirdPersonCamera/InteractRay]
+@onready var _interactor: Interactor = $Camera3D/Interactor  # intro.gd and the HUD hold on to this node
+@onready var _spring: SpringArm3D = $CameraPivot/SpringArm3D
 
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	for r in _rays:
-		r.add_exception(self)
-	($CameraPivot/SpringArm3D as SpringArm3D).add_excluded_object(get_rid())
+	_spring.add_excluded_object(get_rid())
 	set_view_mode(view)
 
 
@@ -50,9 +51,15 @@ func set_view_mode(v: View) -> void:
 	_tp_camera.current = third
 	_body.visible = third
 	_anim.active = third  # no point animating a hidden body
+	# the one Interactor follows the active camera, so the HUD prompt keeps working in both views
+	_interactor.reparent(_tp_camera if third else camera, false)
+	_interactor.transform = Transform3D.IDENTITY
+	_interactor.reach_offset = 0.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if input_locked:
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var r: Vector2 = event.relative * mouse_sensitivity
 		if view == View.THIRD_PERSON:
@@ -61,12 +68,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			rotate_y(-r.x)
 			camera.rotation.x = clampf(camera.rotation.x - r.y, -1.4, 1.4)
-	elif event.is_action_pressed("interact"):
-		var target := _interactable()
-		if target:
-			target.interact()
-			if view == View.THIRD_PERSON:
-				_anim.set("parameters/interact/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	elif event.is_action_pressed("interact") and view == View.THIRD_PERSON and _interactor.target:
+		_anim.set("parameters/interact/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)  # the Interactor does the using
 	elif event.is_action_pressed("toggle_view") and OS.is_debug_build():
 		set_view_mode(View.FIRST_PERSON if view == View.THIRD_PERSON else View.THIRD_PERSON)
 	elif event.is_action_pressed("ui_cancel"):
@@ -75,12 +78,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-func _process(_delta: float) -> void:
-	var target := _interactable()
-	_prompt.text = "[E] " + target.prompt() if target and target.has_method("prompt") else ""
-
-
 func _physics_process(delta: float) -> void:
+	if input_locked:
+		if view == View.THIRD_PERSON:
+			_anim.set("parameters/locomotion/blend_position", 0.0)  # stand still during cutscenes
+		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -100,11 +102,4 @@ func _physics_process(delta: float) -> void:
 		var blend := clampf(ground_speed / third_person_speed, 0.0, 1.0)
 		_anim.set("parameters/locomotion/blend_position", blend)
 		_anim.set("parameters/walk_speed/scale", lerpf(1.0, third_person_speed / WALK_ANIM_SPEED, blend))
-
-
-func _interactable() -> Node:
-	var ray := _rays[view]
-	var n: Node = ray.get_collider() if ray.is_colliding() else null
-	while n and not n.has_method("interact"):
-		n = n.get_parent()
-	return n
+		_interactor.reach_offset = _spring.get_hit_length()  # the camera is this far behind the player

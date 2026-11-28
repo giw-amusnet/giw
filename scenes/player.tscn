@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/interactor.gd" id="4_interactor"]
 [ext_resource type="PackedScene" path="res://assets/models/player/heir.glb" id="2_heir"]
 [ext_resource type="AnimationLibrary" path="res://assets/animations/ual/UAL1_Standard.glb" id="3_qhqgy"]
 
@@ -55,8 +56,8 @@ shape = SubResource("CapsuleShape3D_body")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 fov = 70.0
 
-[node name="InteractRay" type="RayCast3D" parent="Camera3D" unique_id=1467081599]
-target_position = Vector3(0, 0, -2)
+[node name="Interactor" type="RayCast3D" parent="Camera3D"]
+script = ExtResource("4_interactor")
 
 [node name="Body" type="Node3D" parent="." unique_id=119213856]
 visible = false
@@ -88,26 +89,3 @@ margin = 0.15
 
 [node name="ThirdPersonCamera" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=372187231]
 fov = 70.0
-
-[node name="InteractRay" type="RayCast3D" parent="CameraPivot/SpringArm3D/ThirdPersonCamera" unique_id=277863630]
-target_position = Vector3(0, 0, -4.2)
-
-[node name="HUD" type="CanvasLayer" parent="." unique_id=938085689]
-
-[node name="Prompt" type="Label" parent="HUD" unique_id=834451711]
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -200.0
-offset_top = -140.0
-offset_right = 200.0
-offset_bottom = -100.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/font_size = 26
-theme_override_colors/font_color = Color(0.92, 0.88, 0.8, 0.85)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
-theme_override_constants/outline_size = 6
-horizontal_alignment = 1

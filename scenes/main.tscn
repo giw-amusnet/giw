@@ -1,12 +1,16 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/house.tscn" id="1_house"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/intro.gd" id="4_intro"]
+[ext_resource type="AudioStream" path="res://assets/audio/clock_tick_loop/clock_tick_loop.wav" id="5_tick"]
+[ext_resource type="AudioStream" path="res://assets/audio/pull_swell/pull_swell.wav" id="6_swell"]
 
 [sub_resource type="Shader" id="Shader_vignette"]
 code = "shader_type canvas_item;
 
-uniform float strength = 0.75;
+uniform float strength = 0.5;
 
 void fragment() {
 	float d = distance(UV, vec2(0.5));
@@ -22,7 +26,7 @@ shader = SubResource("Shader_vignette")
 [node name="House" parent="." instance=ExtResource("1_house")]
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 4.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 10.8)
 
 [node name="Vignette" type="CanvasLayer" parent="."]
 
@@ -34,3 +38,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="Intro" type="Node" parent="."]
+script = ExtResource("4_intro")
+
+[node name="Tick" type="AudioStreamPlayer" parent="Intro"]
+stream = ExtResource("5_tick")
+
+[node name="Swell" type="AudioStreamPlayer" parent="Intro"]
+stream = ExtResource("6_swell")
+volume_db = -3.0

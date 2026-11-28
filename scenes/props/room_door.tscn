@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_003/concrete_wall_003_nor.jpg" id="3_u2r3m"]
 [ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_003/concrete_wall_003_rough.jpg" id="4_nwv06"]
 [ext_resource type="ArrayMesh" path="res://assets/models/six_panel_door/six_panel_door.obj" id="5_513mb"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="9_interactable"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2s2so"]
 albedo_color = Color(0.82, 0.8, 0.74, 1)
@@ -36,6 +37,9 @@ roughness = 0.6
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6wx88"]
 size = Vector3(0.9, 2.03, 0.045)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_use"]
+size = Vector3(0.92, 2.05, 0.085)
 
 [node name="RoomDoor" type="Node3D" unique_id=1282530739 node_paths=PackedStringArray("leaf")]
 script = ExtResource("1_460au")
@@ -159,3 +163,10 @@ material = SubResource("StandardMaterial3D_gnybs")
 [node name="Shape" type="CollisionShape3D" parent="LeafBody" unique_id=199583003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.025, 0)
 shape = SubResource("BoxShape3D_6wx88")
+
+[node name="Interactable" type="Area3D" parent="LeafBody"]
+script = ExtResource("9_interactable")
+
+[node name="Shape" type="CollisionShape3D" parent="LeafBody/Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.025, 0)
+shape = SubResource("BoxShape3D_use")

@@ -1,5 +1,6 @@
 extends Node3D
-## Hinged door (scenes/props/front_door.tscn, room_door.tscn). The player's E key calls interact(); prompt() is the hint.
+## Hinged door (scenes/props/front_door.tscn, room_door.tscn). Used through its own Interactable
+## (LeafBody/Interactable, which swings with the leaf), or through another one set in `use_interactable`.
 
 ## 0 = shut, 1 = fully open. Leave some doors ajar for atmosphere.
 @export_range(0.0, 1.0) var start_open := 0.0
@@ -14,8 +15,11 @@ extends Node3D
 @export var leaf: Node3D
 ## Hinge axis in the leaf's own space (the vertical axis of that node).
 @export var hinge_axis := Vector3.UP
+## Use this Interactable instead of the door's own (the front door uses the intro's "intro_door" one).
+@export var use_interactable: Interactable
 
-@onready var _body: Node3D = $LeafBody  # collision; its shape is laid out in the leaf's own space
+@onready var _body: Node3D = $LeafBody  # collision + Interactable; laid out in the leaf's own space
+@onready var _own_interactable: Interactable = $LeafBody/Interactable
 @onready var _rest := leaf.basis
 var _open := 0.0
 var _tween: Tween
@@ -23,6 +27,11 @@ var _tween: Tween
 
 func _ready() -> void:
 	_set_open(start_open)
+	if use_interactable:
+		_own_interactable.enabled = false
+		use_interactable.interacted.connect(interact)
+	else:
+		_own_interactable.interacted.connect(interact)
 	if tint != Color.WHITE:  # tints every MeshInstance3D (fittings are CSG, so they keep their colour)
 		for m: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
 			var src := m.material_override if m.material_override else m.mesh.surface_get_material(0)
@@ -44,12 +53,6 @@ func interact() -> void:
 		return
 	var target := 0.0 if _open > 0.5 else 1.0
 	_tween.tween_method(_set_open, _open, target, swing_time).set_trans(Tween.TRANS_SINE)
-
-
-func prompt() -> String:
-	if locked:
-		return "Locked"
-	return "Close" if _open > 0.5 else "Open"
 
 
 func _set_open(v: float) -> void:

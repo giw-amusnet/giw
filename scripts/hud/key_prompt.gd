@@ -1,0 +1,44 @@
+extends Control
+## The interact prompt: the key letter in a small circle, with no text. For hold interactions a ring
+## around it fills clockwise with the hold progress. The letter comes from the "interact" input action.
+
+@export var radius := 19.0
+@export var ring_width := 3.0
+@export var font_size := 17
+@export var color := Color(1.0, 0.96, 0.88, 0.95)
+
+var hold := false:
+	set(v):
+		hold = v
+		queue_redraw()
+var progress := 0.0:
+	set(v):
+		progress = v
+		queue_redraw()
+
+var _key := "E"
+
+
+func _ready() -> void:
+	_key = key_label(&"interact")
+
+
+## Printable name of the first key bound to `action`.
+static func key_label(action: StringName) -> String:
+	for e in InputMap.action_get_events(action):
+		if e is InputEventKey:
+			return OS.get_keycode_string(e.physical_keycode if e.physical_keycode != KEY_NONE else e.keycode)
+	return "?"
+
+
+func _draw() -> void:
+	var c := size / 2.0
+	var ring_r := radius + ring_width * 0.5 + 1.0
+	draw_circle(c, radius, Color(0.02, 0.02, 0.03, 0.55), true, -1.0, true)
+	draw_arc(c, ring_r, 0.0, TAU, 64, Color(1, 1, 1, 0.22), ring_width, true)
+	if hold and progress > 0.0:
+		draw_arc(c, ring_r, -PI / 2.0, -PI / 2.0 + TAU * progress, 64, color, ring_width, true)
+	var font := get_theme_default_font()
+	var w := font.get_string_size(_key, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	var baseline := c.y + (font.get_ascent(font_size) - font.get_descent(font_size)) / 2.0
+	draw_string(font, Vector2(c.x - w / 2.0, baseline), _key, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)

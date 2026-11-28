@@ -18,13 +18,11 @@
 [ext_resource type="PackedScene" path="res://assets/models/vintage_suitcase/vintage_suitcase.gltf" id="16_nlp4x"]
 [ext_resource type="PackedScene" path="res://assets/models/pull_chain_light_socket/pull_chain_light_socket.gltf" id="17_fo25u"]
 [ext_resource type="PackedScene" path="res://assets/models/lightbulb_01/lightbulb_01.gltf" id="18_b4dhk"]
-[ext_resource type="Script" path="res://scripts/no_shadow.gd" id="19_wfvpc"]
-[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="23_ovoa2"]
+[ext_resource type="Script" path="res://scripts/lamp.gd" id="19_wfvpc"]
 [ext_resource type="PackedScene" path="res://assets/models/Camera_01/Camera_01.gltf" id="24_om1c0"]
 [ext_resource type="PackedScene" path="res://assets/models/filmstrip_projector_8mm/filmstrip_projector_8mm.gltf" id="25_lju7r"]
 [ext_resource type="PackedScene" path="res://assets/models/painted_wooden_stool/painted_wooden_stool.gltf" id="26_yg350"]
 [ext_resource type="PackedScene" path="res://scenes/props/cobweb.tscn" id="27_k6cwq"]
-[ext_resource type="Texture2D" path="res://assets/textures/cobweb/cobweb.png" id="28_bjjej"]
 [ext_resource type="PackedScene" path="res://scenes/props/dust_motes.tscn" id="29_iimqd"]
 [ext_resource type="PackedScene" path="res://scenes/props/dust_decal.tscn" id="30_byyqs"]
 
@@ -149,10 +147,7 @@ albedo_texture = SubResource("NoiseTexture2D_7k7rj")
 uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q0x36"]
-albedo_color = Color(1, 0.12, 0.05, 1)
-emission_enabled = true
-emission = Color(1, 0.12, 0.05, 1)
-emission_energy_multiplier = 3.0
+albedo_color = Color(0.25, 0.04, 0.03, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mem8u"]
 size = Vector3(0.25367925, 0.34540766, 0.6026188)
@@ -858,15 +853,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, -0.38, -1.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, -0.55, -1.5)
 script = ExtResource("19_wfvpc")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Storage" unique_id=1056360298]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, -0.57, -1.5)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 0.9
-light_volumetric_fog_energy = 0.6
-shadow_enabled = true
-script = ExtResource("23_ovoa2")
-strength = 0.45
-
 [node name="Darkroom" type="Node3D" parent="." unique_id=621767165]
 
 [node name="Furniture" type="CSGCombiner3D" parent="Darkroom" unique_id=809594206]
@@ -1021,14 +1007,6 @@ transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.965
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004939154, 0.28846812, 0.013231888)
 shape = SubResource("BoxShape3D_ya0qv")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Darkroom" unique_id=1701281927]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, -0.55, -2.1)
-light_color = Color(1, 0.12, 0.06, 1)
-light_energy = 1.4
-light_volumetric_fog_energy = 0.6
-shadow_enabled = true
-omni_range = 6.0
-
 [node name="Prints" type="Node3D" parent="Darkroom" unique_id=500265240]
 
 [node name="Print" type="Node3D" parent="Darkroom/Prints" unique_id=1729497472 groups=["memory_pictures"]]
@@ -1151,7 +1129,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
 material_override = SubResource("StandardMaterial3D_h0h8x")
 mesh = SubResource("BoxMesh_k8jfl")
 
-[node name="Neglect" type="Node3D" parent="." unique_id=2081523329]
+[node name="Neglect" type="Node3D" parent="." unique_id=2081523329 groups=["era_now"]]
 
 [node name="Cobwebs" type="Node3D" parent="Neglect" unique_id=426090914]
 
