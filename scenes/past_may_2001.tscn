@@ -313,6 +313,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.93, 0.472, 7.995)
 script = ExtResource("11_r")
 max_distance = 2.8
 lines = PackedStringArray("Grandma: She hated that hat. Wore it all summer anyway.")
+voiced = true
 
 [node name="Shape" type="CollisionShape3D" parent="Search/Photo"]
 shape = SubResource("BoxShape3D_9")
@@ -322,6 +323,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.17, 0.15, 6.66)
 script = ExtResource("11_r")
 max_distance = 2.8
 lines = PackedStringArray("Grandma: Nothing to see yet. Give it a chance.")
+voiced = true
 
 [node name="Shape" type="CollisionShape3D" parent="Search/Pot"]
 shape = SubResource("BoxShape3D_10")
@@ -331,6 +333,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.18, 0.1, 6.55)
 script = ExtResource("11_r")
 max_distance = 2.8
 lines = PackedStringArray("Grandma: I'll do that in a moment.")
+voiced = true
 
 [node name="Shape" type="CollisionShape3D" parent="Search/Can"]
 shape = SubResource("BoxShape3D_11")

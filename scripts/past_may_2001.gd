@@ -97,7 +97,7 @@ func _ready() -> void:
 	_magazine.get_node("Take").prompt = "Open the magazine"
 	_magazine.get_node("Take").one_shot = false
 	_magazine.get_node("Take").interacted.connect(_on_magazine)
-	_reader.inspected.connect(func(page: int) -> void: _hud.say(PAGE_LINES[page]))
+	_reader.inspected.connect(func(page: int) -> void: _stage.thoughts(PAGE_LINES[page]))
 	_reader.kept.connect(_on_kept)
 	_reader.closed.connect(func() -> void: if beat != Beat.KEPT: _lock(false))
 	_place.enabled = false
@@ -123,11 +123,11 @@ func _ready() -> void:
 	_hud.fade_from_black(2.4)
 	await _stage.wait(1.2)
 	_hud.set_fade_colour(Color.BLACK)
-	_hud.say(ARRIVE, 2.0)
+	_stage.thoughts(ARRIVE, 2.0)
 	await _stage.wait(2.6)
 	_hud.caption("12 May 2001", 3.0)
 	await _stage.wait(1.0)
-	_hud.say(HANDS)
+	_stage.thoughts(HANDS)
 	await _stage.wait(6.0)
 	_call_maggie()
 
@@ -137,13 +137,13 @@ func _process(delta: float) -> void:
 		_call_maggie()
 	if beat == Beat.THANKED and not _look_again_said and _portrait.near(_player.global_position):
 		_look_again_said = true
-		_hud.say(LOOK_AGAIN)
+		_stage.thoughts(LOOK_AGAIN)
 	# a nudge if he's stuck
 	if beat in [Beat.PACKET_SEEN, Beat.HOLDING] and not _player.input_locked and not _reader.is_open:
 		_idle += delta
 		if _idle > HINT_AFTER and not _hinted:
 			_hinted = true
-			_hud.say(HINT_MAGAZINE if beat == Beat.PACKET_SEEN else HINT_HOLD)
+			_stage.thoughts(HINT_MAGAZINE if beat == Beat.PACKET_SEEN else HINT_HOLD)
 			if beat == Beat.PACKET_SEEN:
 				Highlight.set_on(_magazine, 0.45)
 
@@ -153,7 +153,7 @@ func _call_maggie() -> void:
 	if _called:
 		return
 	_called = true
-	_hud.say([CALLING], 3.4)
+	_stage.thoughts([CALLING], 3.4)
 	await _stage.wait(4.0)
 	_photo.drop()
 	_photo.global_transform = $Marks/PhotoOnTable.global_transform
@@ -163,7 +163,7 @@ func _call_maggie() -> void:
 func _on_talk() -> void:
 	if beat != Beat.ARRIVED:
 		if beat == Beat.THANKED:
-			_hud.say(LATER)
+			_stage.thoughts(LATER)
 		return
 	_talk.enabled = false
 	_lock(true)
@@ -225,7 +225,7 @@ func _on_kept() -> void:
 	$Sounds/Paper.play()
 	_lock(false)
 	await _stage.wait(0.3)
-	_hud.say(SAME)
+	_stage.thoughts(SAME)
 	_place.enabled = true
 
 
@@ -607,7 +607,7 @@ func _carry_pot() -> SkirtClearance:
 
 func _on_portrait() -> void:
 	if beat != Beat.THANKED:
-		_hud.say(NOT_READY)
+		_stage.thoughts(NOT_READY)
 		return
 	beat = Beat.LEAVING
 	_portrait.use.enabled = false

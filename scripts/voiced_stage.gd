@@ -15,8 +15,12 @@ const TAIL := 0.3
 
 ## Story_Script.md scenes this stage speaks ("S07", "S08").
 @export var scenes: PackedStringArray
+## Earlier scenes whose takes this stage falls back on for a line `scenes` have no take of: the things Daniel looked at
+## on the first visit (props/estate_observations.tscn) are still about the house later.
+@export var earlier_scenes: PackedStringArray
 
 var _clips := {}  # spoken text (see _key) -> takes, in script order
+var _earlier := {}  # the same, from earlier_scenes
 ## Plays the current take at its measured dialogue level.
 var voice := AudioStreamPlayer.new()
 ## The audio bus line() and say() speak through (a scene can muffle it).
@@ -39,11 +43,13 @@ func _ready() -> void:
 	add_child(voice)
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
 	for cue: Dictionary in manifest.cues:
-		if cue.scene in scenes and cue.status == "exported":
-			_clips.get_or_add(_key(cue.text), []).append({
-				"path": manifest.audio_root + cue.audio,
-				"gain_db": cue.get("gain_db", 0.0),
-			})
+		if cue.status != "exported" or not (cue.scene in scenes or cue.scene in earlier_scenes):
+			continue
+		var clips: Dictionary = _clips if cue.scene in scenes else _earlier
+		clips.get_or_add(_key(cue.text), []).append({
+			"path": manifest.audio_root + cue.audio,
+			"gain_db": cue.get("gain_db", 0.0),
+		})
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -145,10 +151,13 @@ func _take_thought(text: String) -> Dictionary:
 
 
 func _takes(text: String) -> Array:
-	var takes: Array = _clips.get(_key(text), [])
-	if takes.is_empty() and ": " in text:  # "Grandpa: ..."
-		takes = _clips.get(_key(text.substr(text.find(": ") + 2)), [])
-	return takes
+	for clips: Dictionary in [_clips, _earlier]:
+		var takes: Array = clips.get(_key(text), [])
+		if takes.is_empty() and ": " in text:  # "Grandpa: ..."
+			takes = clips.get(_key(text.substr(text.find(": ") + 2)), [])
+		if not takes.is_empty():
+			return takes
+	return []
 
 
 static func _key(text: String) -> String:

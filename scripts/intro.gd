@@ -112,7 +112,7 @@ func _process(delta: float) -> void:
 			_idle = 0.0 if _portrait.use.progress > 0.0 else _idle + delta
 			if _idle > HINT_AFTER and not _hinted:
 				_hinted = true
-				_hud.say(HINT)
+				_stage.thoughts(HINT)
 
 
 func _unhandled_input(event: InputEvent) -> void:
