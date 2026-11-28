@@ -85,6 +85,8 @@ func _run() -> void:
 	check(is_zero_approx((portrait.get_node("Photo") as MeshInstance3D).get_instance_shader_parameter(&"dust")), "the portrait is new: no dust")
 	check(portrait.global_position.distance_to(Vector3(-4.25, 2.0, 0.53)) < 0.05, "on the same wall")
 	check(past.get_node("Garden/Pots/Tipped1").get("tipped"), "her pots, untended")
+	var memory_bench: Transform3D = past.get_node("Garden/Bench").global_transform
+	var memory_table: Transform3D = past.get_node("Garden/SideTable").global_transform
 	Engine.time_scale = 3.0
 	check(await until(func() -> bool: return subtitle() == "Grandma: I nearly phoned you this morning, Maggie.", 20.0), "through the open door: she's talking to Maggie")
 	var front: Node3D = past.get_node("House/Doors/FrontDoor")
@@ -93,7 +95,7 @@ func _run() -> void:
 	# the portrait won't take him back yet
 	portrait.use.press()
 	await frames(3)
-	check(subtitle() == "I'm not ready to go." and current_scene == past, "I'm not ready to go.")
+	check(subtitle() == "I'm not ready to go." and current_scene == past and not story.grandma_saved, "an unfinished visit does not restore the garden")
 
 	var talk: Interactable = past.get_node("Eleanor/Talk")
 	check(await until(func() -> bool: return talk.enabled, 8.0), "Grandma can be talked to")
@@ -151,8 +153,16 @@ func _run() -> void:
 	var main := current_scene
 	check(era.current == 0 and story.grandma_saved, "the present has changed: Grandma lived")
 	var reunion := main.get_node_or_null("Reunion")
-	check(reunion != null and reunion.get_node_or_null("Garden/FrontGarden") != null, "Grandma and her garden are in the present")
-	check(main.get_node_or_null("House/Exterior/Now") != null, "the house is still worn")
+	var garden: Node3D = main.get_node("House/Garden")
+	check(reunion != null and garden.has_node("FrontGarden"), "Grandma and the stage's flower beds are in the present")
+	check(garden.get_node("Bench").global_transform.is_equal_approx(memory_bench), "the bench stays where it was in May")
+	check(garden.get_node("SideTable").global_transform.is_equal_approx(memory_table), "the table stays beside the bench")
+	check(main.find_children("PottingBench", "", true, false).size() == 1, "one shared set of garden furniture")
+	check(garden.get_node("Pots/ByTheDoor").flowers > 0, "the pot Danny helped plant is flowering")
+	var env: Environment = main.get_node("House/WorldEnvironment").environment
+	var foggy := (env.volumetric_fog_enabled and env.volumetric_fog_density > 0.0) or (env.fog_enabled and env.fog_density > 0.0)
+	check(main.has_node("House/RestoredGarden/IndoorDust") and not foggy, "the restored garden uses its midday light")
+	check(main.has_node("House/Exterior/Now/WindowDamage") and main.has_node("House/Neglect"), "the exterior and interior still need their own quests")
 	player = main.get_node("Player")
 	check(player.global_position.distance_to(Vector3(-4.1, 0, 3.2)) < 0.2 and player.input_locked, "back in front of the portrait")
 	portrait = get_first_node_in_group("family_portrait") as FamilyPortrait
@@ -188,9 +198,10 @@ func _run() -> void:
 	check(await until(func() -> bool: return subtitle() == "Grandma: Of course you can.", 10.0), "Can I stay a while? Of course you can.")
 	var sit: Interactable = reunion.get_node("Garden/SitSpot")
 	check(await until(func() -> bool: return sit.enabled and SitPose.on(eleanor2).influence > 0.99, 20.0), "she sits on her bench; he can sit with her")
+	check(eleanor2.global_position.distance_to(garden.get_node("Bench/Seat1").global_position) < 0.05, "Grandma sits on the shared bench")
 	sit.press()
 	check(await until(func() -> bool: return subtitle() == "Grandma: Always too many.", 90.0), "they talk about Maggie")
-	check(main.get_node("Player/Camera3D").position.y < 1.2, "sitting")
+	check(player.global_position.distance_to(garden.get_node("Bench/Seat2").global_position) < 0.05 and main.get_node("Player/Camera3D").position.y < 1.2, "Daniel sits beside her on the same bench")
 	check(await until(func() -> bool: return main.get_node("HUD/Prompt").label == "Stand up" and (main.get_node("HUD/Prompt") as Control).modulate.a > 0.9, 10.0), "prompt: Stand up")
 	await tap()
 	check(await until(func() -> bool: return story.reunited and not player.input_locked, 10.0), "he gets up; done")

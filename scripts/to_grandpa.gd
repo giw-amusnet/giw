@@ -12,10 +12,13 @@ const PULL_TIME := 1.6
 @onready var _camera: Camera3D = $"../Player/Camera3D"
 @onready var _interactor: Interactor = $"../Player/Camera3D/Interactor"
 @onready var _hud: CanvasLayer = $"../HUD"
-@onready var _portrait: FamilyPortrait = get_tree().get_first_node_in_group(&"family_portrait")
+var _portrait: FamilyPortrait
 
 
 func _ready() -> void:
+	# The stage root builds the house, its front door, and the portrait in _ready.
+	await get_parent().ready
+	_portrait = get_tree().get_first_node_in_group(&"family_portrait")
 	_portrait.child_entered_tree.connect(_on_portrait_child)
 	for c in _portrait.get_children():  # already there if the reunion was over when the scene loaded
 		_on_portrait_child(c)

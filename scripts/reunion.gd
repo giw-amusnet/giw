@@ -41,9 +41,9 @@ const SEATED_EYE := 1.12
 @onready var _girl: Node3D = $"../Girl"
 @onready var _take: Interactable = $"../Girl/Talk"
 @onready var _flower: Node3D = $"../Girl/Flower"
-@onready var _front: Node3D = $"../House/Doors/FrontDoor"
-@onready var _door: Interactable = get_tree().get_first_node_in_group(&"intro_door")
-@onready var _portrait: FamilyPortrait = get_tree().get_first_node_in_group(&"family_portrait")
+var _front: Node3D
+var _door: Interactable
+var _portrait: FamilyPortrait
 @onready var _eleanor: Node3D = $Eleanor
 @onready var _hug_her: Interactable = $Eleanor/Hug
 @onready var _later: Thought = $Eleanor/Talk
@@ -55,15 +55,18 @@ var beat := Beat.BLOOM
 var _leading := false
 var _garden_id := 0  # bumped to stop the gardening loop
 var _grandpa_said := false
-var _eye_height := 0.0
 
 
 func _ready() -> void:
 	if not Story.grandma_saved:
 		queue_free()
 		return
-	_hud.watch(_interactor)
-	_eye_height = _camera.position.y
+	# The stage root builds the house, its front door, and the portrait in _ready.
+	await get_parent().ready
+	_front = $"../House/Doors/FrontDoor"
+	_door = get_tree().get_first_node_in_group(&"intro_door")
+	_portrait = get_tree().get_first_node_in_group(&"family_portrait")
+	$"../Vignette".hide()
 	_portrait.set_dust(1.0)
 	_portrait.set_wiped(1.0)  # where he wiped her face
 	_portrait.set_colour(FamilyPortrait.Part.ELEANOR, 1.0 if Story.reunited else 0.0)
@@ -74,7 +77,11 @@ func _ready() -> void:
 	_sit_spot.enabled = false
 	_sit_spot.interacted.connect(_sit)
 	_stage.stand(_eleanor, &"EleanorPots")
+	_stage.stand(_player, &"PortraitSpot")
+	_camera.rotation.x = 0.22
+	Story.back_from_past = false
 	if Story.reunited:
+		_hud.fade_from_black(0.5)
 		beat = Beat.DONE
 		_put_can_down()
 		_after()
@@ -83,9 +90,6 @@ func _ready() -> void:
 	_garden()
 	_take.enabled = false
 	_take.interacted.connect(_on_take)
-	Story.back_from_past = false
-	_stage.stand(_player, &"PortraitSpot")
-	_camera.rotation.x = 0.22
 	_lock(true)
 	_hud.fade_from_black(2.5)
 	await _stage.wait(1.6)
@@ -162,7 +166,7 @@ func _lead() -> void:
 	_lock(false)
 	beat = Beat.GARDEN
 	# she runs on past the flower bed and round the corner of the house, out of sight
-	await _stage.walk(_girl, [&"GirlBed", &"GirlBench", &"GirlCorner", &"GirlGone"], 1.9)
+	await _stage.walk(_girl, [&"GirlBed", &"GirlBench", &"GirlCorner", &"GirlAround"], 1.9)
 	_girl.visible = false
 
 
@@ -192,12 +196,11 @@ func _hug() -> void:
 	_lock(true)
 	_hud.set_cutscene(true)
 	_hud.set_letterbox(true, 1.2)
-	var mid := (_player.global_position + _eleanor.global_position) / 2.0
 	var dir := _eleanor.global_position - _player.global_position
 	dir.y = 0.0
-	dir = dir.normalized()
+	dir = dir.normalized() if dir.length_squared() > 0.0001 else _eleanor.global_basis.z
+	var mid := _eleanor.global_position - dir * 0.17
 	_player.global_position = mid - dir * 0.17
-	_eleanor.global_position = mid + dir * 0.17
 	_player.rotation.y = atan2(-dir.x, -dir.z)
 	_eleanor.global_rotation.y = atan2(dir.x, dir.z)
 	_player.set_view_mode(1)  # his body shows; the camera is the one below
@@ -235,8 +238,8 @@ func _hug() -> void:
 		await _stage.line(line)
 	_hud.set_cutscene(false)
 	_lock(false)
-	await _stage.walk(_eleanor, [&"EleanorBeforeSeat"], 0.8)
-	await _stage.sit(_eleanor, _stage.mark(&"EleanorSeat"), 1.2)
+	await _stage.walk(_eleanor, [&"EleanorClearPots", &"EleanorBeforeSeat"], 0.8)
+	await _stage.sit(_eleanor, $"../House/Garden/Bench/Seat1", 1.2)
 	_sit_spot.enabled = true
 
 
@@ -246,19 +249,30 @@ func _sit() -> void:
 	beat = Beat.SITTING
 	_lock(true)
 	_hud.set_cutscene(true)
-	var seat := _stage.mark(&"DanielSeat")
-	var look := _look_angles(seat.global_position + Vector3(0, SEATED_EYE, 0), _stage.mark(&"BenchView").global_position)
+	var seat: Marker3D = $"../House/Garden/Bench/Seat2"
+	var standing_eye := _camera.position
+	# Daniel leans forward slightly to see her hand and the flower beside her.
+	var eye := seat.to_global(Vector3(0, SEATED_EYE, -0.32))
+	var look := _look_angles(eye, _stage.mark(&"BenchView").global_position)
+	var seated_eye := (eye - seat.global_position).rotated(Vector3.UP, -look.x)
 	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.tween_property(_player, "global_position", seat.global_position, 1.2)
-	t.tween_property(_camera, "position:y", SEATED_EYE, 1.2)
+	t.tween_property(_camera, "position", seated_eye, 1.2)
 	t.tween_method(func(a: float) -> void: _player.rotation.y = a, _player.rotation.y,
 		_player.rotation.y + angle_difference(_player.rotation.y, look.x), 1.2)
 	t.tween_property(_camera, "rotation:x", look.y, 1.2)
 	await t.finished
 	await _stage.wait(0.8)
-	var reach := _stage.reach(_eleanor, "Left", $Garden/BenchPot/Stem, $"../Marks/StemElbow", 0.9)
+	# She shifts toward the table end and leans over the arm of the bench to reach the stem.
+	var seated := _eleanor.global_transform
+	var leaning := seated.translated_local(Vector3(-0.17, 0, -0.07)).rotated_local(Vector3.BACK, deg_to_rad(8))
+	var lean := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	lean.tween_property(_eleanor, "global_transform", leaning, 0.9)
+	var reach := _stage.reach(_eleanor, "Left", $"../House/Garden/BenchPot/Stem", $"../Marks/StemElbow", 0.9)
 	await _stage.wait(2.0)
 	_stage.release(reach, 0.8)
+	var settle := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	settle.tween_property(_eleanor, "global_transform", seated, 0.8)
 	for line: String in ON_THE_BENCH:
 		if line.begins_with("Grandma: I still see"):
 			_stage.face(_eleanor, _stage.mark(&"Path").global_position, 1.0)  # she looks towards the path
@@ -266,7 +280,7 @@ func _sit() -> void:
 	await _stage.wait(1.5)
 	await _press("Stand up")
 	var up := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	up.tween_property(_camera, "position:y", _eye_height, 1.0)
+	up.tween_property(_camera, "position", standing_eye, 1.0)
 	up.tween_property(_player, "global_position", _stage.mark(&"StoodUp").global_position, 1.0)
 	await up.finished
 	await _stage.line(FINISHED)
@@ -277,7 +291,8 @@ func _sit() -> void:
 	_lock(false)
 	await _stage.wait(6.0)
 	await _stage.stand_up(_eleanor, 1.2)
-	await _stage.walk(_eleanor, [&"EleanorPots"], 0.7)
+	await _stage.walk(_eleanor, [&"EleanorBeforeSeat", &"EleanorClearPots", &"EleanorPots"], 0.7)
+	await _stage.turn(_eleanor, _stage.mark(&"EleanorPots").global_rotation.y, 0.5).finished
 	_after()
 
 

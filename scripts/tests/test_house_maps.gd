@@ -72,7 +72,7 @@ func _check_map(mask: int) -> void:
 	if garden:
 		check(house.get_node("Garden/Bench").scene_file_path == "res://scenes/props/garden_bench.tscn", "Grandma's original bench")
 		check(house.get_node("Garden/PottingBench").scene_file_path == "res://scenes/props/potting_bench.tscn", "Grandma's original potting bench")
-		check(not environment.fog_enabled and not mist.visible, "clear air under the clouds")
+		check(not mist.visible, "the arrival mist clears from the garden")
 		var garden_sun: DirectionalLight3D = house.get_node("RestoredGarden/EveningSun")
 		check(garden_sun.visible and garden_sun.shadow_enabled and not morning_sun.visible, "restored garden uses its own shadow-casting sun")
 		var elevation := rad_to_deg(asin(garden_sun.global_basis.z.normalized().y))
@@ -107,7 +107,8 @@ func _check_map(mask: int) -> void:
 		check(mist.visible and mist.shape == RenderingServer.FOG_VOLUME_SHAPE_ELLIPSOID, "local arrival mist")
 		check(morning_sun.visible and morning_sun.shadow_enabled and morning_sun.light_volumetric_fog_energy > 0.0, "morning sun illuminates the mist")
 	check(house.has_node("Exterior/Now/Trees") != garden, "original bare trees")
-	var outdoor_fog := environment.volumetric_fog_enabled and environment.volumetric_fog_density > 0.0
+	var outdoor_fog := (environment.volumetric_fog_enabled and environment.volumetric_fog_density > 0.0
+		or environment.fog_enabled and environment.fog_density > 0.0)
 	check(outdoor_fog != garden, "only the morning has outdoor fog")
 	check(house.has_node("RestoredGarden/IndoorDust") == midday, "the lunchtime dust stays indoors")
 	check(house.has_node("Exterior/Now/WindowDamage") != exterior, "window boards")

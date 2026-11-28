@@ -79,7 +79,11 @@ func _run() -> void:
 	check(await wait_scene("Main"), "main scene loaded")
 	var main := current_scene
 	check(get_nodes_in_group("era_then").is_empty(), "no past-only nodes left in the present (%d)" % get_nodes_in_group("era_then").size())
-	check(main.find_children("*", "OmniLight3D", true, false).is_empty(), "no light sources in the house")
+	var lamps := main.find_children("*", "OmniLight3D", true, false)
+	check(lamps.size() == 1 and lamps[0] == main.get_node("House/LivingRoom/vintage_oil_lamp/DimLamplight"), "the dim sitting-room lamp lights the arrival")
+	var env: Environment = main.get_node("House/WorldEnvironment").environment
+	var foggy := (env.volumetric_fog_enabled and env.volumetric_fog_density > 0.0) or (env.fog_enabled and env.fog_density > 0.0)
+	check(foggy and not main.has_node("House/Garden"), "the first visit opens on the foggy, unrestored house")
 	check(main.get_node_or_null("Reunion") == null, "the changed present isn't there yet (no Grandma, no garden)")
 	var grime := main.get_node("House/Exterior/Now/WindowGrime")
 	check(grime.get_child_count() == 15, "grime on the other 15 panes")
@@ -122,9 +126,14 @@ func _run() -> void:
 	check(door.prompt == "Unlock" and front.locked, "front door locked, prompt: Unlock")
 	check(not girl.visible, "no girl yet")
 
-	# Unlock, then Open
-	player.global_position = Vector3(0.0, 0.0, 7.3)
-	await frames(5)
+	# Walk from the gate to the porch, then unlock and open the front door.
+	Input.action_press("move_forward")
+	for i in 420:
+		await physics_frame
+		if player.global_position.z < 7.3:
+			break
+	Input.action_release("move_forward")
+	check(player.global_position.z < 7.4 and player.global_position.y > -0.03, "the lane leads onto the porch")
 	aim(player, door.global_position)
 	await frames(5)
 	check(interactor.target == door, "front door targeted from the porch")

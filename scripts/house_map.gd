@@ -1,6 +1,6 @@
 @tool
 extends Node3D
-## Standalone, walkable previews of the present-day house.
+## Builds the present-day house for the story chapters and standalone stage previews.
 
 enum Restoration { GARDEN = 1, EXTERIOR = 2, INTERIOR = 4 }
 
@@ -20,17 +20,27 @@ var restorations: int = 0:
 		if is_node_ready():
 			_build_house.call_deferred()
 
+## Story chapters keep their own door interactions and cinematic fades.
+@export var story_chapter := false
+
 var _built_restorations := -1
 
 
 func _ready() -> void:
-	# The previews depict 2026 even when opened directly after a historical scene.
 	if not Engine.is_editor_hint():
 		Era.current = Era.Period.NOW
+		if story_chapter:
+			if Story.grandma_saved:
+				restorations |= Restoration.GARDEN
+			if Story.grandpa_saved:
+				restorations |= Restoration.EXTERIOR
+			if Story.parents_saved:
+				restorations |= Restoration.INTERIOR
 	_build_house()
 	if not Engine.is_editor_hint():
 		$HUD.watch($Player/Camera3D/Interactor)
-		$HUD.fade_from_black(0.5)
+		if not story_chapter:
+			$HUD.fade_from_black(0.5)
 
 
 func _build_house() -> void:
@@ -41,25 +51,32 @@ func _build_house() -> void:
 		remove_child(previous)
 		previous.queue_free()
 
+	var house := make_house(restorations)
+	if not story_chapter:
+		house.get_node("Doors/FrontDoor").locked = false
+	add_child(house)
+	_built_restorations = restorations
+
+
+## Assemble before entering the tree, while both eras' window and roof pieces still exist.
+static func make_house(mask: int) -> Node3D:
 	var house := HOUSE.instantiate() as Node3D
 	house.name = "House"
-	# All four previews can be explored from the lane, including the neglected interior.
-	house.get_node("Doors/FrontDoor").set("locked", false)
-	if restorations & Restoration.GARDEN:
-		var garden_scene := LUNCH_GARDEN if restorations == Restoration.GARDEN else GARDEN
+	if mask & Restoration.GARDEN:
+		var garden_scene := LUNCH_GARDEN if mask == Restoration.GARDEN else GARDEN
 		var garden := garden_scene.instantiate()
 		var furnishings := GARDEN_FURNISHINGS.instantiate()
 		house.add_child(garden)
 		house.add_child(furnishings)
 		garden.apply_to(house, furnishings)
-	if restorations & Restoration.EXTERIOR:
+	if mask & Restoration.EXTERIOR:
 		EXTERIOR.apply(house)
-	var interior_restored := bool(restorations & Restoration.INTERIOR)
+	var interior_restored := bool(mask & Restoration.INTERIOR)
 	if interior_restored:
 		var interior := INTERIOR.instantiate()
 		house.add_child(interior)
 		interior.apply_to(house)
-	elif restorations & Restoration.EXTERIOR:
+	elif mask & Restoration.EXTERIOR:
 		EXTERIOR.light_fixtures(house)
 	var sitting_room := SITTING_ROOM.instantiate()
 	sitting_room.apply_to(house, interior_restored)
@@ -72,5 +89,4 @@ func _build_house() -> void:
 			if node.is_in_group(&"era_then"):
 				node.free()
 
-	add_child(house)
-	_built_restorations = restorations
+	return house

@@ -115,6 +115,7 @@ func _run() -> void:
 	portrait.use.press()
 	await frames(5)
 	check(current_scene == main and subtitle() == main.TOO_EARLY, "the portrait too early: there's something to do with him first")
+	check(not story.grandpa_saved, "touching the portrait early leaves the exterior worn")
 	talk.press()
 	await frames(5)
 	check(subtitle() == main.LOOK_AROUND, "Grandpa before the bird: have a look around")
@@ -179,6 +180,7 @@ func _run() -> void:
 	check(era.current == 0, "the present")
 	portrait = get_first_node_in_group("family_portrait") as FamilyPortrait
 	check(await until(func() -> bool: return portrait.colour_of(FamilyPortrait.Part.ARTHUR) > 0.99, 15.0), "Grandpa's part of the portrait fills with colour")
-	check(current_scene.get("restorations") == 3, "the house as Grandpa mended it (origin's stage map)")
+	check(story.grandma_saved and story.grandpa_saved, "the garden and the workshop memory both survive the return")
+	check(current_scene.get("restorations") == 3, "Daniel returns to the garden and repaired exterior")
 	print("\n%d failure(s)" % fails)
 	quit(fails)

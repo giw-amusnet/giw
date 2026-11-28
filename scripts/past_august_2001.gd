@@ -1181,6 +1181,7 @@ func _on_portrait() -> void:
 	_hud.fade_to_black(1.2)
 	await _stage.wait(1.6)
 	_hud.set_focus(0.0)
+	Story.parents_saved = true
 	Era.current = Era.Period.NOW
 	get_tree().change_scene_to_file(PRESENT_SCENE)
 

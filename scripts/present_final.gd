@@ -12,13 +12,13 @@ extends Node
 ## the garden, the repaired outside and the restored, furnished inside).
 ## The sitting room is origin's (sitting_room.tscn, in the living room): Grandpa's wingback by the fire, the box on
 ## the rug beside it, the bird on the mantel.
-## The old house in the glass is a second copy of house.tscn in its own SubViewport, built while he reads.
+## The glass shows the arrival-stage house in its own SubViewport, built while he reads.
 ## Not staged: Audrey squeezing his hand, the montage of the echo's other appearances, credits beyond the title.
 ## Lines: "Name: ..." is spoken, Daniel's own words are in quotes, the rest is his inner voice; "" is a beat of
 ## silence. The Stage is a VoicedStage, so each line plays its clip.
 
 const MENU_SCENE := "res://scenes/main_menu.tscn"
-const HOUSE := preload("res://scenes/house.tscn")
+const HouseMap := preload("res://scripts/house_map.gd")
 const LETTER_SCENE := preload("res://scenes/letter.tscn")
 const RECENT_PHOTO := preload("res://assets/textures/family_portrait/family_recent.jpg")
 const FLOWER := preload("res://scenes/props/flower.tscn")
@@ -492,7 +492,7 @@ func _build_past() -> void:
 	_past.size = Vector2i(960, 720)
 	_past.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_past)
-	var house := HOUSE.instantiate()
+	var house := HouseMap.make_house(0)
 	_past.add_child(house)
 	for n in house.find_children("*", "AudioStreamPlayer3D", true, false) + house.find_children("*", "AudioStreamPlayer", true, false):
 		n.set("autoplay", false)

@@ -46,6 +46,7 @@ size = Vector3(0.3, 0.2, 0.36)
 size = Vector3(0.26, 0.2, 0.2)
 
 [node name="PresentHoney" instance=ExtResource("3_r")]
+story_chapter = true
 
 [node name="Vignette" type="CanvasLayer" parent="."]
 

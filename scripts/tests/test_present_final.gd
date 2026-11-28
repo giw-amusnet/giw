@@ -140,6 +140,7 @@ func _run() -> void:
 	check(reader != null and reader.is_open and reader.get_node("Pages").get_child_count() == 9, "nine pages, read full screen")
 	check("I found a letter in my drawer" in (reader.get_node("Pages").get_child(0).get_node("Text") as RichTextLabel).text, "26 August 2001: he found the letter")
 	check(is_instance_valid(beat._past), "meanwhile the old house is made ready for the glass")
+	check(beat._past.has_node("House/Neglect") and beat._past.has_node("House/Exterior/Yard/Fence"), "the glass shows the neglected arrival map")
 	var seventeenth := false
 	for i in 9:
 		await create_timer(reader.read_time + 0.6).timeout

@@ -45,9 +45,9 @@ const HINT_AFTER := 45.0
 @onready var _stage: Stage = $"../Stage"
 @onready var _girl: Node3D = $"../Girl"
 @onready var _girl_flower: Node3D = $"../Girl/Flower"
-@onready var _front: Node3D = $"../House/Doors/FrontDoor"
-@onready var _door: Interactable = get_tree().get_first_node_in_group(&"intro_door")
-@onready var _portrait: FamilyPortrait = get_tree().get_first_node_in_group(&"family_portrait")
+var _front: Node3D
+var _door: Interactable
+var _portrait: FamilyPortrait
 @onready var _letter: Node3D = $"../Search/HallTable/Letter"
 @onready var _where: Thought = $"../Search/Doorway"
 @onready var _tick: AudioStreamPlayer = $Tick
@@ -66,6 +66,11 @@ var _watching := false  # Daniel's view follows the girl while she comes in past
 
 
 func _ready() -> void:
+	# The stage root builds the house, its front door, and the portrait in _ready.
+	await get_parent().ready
+	_front = $"../House/Doors/FrontDoor"
+	_door = get_tree().get_first_node_in_group(&"intro_door")
+	_portrait = get_tree().get_first_node_in_group(&"family_portrait")
 	_girl.visible = false
 	_letter.visible = false
 	_where.enabled = false
@@ -79,7 +84,6 @@ func _ready() -> void:
 	_portrait.use.enabled = false
 	_portrait.use.progress_changed.connect(_on_touch_progress)
 	_portrait.use.interacted.connect(_on_portrait)
-	_hud.watch(_interactor)
 	_hud.fade_from_black(fade_in_time)
 	await _stage.wait(1.2)
 	_hud.caption("Bellwash", 3.0)

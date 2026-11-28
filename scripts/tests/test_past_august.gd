@@ -110,6 +110,9 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	var story := root.get_node("Story")
+	story.grandma_saved = true
+	story.grandpa_saved = true
 	root.get_node("Era").current = 1
 	change_scene_to_file("res://scenes/past_august_2001.tscn")
 	await frames(30)
@@ -345,6 +348,7 @@ func _run() -> void:
 	portrait.use.press()
 	await frames(5)
 	check(subtitle() == main.ONE_MORE and main.beat == B.LETTER, "the portrait: one more thing, for himself")
+	check(not story.parents_saved, "touching the portrait before leaving the letter keeps the interior unrestored")
 	var desk: Interactable = main.get_node("Upstairs/Desk/Letter")
 	desk.press()
 	var reader := func() -> Node:  # the page being read, if one is up
@@ -371,6 +375,7 @@ func _run() -> void:
 			break
 		await process_frame
 	check(back and root.get_node("Era").current == 0, "the portrait takes him back to the present, for the last time")
+	check(back and story.parents_saved and current_scene.get("restorations") == 7 and current_scene.has_node("House/RestoredInterior"), "finishing the parents' quest returns to the furnished family home")
 	Engine.time_scale = 1.0
 	print("\n%d failure(s)" % fails)
 	quit(fails)

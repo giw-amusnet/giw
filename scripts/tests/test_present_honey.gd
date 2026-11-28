@@ -73,6 +73,8 @@ func _run() -> void:
 	var portrait := get_first_node_in_group("family_portrait") as FamilyPortrait
 	check(main.get("restorations") == 3, "origin's house map for this stage: the garden and Grandpa's repairs to the outside")
 	check(main.get_node_or_null("House/Garden/Bench") != null and main.get_node_or_null("House/RestoredGarden") != null, "Grandma's garden is there")
+	check(not main.has_node("House/Exterior/Now/WindowDamage") and main.has_node("House/Exterior/Shell/Porch/PorchRail"), "the windows and porch have been repaired")
+	check(main.has_node("House/Neglect") and not main.has_node("House/RestoredInterior"), "the interior still awaits the parents' memory")
 	check((main.get_node("Eleanor") as Node3D).global_position.distance_to((main.get_node("House/Garden/Bench") as Node3D).global_position) < 0.6, "and she is on its bench")
 	check(portrait.colour_of(FamilyPortrait.Part.ELEANOR) > 0.99, "Grandma in colour in the portrait")
 	check(not main.get_node("House/Doors/FrontDoor").locked, "front door unlocked")
