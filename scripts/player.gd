@@ -4,6 +4,9 @@ extends CharacterBody3D
 @export var speed := 2.0  # slow on purpose: this is a walk through memories, not a shooter
 @export var mouse_sensitivity := 0.002
 
+## On during cutscenes: no walking or looking.
+var input_locked := false
+
 @onready var camera: Camera3D = $Camera3D
 
 
@@ -12,6 +15,8 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if input_locked:
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		camera.rotate_x(-event.relative.y * mouse_sensitivity)
@@ -23,6 +28,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if input_locked:
+		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
