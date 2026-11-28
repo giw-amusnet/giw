@@ -1,9 +1,34 @@
 # OS / IDE
 .DS_Store
+Thumbs.db
+desktop.ini
 .idea/
 .vscode/
 .claude/settings.local.json
 
-# Godot
+# Godot (keep committing *.import and *.uid files: scenes find assets through them)
 .godot/
+.import/
+*.translation
+*.tmp
+
+# Exports and build output
 /build/
+/export/
+/exports/
+/android/
+*.pck
+*.apk
+*.aab
+*.exe
+*.x86_64
+
+# Blender autosave backups
+*.blend1
+*.blend2
+
+# Logs
+*.log
+
+# Stray Git LFS hooks created when git runs with core.hooksPath=/dev/null on Windows
+/dev/
