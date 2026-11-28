@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/senna_portrait/senna_portrait.png" id="1_photo"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="2_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frame"]
+albedo_color = Color(0.22, 0.15, 0.09, 1)
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+size = Vector3(0.56, 0.72, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_photo"]
+albedo_texture = ExtResource("1_photo")
+roughness = 0.45
+
+[sub_resource type="QuadMesh" id="QuadMesh_photo"]
+size = Vector2(0.46, 0.62)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_look"]
+size = Vector3(1.5, 1.5, 0.4)
+
+[node name="SennaPortrait" type="Node3D" groups=["intro_photo", "memory_pictures"]]
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_frame")
+mesh = SubResource("BoxMesh_frame")
+
+[node name="Photo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.017)
+material_override = SubResource("StandardMaterial3D_photo")
+mesh = SubResource("QuadMesh_photo")
+
+[node name="FocusPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.45)
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.22)
+script = ExtResource("2_interactable")
+mode = 1
+enabled = false
+max_distance = 9.0
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_look")

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dol8qm2xrvjdm" path="res://scripts/intro.gd" id="4_intro"]
 [ext_resource type="AudioStream" uid="uid://b6ggglsmco5s6" path="res://assets/audio/clock_tick_loop/clock_tick_loop.wav" id="5_tick"]
 [ext_resource type="AudioStream" uid="uid://ct7ikt1fmobb3" path="res://assets/audio/pull_swell/pull_swell.wav" id="6_swell"]
+[ext_resource type="PackedScene" path="res://scenes/return_2008.tscn" id="7_return"]
 
 [sub_resource type="Shader" id="Shader_vignette"]
 code = "shader_type canvas_item;
@@ -27,7 +28,7 @@ shader_parameter/strength = 0.75
 [node name="House" parent="." unique_id=761862905 instance=ExtResource("1_house")]
 
 [node name="Player" parent="." unique_id=1752233437 instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 5.1719217)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 10.8)
 
 [node name="Vignette" type="CanvasLayer" parent="." unique_id=457956288]
 
@@ -51,3 +52,5 @@ stream = ExtResource("5_tick")
 [node name="Swell" type="AudioStreamPlayer" parent="Intro" unique_id=592724739]
 stream = ExtResource("6_swell")
 volume_db = -3.0
+
+[node name="Return" parent="." instance=ExtResource("7_return")]

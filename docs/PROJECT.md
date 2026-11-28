@@ -14,22 +14,28 @@ A first-person 3D story game about **the butterfly effect**.
 
 ### Playable opening
 
-The current build starts outside the locked house on a foggy morning. Trying the front door prompts the player to look through the windows. Grandma’s photo is on the study desk by the back window. Holding **E** on it fades to black, then opens the placeholder memory set 50 years earlier.
+The current build starts outside the locked house on a foggy morning. Trying the front door prompts the player to look through the windows. Holding **E** on Senna’s mantel portrait through the boarded living-room window opens her memory of **3 February 1977**.
 
-**Mood (the present):** quiet and sad, not horror. An early, grey, foggy morning, with ground mist, bare dead trees and a house falling apart: missing slates, a boarded window, broken glass. Inside, there are no lights on at all: furniture is knocked over, with dust sheets, cobwebs, and a cold fireplace. **Mood (the past):** to be built; warm, clean, lived in.
+Senna has 30 seconds to gather three things upstairs. The staircase starts the departure, and the prompt at the front door determines whether she locks up. Back in 2008, Orin either opens the front door and finds the keys on the hall table or enters through the side window using a stone from the path.
 
-The [opening prototype spec](superpowers/specs/2026-11-28-intro-design.md) describes the current sequence.
+The full narrative is in [the story draft](story.md), with character sheets in [the cast directory](characters/). The apartment opening and the four later family memories are planned.
+
+**Mood (the present):** quiet and sad, not horror. An early, grey, foggy morning, with ground mist, bare dead trees and a house falling apart: missing slates, a boarded window, broken glass. Inside, there are no lights on at all: furniture is knocked over, with dust sheets, cobwebs, and a cold fireplace. **Mood (the past):** a winter evening after dark. The house is clean and lived in, lit only by its own lamps and the fire.
+
+See the [opening prototype spec](superpowers/specs/2026-11-28-intro-design.md) and the [1977 memory spec](superpowers/specs/2026-11-28-memory-1977-design.md).
 
 ## Current state
 
 | Done | Placeholder / missing |
 |---|---|
-| Three-level house (basement, ground floor, upstairs) with 13 furnished spaces and walkable stairs | Pictures show blurry sepia noise, not real photos (grandma's is a painted placeholder) |
-| First-person walking (WASD/arrows + mouse); third person for the memories, with the animated heir character |  Only grandma's photo can be focused; the other 33 pictures aren't hooked up yet |
-| The opening: outside on a foggy morning, the locked door, grandma's photo, hold-to-focus, the pull into the memory | Grandma's memory is a placeholder screen ("50 years earlier") |
-| The outside: yard, path, porch, roof, chimney, fence, bare trees, mist; the player can't leave the yard | The past ("then") version of the house: no clean/cozy dressing or daytime lighting yet |
-| Now/then era switch (`Era` autoload + `era_now`/`era_then` groups) | Sound effects are recorded CC0 (wind, chimney, creaks, doors, footsteps); the clock tick and pull-in are still synthesized; no music |
-| Interaction system (`Interactable` + the player's `Interactor`), minimal prompt, subtitles; room doors open and close with E | No menus or saving; the attic hatch doesn't open; you can't get inside the house in the present |
+| Three-level house (basement, ground floor, upstairs) with 13 furnished spaces and walkable stairs | Pictures show blurry sepia noise, not real photos (Senna's portrait is rendered in the engine) |
+| First-person walking (WASD/arrows + mouse); third person for the memories | Only Senna's portrait can be focused; the other 33 pictures aren't hooked up yet |
+| The opening: outside on a foggy morning, the locked door, Senna's portrait through the boarded window, hold-to-focus, the pull into the memory | The apartment opening, the four family memories, the time shifts and Orin's own memories from the story |
+| Senna's memory: the 1977 house, the tableau, 30 seconds of packing, the departure with Davor and Leda, the key prompt | No footsteps in cutscenes; Davor and Senna don't visibly hand anything over |
+| Back in 2008 with the door as she left it: unlocked with the keys on the hall table, or in through the side window with a stone | Nothing happens yet once you're inside in the present |
+| The outside: yard, path, porch, roof, chimney, fence, bare trees, mist; the player can't leave the yard | The basement has no 1977 dressing (the memory doesn't go there) |
+| Now/then era switch (`Era` autoload + `era_now`/`era_then` groups); `Story` autoload for what a memory decided | Sound effects are recorded CC0; the clock tick and pull-in are still synthesized; no music |
+| Interaction system (`Interactable` + the player's `Interactor`), minimal prompt, subtitles; room doors open and close with E | No menus or saving; the attic hatch doesn't open |
 
 ## Getting started
 
@@ -37,7 +43,7 @@ The [opening prototype spec](superpowers/specs/2026-11-28-intro-design.md) descr
 2. Clone the repo. Git LFS downloads the models and textures automatically. If the assets come down as tiny text files, run `git lfs pull`.
 3. Open `project.godot` in Godot and press Play (F5). `scenes/main.tscn` is the starting scene.
 
-Controls: WASD / arrows to walk, mouse to look, **E** to use (press for doors, hold to focus on a photo), Esc frees the mouse (click to recapture). **V** switches between first and third person (debug builds only, for testing).
+Controls: WASD / arrows to walk, mouse to look, **E** to use (press for doors, hold to focus on a photo), Esc frees the mouse (click to recapture). **V** switches between first and third person and **F9** jumps straight into Senna's memory (debug builds only, for testing).
 
 ## Project layout
 
@@ -45,8 +51,10 @@ Controls: WASD / arrows to walk, mouse to look, **E** to use (press for doors, h
 assets/
   models/<id>/        CC0 furniture, plants and logs from Poly Haven; front door from Polyscann, room door from OpenGameArt
   models/player/      the heir (player character): heir.glb, editable source in source/heir.blend
+  models/characters/  Senna, Davor and Leda Venn (source/venn_couple.blend holds all three)
+  models/car_saloon/  the family's 1970s saloon, modelled for this project (source/car_saloon.blend)
   animations/         Mixamo motion-capture clips (mixamo/), old Quaternius UAL pack (ual/), humanoid bone maps for retargeting
-  textures/<id>/      CC0 textures (Poly Haven, ambientCG) + our cobweb, dust and grandma photo placeholder
+  textures/<id>/      CC0 textures (Poly Haven, ambientCG) + our cobweb, dust, wall crack and Senna's portrait
   audio/<id>/         sound effects (CC0 from Freesound; clock and pull-in synthesized). A .tres AudioStreamRandomizer in a folder mixes its takes
   CREDITS.md          where every third-party asset came from
 scenes/
@@ -56,15 +64,24 @@ scenes/
   basement.tscn       basement + cellar stairs
   exterior.tscn       everything outside: cladding, roof, chimney, porch, yard, fence, trees, mist, wind
   decay/              present-day mess per floor (ground_floor_decay.tscn: debris, broken glass, cobwebs)
-  hud.tscn            centre dot, E prompt with hold ring, subtitles, focus effect, fades
-  memory_grandma.tscn placeholder for grandma's memory (what the opening leads into)
+  then/               1977 dressing and lights per floor (ground_floor_then, upstairs_then, exterior_then) + night_environment.tres
+  hud.tscn            centre dot, E prompt with hold ring, subtitles, timer, focus effect, fades
+  memory_1977.tscn    Senna's memory: house + player (as Senna) + Davor, Leda, the car, cameras, marks, story props
+  return_2008.tscn    the present after the memory: spawn point, loose stone, side window, keys on the hall table
+  characters/         senna_venn, davor_venn, leda_venn: model + AnimationPlayer, to drop into a scene
   player.tscn         the player: first-person camera + Interactor, third-person spring-arm camera, Body (heir model + animation)
-  props/              reusable pieces: front_door, room_door, cobweb, dust_motes, dust_decal, grandma_photo
+  props/              reusable pieces: front_door, room_door, cobweb, dust_motes, dust_decal, senna_portrait, house_keys
 scripts/
   era.gd              autoload "Era": now/then; frees nodes of the other era as they load
   interactable.gd     put on an Area3D to make something usable (press or hold)
   interactor.gd       the player's look-check: finds the Interactable at the centre of the screen
-  intro.gd            the opening's logic: door → photo → focus → pull → memory
+  story.gd            autoload "Story": what a memory decided (memory_done, door_locked, items)
+  intro.gd            the opening's logic: door → portrait → focus → pull → memory
+  memory_1977.gd      Senna's memory, start to finish
+  packing.gd          the 30-second packing rule (tests/test_packing.gd checks it)
+  return_2008.gd      the present after the memory: the door as she left it, the stone and the side window
+  carried.gd          a prop that follows one of a character's bones (suitcases, the exercise book)
+  era_environment.gd  on WorldEnvironment: swaps in the night environment in 1977
   bare_tree.gd        @tool leafless tree built from code; change its seed for a new tree
   lamp.gd             attach to lamp/lantern/bulb models (extends no_shadow.gd); goes out in the present
   player.gd           walking, footsteps, mouse look, first/third person (set_view_mode), input_locked for cutscenes
@@ -74,6 +91,7 @@ scripts/
   no_shadow.gd        stops a model blocking the light inside it (lamp.gd builds on it)
   hud/                HUD scripts: key prompt, centre dot, HUD controller
 shaders/focus.gdshader  sepia + dark blurred edges while focusing on a photo
+shaders/flame.gdshader  flickering flame on a quad (hearth, lamps, candles)
 docs/PROJECT.md       this file
 ```
 
@@ -104,8 +122,8 @@ The house has **no light sources**: the lamps, lanterns, candles and bulbs are o
 | Room | Story details |
 |---|---|
 | Hallway | Shut front door (locked; the intro's first interaction), unopened letters, packed suitcases, grandfather clock at the far end, two dead bulbs, a gallery of 6 family photos, and a pale patch where a picture was taken down |
-| Living room | Cold fireplace, one armchair facing it, a sofa under a dust sheet, a mantel clock and candlesticks |
-| Study | Writing desk under the north (back) window with papers, reading glasses, an unlit oil lamp and **grandma's photo** (`Study/Pictures/GrandmaPhoto`, turned to face the window); a bookshelf with books pulled out onto the floor, moving boxes, a picture leaning on the floor |
+| Living room | Cold fireplace, one armchair facing it, a sofa under a dust sheet, a mantel clock and candlesticks. **Senna's portrait** hangs above the mantel (`LivingRoom/Pictures/MantelPicture`, an instance of `props/senna_portrait.tscn`), facing the boarded front window; a crack rises from the mantel's corner beside it (`LivingRoom/MantelCrack`, also in the portrait) |
+| Study | Writing desk under the north (back) window with papers, reading glasses and an unlit oil lamp; a bookshelf with books pulled out onto the floor, moving boxes, a picture leaning on the floor |
 | Kitchen | Table with an untouched tea set and a single candle, one chair knocked over |
 | Bedroom | Gothic bed, a rocking chair turned towards it, a dresser mirror covered with a cloth (mourning custom), a small photo on the dresser |
 | Landing (up) | Attic hatch with a pull cord (doesn't open yet), an unlit bulb and lantern, a portrait at the end of the hall |
@@ -118,9 +136,9 @@ The house has **no light sources**: the lamps, lanterns, candles and bulbs are o
 
 ### Story routes in the house
 
-In the story draft, the living-room window beside the front door faces `LivingRoom/Pictures/MantelPicture`, the planned home for Senna’s portrait. The main staircase stays open to the upstairs landing and child’s room, and the cellar stairs stay open from the kitchen to the basement storage area.
+The living-room window beside the front door faces Senna’s portrait at `LivingRoom/Pictures/MantelPicture`. The story routes use the main staircase to the upstairs landing and child’s room and the cellar stairs from the kitchen to the basement storage area.
 
-Senna’s packing items are in the upstairs child’s room, box room, and sewing room. The top of `Hallway/Staircase` starts the departure animation. If Senna locks the front door, the planned entry uses a loose stone by the path and the west living-room side window (`Structure/WindowGlass/Glass`). Both entry routes lead to the same hallway.
+Senna’s packing items are in the upstairs child’s room, box room, and sewing room. The top of `Hallway/Staircase` starts the departure animation. If Senna locks the front door, Orin uses a loose stone by the path to enter through the west living-room side window (`Structure/WindowGlass/Glass`). Both entry routes lead to the same hallway.
 
 | Memory or side story | Entry or trigger | Hallway or landing frame |
 |---|---|---|
@@ -145,9 +163,10 @@ The study desk displays the shared chapter keepsakes once both related family en
   - `Boundary`: invisible walls along the fence line.
   - `FrontDoor`: the door's Interactable and its locked sound.
   - `Now`: the present only (dead trees, weeds, broken fence, boarded and broken windows, fallen slates, ground mist, wind).
-  - `Then`: grandma's era. It's empty for now.
+  - `Then`: 1977 only: an instance of `then/exterior_then.tscn` (moon, porch light, intact fence with the gate open, bare trees).
 - **Neglect** (present only, group `era_now`): `Cobwebs`, `DustMotes`, `Dust` (decals), `Decay` (the instance of `decay/ground_floor_decay.tscn`) and `Sounds` (wind moaning down the cold fireplace's chimney, random floor and ceiling creaks). Looping or ambient sounds go in the `ambience` group so the intro silences them when it pulls you into a photo.
 - **Doors:** the front door and the four ground-floor room doors (`upstairs.tscn` has its own `Doors` node for the four upstairs rooms).
+- **Then:** an instance of `then/ground_floor_then.tscn` (1977 only; `upstairs.tscn` has its own).
 - **Upstairs / Basement:** instances of `upstairs.tscn` and `basement.tscn`, organised the same way (Structure, one node per room, Neglect). Open those scenes to edit those floors.
 
 ### Stairs (read before changing them)
@@ -199,6 +218,23 @@ The game is first person in the house and **third person inside the memories** (
   - **Other clips in the library:** `Sad_Idle`, `Sad_Walk`, `Standing_Idle`, `Talking`. Add them to the tree as needed.
 - **Interaction in third person:** the player's one `Interactor` moves from `Camera3D` to the third-person camera when switching views. The HUD and `intro.gd` keep working, because it's the same node. Its `reach_offset` is set to the camera's distance behind the player, so reach and each Interactable's `max_distance` still count from the player. Keep the game starting in first person: `intro.gd` finds the Interactor at `Player/Camera3D/Interactor` when it starts.
 
+### Senna's memory (`scenes/memory_1977.tscn`, `scripts/memory_1977.gd`)
+
+The story's "Packing and departure". It must be loaded with `Era.current` already set to `THEN` (the intro does that; in debug builds F9 on the opening jumps straight in), or the 1977 dressing is missing.
+
+1. **Tableau** (fixed camera, no control): Senna stands at the living-room window with a hand on the catch, turns to the clock; Davor steps into the lamplight by two open suitcases, then tries the catch himself. Captions give the date and what to fetch.
+2. **Packing:** control passes to Senna on the upstairs landing, in third person, with a 30-second timer at the top of the screen. Three press-E pickups under `Pickups`: `Schoolbooks` (desk in the child's room), `Application` (on the box-room suitcase), `Blanket` (sewing-room table). The rule is in `scripts/packing.gd`: nothing can be taken after the timer runs out, and she can still go downstairs.
+3. **Departure:** the `StairTrigger` area over the top steps starts it. Davor takes what she collected, carries the suitcases out and leaves the keys on the hall table; Leda follows with her exercise book; Senna walks to the front door.
+4. **Keys:** the E prompt shows for `KEY_WINDOW` (2 s). Pressed: she takes the keys and locks the door (`Story.door_locked = true`). Missed: she pulls it shut and the keys stay.
+5. **Exit:** from the lane, with only the living room still lit, the car pulls away. Then `Story.memory_done = true`, the era goes back to now and `main.tscn` loads; `scripts/return_2008.gd` takes over from the intro.
+
+How it's put together:
+- **Positions are `Marker3D`s under `Marks`**; a marker's −Z is the way the person faces. Move a marker to restage a step. People walk in straight lines between marks (`_walk`), with no pathfinding, so keep the lines clear of furniture.
+- **The player is Senna:** `player.tscn` has a `body_scene` export; the memory sets it to her model. In cutscenes the script moves the player itself and sets `cutscene_walk` for the walk animation.
+- **Hands** (on the window catch, around the exercise book) use the engine's `TwoBoneIK3D`, added at runtime by `_reach()`.
+- **Carried props** (`Props/SuitcaseL`, `SuitcaseR`, `ExerciseBook`) use `scripts/carried.gd`: they follow a bone, upright.
+- **`Story` autoload** (`scripts/story.gd`) carries the outcome to the present: `memory_done`, `door_locked`, `items`. Nothing reads `items` yet.
+
 ### Story characters (NPCs)
 
 Built the same way as the heir: MakeHuman/MPFB, with the same 52-bone Mixamo-named rig, retargeted with `heir_bone_map.tres`, "fix silhouette" on (as on the animation library), and the shared Mixamo animation library. Each one comes from its sheet in `docs/characters/` (branch `feature/initial-story`).
@@ -206,18 +242,20 @@ Built the same way as the heir: MakeHuman/MPFB, with the same 52-bone Mixamo-nam
 | Character | Scene to drop into a level | Model | Look |
 |---|---|---|---|
 | Senna Venn | `scenes/characters/senna_venn.tscn` | `assets/models/characters/senna_venn/` | 1977: late thirties, sturdy, broad face with high round cheeks, light skin (changed from the sheet's medium-brown on request), beauty mark under the left cheekbone, almost-black hair pinned back low, dark teal knit cardigan, brown skirt, black boots |
+| Leda Venn | `scenes/characters/leda_venn.tscn` | `assets/models/characters/leda_venn/` | 1977: fourteen, lanky, warm olive-brown skin, dark hair with a heavy side fringe and a braid, dull mulberry top, dark skirt and stockings, lace-up boots |
 | Davor Venn | `scenes/characters/davor_venn.tscn` | `assets/models/characters/davor_venn/` | 1977: late thirties, wiry, long face, strong straight nose, slightly downturned eyes, light olive skin, dark hair receding at the temples, tobacco-brown work jacket over a pale shirt, charcoal trousers |
 
 - **Using a character scene:** each one is the model, turned to face −Z, plus an `AnimationPlayer` that autoplays `Idle`. Call `$AnimationPlayer.play("Talking")` (or `Sad_Idle`, `Sad_Walk`, `Walk`, `Standing_Idle`…) for other clips.
-- **Editable source:** both characters are in `assets/models/characters/source/venn_couple.blend`, with textures packed in.
+- **Editable source:** all three characters are in `assets/models/characters/source/venn_couple.blend`, with textures packed in.
 - **Recoloured outfits and skin** are packed images inside that file (`senna_outfit_diffuse`, `davor_outfit_diffuse`, `senna_skin_diffuse` with the beauty mark, and so on). The original MakeHuman pack files are untouched.
-- **Re-exporting:** the same steps as the heir, including `straighten_spine.py` for Davor (and any other male character). Make an export copy, bake modifiers and remove helpers, apply shape keys, then export a GLB without animations to `assets/models/characters/<name>/<name>.glb`.
-- **Known gaps:** Senna's checked blouse isn't a separate layer, because the pack has no cardigan-over-blouse outfit, so her top reads as one teal knit. Davor's wind-reddened ears aren't painted in.
+- **Re-exporting:** the same steps as the heir, including `straighten_spine.py` for Davor and for Leda (her teen skeleton has the same zigzag as the male one; Senna's is straight).
+- **After re-exporting a character over an existing `.glb`,** delete its extracted `.png` files (and their `.import` files) next to it before Godot reimports: Godot keeps the old extracted textures otherwise. Check that edited images were re-packed in Blender first: the exporter writes the packed bytes, not the pixels in memory. Make an export copy, bake modifiers and remove helpers, apply shape keys, then export a GLB without animations to `assets/models/characters/<name>/<name>.glb`.
+- **Known gaps:** Senna's checked blouse isn't a separate layer, because the pack has no cardigan-over-blouse outfit, so her top reads as one teal knit. Davor's wind-reddened ears aren't painted in. Leda's coat and school cardigan are one layer for the same reason; her eyebrow's pointed rise and the nicked coat button aren't modelled.
 
 ## Visual rules (keep the mood consistent)
 
-- **Foggy morning, not horror.** The present is an early, overcast morning: a pale grey sky that's a little brighter and warmer in the east, a weak low `MorningSun` with soft shadows, and white-grey fog (global volumetric fog plus the ground mist in `exterior.tscn`). The house has no light sources, so rooms are lit only by daylight through the windows. The light-coloured trims outline the windows and door against the dark siding. Grandma's era (a warm day) is still to be designed.
-- **If you add a light** (for grandma's era, say), keep it weak with a short range (energy about 0.5–1.6, range 3–6 m), with shadows on. Warm light from lamps, candles and fire is orange, roughly `1.0, 0.62, 0.32`. Add `scripts/flicker_light.gd` for flames (`strength` 0.15 for a calm flame).
+- **Foggy morning, not horror.** The present is an early, overcast morning: a pale grey sky that's a little brighter and warmer in the east, a weak low `MorningSun` with soft shadows, and white-grey fog (global volumetric fog plus the ground mist in `exterior.tscn`). The house has no light sources, so rooms are lit only by daylight through the windows. The light-coloured trims outline the windows and door against the dark siding. The past (1977) is a winter night: see "Now and then".
+- **If you add a light** (for 1977, say), keep it weak with a short range (energy about 0.5–1.6, range 3–6 m), with shadows on. Warm light from lamps, candles and fire is orange, roughly `1.0, 0.62, 0.32`. Add `scripts/flicker_light.gd` for flames (`strength` 0.15 for a calm flame).
 - **A light inside a lamp model needs the model's shadows turned off**, or it throws a big black shape on the ceiling. Attach `scripts/lamp.gd` to the lamp model's root node (as on the oil lamps, lanterns and bulb). It extends `no_shadow.gd`, and in the present it also puts the model's flame and glow out (unless `lit_in_present` is ticked), so the lamps read as unlit props. Don't use "Editable Children" to switch shadows off mesh by mesh: Godot then copies the whole mesh into the scene file and it grows by megabytes.
 - **Colours are faded:** the environment cuts saturation to 0.7. Exposure is 1.0, and that one number (`tonemap_exposure` in `house.tscn`) controls overall brightness, together with the ambient light from the sky (`ambient_light_energy`, 0.8).
 - **The world is old and worn:** prefer vintage or antique assets, dirty textures and dust. Avoid anything modern, clean or bright.
@@ -231,16 +269,20 @@ Open `scenes/house.tscn` and edit it directly. There is no generator script any 
 - **Add dust or grime:** drag in `scenes/props/dust_decal.tscn`. It sprays down onto everything inside its box. Set `Size` to cover the surface (keep Y small, about 0.15, for table tops) and rotate it so repeats don't line up.
 - **Add floating dust:** drag in `scenes/props/dust_motes.tscn`. One per room is enough; it fills about a 4 × 2.4 × 4 m box. The specks are soft and tiny, fade in and out, and only show where there's light, like real dust.
 - **Editing a prop scene** (cobweb, dust, doors) updates every copy in the house. Don't override a prop's mesh or material on a single copy in the Inspector: that saves a private copy, and later changes to the prop scene won't reach it.
-- **Add a light:** the present has none on purpose. For a light that only exists in grandma's day, add an `OmniLight3D` to the `era_then` group, turn shadows on and keep it weak.
+- **Add a light:** the present has none on purpose. Lights that only exist in 1977 go in the floor's `scenes/then/` scene (its root is in `era_then`): an `OmniLight3D`, shadows on, kept weak.
 - **Add a memory picture:** duplicate an existing picture node (for example `Hallway/Pictures/HallPicture1`). It must stay in the **`memory_pictures`** group, which is how the game will find them. The picture's front faces its local +Z axis.
 
 ### Now and then (the era switch)
 
-The same house is used for the present and for grandma's day, 50 years earlier. The `Era` autoload (`scripts/era.gd`) knows which era the game is in (`Era.current`, `Era.is_now()`).
+The same house is used for the present (2008) and for the past (1977 so far). The `Era` autoload (`scripts/era.gd`) knows which era the game is in (`Era.current`, `Era.is_now()`).
 - Put a node in the group **`era_now`** if it only exists in the present (dust, debris, broken glass, the dead garden), or **`era_then`** if it only exists in the past (lit lamps, flowers). Untagged nodes exist in both. A tagged node takes all its children with it. (Node panel → Groups.)
 - When a scene loads, nodes of the other era are **freed**, not hidden: hidden CSG and physics bodies would still collide. In the editor you see both eras at once.
 - Something that sits in a different place in each era needs two copies, one in each group.
-- To switch era: set `Era.current`, then change scene (the intro does this when it pulls you into grandma's photo).
+- To switch era: set `Era.current`, then change scene (the intro does this when it pulls you into the portrait, and the memory sets it back).
+- **The 1977 look** lives in `scenes/then/`, one scene per floor, instanced into the floor scene as `Then`, the same way `decay/` holds the present-day mess. Open those to edit lamps, fire, sofa, curtains, plants and so on. Furniture that only exists in the present (dust sheets, moving boxes, the knocked-over chair, the hallway suitcase) is tagged `era_now` in the floor scenes.
+- **Night instead of fog:** `scripts/era_environment.gd` on `WorldEnvironment` swaps in `then/night_environment.tres` in 1977 (dark blue sky, no fog, a dim warm ambient). `MorningSun` is `era_now`; the `Moon` is in `exterior_then.tscn`.
+- **Fresh paint:** room doors have `paint_ages` on, so in 1977 they drop the grime texture.
+- **Downstairs 1977 furniture has no collision** (the sofa, the coffee table, the second chair): the memory only gives the player control upstairs. Add `StaticBody3D`s if a later memory lets the player walk there.
 
 ### Making something usable (press or hold E)
 
@@ -272,11 +314,12 @@ The player's `Interactor` (a ray from the camera) finds it. Walls and window fra
 
 ## Next steps (open for anyone to pick up)
 
-- Stage the apartment opening and Senna’s playable packing memory, including the door prompt and both present-day entry routes. Dress the past house with warm lighting and furnishings in `era_then` and tag present-day dust sheets and debris as `era_now`. The story opening will replace the prototype transition to `scenes/memory_grandma.tscn`.
-- Reuse the hold-to-focus `Interactable` from `scenes/props/grandma_photo.tscn` for the family memories. Implement returns to the house, the three local time shifts, and their room unlocks.
+- Stage the apartment opening and the hallway’s six blank frames. Follow the transition pattern in `memory_1977.gd` and `return_2008.gd` and record outcomes in `Story`.
+- Reuse the hold-to-focus `Interactable` from `scenes/props/senna_portrait.tscn` for the four family memories. Build the three local time shifts and their room unlocks.
 - Build the study keepsakes, Orin’s hallway memory sequence, and The Spare Copy’s landing photograph.
-- Sound: music, a crackling fire for grandma's era, and recorded clock/pull-in sounds. Footsteps pick wood/grass/concrete from where the player stands (`_floor_sound` in `player.gd`); tag floors instead if rugs or tiles need their own sound.
-- Real photos for the pictures, including Senna’s portrait, the darkroom prints and the turned frames in the box room.
+- Senna's memory, polish: footsteps and a visible hand-over in the departure, a use for `Story.items`, 1977 dressing for the basement.
+- Sound: music, and recorded clock/pull-in sounds. Footsteps pick wood/grass/concrete from where the player stands (`_floor_sound` in `player.gd`); tag floors instead if rugs or tiles need their own sound.
+- Real photos for the pictures, including the darkroom prints and the turned frames in the box room.
 - Present-day mess for upstairs and the basement (only the ground floor has a `Decay` scene so far).
 - The attic: make the hatch open and build the attic.
 - Check performance on weaker machines (Forward+ with fog and shadows is fairly heavy).

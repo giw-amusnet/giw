@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://scripts/character_viewer.gd" id="1_viewer"]
 [ext_resource type="PackedScene" path="res://scenes/characters/senna_venn.tscn" id="2_senna"]
 [ext_resource type="PackedScene" path="res://scenes/characters/davor_venn.tscn" id="3_davor"]
+[ext_resource type="PackedScene" path="res://scenes/characters/leda_venn.tscn" id="4_leda"]
 
 [sub_resource type="Environment" id="Environment_studio"]
 background_mode = 1
@@ -48,10 +49,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
 mesh = SubResource("CylinderMesh_floor")
 
 [node name="SennaVenn" parent="Turntable" instance=ExtResource("2_senna")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, 0)
 
 [node name="DavorVenn" parent="Turntable" instance=ExtResource("3_davor")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="LedaVenn" parent="Turntable" instance=ExtResource("4_leda")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, 0)
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.985, 0.174, 0, -0.174, 0.985, 0, 1.35, 3.6)

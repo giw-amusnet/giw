@@ -13,6 +13,8 @@ enum View { FIRST_PERSON, THIRD_PERSON }
 @export var turn_speed := 10.0
 ## Walking speed inside memories (third person). Slower than first person so the walk animation looks natural.
 @export var third_person_speed := 1.2
+## Character model for third person. Empty: the heir. A memory scene sets the person it is played as.
+@export var body_scene: PackedScene
 
 const WALK_ANIM_SPEED := 1.4  # m/s the Mixamo "Walk" clip covers at normal speed (measured from planted-foot travel)
 const STEPS_WOOD := preload("res://assets/audio/footsteps/steps_wood.tres")
@@ -24,6 +26,8 @@ const STEPS_CONCRETE := preload("res://assets/audio/footsteps/steps_concrete.tre
 
 ## On during cutscenes: no walking or looking.
 var input_locked := false
+## 0..1 idle-to-walk blend while input_locked, for cutscenes that move the player themselves.
+var cutscene_walk := 0.0
 
 @onready var camera: Camera3D = $Camera3D
 @onready var _tp_camera: Camera3D = $CameraPivot/SpringArm3D/ThirdPersonCamera
@@ -39,6 +43,14 @@ var _walked := 0.0  # metres since the last footstep
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_spring.add_excluded_object(get_rid())
+	if body_scene:
+		var old := _body.get_node("Heir")
+		var model := body_scene.instantiate() as Node3D
+		model.transform = old.transform
+		old.free()
+		model.name = "Heir"  # the AnimationPlayer and AnimationTree are rooted at ../Heir
+		_body.add_child(model)
+		model.find_child("GeneralSkeleton", true, false).add_child(PostureFix.new())  # as on the heir
 	set_view_mode(view)
 
 
@@ -89,7 +101,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if input_locked:
 		if view == View.THIRD_PERSON:
-			_anim.set("parameters/locomotion/blend_position", 0.0)  # stand still during cutscenes
+			_anim.set("parameters/locomotion/blend_position", cutscene_walk)  # 0: stand still
 		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
