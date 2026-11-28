@@ -1,32 +1,51 @@
 # What the Glass Kept
 
-On 24 November 2008, Orin Rook inherits a house from people he cannot remember. Inside, every frame on the family tree is empty. The first thing he sees through the glass is a married couple in a hurry to leave. Their story is the beginning of his own.
+On 24 November 2008, an inheritance letter slides under Orin Rook’s apartment door. It sends him to a house in Bellwash, where every frame on the family tree is empty. Through the living-room window he sees a portrait of a woman standing alone. Then the room in the photograph begins to move.
 
 ## The inheritance
 
-Orin counts stock at a hardware shop in **Brinport**. He knows who leaves him the late delivery and how hard to pull the front door of his rented flat when it sticks. The earliest day he can remember is a wet morning in February. He was already living there, with a work shirt drying over a kitchen chair. He has no memory of growing up, of anyone in his family, or of how he came to Brinport.
+Orin is at the kitchen table in his rented apartment in **Brinport** when an envelope slides under the front door. It scrapes across the floor and stops against one of his work shoes. He sets down his cup and opens the door. The landing is empty.
 
-He comes home from his shift to find a thick inheritance letter propped against his door. His is the only name in the packet he recognizes. A town clerk reopened an old estate after matching entries in the civil registers, and the house listed in it now belongs to him. Most pages describe debts already paid and belongings already sold. A deed slipped loose from the stack gives the name of a lane and an old plot number in **Bellwash**, forty minutes upriver. Orin takes it with him. In all the months he has been able to account for, this is the first address someone has put in front of him that belongs to a time before that wet morning.
+The letter tells him he has inherited a house in **Bellwash**, forty minutes upriver. A town clerk reopened the estate after matching entries in the civil registers. Orin recognizes only his own name among the papers. He unfolds the enclosed deed and finds the name of a lane and an old plot number.
 
-Bellwash lies in **Rovess**, where the governing party once decided who could teach, get a work permit, or go on to secondary school. Across the water lies **Ordel**. Orin follows the lane to an iron gate with the old plot number stamped on it. The front door is locked. He wipes the dust from the nearest window with his sleeve and leans in.
+The earliest day Orin can remember is a wet morning in February. He was already living in the apartment, with a shirt drying over a kitchen chair. He has no memory of growing up, of anyone in his family, or of how he came to Brinport. He takes the papers with him. The address in Bellwash might tell him something about the years he cannot remember.
 
-Beyond the dust is a portrait of a woman and a man standing in that very room. The woman rests a hand on the window catch. The man’s thumb is hooked into his jacket pocket. Behind them, a crack rises from the corner of the mantel like a twig. Orin can see the same crack beyond the frame.
+Bellwash lies in **Rovess**, where the governing party once decided who could teach, get a work permit, or go on to secondary school. Across the water lies **Ordel**. Orin follows the lane to the house on the deed. The front door is locked. He wipes the dust from the living-room window beside it and leans in.
+
+Above the mantel is a portrait of a woman standing alone in that very room. She rests a hand on the window catch. Behind her, a crack rises from the corner of the mantel like a twig. Orin can see the same crack below the frame.
 
 The photographed room moves before he does.
 
-It is **3 February 1977**. In the same room, **Senna and Davor Venn** pack two suitcases by the light of a table lamp. Senna keeps watching the clock. Davor takes out a second pair of shoes to make room for their daughter’s schoolbooks. When he lifts the books from the sill, he tests the window catch with his thumb. A headteacher had returned fourteen-year-old **Leda Venn’s** application for secondary school with a space for the local party office to stamp. The stamp would have come with a public statement against one of her own teachers. Senna and Davor settle, as they have every night that week, on getting Leda to Ordel before the next school term. This time the car is already waiting. They hurry Leda out with the suitcases. Davor sets his keys on the hall table to pull the door shut, then runs to catch a case sliding off the back seat. The car drives away with the keys still on the table and the house unlocked.
+It is **3 February 1977**. The woman, **Senna Venn**, turns from the window to check the clock. **Davor Venn** steps into the lamplight beside two open suitcases. He takes out a second pair of shoes to make room for their daughter’s schoolbooks. When he lifts the books from the sill, he tests the window catch with his thumb. A headteacher had returned fourteen-year-old **Leda Venn’s** application for secondary school with a space for the local party office to stamp. The stamp would have come with a public statement against one of her own teachers. Senna and Davor settle, as they have every night that week, on getting Leda to Ordel before the next school term. This time the car is already waiting. They hurry Leda out with the suitcases. Davor sets his keys on the hall table to pull the door shut, then runs to catch a case sliding off the back seat. The car drives away with the keys still on the table and the house unlocked.
 
-When the flashback ends, the modern front door is ajar. Orin steps inside. The keys are on the table beneath a ridge of dust. The clock has stopped. The portrait is still visible in the front room.
+When the flashback ends, the front door is ajar. Orin steps inside. The keys are on the table beneath a ridge of dust. The grandfather clock has stopped. Senna’s portrait still hangs above the living-room mantel.
 
-In the main corridor, wire branches run between dozens of frames. Some hang crooked. Several panes are cracked. Every one is blank. Orin straightens the first crooked frame and catches a red lantern slide as it slips out from under the backing. When he holds it to the light, water starts rising inside the empty frame.
+Four of the six hallway frames are joined by thin wire branches. Some hang crooked, and several panes are cracked. All six are blank. One frame hangs by the stopped clock. Another is beside a suitcase near the front door. The main stairs lead upstairs, and the stairs off the kitchen lead to the basement.
 
 ## The family tree
 
-Orin enters four memories in date order. On each return to the corridor, the light catches the next object behind a pane. The red lantern slide is followed by a scrap of parcel paper, a stamp, and a strip of film. In each memory he inhabits one person at the moment when a small action can change the course of a life. When a family tie is carried forward, a photograph appears in the main frame for that story, with glimpses of the same life in the smaller frames around it. When that tie is lost, the branch stays blank. The four main frames belong to Bram, Neris’s household, Senna and Davor, and Sive and Ada.
+Orin can enter the four family memories in any order. The hallway entries are accessible as soon as he steps inside. The box room and darkroom each have a short time shift that opens their own door, and Orin can reach both shifts before playing a family memory.
 
-Both endings of a memory can become real inside the house. Changes show up in its photographs, keepsakes, and later memories. The world beyond the front door keeps the history it had when Orin arrived. He always inherits the house, Leda always reaches Ordel, and the couple’s portrait in the front room always survives. Each chapter resolves its own branch. Earlier outcomes change details that later characters encounter, so a lost photograph never prevents Orin from reaching another chapter.
+| Family memory | Where Orin enters | What the hallway frame can show |
+|---|---|---|
+| The Lower Bell | A red lantern slide behind the frame by the grandfather clock | Bram on the ferry steps |
+| The Red Parcel | A scrap of red parcel paper behind a turned picture in the upstairs box room | Neris, Tovin, and Ansel |
+| The Return Address | A stamp tucked behind the frame beside the hallway suitcase | Senna, Davor, and Leda in Ordel |
+| The Chair by the Door | A strip of film clipped to a hanging print in the basement darkroom | Sive and Ada in their chairs |
 
-After each chapter, on the way back through the corridor, something from the scene leads into a short glimpse of Orin’s own history. It happens whether a photograph appears or the glass stays blank. The glimpses take him from a childhood he can barely place to the people who raised him and the choices that brought him to Brinport.
+In each family memory, Orin inhabits someone at a moment when a small action can change the course of a life. A good ending brings a photograph into that branch’s hallway frame. A bad ending leaves the frame blank. The consequences stay inside the house, in its rooms and keepsakes. Orin always inherits it, Leda always reaches Ordel, and Senna’s portrait always remains above the mantel.
+
+Once Orin has seen an ending for a family memory, the hallway shows the next fragment of his own past. Each distinct chapter advances that sequence once, even if its photograph stays blank. Four resolved memories bring him back to the living-room window for the last light.
+
+### The study desk
+
+The study desk gathers keepsakes that connect two stories. Each item appears once both of its chapters have an ending, whichever Orin plays first.
+
+| Memories completed | Keepsake |
+|---|---|
+| The Red Parcel and The Return Address | Ansel’s photograph if Neris met Tovin, or the folded timetable Neris sent from the inland depot if she took the job. |
+| The Lower Bell and The Chair by the Door | On Bram’s good route, the rescue list with his name and Sive’s handwriting. |
+| The Return Address and The Chair by the Door | On Leda’s good route, the letter she sent home to Sive. |
 
 ## The Lower Bell
 
@@ -40,8 +59,6 @@ The memory is played as Bram. Early in the shift he practices signaling the watc
 
 **Bad ending.** Bram stays at the rope. The last cottages empty, and the gatehouse collapses with him inside. Since he was covering a shift, his name never entered the watch book. The mill uses that omission to keep him out of the inquiry. No body is recovered. Sive spends years reading hiring lists from towns upriver, hoping he left of his own accord. The family passes down the story of the bell that saved the cottages, and the name of the person who rang it is lost. His frame stays blank.
 
-**Orin’s discovery.** Back in the corridor, the last note of the bell gives way to two taps on wood. In the glass, a man in an apron taps sawdust from the corners of a picture frame. Orin sees the bench from the height of a child perched on a stool. He remembers the loose rung under his heel and how he used to push it back into place. It is the first thing he has remembered from before Brinport. The man’s face still has no name.
-
 ## The Red Parcel
 
 ### 22 May 1960 · Brinport, Rovess
@@ -54,21 +71,17 @@ The memory is played as Neris. She pins the fitting slip and timetable beside th
 
 **Bad ending.** Neris catches her bus and takes the permanent job. Years later, she runs the inland depot, where every parcel she receives gets a legible destination in her own hand. Tovin leaves Brinport without his boots. Their paths never cross and Ansel is never born. Neris’s life continues in the inland town, and the frame reserved for that meeting and the household it would have made stays blank.
 
-**Orin’s discovery.** The sound of a bus pulling away carries him into a ride from his childhood. A woman beside him wipes a patch of glass with her sleeve so he can see their stop. Beyond the bus window is the frame shop from the first glimpse. The ticket folded in his hand bears the Ordel transit seal. He remembers the narrow street and the flight of stairs up to their kitchen. It is the first place he remembers calling home.
-
 ## The Return Address
 
 ### 3 February 1977 · Bellwash and the Ordel ferry terminal
 
 The memory resumes where the car left the house. Davor drives while Senna finishes packing on her lap. Leda is still holding the exercise book she took from the front room. Inside it is a folded envelope addressed to her grandmother Sive at the Bellwash house, with their family surname still legible on the back. Leda has put a stamp inside the envelope. It was how she promised Sive the first letter would come from her. At the ferry terminal, Davor sorts what they need for the crossing. The rest goes into a damp stack beside a stove that the attendant has let travelers use. Leda watches a man ahead of them tear his address book down the spine. Her father spent weeks rehearsing which details he would give if asked where they came from. By the time Leda sees the ferry lights, she can tell that he would rather carry nothing he might ever have to explain.
 
-The memory is played as Leda. She has time to move a few small things between the stack and her exercise book before the ferry boards. The decisive action is what she does with the envelope. She can slip it between two pages and take it to Ordel, or feed it to the stove with the rest of the old papers. If Neris and Tovin met, a photograph of Ansel is already tucked in the exercise book. Otherwise, the same page holds a folded bus timetable that Neris sent Leda from the inland depot. Either stays with Leda on the crossing.
+The memory is played as Leda. She has time to move a few small things between the stack and her exercise book before the ferry boards. The decisive action is what she does with the envelope. She can slip it between two pages and take it to Ordel, or feed it to the stove with the rest of the old papers.
 
 **Good ending.** Leda keeps the address. Years later, after letters to Bellwash start reaching people again, she takes the envelope out of the book. She asks her parents to add a photograph before she posts her first letter to Sive. They set a camera on the windowsill of their flat in Ordel. The room is too small for Davor to get back into position before the timer goes, so the photograph catches Senna laughing and Leda pulling her father into the frame. Sive keeps it in the corridor. When Orin returns from the memory, the photograph appears behind the glass with all three of them in it.
 
-**Bad ending.** Leda puts the envelope in the stove. The three of them reach Ordel, and she finishes school there. Each time the idea of writing home comes up, one of her parents puts it off until safer news comes. The habit outlasts the party that taught it to them. Senna and Davor’s branch stays blank. Their portrait in the front room still shows the house as they left it.
-
-**Orin’s discovery.** When he turns from the ferry memory, the reflection takes him back to the frame shop in **1984**. The girl from the ferry is grown. She sets a school certificate bearing the name **Leda Venn** on the bench and counts out the first of two payments for a frame. The framer, **Kellan Rook**, gives the wood the two taps Orin remembers. The glass carries him forward to a winter morning from his childhood. Kellan’s keys land in a bowl by the kitchen door. Leda pulls back the curtain and checks the window catch with her thumb, just as her father did. Orin remembers standing between them and knows them both at last. The girl who left Bellwash was his mother. The man at the workbench was his father.
+**Bad ending.** Leda puts the envelope in the stove. The three of them reach Ordel, and she finishes school there. Each time the idea of writing home comes up, one of her parents puts it off until safer news comes. The habit outlasts the party that taught it to them. The family’s corridor frame stays blank. Senna’s portrait above the mantel still shows her alone by the window.
 
 ## The Chair by the Door
 
@@ -76,18 +89,62 @@ The memory is played as Leda. She has time to move a few small things between th
 
 **Sive Venn**, Davor and Neris’s mother, still lives in the house. She uses the kitchen entrance and leaves Davor’s keys where he set them down. After a stroke, she can take her own cup down from the shelf if someone puts it at the right end. **Ada Fen** lives next door and has been there for six winters to move the cup, lay the fire, and read the post when the print swims. Ada leaves for a job in Brinport in the morning. On their last afternoon together she brings out Sive’s old camera. There is one exposure left on the roll. Sive wants to send a portrait to the relatives who still ask how she is doing. She is wearing the only blouse she can button on her own.
 
-The memory is played as Sive. She sets the portrait by pointing Ada toward things to move. The familiar composition puts one chair under the family tree and asks Ada to stand behind the camera. A second composition leaves the chair Ada uses by the door where it has always been and brings it into the picture. To make that photograph, Sive has to give up the pose she has practiced, set the camera’s timer with Ada’s help, and wait for her to sit down. If Leda wrote home, her letter is pinned beside the mirror. If Bram survived, the scrap with both siblings’ names is tucked inside the camera case.
+The memory is played as Sive. She sets the portrait by pointing Ada toward things to move. The familiar composition puts one chair under the family tree and asks Ada to stand behind the camera. A second composition leaves the chair Ada uses by the door where it has always been and brings it into the picture. To make that photograph, Sive has to give up the pose she has practiced, set the camera’s timer with Ada’s help, and wait for her to sit down.
 
 **Good ending.** Sive waits for Ada. As the timer runs, Ada starts to rise out of habit when Sive reaches for her cup. Sive catches the cuff of her sleeve and Ada stays seated. Sive dies the following spring. At the wake, a niece who has come to clear the house sees the portrait and brings Ada her chair beside the family. The photograph appears in the modern corridor with both chairs filled. Ada’s hand is still half-raised.
 
 **Bad ending.** Sive has Ada take the portrait from behind the camera. The print travels from household to household after Sive dies. When relatives sort through the house, Ada’s name is in Sive’s accounts under housekeeping, next to coal and lamp oil. By the time word of the funeral reaches Ada, the chairs are stacked in the hall. The solitary portrait still exists in an envelope. The frame for the life the two women shared stays blank.
 
-**Orin’s discovery.** The click of the camera gives way to a cup touching a saucer in the kitchen in Ordel. Orin is old enough to stand over the table. He sets Leda’s cup within reach and unfolds a letter he has already read twice. A hardware shop in Brinport has offered him his first full-time job. He remembers taking the offer and circling the morning ferry in the timetable. For years he had known the Ordel shore by its kitchen windows. On the day he left, he watched them recede until he could no longer pick out his own.
+## The Spare Copy
+
+When Sive still lived in the house, she and Ada let a family use the upstairs child’s room while they looked for somewhere to live. Before the family left, Sive photographed the child by the window, holding the porcelain horse from the sill. Ada made two prints. Orin finds out what happened to them a piece at a time.
+
+In these brief time shifts, Orin remains himself and revisits an earlier moment in the same part of the house. In each one he can move one object, then return to 2008. Leaving without doing it leaves the room as he found it. The picture or print stays available so he can try again. Once he opens a room, it stays accessible for the rest of the visit.
+
+### The upstairs box room
+
+The box room door is locked. A picture on the landing shows the ceramic vase with a brass key beside it. It takes Orin back to an afternoon when the key lay on the landing table while Ada sorted the room. He slips the key under the vase. Back in 2008, lifting the vase reveals the key, and he uses it to open the box room.
+
+Among the crates, the old suitcase holds a photograph envelope marked as undeliverable. Its return address is the house in Bellwash. Across the room, the pictures are turned to face the wall. The first holds the red scrap that leads into *The Red Parcel*.
+
+### The upstairs sewing room
+
+The sewing-room door opens inward only a crack. A tipped stool is wedged behind it. A photograph in the nearby child’s room takes Orin back to a moment when the sewing-room door was open. He slides the stool under the worktable. Back in 2008, the door swings inward and the stool is still under the table.
+
+Beside the sewing-room lamp, Orin finds a cloth sleeve just large enough for a print. Its fabric matches a patch on the child’s quilt. Ada made two sleeves, using an offcut from the quilt repair so the family would recognize where their photograph came from.
+
+### The basement darkroom
+
+The cellar stairs off the kitchen lead down to the basement storage area. A contact print on the metal rack outside the darkroom takes Orin back to the moment the room was last closed. He appears inside the old room just after the bolt slides into place. He draws it back. When he returns to the storage area in 2008, the bolt is retracted and he can open the door.
+
+Under the red safelight, a strip of film clipped to a hanging print leads into *The Chair by the Door*. A second print by the enlarger shows the child holding the porcelain horse against their chest. The quilt is visible in one corner, with its repair picked out in the light from the window.
+
+After inspecting the returned envelope, cloth sleeve, and spare print, Orin pieces together what happened. Ada mailed one copy, which came back, and kept the other with the house’s prints. Orin can place the spare in the frame at the end of the upstairs landing. The child holds the horse so close that its painted mane disappears under one hand. The photograph stays there even when every family frame remains blank. Orin can finish this side story before leaving, regardless of which family memories he has completed.
+
+## Orin’s memories
+
+The hallway reveals these fragments in this sequence, whichever family story Orin has just finished.
+
+### The framer’s shop
+
+Two taps on wood carry through the hallway glass. A man in an apron taps sawdust from a picture frame. Orin sees the bench from the height of a child perched on a stool. He remembers the loose rung under his heel and how he used to push it back into place. It is the first thing he has remembered from before Brinport. The man’s face still has no name.
+
+### Home in Ordel
+
+Orin is a child on a bus. A woman beside him wipes a patch of glass with her sleeve so he can see their stop. Beyond the window is the frame shop from the first glimpse. The ticket folded in his hand bears the Ordel transit seal. He remembers the narrow street and the flight of stairs up to their kitchen. It is the first place he remembers calling home.
+
+### His parents
+
+The glass shows the frame shop in **1984**. A young woman sets a school certificate bearing the name **Leda Venn** on the bench and counts out the first of two payments for a frame. The framer, **Kellan Rook**, gives the wood the two taps Orin remembers. The glass carries him forward to a winter morning from his childhood. Kellan’s keys land in a bowl by the kitchen door. Leda pulls back the curtain and checks the window catch with her thumb. Orin remembers standing between them and knows them both at last. The woman on the bus was his mother. The man at the workbench was his father.
+
+### Leaving for Brinport
+
+Orin is old enough to stand over the kitchen table in Ordel. He sets Leda’s cup within reach and unfolds a letter he has already read twice. A hardware shop in Brinport has offered him his first full-time job. He remembers taking the offer and circling the morning ferry in the timetable. For years he had known the Ordel shore by its kitchen windows. On the day he left, he watched them recede until he could no longer pick out his own.
 
 ## The last light
 
-From the far end of the corridor, Orin can see which branches hold faces. Each filled frame adds a small sound from its chapter. A bell from across the river. A bus clearing its bay. A camera’s timer. A chair leg scraping the floor. In a mixed ending, a face can look straight across at an empty frame. If every branch stayed blank, the front room clock makes one dry click.
+After the fourth family memory, Orin can see which branches hold faces from the far end of the corridor. Each filled frame adds a small sound from its chapter. A bell from across the river. A bus clearing its bay. A camera’s timer. A chair leg scraping the floor. In a mixed ending, a face can look straight across at an empty frame. If every branch stayed blank, the grandfather clock makes one dry click.
 
-Orin goes back to the front room and checks the catch with his thumb. The dark window shows him a rented flat before it shows his reflection. The work shirt hangs over the same chair it did that first wet morning. Now he can see the evenings that came before it. He remembers moving in, opening his first wage packet at the kitchen table, and returning to the flat after his mother’s funeral that winter. He remembers hanging the shirt to dry before he went to bed. The wet morning fits back into the life around it.
+When Orin is ready to leave, he goes back to the living room and checks the window catch with his thumb. The dark glass shows him the apartment before it shows his reflection. His shirt hangs over the same chair it did that first wet morning. Now he can see the evenings that came before it. He remembers moving in, opening his first wage packet at the kitchen table, and returning to the flat after his mother’s funeral that winter. He remembers hanging the shirt to dry before he went to bed. The wet morning fits back into the life around it.
 
 Among the registry copies in the inheritance packet is a marriage entry for Leda Venn and Kellan Rook. Leda’s date of birth is **8 October 1962**. Orin recognizes it as his mother’s birthday. On the back of the deed, he writes Leda Rook beside Leda Venn and puts his own name beneath hers and Kellan’s. He folds the page into his coat pocket and leaves the lamp on. From the road, the house looks the way it did a moment before Senna and Davor left it, with one warm square in the dark and the front door still open.

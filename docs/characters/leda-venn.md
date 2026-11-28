@@ -10,7 +10,7 @@ Leda has warm olive-brown skin, dark hazel eyes, and a short, pointed rise in th
 
 ## 1977 in Bellwash and at the ferry
 
-At fourteen she is lanky, with a soft chin and long sleeves that make her hands look small. A loose braid trails down the back of a dull mulberry wool coat over a school cardigan, dark skirt, thick stockings, and practical lace-up shoes. A nick in one coat button and a loose strand across her left cheek carry through the packing scene and ferry terminal. She holds the exercise book flat to her ribs. On the route where she keeps the stamped envelope, its corner shows briefly between the pages. On the stove route, her fingertips linger at the edge of the emptied book. The page inside holds either Ansel’s photograph or Neris’s timetable.
+At fourteen she is lanky, with a soft chin and long sleeves that make her hands look small. A loose braid trails down the back of a dull mulberry wool coat over a school cardigan, dark skirt, thick stockings, and practical lace-up shoes. A nick in one coat button and a loose strand across her left cheek carry through the packing scene and ferry terminal. She holds the exercise book flat to her ribs. On the route where she keeps the stamped envelope, its corner shows briefly between the pages. On the stove route, her fingertips linger at the edge of the book where the envelope had been.
 
 ## 1984 at Kellan’s frame shop
 

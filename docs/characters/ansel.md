@@ -2,7 +2,7 @@
 
 ## Role and relationship to Orin
 
-Ansel is Leda’s first cousin and Orin’s first cousin once removed. He is the son of Neris Venn and Tovin Pell. He is born in 1964 in the good route of *The Red Parcel*. His likeness survives in the household portrait and in the photograph Leda carries on that route.
+Ansel is Leda’s first cousin and Orin’s first cousin once removed. He is the son of Neris Venn and Tovin Pell. He is born in 1964 in the good route of *The Red Parcel*. His likeness appears in the household portrait and in the cropped study-desk print.
 
 ## Appearance
 
@@ -12,6 +12,6 @@ Ansel has warm light-brown skin, round cheeks, hazel-brown eyes, a short rounded
 
 He wears a pale oatmeal shirt, ink-blue shorts with braces, ribbed socks, and dark lace-ups. A hat folded out of red wrapping paper sits a little left of center, with a broad flat crease across the front and one corner catching above the ear. He pins the paper to his head with two fingers. The paper echoes the muted red of the parcel in Neris’s chapter. Its folded silhouette is recognizable from the far end of the corridor.
 
-## The 1977 exercise-book photograph
+## The study-desk photograph
 
-The insert in Leda’s book can use a smaller crop of the household print, preserving the five-year-old face and paper hat. The print has soft corners from handling, with the red dulled slightly while the folds remain legible. In the alternate route, the same page contains a bus timetable from Neris.
+The study-desk keepsake uses a smaller crop of the household print, preserving the five-year-old face and paper hat. The print has soft corners from handling, with the red dulled slightly while the folds remain legible. It appears after *The Red Parcel* and *The Return Address* have both ended on a playthrough in which Neris met Tovin. Neris’s timetable occupies the same place if she took the inland job.

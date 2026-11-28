@@ -6,16 +6,19 @@ The one place to get context on what we're building and how to work on it. Keep 
 
 A first-person 3D story game about **the butterfly effect**.
 
-- A man comes back, early on a foggy morning, to his family's old house. It's abandoned and **locked**.
-- The house is full of old **pictures**. Focusing on a picture lets the player step into it and live that moment: a playable memory.
-- **The opening (built):** you start outside. Trying the front door, you find it locked, with a hint to look through the windows. Walking round the house and looking in through the windows, you find a photo of grandma on the desk in the study's back window. Holding E on the photo pulls you into it: half a second of black, then her memory, 50 years earlier, when the house was clean, cozy and warm.
-- Choices inside memories should ripple out and change things: the house, other memories, the story.
+### Story draft
 
-**Still undecided:** who the man is and why he came back, what grandma's memory plays like (next up), how changes show up in the house, how the game ends.
+- In the [story draft](story.md#the-inheritance), an inheritance letter slides under Orin Rook’s apartment door and tells him where to find the house in Bellwash.
+- A portrait of Senna alone above the mantel opens the 1977 packing flashback. Inside the house, Orin can enter four family memories in any order, with two behind local time shifts.
+- Each family ending changes what appears in the hallway. Each newly completed memory also reveals the next piece of Orin’s own past. A separate story, [The Spare Copy](story.md#the-spare-copy), follows the prints Sive and Ada made for a family who stayed in the house.
+
+### Playable opening
+
+The current build starts outside the locked house on a foggy morning. Trying the front door prompts the player to look through the windows. Grandma’s photo is on the study desk by the back window. Holding **E** on it fades to black, then opens the placeholder memory set 50 years earlier.
 
 **Mood (the present):** quiet and sad, not horror. An early, grey, foggy morning, with ground mist, bare dead trees and a house falling apart: missing slates, a boarded window, broken glass. Inside, there are no lights on at all: furniture is knocked over, with dust sheets, cobwebs, and a cold fireplace. **Mood (the past):** to be built; warm, clean, lived in.
 
-Full design of the opening: `docs/superpowers/specs/2026-11-28-intro-design.md`.
+The [opening prototype spec](superpowers/specs/2026-11-28-intro-design.md) describes the current sequence.
 
 ## Current state
 
@@ -96,24 +99,38 @@ Three levels, all the same 14 × 12 m footprint except the smaller basement. Hei
 - **Main stairs** run along the hall's west wall between the doorways. They climb north from the front door to the landing, and some family photos hang beside them.
 - **Cellar stairs** go down from the kitchen's north wall, eastwards, behind a guard rail. The fridge was removed to make room.
 
-| Room | Story details |
-|---|---|
 The house has **no light sources**: the lamps, lanterns, candles and bulbs are only props, unlit, and the fireplace is cold. It's lit by daylight through the windows. The present-day mess on the ground floor (knocked-over stools and crates, fallen books and papers, plaster, broken glass and leaves under the broken windows, a cold fireplace) lives in `scenes/decay/ground_floor_decay.tscn`.
 
 | Room | Story details |
 |---|---|
 | Hallway | Shut front door (locked; the intro's first interaction), unopened letters, packed suitcases, grandfather clock at the far end, two dead bulbs, a gallery of 6 family photos, and a pale patch where a picture was taken down |
-| Living room | Fireplace with embers, one armchair facing it, a sofa under a dust sheet, a mantel clock and candlesticks |
+| Living room | Cold fireplace, one armchair facing it, a sofa under a dust sheet, a mantel clock and candlesticks |
 | Study | Writing desk under the north (back) window with papers, reading glasses, an unlit oil lamp and **grandma's photo** (`Study/Pictures/GrandmaPhoto`, turned to face the window); a bookshelf with books pulled out onto the floor, moving boxes, a picture leaning on the floor |
 | Kitchen | Table with an untouched tea set and a single candle, one chair knocked over |
 | Bedroom | Gothic bed, a rocking chair turned towards it, a dresser mirror covered with a cloth (mourning custom), a small photo on the dresser |
-| Landing (up) | Attic hatch with a pull cord (doesn't open yet), a dying bulb, a lantern left lit, a portrait at the end of the hall |
+| Landing (up) | Attic hatch with a pull cord (doesn't open yet), an unlit bulb and lantern, a portrait at the end of the hall |
 | Child's room (up) | Small metal bed with a quilt, a night light, a porcelain horse on the windowsill, a toy basket and a baseball on the floor |
 | Sewing room (up) | Spinning wheel, a dress form facing the door, furniture under dust sheets, an oil lamp |
 | Bathroom (up) | Clawfoot tub with a little cold water and a rubber duck, a candle on the rim, an uncovered ornate mirror, a towel |
 | Box room (up) | Everything packed away: boxes, crates, a suitcase, a rolled rug, and four framed pictures turned to face the wall (a story hook) |
 | Darkroom (basement) | Red safelight, developing trays, an enlarger, a camera and chemical bottles, and 10 prints drying on two lines |
 | Storage (basement) | Rusty boiler with a pipe along the joists, a metal rack, crates, boxes, covered furniture, a bare pull-chain bulb |
+
+### Story routes in the house
+
+In the story draft, the living-room window beside the front door faces `LivingRoom/Pictures/MantelPicture`, the planned home for Senna’s portrait. The main staircase stays open to the upstairs landing and child’s room, and the cellar stairs stay open from the kitchen to the basement storage area.
+
+| Memory or side story | Entry or trigger | Hallway or landing frame |
+|---|---|---|
+| The Lower Bell | `Hallway/Pictures/HallPicture5` beside the grandfather clock | `HallPicture5` |
+| The Return Address | `Hallway/Pictures/HallPicture6` beside the suitcase | `HallPicture6` |
+| The Red Parcel | `BoxRoom/Pictures/TurnedPicture1` after the box-room time shift | `HallPicture4` |
+| The Chair by the Door | `Darkroom/Prints/Print8` after the darkroom time shift | `HallPicture3` |
+| The Spare Copy | Returned envelope in the box room, cloth sleeve in the sewing room, spare print in the darkroom | `Landing/Pictures/EndOfHallPortrait` |
+
+The box-room shift starts at `Landing/Pictures/LandingPicture1` and uses the vase on the landing table. The sewing-room shift starts at `ChildsRoom/Pictures/ChildsRoomPicture` and uses the stool and worktable. These puzzles gate the existing upstairs `Doors/BoxRoomDoor` and `Doors/SewingRoomDoor`. The darkroom shift starts at a contact print on `Storage/worn_metal_rack` and uses a planned inside bolt at the existing doorway. A shift can be retried on its own without completing a family memory, and the sewing room is optional for the family stories.
+
+The study desk displays the shared chapter keepsakes once both related family endings are known. Orin’s personal memories depend on how many distinct chapters he has completed. The final living-room window scene becomes available after all four, including a playthrough with four blank hallway frames.
 
 ### How `house.tscn` is organised
 
@@ -253,11 +270,11 @@ The player's `Interactor` (a ray from the camera) finds it. Walls and window fra
 
 ## Next steps (open for anyone to pick up)
 
-- **Grandma's memory (next):** the house in her day (tag the present-day dust sheets, moving boxes, packed suitcases and so on as `era_now`; add warm daytime lighting and cozy dressing as `era_then`), her gameplay, and how the player returns. It replaces `scenes/memory_grandma.tscn`.
-- Hook up the other memory pictures with the same `Interactable` (hold) setup as `scenes/props/grandma_photo.tscn`.
-- Decide the story: who the man is, why he came back, and what the butterfly effect changes.
+- Stage the apartment opening and Senna’s mantel portrait flashback. Dress the past house with warm lighting and furnishings in `era_then` and tag present-day dust sheets and debris as `era_now`. The story opening will replace the prototype transition to `scenes/memory_grandma.tscn`.
+- Reuse the hold-to-focus `Interactable` from `scenes/props/grandma_photo.tscn` for the family memories. Implement returns to the house, the three local time shifts, and their room unlocks.
+- Build the study keepsakes, Orin’s hallway memory sequence, and The Spare Copy’s landing photograph.
 - Sound: music, a crackling fire for grandma's era, and recorded clock/pull-in sounds. Footsteps pick wood/grass/concrete from where the player stands (`_floor_sound` in `player.gd`); tag floors instead if rugs or tiles need their own sound.
-- Real photos for the pictures, including grandma's, the darkroom prints and the turned frames in the box room.
+- Real photos for the pictures, including Senna’s portrait, the darkroom prints and the turned frames in the box room.
 - Present-day mess for upstairs and the basement (only the ground floor has a `Decay` scene so far).
 - The attic: make the hatch open and build the attic.
 - Check performance on weaker machines (Forward+ with fog and shadows is fairly heavy).

@@ -14,8 +14,8 @@ She looks about twenty-three. Over a chalk-blue shirt she wears a utility apron 
 
 ## The good-route household photograph
 
-By Ansel’s early-childhood photo, Neris is in her early thirties. Her hair is longer and pinned back at the nape, and she wears a dusty turquoise blouse with sleeves folded once. She sits upright with a half smile angled down toward Ansel’s paper hat. The workbag rests on the seat beside her with the string knot visible. The old photograph Leda carries in 1977 can reuse a close crop of the same print, keeping the hair and clothes at the age they were photographed.
+By Ansel’s early-childhood photo, Neris is in her early thirties. Her hair is longer and pinned back at the nape, and she wears a dusty turquoise blouse with sleeves folded once. She sits upright with a half smile angled down toward Ansel’s paper hat. The workbag rests on the seat beside her with the string knot visible. The smaller print on the study desk can reuse a close crop of the same image, centered on Ansel and his paper hat.
 
 ## The inland depot years
 
-In the bad-route epilogue, Neris looks in her forties. The short side part remains, with gray at one temple. She wears a plain dark clerk’s jacket and a light collar, with the sleeves still rolled at work. Her hands and straight stance make her immediately recognizable as she writes out parcel destinations. In 1977 this route is represented by her folded timetable in Leda’s exercise book.
+In the bad-route epilogue, Neris looks in her forties. The short side part remains, with gray at one temple. She wears a plain dark clerk’s jacket and a light collar, with the sleeves still rolled at work. Her hands and straight stance make her immediately recognizable as she writes out parcel destinations. The timetable she sent from the inland depot appears on the study desk after both her memory and Leda’s ferry memory have ended.
