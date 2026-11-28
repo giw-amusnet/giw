@@ -6,21 +6,27 @@ The one place to get context on what we're building and how to work on it. Keep 
 
 A first-person 3D story game about **the butterfly effect**.
 
-- **Orin Rook** inherits a house from people he can't remember. On 24 November 2008 a letter from the town of **Bellwash** tells him he is the heir. He remembers nothing before a wet morning in February, so he drives out there. The house is abandoned and **locked**.
-- The house is full of old **pictures**. Focusing on a picture lets the player step into it and live that moment: a playable memory.
+### Story draft
+
+- In the [story draft](story.md#the-inheritance), an inheritance letter slides under Orin Rook’s apartment door and tells him where to find the house in Bellwash.
+- A portrait of Senna alone above the mantel opens the [1977 packing memory](story.md#packing-and-departure). Senna has 30 seconds upstairs before the staircase leads into the departure animation. A brief prompt decides whether Orin finds the front door unlocked or has to enter through a window. Inside, he can enter four family memories in any order, with two behind local time shifts.
+- Each family ending changes what appears in the hallway. All four good endings unlock Orin’s own memories in [The Last Light](story.md#the-last-light). The optional [A Place for Latch](story.md#a-place-for-latch) follows the dog Senna and Davor rescued and restores his portrait upstairs.
+
+### Playable opening
+
 - **The prologue (built):** Orin's rented flat in **Brinport**. A short cutscene with black bars: he's at the kitchen table, someone pushes an envelope under the front door, he turns round, the bars go and you have control. Picking up the envelope opens the letter and the deed full screen (each page can only be turned or put away after a few seconds). A thought then says to drive out there, but to look around first. A few things in the flat give a thought on E (the cup, the shirt over the chair, the calendar, the empty frame, the window). The front door first just opens onto an empty landing; after the letter it becomes *Hold E: Go to Bellwash*. He won't go without the car keys from the kitchen table ("I'm forgetting something...", then "The car keys. I left them on the table."). With them, the screen goes black, and you hear the door shut, the stairs, the car, the drive and steps on wet grass.
 - **The opening at the house (built):** you arrive by the gate; Orin's car is parked on the lane behind you. Trying the front door, you find it locked, with a hint to look through the windows. Every window is grimy, the broken ones too. The boarded living-room window beside the door has a strip of glass between the boards: hold E to wipe it, and there's a portrait of a woman (Senna, the man's grandmother) above the mantel. Holding E on it pulls you into it: half a second of black, then her memory.
 - **Senna's memory (built):** 3 February 1977, the evening the family leaves. A short scene in the living room, then a minute as Senna to gather three things upstairs (a checklist stays on screen; the things glow and are taken by walking up to them). When she goes downstairs, or the minute runs out, the family leaves. At the front door the moment slows down: a few seconds, shown by a bar, to take the keys from the hall table and lock up. See "Senna's memory" below.
 - **Back in 2008 (built):** you come out beside the window, with only "Get into the house" on screen: the way in is for the player to work out. If she left the keys, the front door opens and the keys are on the hall table under dust. If she locked it, you pick up the loose stone by the path (it lies there from the start) and get in through the side window. The front door opens and shuts from both sides. The suitcases Davor carried to the car are gone from the hall, and whatever Senna left upstairs is still where she left it, with a thought from Orin on E.
 - Choices inside memories ripple out and change things in the house.
 
-**The story** is written in `docs/story.md` on the branch `feature/initial-story` (not merged yet), with one sheet per character in `docs/characters/`. The built part is its sections "The inheritance" and "Packing and departure". Where this guide and the story disagree, the story wins.
+The full narrative is in [the story draft](story.md), with character sheets in [the cast directory](characters/). The four later family memories are planned.
 
 **Setting:** Brinport (where Orin rents a flat) and Bellwash, forty minutes upriver, are in **Rovess**, where the governing party once decided who could teach, get a work permit, or go on to secondary school. **Ordel** lies across the water. Placeholders of ours, easy to change: the clerk's name (H. Vell), Orin's address, the lane (Millrace Lane), plot no. 114/7, the deed's 1951 date and its holders (A. Rook, L. Rook). They're in `scenes/letter.tscn` and on the envelope in `scenes/apartment.tscn`.
 
 **Mood (the present):** quiet and sad, not horror. An early, grey, foggy morning, with ground mist, bare dead trees and a house falling apart: missing slates, a boarded window, broken glass. Inside, there are no lights on at all: furniture is knocked over, with dust sheets, cobwebs, and a cold fireplace. **Mood (the past):** a winter evening after dark. The house is clean and lived in, lit only by its own lamps and the fire.
 
-Designs: the apartment prologue in `docs/superpowers/specs/2026-11-28-apartment-prologue-design.md`, the opening at the house in `docs/superpowers/specs/2026-11-28-intro-design.md`, the memory in `docs/superpowers/specs/2026-11-28-memory-1977-design.md`.
+See the [apartment prologue spec](superpowers/specs/2026-11-28-apartment-prologue-design.md), the [opening prototype spec](superpowers/specs/2026-11-28-intro-design.md) and the [1977 memory spec](superpowers/specs/2026-11-28-memory-1977-design.md).
 
 ## Current state
 
@@ -129,8 +135,6 @@ Three levels, all the same 14 × 12 m footprint except the smaller basement. Hei
 - **Main stairs** run along the hall's west wall between the doorways. They climb north from the front door to the landing, and some family photos hang beside them.
 - **Cellar stairs** go down from the kitchen's north wall, eastwards, behind a guard rail. The fridge was removed to make room.
 
-| Room | Story details |
-|---|---|
 The house has **no light sources**: the lamps, lanterns, candles and bulbs are only props, unlit, and the fireplace is cold. It's lit by daylight through the windows. The present-day mess on the ground floor (knocked-over stools and crates, fallen books and papers, plaster, broken glass and leaves under the broken windows, a cold fireplace) lives in `scenes/decay/ground_floor_decay.tscn`.
 
 | Room | Story details |
@@ -140,13 +144,31 @@ The house has **no light sources**: the lamps, lanterns, candles and bulbs are o
 | Study | Writing desk under the north (back) window with papers, reading glasses and an unlit oil lamp; a bookshelf with books pulled out onto the floor, moving boxes, a picture leaning on the floor |
 | Kitchen | Table with an untouched tea set and a single candle, one chair knocked over |
 | Bedroom | Gothic bed, a rocking chair turned towards it, a dresser mirror covered with a cloth (mourning custom), a small photo on the dresser |
-| Landing (up) | Attic hatch with a pull cord (doesn't open yet), a dying bulb, a lantern left lit, a portrait at the end of the hall |
+| Landing (up) | Attic hatch with a pull cord (doesn't open yet), an unlit bulb and lantern, a portrait at the end of the hall |
 | Child's room (up) | Small metal bed with a quilt, a night light, a porcelain horse on the windowsill, a toy basket and a baseball on the floor |
 | Sewing room (up) | Spinning wheel, a dress form facing the door, furniture under dust sheets, an oil lamp |
 | Bathroom (up) | Clawfoot tub with a little cold water and a rubber duck, a candle on the rim, an uncovered ornate mirror, a towel |
 | Box room (up) | Everything packed away: boxes, crates, a suitcase, a rolled rug, and four framed pictures turned to face the wall (a story hook) |
 | Darkroom (basement) | Red safelight, developing trays, an enlarger, a camera and chemical bottles, and 10 prints drying on two lines |
 | Storage (basement) | Rusty boiler with a pipe along the joists, a metal rack, crates, boxes, covered furniture, a bare pull-chain bulb |
+
+### Story routes in the house
+
+The living-room window beside the front door faces Senna’s portrait at `LivingRoom/Pictures/MantelPicture`. The story routes use the main staircase to the upstairs landing and child’s room and the cellar stairs from the kitchen to the basement storage area.
+
+Senna’s packing items are in the upstairs child’s room, box room, and sewing room. The top of `Hallway/Staircase` starts the departure animation. If Senna locks the front door, Orin uses a loose stone by the path to enter through the west living-room side window (`Structure/WindowGlass/Glass`). Both entry routes lead to the same hallway.
+
+| Memory or side story | Entry or trigger | Hallway or landing frame |
+|---|---|---|
+| The Lower Bell | `Hallway/Pictures/HallPicture5` beside the grandfather clock | `HallPicture5` |
+| The Return Address | `Hallway/Pictures/HallPicture6` beside the suitcase | `HallPicture6` |
+| The Red Parcel | `BoxRoom/Pictures/TurnedPicture1` after the box-room time shift | `HallPicture4` |
+| The Chair by the Door | `Darkroom/Prints/Print8` after the darkroom time shift | `HallPicture3` |
+| A Place for Latch | Dog tag in the box room, mended collar in the sewing room, dog portrait in the darkroom | `Landing/Pictures/EndOfHallPortrait` |
+
+The box-room shift starts at `Landing/Pictures/LandingPicture1` and uses the vase on the landing table. The sewing-room shift starts at `ChildsRoom/Pictures/ChildsRoomPicture` and uses the stool and worktable. These puzzles gate the existing upstairs `Doors/BoxRoomDoor` and `Doors/SewingRoomDoor`. The darkroom shift starts at a contact print on `Storage/worn_metal_rack` and uses a planned inside bolt at the existing doorway. A shift can be retried on its own without completing a family memory, and the sewing room is optional for the family stories.
+
+The study desk displays the shared chapter keepsakes once both related family endings are known. The living-room window finale becomes available after all four family memories. With four good endings Orin recovers his own past. With any blank family frame he gets the incomplete ending. Latch’s landing portrait can be restored on either route.
 
 ### How `house.tscn` is organised
 
@@ -320,8 +342,9 @@ The player's `Interactor` (a ray from the camera) finds it. Walls and window fra
 
 ## Next steps (open for anyone to pick up)
 
-- **The rest of the story** (`docs/story.md` on `feature/initial-story`): the hallway's six blank frames, the four family memories, the three time shifts, the study desk keepsakes, Orin's own memories and the last light. The memory and return pattern is in `memory_1977.gd` and `return_2008.gd`; `Story` is where outcomes go.
-- Hook up the other memory pictures with the same `Interactable` (hold) setup as `scenes/props/senna_portrait.tscn`.
+- Stage the hallway's six blank frames. Follow the transition pattern in `memory_1977.gd` and `return_2008.gd` and record outcomes in `Story`.
+- Reuse the hold-to-focus `Interactable` from `scenes/props/senna_portrait.tscn` for the four family memories. Build the three local time shifts and their room unlocks.
+- Build the study keepsakes, the two versions of The Last Light, and Latch’s landing portrait.
 - Senna's memory, polish: a visible hand-over in the departure, a use for `Story.items` in 2008, 1977 dressing for the basement.
 - Sound: music; recorded versions of the clock, the pull-in and the prologue's synthesized sounds. Footsteps use the floor's `surface` metadata ("wood", "stone", "grass") when it has one, otherwise they guess from where the player stands (`_floor_sound` in `player.gd`).
 - Real photos for the pictures, including the darkroom prints and the turned frames in the box room.
