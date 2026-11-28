@@ -350,6 +350,7 @@ func _after() -> void:
 		look = Thought.new()
 		look.name = "AfterLook"
 		look.lines = PORTRAIT_AFTER
+		look.voiced = true
 		look.max_distance = 2.8
 		var shape := CollisionShape3D.new()
 		var box := BoxShape3D.new()

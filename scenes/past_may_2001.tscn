@@ -303,6 +303,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.45, 2.05)
 script = ExtResource("11_r")
 max_distance = 2.8
 lines = PackedStringArray("12 May 2001. Two thousand and one. I was eight.")
+voiced = true
 
 [node name="Shape" type="CollisionShape3D" parent="Search/Calendar"]
 shape = SubResource("BoxShape3D_8")

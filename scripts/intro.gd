@@ -27,6 +27,8 @@ const REGRET := [
 ## Seconds without wiping before the hint.
 const HINT_AFTER := 45.0
 
+signal _regret_finished
+
 ## How fast the girl walks in past him, in m/s.
 @export var girl_speed := 1.5
 ## Field of view looking at the photograph, and closer, at Danny's hand.
@@ -59,6 +61,8 @@ enum Beat { OUTSIDE, INSIDE, FOLLOW, SHOWN, LOOKED, PULLED }
 var beat := Beat.OUTSIDE
 var _base_fov: float
 var _regret_shown := 0
+var _regret_queue := PackedStringArray()
+var _speaking_regret := false
 var _idle := 0.0
 var _hinted := false
 
@@ -229,17 +233,32 @@ func _on_touch_progress(progress: float) -> void:
 			_tick.play()
 		_tick.volume_db = linear_to_db(lerpf(0.08, 1.0, progress))
 		while _regret_shown < REGRET.size() and progress >= REGRET[_regret_shown][0]:
-			_hud.say([REGRET[_regret_shown][1]], 3.0)
+			_regret_queue.append(REGRET[_regret_shown][1])
 			_regret_shown += 1
+		if not _speaking_regret and not _regret_queue.is_empty():
+			_speak_regret()
 	else:
 		_tick.stop()
 		_regret_shown = 0  # let go: the next try starts over
+		_regret_queue.clear()
+
+
+func _speak_regret() -> void:
+	_speaking_regret = true
+	while not _regret_queue.is_empty():
+		var line := _regret_queue[0]
+		_regret_queue.remove_at(0)
+		await _stage.thoughts([line], 0.8)
+	_speaking_regret = false
+	_regret_finished.emit()
 
 
 ## His fingertips on the glass: a watering can set down on stone somewhere, and the room fills with daylight.
 func _pull() -> void:
 	beat = Beat.PULLED
 	_lock(true)
+	if _speaking_regret:
+		await _regret_finished
 	_hud.set_cutscene(true)
 	_swell.play()
 	_garden.play()

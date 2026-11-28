@@ -43,6 +43,7 @@
 [ext_resource type="PackedScene" path="res://scenes/letter.tscn" id="41_tg7wn"]
 [ext_resource type="Script" path="res://scripts/letter.gd" id="42_4256f"]
 [ext_resource type="Script" path="res://scripts/prologue.gd" id="43_y8j1y"]
+[ext_resource type="Script" path="res://scripts/voiced_stage.gd" id="voice_stage"]
 [ext_resource type="AudioStream" path="res://assets/audio/drive_to_bellwash/drive_to_bellwash.wav" id="44_dg4fs"]
 [ext_resource type="AudioStream" path="res://assets/audio/landing_steps/landing_steps.wav" id="45_heh31"]
 [ext_resource type="AudioStream" path="res://assets/audio/chair_scrape/chair_scrape.wav" id="46_1td7u"]
@@ -574,6 +575,7 @@ material = SubResource("StandardMaterial3D_3nrjf")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.55, -2.42)
 script = ExtResource("12_65agj")
 lines = PackedStringArray("Rain again. Brinport is always grey in November.", "Or that\'s how I remember it. All three of them.")
+voiced = true
 max_distance = 2.6
 
 [node name="Shape" type="CollisionShape3D" parent="Window/Look" unique_id=1118464681]
@@ -827,6 +829,7 @@ outline_size = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.56, 1.5, 1.62)
 script = ExtResource("12_65agj")
 lines = PackedStringArray("Nothing written on it.", "Not this month. Not any month back to February.")
+voiced = true
 max_distance = 2.2
 
 [node name="Shape" type="CollisionShape3D" parent="CalendarLook" unique_id=1703709571]
@@ -918,6 +921,7 @@ material = SubResource("StandardMaterial3D_wdsxu")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.26, 1, -1.55)
 script = ExtResource("12_65agj")
 lines = PackedStringArray("The first thing I remember is this shirt, drying over that chair.", "A wet morning in February. Nothing before it.")
+voiced = true
 max_distance = 2.2
 
 [node name="Shape" type="CollisionShape3D" parent="Table/ShirtLook" unique_id=1577836159]
@@ -959,6 +963,7 @@ material = SubResource("StandardMaterial3D_r4xdk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.8, -1.4)
 script = ExtResource("12_65agj")
 lines = PackedStringArray("Gone cold.")
+voiced = true
 max_distance = 2.0
 
 [node name="Shape" type="CollisionShape3D" parent="Table/CupLook" unique_id=828744427]
@@ -1099,6 +1104,7 @@ material = SubResource("StandardMaterial3D_6xyqd")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.56, 1.55, -1.35)
 script = ExtResource("12_65agj")
 lines = PackedStringArray("It came with the flat.", "I never found anything to put in it.")
+voiced = true
 max_distance = 2.6
 
 [node name="Shape" type="CollisionShape3D" parent="FrameLook" unique_id=48255536]
@@ -1502,6 +1508,11 @@ script = ExtResource("40_7xywb")
 [node name="Letter" type="CanvasLayer" parent="." unique_id=1721878236 instance=ExtResource("41_tg7wn")]
 layer = 3
 script = ExtResource("42_4256f")
+
+[node name="Stage" type="Node" parent="." node_paths=PackedStringArray("hud")]
+script = ExtResource("voice_stage")
+scenes = PackedStringArray("S00", "S01")
+hud = NodePath("../HUD")
 
 [node name="Prologue" type="Node" parent="." unique_id=193291764 node_paths=PackedStringArray("envelope", "envelope_rest", "front_door", "door_use", "car_keys", "chair")]
 script = ExtResource("43_y8j1y")

@@ -208,12 +208,17 @@ func _run() -> void:
 	await create_timer(0.8).timeout
 	check(subtitle().begins_with("Grandma. I was sixteen"), "regret while holding (%s)" % subtitle())
 	check(portrait.wiped() > 0.05, "the dust is coming off")
-	await create_timer(2.0).timeout
-	check(subtitle().begins_with("Mom and Dad"), "more regret (%s)" % subtitle())
-	await create_timer(3.0).timeout
+	check(await until(func() -> bool: return subtitle().begins_with("Mom and Dad"), 5.0), "more regret (%s)" % subtitle())
+	check(await until(func() -> bool: return subtitle().begins_with("And Grandpa"), 6.0), "last regret (%s)" % subtitle())
+	check(await until(func() -> bool: return player.input_locked, 6.0), "control locks when the wipe finishes")
 	Input.action_release("interact")
 	check(player.input_locked and portrait.wiped() > 0.99, "the hold completes: her face is clean, and he's pulled in")
-	check(await wait_scene("Past2001"), "12 May 2001 loads")
+	var reached_past := await until(func() -> bool: return current_scene != null and current_scene.name == "Past2001", 10.0)
+	check(reached_past, "12 May 2001 loads after the last thought finishes")
+	if not reached_past:
+		quit(fails)
+		return
+	await frames(5)
 	var past := current_scene
 	check(era.current == 1 and story.visited_past, "era: the past; visited_past set")
 	check(past.find_child("Ansel_paperhat_export", true, false).visible == false, "Danny has no paper hat")

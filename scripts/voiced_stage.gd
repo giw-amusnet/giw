@@ -72,6 +72,10 @@ func speak(text: String, output_bus := &"Dialogue", from_seconds := 0.0) -> floa
 	return voice.stream.get_length() - from_seconds
 
 
+func thoughts(lines: PackedStringArray, seconds_per_line := 2.8) -> void:
+	await hud.say(lines, seconds_per_line, false, _take_thought)
+
+
 ## One line: spoken, shown, and waited for. "" is a beat of silence.
 func line(text: String) -> void:
 	var up := READ_BASE + text.length() * READ_PER_CHAR
@@ -128,6 +132,16 @@ func _hold(seconds: float) -> void:
 ## A line in passing (a thought, a hint): spoken and shown, not waited for.
 func say(text: String) -> void:
 	hud.say([text], maxf(2.8, speak(text, bus) + TAIL))
+
+
+func _take_thought(text: String) -> Dictionary:
+	var takes := _takes(text)
+	if takes.is_empty():
+		return {}
+	var take: Dictionary = takes[0]
+	if takes.size() > 1:
+		takes.pop_front()  # the next time it's said, the next take; the last one repeats
+	return {"clip": load(take.path), "gain_db": take.gain_db, "bus": bus}
 
 
 func _takes(text: String) -> Array:
