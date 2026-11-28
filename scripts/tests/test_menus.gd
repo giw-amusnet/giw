@@ -69,8 +69,9 @@ func _run() -> void:
 	check(menu.get_node("Wind").playing and not menu.get_node("House/Exterior/Now/Wind").playing,
 		"one wind loop plays under the title music")
 	check(not menu.get_node("House/Exterior/Now/Car").visible, "Daniel's car isn't at the house yet")
-	check(menu.find_children("Gate", "", true, false).size() == 1, "one gate")
-	check(menu.get_node_or_null("House/Exterior/Fence/Gate") != null, "the fence and its gate are there in 2026")
+	var gates := menu.find_children("Gate", "Node3D", true, false)
+	check(gates.filter(func(gate: Node3D) -> bool: return gate.is_visible_in_tree()).size() == 1, "one visible gate")
+	check(menu.get_node("House/Exterior/Yard/Fence/Gate").is_visible_in_tree(), "the menu overlooks the terrain-fitted fence")
 	check(menu.get_node("House/WorldEnvironment").environment == menu.menu_environment, "night over the house")
 	check(menu.get_node("UI/Menu/Title").text == "GIW", "title from the project name")
 	var play: Button = menu.get_node("UI/Menu/Buttons/Play")
@@ -107,6 +108,8 @@ func _run() -> void:
 	# --- Play: fade to black, then the flat ---
 	var story := root.get_node("Story")
 	story.grandma_saved = true
+	story.grandpa_saved = true
+	story.parents_saved = true
 	story.visited_past = true
 	story.door_unlocked = true
 	var black: ColorRect = menu.get_node("UI/Black")
@@ -118,7 +121,8 @@ func _run() -> void:
 	check(score.playing and score.stream.resource_path == "res://assets/audio/theme_music/05-Between-the-Rings.wav",
 		"Between the Rings starts in the flat")
 	score.seek(score.stream.get_length() - 0.25)
-	check(not story.grandma_saved and not story.visited_past and not story.door_unlocked, "a new game starts with Story reset")
+	check(not story.grandma_saved and not story.grandpa_saved and not story.parents_saved
+		and not story.visited_past and not story.door_unlocked, "a new game starts with every restoration reset")
 
 	# --- pause in the flat, during the opening cutscene ---
 	var flat := current_scene

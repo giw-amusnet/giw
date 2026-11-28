@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
-[ext_resource type="PackedScene" path="res://scenes/house.tscn" id="2_house"]
+[ext_resource type="PackedScene" path="res://scenes/house_dark.tscn" id="2_house"]
 [ext_resource type="AudioStream" path="res://assets/audio/menu_theme/menu_theme.wav" id="3_music"]
 [ext_resource type="AudioStream" path="res://assets/audio/wind_loop/wind_loop.ogg" id="4_wind"]
 [ext_resource type="Theme" path="res://scenes/menu_theme.tres" id="5_theme"]

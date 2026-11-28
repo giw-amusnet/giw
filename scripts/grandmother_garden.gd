@@ -4,6 +4,13 @@ extends Node3D
 const PLANK_ROUGHNESS := preload("res://assets/textures/weathered_brown_planks/weathered_brown_planks_rough.jpg")
 
 
+func prepare_for_planting() -> void:
+	$FrontGarden.free()
+	for node in find_children("*", "Node3D", true, false):
+		if node is FlowerPot:
+			node.flowers = 0
+
+
 func apply_garden_reflections(reflection_layer: int) -> void:
 	var top: MeshInstance3D = $PottingBench/Top
 	var damp_wood := top.material_override.duplicate() as StandardMaterial3D

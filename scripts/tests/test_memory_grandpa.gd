@@ -14,6 +14,7 @@ class BenchClearance:
 	const PosedMesh = preload("res://scripts/tests/child_hug_clearance.gd").PosedMesh
 	var skins := []
 	var solids: Array[AABB] = []
+	var workshop_from_world: Transform3D
 	var ticks := 0
 	var samples := 0
 	var deepest := 0.0
@@ -21,8 +22,9 @@ class BenchClearance:
 	var max_wrist_bend := 0.0
 
 	func _init(memory: Node3D) -> void:
+		workshop_from_world = memory.get_node("Workshop").global_transform.affine_inverse()
 		for part: CSGBox3D in memory.get_node("House/Exterior/Shed/Workbench/Frame").get_children():
-			solids.append(part.global_transform * AABB(-part.size * 0.5, part.size))
+			solids.append(workshop_from_world * part.global_transform * AABB(-part.size * 0.5, part.size))
 		for mesh: MeshInstance3D in memory._body.find_children("*", "MeshInstance3D", true, false):
 			if mesh.skin and mesh.is_visible_in_tree():
 				skins.append(PosedMesh.new(mesh))
@@ -44,13 +46,14 @@ class BenchClearance:
 		for skin in skins:
 			skin.update()
 			for vertex: Vector3 in skin.posed:
-				if vertex.z <= front:
-					_measure(vertex)
+				var point := workshop_from_world * vertex
+				if point.z <= front:
+					_measure(point)
 		if memory._clamp._carrier != null:
 			for part in memory._clamp.get_children():
 				if part is CSGBox3D or part is CSGCylinder3D:
 					for corner in 8:
-						var point: Vector3 = part.to_global(part.get_aabb().get_endpoint(corner))
+						var point: Vector3 = workshop_from_world * part.to_global(part.get_aabb().get_endpoint(corner))
 						lowest = minf(lowest, point.y)
 						_measure(point)
 
@@ -114,7 +117,7 @@ func aim(player: CharacterBody3D, at: Vector3, target: Vector3) -> void:
 	await frames(5)
 	var pivot: Node3D = player.get_node("CameraPivot")
 	var cam: Camera3D = player.find_child("ThirdPersonCamera", true, false)
-	for i in 4:  # the camera sits over his shoulder and swings with the pivot: home in on it
+	for i in 12:  # allow the spring arm to settle between the workbench and the sloping hut wall
 		var d := (target - cam.global_position).normalized()
 		var off := -cam.global_basis.z
 		pivot.rotation.y += atan2(-d.x, -d.z) - atan2(-off.x, -off.z)
@@ -155,8 +158,8 @@ func _run() -> void:
 	story.door_unlocked = true
 	story.grandma_saved = true
 	story.reunited = true  # he has sat with Grandma
-	change_scene_to_file("res://scenes/main.tscn")
-	check(await wait_scene("Main"), "Grandma's present loads")
+	change_scene_to_file("res://scenes/present_garden.tscn")
+	check(await wait_scene("PresentGarden"), "Grandma's present loads")
 	var portrait := get_first_node_in_group("family_portrait") as FamilyPortrait
 	var look := portrait.get_node_or_null("AfterLook") as Thought
 	check(look != null and look.enabled, "the portrait gives a first look (reunion.gd)")
@@ -172,11 +175,19 @@ func _run() -> void:
 	var player: CharacterBody3D = main.get_node("Player")
 	var arthur: Node3D = main.get_node("Arthur")
 	var talk: Interactable = main.get_node("Arthur/Talk")
-	var bird: Node3D = main.get_node("Workshop/Bird")
+	var workshop: Node3D = main.get_node("Workshop")
+	var bird: Node3D = workshop.get_node("Bird")
+	check(main.restorations == 1 and main.has_node("House/Exterior/Yard/Terrain/Collision"), "the June memory uses the grandmother stage terrain")
+	check(main.has_node("House/Garden/FrontGarden") and main.find_children("PottingBench", "", true, false).size() == 1, "the restored May planting and its shared furniture remain")
+	var garden := main.get_node("House/RestoredGarden")
+	check(garden.scene_file_path == "res://scenes/props/grandmother_lunchtime.tscn" and main.get_node("House/WorldEnvironment").environment == garden.garden_environment, "June uses the planted map's sky and lighting")
+	check(garden.get_node("EveningSun").is_visible_in_tree() and not main.has_node("House/Exterior/Then/Dressing/Sun"), "only the planted map lights the garden")
+	check(garden.get_node("Trees").is_visible_in_tree() and garden.get_node("Grass").is_visible_in_tree() and not main.has_node("House/Exterior/Then/Dressing/SpringLawn"), "June keeps the planted map's trees and grass")
+	check(workshop.global_transform.is_equal_approx(main.get_node("House/Exterior/Shed").global_transform), "the workshop interaction points follow the shed on the terrain")
 	var stage: VoicedStage = main.get_node("Stage")
 	portrait = get_first_node_in_group("family_portrait") as FamilyPortrait
 	check(portrait.colour_of(FamilyPortrait.Part.ELEANOR) > 0.99 and is_zero_approx(portrait.colour_of(FamilyPortrait.Part.ARTHUR)), "the portrait: Grandma in colour, Grandpa still grey")
-	check(main.get_node_or_null("House/Neglect") == null and main.get_node_or_null("House/Exterior/Then") != null, "the house as it was in 2001")
+	check(era.current == 1 and main.has_node("House/Neglect/IndoorAmbient") and main.has_node("House/Exterior/Now/WindowDamage"), "the workshop memory keeps the planted stage’s light and unrepaired house")
 	check(player.get("view") == 1, "Danny, in third person")
 	check(SitPose.on(arthur).influence > 0.99, "Grandpa sits on his stool in the shed")
 	check(not (main.get_node("House/Exterior/Shed/Workbench/UnfinishedBird") as Node3D).visible, "the bird isn't on the bench yet")
@@ -191,16 +202,24 @@ func _run() -> void:
 	portrait.use.press()
 	await frames(5)
 	check(current_scene == main and subtitle() == main.TOO_EARLY, "the portrait too early: there's something to do with him first")
+	check(not story.grandpa_saved, "touching the portrait early leaves the exterior worn")
 	talk.press()
 	await frames(5)
 	check(subtitle() == main.LOOK_AROUND, "Grandpa before the bird: have a look around")
 	var interactor: Interactor = player.find_child("Interactor", true, false)
 	var bird_take: Interactable = main.get_node("Workshop/Bird/Take")
-	player.global_position = Vector3(11.0, -0.126, -1.5)
+	# Cross the threshold from the terrain onto the workshop floor using Danny's movement.
+	player.global_position = workshop.to_global(Vector3(0, 0.16, 2.1))
+	player.get_node("CameraPivot").global_rotation.y = workshop.global_rotation.y
+	await frames(5)
+	Input.action_press(&"move_forward")
+	var inside := await until(func() -> bool: return workshop.to_local(player.global_position).z < 0.9, 4.0)
+	Input.action_release(&"move_forward")
+	check(inside and absf(workshop.to_local(player.global_position).y) < 0.12, "Danny can walk into the open hut from the terrain")
 	check(await until(func() -> bool: return main._greeted, 3.0), "in the shed doorway: Grandpa? / In here, Danny.")
 	check(await skip_until(func() -> bool: return not main._busy, 20.0), "greeted")
-	var west := Vector3(10.58, -0.126, -1.60)
-	var east := Vector3(11.60, -0.126, -1.85)
+	var west := workshop.to_global(Vector3(-0.42, 0.024, 0.60))
+	var east := workshop.to_global(Vector3(0.60, 0.024, 0.35))
 	await use_from_aisles(player, bird_take, bird.global_position + Vector3.UP * 0.05, west, east)
 	check(await until(func() -> bool: return main.beat == main.Beat.SHOW and not player.input_locked, 12.0), "Danny finishes lifting the bird and regains control")
 	check(bird.global_position.distance_to(player.global_position) < 1.2, "and carries it")
@@ -218,7 +237,7 @@ func _run() -> void:
 	var gesture: Gesture = main.get_node("Gesture")
 	check(await skip_until(func() -> bool: return gesture.active, 30.0), "Grandpa invites Danny to fit the loose wing")
 	check(subtitle() == main.LINE_UP, "Grandpa asks for alignment while the loose wing is in Danny's control")
-	check(bird.global_position.distance_to(main.get_node("Marks/BirdOnBench").global_position) < 0.01, "on the bench")
+	check(bird.global_position.distance_to(workshop.get_node("Marks/BirdOnBench").global_position) < 0.01, "on the bench")
 	var wing: Node3D = bird.get_node("Wing")
 	var joint: Node3D = bird.get_node("WingMended")
 	var repair_cam: Camera3D = main.get_node("Workshop/RepairCamera")
@@ -266,7 +285,7 @@ func _run() -> void:
 	check(await skip_until(func() -> bool: return answer.enabled and ring.playing, 30.0), "the workshop phone rings after the bird is repaired")
 	check(root.get_camera_3d() == play_camera and main._body.visible and not gesture.active and not main._fit_meter.visible, "Danny and his play camera return after the repair")
 	check(main.get_node_or_null("Workshop/HenryChair") == null and not clamp_take.enabled, "the chair stays with Henry, and the clamp waits until Grandpa asks")
-	var phone_at := Vector3(phone.global_position.x, -0.126, phone.global_position.z + 0.66)
+	var phone_at := workshop.to_global(Vector3(phone.position.x, 0.024, phone.position.z + 0.66))
 	await aim(player, phone_at, answer.global_position + Vector3.UP * 0.09)
 	check(interactor.target == answer, "Danny can reach the ringing speakerphone from the aisle")
 	await press_e()
@@ -279,23 +298,23 @@ func _run() -> void:
 	check(await skip_until(func() -> bool: return "Bring Audrey over tomorrow" in subtitle(), 45.0), "Arthur invites Henry and Audrey over tomorrow to work on the chair")
 	check(await skip_until(func() -> bool: return clamp_take.enabled and not player.input_locked, 45.0), "the call ends and Grandpa asks Danny to set out the clamp")
 	check(not lamp.visible and stage.bus == &"Dialogue", "the phone hangs up before the clamp handoff")
-	await aim(player, Vector3(10.6, -0.126, -1.3), main.get_node("Workshop/Calendar").global_position)
+	await aim(player, workshop.to_global(Vector3(-0.4, 0.024, 0.9)), main.get_node("Workshop/Calendar").global_position)
 	check(interactor.target == main.get_node("Workshop/Calendar/Look"), "the calendar by the door can be read")
 	portrait.use.press()
 	await frames(5)
 	check(subtitle() == main.TOO_EARLY, "the portrait waits until the clamp is ready for tomorrow")
 	var clamp: Node3D = main.get_node("Workshop/Clamp")
 	await use_from_aisles(player, clamp_take, clamp.global_position + Vector3.UP * 0.05,
-		Vector3(10.88, -0.126, -1.05), east)
+		workshop.to_global(Vector3(-0.12, 0.024, 1.15)), east)
 	check(await until(func() -> bool: return main.beat == main.Beat.PASS and not player.input_locked, 12.0), "Danny finishes lifting the clamp and regains control")
 	check(talk.prompt == "Set the clamp on Grandpa's bench", "he takes the clamp to set it out")
 	await use_from_aisles(player, talk, talk.get_node("Shape").global_position, west, east)
 	check(await skip_until(func() -> bool: return main.beat == main.Beat.RETURN and not main._busy, 60.0), "the plan for tomorrow is made")
-	var ready: Node3D = main.get_node("Marks/ClampOnBench")
+	var ready: Node3D = workshop.get_node("Marks/ClampOnBench")
 	check(clamp.global_transform.is_equal_approx(ready.global_transform), "the clamp is waiting on the bench when Danny leaves")
 	check(clearance.samples >= 80 and clearance.deepest < 0.003, "Danny and the clamp clear the workbench through both pickups and placements")
 	check(clearance.max_wrist_bend < deg_to_rad(55.0), "Danny lifts from his elbow with his wrist aligned to his forearm")
-	check(clearance.lowest >= main.get_node("Marks/DannyClamp").position.y - 0.003, "the carried clamp stays above the workshop floor")
+	check(clearance.lowest >= workshop.get_node("Marks/DannyClamp").position.y - 0.003, "the carried clamp stays above the workshop floor")
 	check(portrait.use.prompt == "Touch Grandpa's face in the portrait", "and the portrait calls him back")
 	talk.press()
 	await frames(5)
@@ -307,6 +326,7 @@ func _run() -> void:
 	check(era.current == 0, "the present")
 	portrait = get_first_node_in_group("family_portrait") as FamilyPortrait
 	check(await until(func() -> bool: return portrait.colour_of(FamilyPortrait.Part.ARTHUR) > 0.99, 15.0), "Grandpa's part of the portrait fills with colour")
-	check(current_scene.get("restorations") == 3, "the house as Grandpa mended it (origin's stage map)")
+	check(story.grandma_saved and story.grandpa_saved, "the garden and the workshop memory both survive the return")
+	check(current_scene.get("restorations") == 3, "Daniel returns to the garden and repaired exterior")
 	print("\n%d failure(s)" % fails)
 	quit(fails)

@@ -7,10 +7,18 @@ extends Node3D
 
 
 ## The story return and the map previews share this garden on a fresh instance of the dark house.
-func apply_to(house: Node3D, _furnishings: Node3D) -> void:
+func apply_to(house: Node3D, _furnishings: Node3D, keep_arrival_weather := false) -> void:
 	var exterior: Node3D = house.get_node("Exterior")
 	var yard: Node3D = exterior.get_node("Yard")
 	transform = exterior.transform * yard.transform
+	var present := exterior.get_node("Now")
+	for old_growth in ["Trees", "Deadwood", "Weeds"]:
+		present.get_node(old_growth).free()
+	if keep_arrival_weather:
+		$EveningSun.hide()
+		$WindowReflections.hide()
+		return
+
 	yard.get_node("Terrain/Ground").set_instance_shader_parameter(&"evening_ridge", true)
 	yard.get_node("OuterFields").set_instance_shader_parameter(&"evening_ridge", true)
 	var world_environment: WorldEnvironment = house.get_node("WorldEnvironment")
@@ -19,9 +27,6 @@ func apply_to(house: Node3D, _furnishings: Node3D) -> void:
 		world_environment.camera_attributes = camera_attributes
 	house.get_node("MorningSun").hide()
 
-	var present := exterior.get_node("Now")
-	for old_growth in ["Trees", "Deadwood", "Weeds"]:
-		present.get_node(old_growth).free()
 	present.get_node("GroundMist").hide()
 	present.get_node("NoMistIndoors").hide()
 	present.get_node("Wind").volume_db = -18.0

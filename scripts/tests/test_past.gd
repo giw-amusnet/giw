@@ -79,6 +79,13 @@ func until(cond: Callable, seconds: float) -> bool:
 	return cond.call()
 
 
+func reachable(item: Interactable, eye: Vector3) -> bool:
+	var target: Vector3 = item.get_node("Shape").global_position
+	var ray := PhysicsRayQueryParameters3D.create(eye, target, 3)
+	ray.collide_with_areas = true
+	return eye.distance_to(target) <= item.max_distance and item.get_world_3d().direct_space_state.intersect_ray(ray).get("collider") == item
+
+
 ## Includes the photo frame's generated meshes and both hinged pages.
 func mesh_bounds(node: Node) -> AABB:
 	var bounds := AABB()
@@ -128,13 +135,13 @@ func _run() -> void:
 	var portrait := get_first_node_in_group("family_portrait") as FamilyPortrait
 	check(player.get("view") == 1 and past.find_child("Ansel_paperhat_export", true, false).visible == false, "Danny, in third person")
 	check(SitPose.on(eleanor).influence > 0.99, "Grandma sits on her bench")
-	var table: StaticBody3D = past.get_node("Garden/SideTable")
-	var pot_root: Node3D = past.get_node("Garden/ChosenPot")
+	var table: StaticBody3D = past.get_node("House/Garden/SideTable")
+	var pot_root: Node3D = past.get_node("QuestProps/ChosenPot")
 	var rig: Skeleton3D = eleanor.find_child("GeneralSkeleton", true, false)
 	var grandma_hands := HandSurface.new(eleanor.find_child("Grandmother_export", true, false))
 	var danny_hands := HandSurface.new(player.find_child("Ansel_export", true, false))
-	var workbench := HandSurface.solid([past.get_node("Garden/PottingBench/Top"),
-		past.get_node("Garden/Compost/wooden_bucket_01"), past.get_node("Garden/Compost/wooden_bucket_01_handle")])
+	var workbench := HandSurface.solid([past.get_node("House/Garden/PottingBench/Top"),
+		past.get_node("House/Garden/Compost/wooden_bucket_01"), past.get_node("House/Garden/Compost/wooden_bucket_01_handle")])
 	var pot: FlowerPot = pot_root.get_node("Pot")
 	var west_post: CSGBox3D = past.get_node("House/Exterior/Shell/Porch/CSGBox3D3")
 	danny_hands.rig.skeleton_updated.connect(func() -> void:
@@ -151,7 +158,7 @@ func _run() -> void:
 	rig.skeleton_updated.connect(func() -> void:
 		if planting and past.beat == past.Beat.HOLDING:
 			grandma_hands.sample()
-			sample_scoop(rig, past.get_node("Garden/PlantingHand"))
+			sample_scoop(rig, past.get_node("QuestProps/PlantingHand"))
 			if grandma_hands.crosses(workbench):
 				wood_hits += 1
 		if eleanor.get_node("AnimationPlayer").current_animation in [&"Walk", &"Sad_Walk"]:
@@ -182,7 +189,21 @@ func _run() -> void:
 	check(hair.get_surface_override_material(0) != null, "her hair not yet grey")
 	check(is_zero_approx((portrait.get_node("Photo") as MeshInstance3D).get_instance_shader_parameter(&"dust")), "the portrait is new: no dust")
 	check(portrait.global_position.distance_to(Vector3(-4.25, 2.0, 0.53)) < 0.05, "on the same wall")
-	check(past.get_node("Garden/Pots/Tipped1").get("tipped"), "her pots, untended")
+	var beds: Node3D = past.get_node("House/Garden")
+	check(past.restorations == 1 and beds.scene_file_path == "res://scenes/props/grandmother_garden.tscn", "May uses the restored garden furnishings")
+	check(past.find_children("PottingBench", "", true, false).size() == 1 and past.find_children("WateringCan", "", true, false).size() == 1, "there is one workbench and one watering can in May")
+	check(beds.get_node("Bench").to_local(eleanor.global_position).length() < 0.4, "Eleanor sits on the restored garden bench")
+	var left_door_pot: FlowerPot = beds.get_node("Pots/ByTheDoor3")
+	var door_pot_spot := left_door_pot.global_position
+	check(left_door_pot.flowers == 0, "the pot beside the door has no flowers in May")
+	check(past.has_node("House/Exterior/Yard/Terrain/Collision") and past.has_node("House/Exterior/Lane/TerrainRoad"), "the garden stands on the estate terrain and lane")
+	check(era.current == 1 and past.has_node("House/Exterior/Now/WindowDamage") and past.has_node("House/Exterior/Now/Car"), "the childhood visit keeps the original weathered house")
+	var morning: Environment = past.get_node("House/WorldEnvironment").environment
+	var has_fog := (morning.volumetric_fog_enabled and morning.volumetric_fog_density > 0.0) or (morning.fog_enabled and morning.fog_density > 0.0)
+	check(has_fog and past.get_node("House/Exterior/Now/GroundMist").is_visible_in_tree(), "May keeps the arrival fog over the garden")
+	check(morning.sky.resource_path == "res://assets/materials/arrival_sky.tres" and past.get_node("House/Hallway/DimBulb/DimLamplight").is_visible_in_tree(), "the childhood scene uses the arrival sky over the garden-stage corridor lamp")
+	var pot_spot: Vector3 = past.get_node("Marks/PotByDoor").global_position
+	check(pot_spot.distance_to(door_pot_spot) > FlowerPot.RADIUS * 2.0 and pot_spot.distance_to(door_pot_spot) < 0.5, "the quest pot has a free spot beside the existing pot")
 	Engine.time_scale = 3.0
 	check(await until(func() -> bool: return subtitle() == "Grandma: I nearly phoned you this morning, Maggie.", 20.0), "through the open door: she's talking to Maggie")
 	var front: Node3D = past.get_node("House/Doors/FrontDoor")
@@ -191,19 +212,21 @@ func _run() -> void:
 	# the portrait won't take him back yet
 	portrait.use.press()
 	await frames(3)
-	check(subtitle() == "I'm not ready to go." and current_scene == past, "I'm not ready to go.")
+	check(subtitle() == "I'm not ready to go." and current_scene == past and not story.grandma_saved, "an unfinished visit does not restore the garden")
 
 	var talk: Interactable = past.get_node("Eleanor/Talk")
 	check(await until(func() -> bool: return talk.enabled, 8.0), "Grandma can be talked to")
+	check(reachable(talk, Vector3(-3.5, 1.0, 9.4)), "Danny can approach Grandma from the garden")
 	talk.press()
 	check(await until(func() -> bool: return subtitle() == "Grandma: Hello, Danny.", 6.0), "Grandma: Hello, Danny.")
 	check(await until(func() -> bool: return subtitle() == "Grandma: You can stay, if you like.", 50.0), "she makes room for him")
-	var look: Interactable = past.get_node("Garden/SeedTin/Look")
+	var look: Interactable = past.get_node("QuestProps/SeedTin/Look")
 	check(await until(func() -> bool: return look.enabled and not player.input_locked, 6.0), "the seed tin can be looked in")
+	check(reachable(look, Vector3(-3.7, 1.0, 8.5)), "Danny can reach the seed tin over the table")
 	look.press()
 	await frames(3)
 	check(past.get_node("Cameras/Packet").current, "close on the packet")
-	check((past.get_node("Garden/SeedTin/Packet/Writing") as Label3D).text == "Cosmos\n— Maggie", "Cosmos — Maggie")
+	check((past.get_node("QuestProps/SeedTin/Packet/Writing") as Label3D).text == "Cosmos\n— Maggie", "Cosmos — Maggie")
 	check(await until(func() -> bool: return subtitle() == "Grandma: All along her path. You could hardly get to the door.", 40.0), "she talks about Maggie's cosmos")
 	var magazine: Node3D = past.get_node("LivingRoom/Magazine")
 	var cover: MeshInstance3D = magazine.get_node("Model/Cover")
@@ -218,7 +241,7 @@ func _run() -> void:
 	Engine.time_scale = 1.0
 
 	# Approach the low table from the hall at Danny's real eye height and use the camera ray.
-	player.global_position = Vector3(-3.25, 0.0, 3.25)
+	player.global_position = Vector3(-4.45, 0.0, 3.7)
 	player.frame_subject(magazine, 0.06)
 	var interactor: Interactor = player.find_child("Interactor", true, false)
 	check(await until(func() -> bool: return interactor.target == take, 4.0), "Danny can target the magazine from beside the coffee table")
@@ -237,7 +260,7 @@ func _run() -> void:
 	var open: Node3D = past.get_node("OpenMagazine")
 	check(not reader.is_open and open.visible and not past.get_node("LivingRoom/Magazine").visible, "he keeps it open and carries it")
 	check(await until(func() -> bool: return subtitle() == "The same flowers.", 3.0), "The same flowers.")
-	var place: Interactable = past.get_node("Garden/PlaceSpot")
+	var place: Interactable = past.get_node("QuestProps/PlaceSpot")
 	check(place.enabled and not player.input_locked, "he can show her the page")
 	Engine.time_scale = 3.0
 	player.global_position = Vector3(-3.9, -0.15, 8.55)
@@ -251,12 +274,13 @@ func _run() -> void:
 	check(is_zero_approx(open.fold_degrees) and spread.size.y < 0.001
 		and spread.position.y > surface.end.y and spread.position.y < surface.end.y + 0.005
 		and footprint(surface).encloses(footprint(spread)), "both pages lie flat on the garden table")
-	check(not page_space.intersects(footprint(mesh_bounds(past.get_node("Garden/MaggiePhoto"))))
-		and not page_space.intersects(footprint(mesh_bounds(past.get_node("Garden/SeedTin")))),
+	check(not footprint(spread).intersects(footprint(mesh_bounds(beds.get_node("BenchPot")))), "the empty pot leaves room on the table for the open magazine")
+	check(not page_space.intersects(footprint(mesh_bounds(past.get_node("QuestProps/MaggiePhoto"))))
+		and not page_space.intersects(footprint(mesh_bounds(past.get_node("QuestProps/SeedTin")))),
 		"the magazine leaves five centimetres around the frame and seed tin")
 	check(await until(func() -> bool: return subtitle() == "Grandma: One pot. I could manage one.", 45.0), "she chooses one pot")
 	check(SitPose.on(eleanor).influence < 0.01, "she got up")
-	var steady: Interactable = past.get_node("Garden/ChosenPot/Steady")
+	var steady: Interactable = past.get_node("QuestProps/ChosenPot/Steady")
 	check(await until(func() -> bool: return steady.enabled and not player.input_locked, 10.0), "he can hold it steady")
 	player.global_position = Vector3(-4.55, -0.15, 7.4)
 	Engine.time_scale = 1.0
@@ -272,7 +296,7 @@ func _run() -> void:
 	var inset := Rect2(view.position + view.size * 0.04, view.size * 0.92)
 	var in_shot := true
 	var subjects: Array[Vector3] = [pot_root.global_position + Vector3.UP * FlowerPot.HEIGHT,
-		past.get_node("Garden/Compost/Earth").global_position]
+		past.get_node("House/Garden/Compost/Earth").global_position]
 	for skeleton: Skeleton3D in [rig, body_sk]:
 		subjects.append(skeleton.to_global(skeleton.get_bone_global_pose(skeleton.find_bone("Head")).origin))
 	for subject in subjects:
@@ -290,8 +314,9 @@ func _run() -> void:
 	check(await until(func() -> bool: return subtitle() == "Grandma: Thank you for holding that.", 80.0), "she thanks him")
 	check(grip_frames > 60 and wrist_error < 0.008, "both wrists follow the pot through the lift and set-down")
 	check(smallest_clay_gap > 0.0 and largest_contact_gap < 0.004 and is_finite(smallest_clay_gap), "both hands stay against the outside of the clay")
-	check(past.get_node("Garden/ChosenPot").global_position.distance_to(Vector3(0.85, 0.0, 6.45)) < 0.05, "the pot stands by the front door")
+	check(past.get_node("QuestProps/ChosenPot").global_position.distance_to(pot_spot) < 0.05, "the pot stands by the front door")
 	check(await until(func() -> bool: return SitPose.on(eleanor).influence > 0.99 and not interactor.locked and not player.input_locked, 20.0), "back on her bench; control back")
+	check(pot.flowers == 0 and left_door_pot.flowers == 0 and not beds.has_node("FrontGarden"), "the memory garden is still flowerless after Danny plants the seeds")
 	check(table_clearance > 0.25, "Grandma walks clear of the garden table on both trips")
 	check(is_finite(porch_clearance) and porch_clearance > 0.45, "Grandma and the pot clear the west porch post in both directions")
 	check(is_finite(return_hand_clearance) and return_hand_clearance > 0.19, "Grandma's palms swing outside her skirt on her way back")
@@ -308,7 +333,7 @@ func _run() -> void:
 
 	# the portrait, gently: back to a changed present
 	portrait.use.press()
-	var back_in_present := await wait_scene("Main")
+	var back_in_present := await wait_scene("PresentGarden")
 	check(back_in_present, "the touch takes him back to 2026")
 	if not back_in_present:
 		quit(fails)
@@ -316,8 +341,15 @@ func _run() -> void:
 	var main := current_scene
 	check(era.current == 0 and story.grandma_saved, "the present has changed: Grandma lived")
 	var reunion := main.get_node_or_null("Reunion")
-	check(reunion != null and reunion.get_node_or_null("Garden/FrontGarden") != null, "Grandma and her garden are in the present")
-	check(main.get_node_or_null("House/Exterior/Now") != null, "the house is still worn")
+	var garden: Node3D = main.get_node("House/Garden")
+	check(reunion != null and garden.get_node("FrontGarden").is_visible_in_tree(), "Grandma and the stage's flower beds are in the present")
+	check(garden.get_node("Pots/ByTheDoor3").global_position.is_equal_approx(door_pot_spot), "the present keeps the flowering pot in exactly the same place")
+	check(main.find_children("PottingBench", "", true, false).size() == 1, "one shared set of garden furniture")
+	check(garden.get_node("Pots/ByTheDoor3").flowers > 0 and not main.has_node("QuestProps"), "the same doorstep pot flowers in the present and the memory props retire")
+	var env: Environment = main.get_node("House/WorldEnvironment").environment
+	var foggy := (env.volumetric_fog_enabled and env.volumetric_fog_density > 0.0) or (env.fog_enabled and env.fog_density > 0.0)
+	check(main.has_node("House/RestoredGarden/IndoorDust") and not foggy, "the restored garden uses its midday light")
+	check(main.has_node("House/Exterior/Now/WindowDamage") and main.has_node("House/Neglect"), "the exterior and interior still need their own quests")
 	player = main.get_node("Player")
 	check(player.global_position.distance_to(Vector3(-4.1, 0, 3.2)) < 0.2 and player.input_locked, "back in front of the portrait")
 	portrait = get_first_node_in_group("family_portrait") as FamilyPortrait
@@ -385,15 +417,17 @@ func _run() -> void:
 	check(await until(func() -> bool: return subtitle() == "Grandma: Of course you can.", 10.0), "Can I stay a while? Of course you can.")
 	var sit: Interactable = reunion.get_node("Garden/SitSpot")
 	check(await until(func() -> bool: return sit.enabled and SitPose.on(eleanor2).influence > 0.99, 20.0), "she sits on her bench; he can sit with her")
+	check(eleanor2.global_position.distance_to(garden.get_node("Bench/Seat1").global_position) < 0.05, "Grandma sits on the shared bench")
 	sit.press()
 	check(await until(func() -> bool: return subtitle() == "Grandma: Always too many.", 90.0), "they talk about Maggie")
-	var bench: Node3D = reunion.get_node("Garden/Bench")
-	var bench_cam: Camera3D = bench.get_node("BenchCamera")
+	var bench: Node3D = garden.get_node("Bench")
+	var bench_cam: Camera3D = reunion.get_node("Garden/BenchCamera")
 	var top: Control = main.get_node("HUD/BarTop")
 	var bottom: Control = main.get_node("HUD/BarBottom")
 	check(bench_cam.current and bench.to_local(bench_cam.global_position).z < -1.0, "bench conversation seen from the front")
 	check(top.offset_bottom > 100 and bottom.offset_top < -100, "both black bars frame the bench")
-	check(player.get_node("Body").is_visible_in_tree() and SitPose.on(player).influence > 0.99, "Daniel is seated beside Grandma")
+	check(player.get_node("Body").is_visible_in_tree() and SitPose.on(player).influence > 0.99
+		and player.global_position.distance_to(garden.get_node("Bench/Seat2").global_position) < 0.05, "Daniel is seated beside Grandma")
 	var picture := Rect2(0.05, 0.13, 0.90, 0.73)
 	for person: Node3D in [player, eleanor2]:
 		var face := person.global_position + Vector3.UP * 1.20

@@ -4,20 +4,15 @@
 [ext_resource type="Script" path="res://scripts/walker_steps.gd" id="2_r"]
 [ext_resource type="Script" path="res://scripts/carried.gd" id="3_r"]
 [ext_resource type="Script" path="res://scripts/careful_carry.gd" id="4_r"]
-[ext_resource type="Script" path="res://scripts/flower_pot.gd" id="5_r"]
 [ext_resource type="Script" path="res://scripts/past_august_2001.gd" id="6_r"]
-[ext_resource type="PackedScene" path="res://scenes/house.tscn" id="7_r"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="8_r"]
+[ext_resource type="PackedScene" path="res://scenes/stages/03_grandfather.tscn" id="7_r"]
 [ext_resource type="PackedScene" path="res://assets/models/characters/ansel/ansel.glb" id="9_r"]
-[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="10_r"]
 [ext_resource type="Script" path="res://scripts/voiced_stage.gd" id="11_r"]
 [ext_resource type="Script" path="res://scripts/gesture.gd" id="12_r"]
 [ext_resource type="PackedScene" path="res://scenes/characters/grandmother.tscn" id="13_r"]
 [ext_resource type="PackedScene" path="res://scenes/characters/sive_venn.tscn" id="14_r"]
 [ext_resource type="PackedScene" path="res://scenes/characters/bram_venn.tscn" id="15_r"]
-[ext_resource type="PackedScene" path="res://scenes/props/garden_bench.tscn" id="16_r"]
 [ext_resource type="PackedScene" path="res://assets/models/small_wooden_table_01/small_wooden_table_01.gltf" id="17_r"]
-[ext_resource type="PackedScene" path="res://scenes/props/potting_bench.tscn" id="18_r"]
 [ext_resource type="PackedScene" path="res://scenes/props/watering_can.tscn" id="19_r"]
 [ext_resource type="PackedScene" path="res://scenes/props/flower.tscn" id="20_r"]
 [ext_resource type="PackedScene" path="res://assets/models/GothicBed_01/GothicBed_01.gltf" id="21_r"]
@@ -43,6 +38,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/knife_cut/knife_cut.wav" id="41_r"]
 [ext_resource type="AudioStream" path="res://assets/audio/pull_swell/pull_swell.wav" id="42_r"]
 [ext_resource type="PackedScene" path="res://assets/models/painted_wooden_stool/painted_wooden_stool.gltf" id="43_stool"]
+[ext_resource type="PackedScene" path="res://scenes/props/lit_wall_sconce.tscn" id="sconce"]
 
 [sub_resource type="StandardMaterial3D" id="M_wood"]
 albedo_color = Color(0.55, 0.4, 0.26, 1)
@@ -216,12 +212,14 @@ size = Vector3(0.5, 0.4, 0.5)
 [sub_resource type="BoxShape3D" id="B_calendar"]
 size = Vector3(0.14, 0.34, 0.28)
 
-[node name="PastAugust2001" type="Node3D"]
+[sub_resource type="BoxShape3D" id="DeskShape"]
+size = Vector3(0.92, 0.53, 0.44)
+
+[node name="PastAugust2001" instance=ExtResource("7_r")]
 script = ExtResource("6_r")
+childhood_memory = true
 
-[node name="House" parent="." instance=ExtResource("7_r")]
-
-[node name="Player" parent="." instance=ExtResource("8_r")]
+[node name="Player" parent="." index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, 2.9)
 view = 1
 third_person_speed = 1.0
@@ -249,8 +247,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="HUD" parent="." instance=ExtResource("10_r")]
 
 [node name="Marks" type="Node3D" parent="."]
 
@@ -348,6 +344,18 @@ rotation = Vector3(1.570796, 0.0, 0.034907)
 [node name="DannyAfternoon" type="Marker3D" parent="Marks"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.0, 0, 4.6)
 
+[node name="ClaireAfternoon" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.9, 0, 1.5)
+
+[node name="CounterEnd" type="Marker3D" parent="Marks"]
+position = Vector3(4.6, 0, 1.25)
+
+[node name="NorthAisle" type="Marker3D" parent="Marks"]
+position = Vector3(3.2, 0, 1.25)
+
+[node name="NearDoor" type="Marker3D" parent="Marks"]
+position = Vector3(2.3, 0, 2.4)
+
 [node name="ThomasDoor" type="Marker3D" parent="Marks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.2)
 
@@ -359,6 +367,21 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.0, 0, 3.1)
 
 [node name="HallDoor" type="Marker3D" parent="Marks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 3.0)
+
+[node name="HallCorner" type="Marker3D" parent="Marks"]
+position = Vector3(0.65, 0, 3.0)
+
+[node name="InsideTurn" type="Marker3D" parent="Marks"]
+position = Vector3(2.6, 0, 4.05)
+
+[node name="TableEndAisle" type="Marker3D" parent="Marks"]
+position = Vector3(2.30, 0, 3.50)
+
+[node name="ChairAisle" type="Marker3D" parent="Marks"]
+position = Vector3(3.1, 0, 4.6)
+
+[node name="PastChair" type="Marker3D" parent="Marks"]
+position = Vector3(4.6, 0, 4.96)
 
 [node name="ThomasTalk" type="Marker3D" parent="Marks"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.1, 0, 4.5)
@@ -379,7 +402,7 @@ position = Vector3(4.62, 0, 5.24)
 position = Vector3(2.76, 0, 3.77)
 
 [node name="DannyTable" type="Marker3D" parent="Marks"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.5, 0, 3.05)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.31, 0, 3.05)
 
 [node name="ThomasBeforeSeat" type="Marker3D" parent="Marks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 4.6)
@@ -475,73 +498,8 @@ shape = SubResource("B_person")
 
 [node name="Garden" type="Node3D" parent="."]
 
-[node name="Bench" parent="Garden" instance=ExtResource("16_r")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.6, -0.15, 9.3)
-
-[node name="SideTable" parent="Garden" instance=ExtResource("17_r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55, -0.15, 8.05)
-
-[node name="PottingBench" parent="Garden" instance=ExtResource("18_r")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.25, -0.15, 6.48)
-
 [node name="WateringCan" parent="Garden" instance=ExtResource("19_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, -0.15, 9.75)
-
-[node name="Pots" type="Node3D" parent="Garden"]
-
-[node name="Pot1" type="Node3D" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 6.45)
-script = ExtResource("5_r")
-flowers = 8
-pot_seed = 40
-
-[node name="Pot2" type="Node3D" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.13, 0, 6.66)
-script = ExtResource("5_r")
-flowers = 5
-pot_seed = 41
-
-[node name="Pot3" type="Node3D" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0, 6.47)
-script = ExtResource("5_r")
-flowers = 6
-pot_seed = 42
-
-[node name="Pot4" type="Node3D" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 0, 6.68)
-script = ExtResource("5_r")
-flowers = 4
-pot_seed = 43
-
-[node name="Pot5" type="Node3D" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0.49, 6.48)
-script = ExtResource("5_r")
-flowers = 5
-pot_seed = 44
-
-[node name="Pot6" type="Node3D" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 0.49, 6.52)
-script = ExtResource("5_r")
-flowers = 4
-pot_seed = 45
-
-[node name="Pot7" type="Node3D" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.12, -0.15, 8.4)
-script = ExtResource("5_r")
-flowers = 7
-pot_seed = 46
-
-[node name="Pot8" type="Node3D" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, -0.15, 9.25)
-script = ExtResource("5_r")
-flowers = 6
-pot_seed = 47
-
-[node name="Pot9" type="Node3D" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, -0.15, 9.7)
-script = ExtResource("5_r")
-flowers = 5
-pot_seed = 48
 
 [node name="Flower" parent="Garden" instance=ExtResource("20_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.5, 8.8)
@@ -583,7 +541,7 @@ scale = Vector3(1, 0.75, 1.35)
 mesh = SubResource("ScissorLoop")
 
 [node name="Jar" type="Node3D" parent="Garden"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55, 0.38, 8.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55, 0.3831, 7.96)
 script = ExtResource("4_r")
 bone = &"Chest"
 offset = Vector3(0, -0.14, 0.2)
@@ -633,6 +591,10 @@ initial_velocity_min = 0.5
 initial_velocity_max = 1.0
 
 [node name="Upstairs" type="Node3D" parent="."]
+
+[node name="LandingSconce" parent="Upstairs" instance=ExtResource("sconce")]
+position = Vector3(1.36, 4.48, 1.95)
+rotation_degrees = Vector3(0, -90, 0)
 
 [node name="TheirRoom" type="Node3D" parent="Upstairs"]
 
@@ -755,6 +717,17 @@ material = SubResource("M_lead")
 [node name="Desk" type="Node3D" parent="Upstairs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 3, 0.42)
 
+[node name="Table" parent="Upstairs/Desk" instance=ExtResource("17_r")]
+
+[node name="Collision" type="StaticBody3D" parent="Upstairs/Desk/Table"]
+
+[node name="Shape" type="CollisionShape3D" parent="Upstairs/Desk/Table/Collision"]
+position = Vector3(0, 0.265, 0)
+shape = SubResource("DeskShape")
+
+[node name="WritingLight" parent="Upstairs/Desk" instance=ExtResource("sconce")]
+position = Vector3(-0.13, 1.38, -0.27)
+
 [node name="Write" type="Area3D" parent="Upstairs/Desk"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.68, 0.02)
 script = ExtResource("1_r")
@@ -790,7 +763,7 @@ one_shot = false
 shape = SubResource("B_write")
 
 [node name="Drawer" type="Area3D" parent="Upstairs/Desk"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.3)
+position = Vector3(0, 0.4, 0.3)
 script = ExtResource("1_r")
 prompt = "Leave the letter and notebook"
 max_distance = 3.0
@@ -814,7 +787,7 @@ size = Vector3(0.21, 0.002, 0.28)
 material = SubResource("M_paper")
 
 [node name="Drawings" type="Node3D" parent="Upstairs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 4.15, 0.07)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 4.15, 0.12)
 
 [node name="Sheet1" type="CSGBox3D" parent="Upstairs/Drawings"]
 transform = Transform3D(1.000, -0.060, 0, 0.060, 1.000, 0, 0, 0, 1, -0.3, 0.05, 0)
@@ -882,6 +855,10 @@ one_shot = false
 shape = SubResource("B_listen")
 
 [node name="Kitchen" type="Node3D" parent="."]
+
+[node name="KitchenSconce" parent="Kitchen" instance=ExtResource("sconce")]
+position = Vector3(5.56, 1.68, 5.85)
+rotation_degrees = Vector3(0, 180, 0)
 
 [node name="TrayTable" parent="Kitchen" instance=ExtResource("17_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 5.45)
