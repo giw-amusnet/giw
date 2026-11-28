@@ -15,6 +15,12 @@ enum View { FIRST_PERSON, THIRD_PERSON }
 @export var third_person_speed := 1.2
 
 const WALK_ANIM_SPEED := 0.97  # m/s the UAL "Walk" clip travels at normal speed (measured from its root-motion version)
+const STEPS_WOOD := preload("res://assets/audio/footsteps/steps_wood.tres")
+const STEPS_GRASS := preload("res://assets/audio/footsteps/steps_grass.tres")
+const STEPS_CONCRETE := preload("res://assets/audio/footsteps/steps_concrete.tres")
+
+## Metres walked between footstep sounds.
+@export var stride := 0.8
 
 ## On during cutscenes: no walking or looking.
 var input_locked := false
@@ -26,6 +32,8 @@ var input_locked := false
 @onready var _anim: AnimationTree = $Body/AnimationTree
 @onready var _interactor: Interactor = $Camera3D/Interactor  # intro.gd and the HUD hold on to this node
 @onready var _spring: SpringArm3D = $CameraPivot/SpringArm3D
+@onready var _steps: AudioStreamPlayer = $Footsteps
+var _walked := 0.0  # metres since the last footstep
 
 
 func _ready() -> void:
@@ -93,6 +101,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = dir.x * move_speed
 	velocity.z = dir.z * move_speed
 	move_and_slide()
+	_footsteps(delta)
 	if view == View.THIRD_PERSON:
 		if dir.length() > 0.1:
 			var target_yaw := atan2(-dir.x, -dir.z)  # body's front is -Z
@@ -103,3 +112,29 @@ func _physics_process(delta: float) -> void:
 		_anim.set("parameters/locomotion/blend_position", blend)
 		_anim.set("parameters/walk_speed/scale", lerpf(1.0, third_person_speed / WALK_ANIM_SPEED, blend))
 		_interactor.reach_offset = _spring.get_hit_length()  # the camera is this far behind the player
+
+
+func _footsteps(delta: float) -> void:
+	var v := get_real_velocity()
+	var ground_speed := Vector2(v.x, v.z).length()
+	if not is_on_floor() or ground_speed < 0.1:
+		_walked = stride * 0.7  # the first step lands soon after starting to walk
+		return
+	_walked += ground_speed * delta
+	if _walked < stride:
+		return
+	_walked = 0.0
+	var s := _floor_sound()
+	if _steps.stream != s:
+		_steps.stream = s
+	_steps.play()
+
+
+# shortcut: surface is guessed from position (house footprint, porch, basement depth), not the floor itself; tag floors with metadata if surfaces get more varied (rugs, tiles).
+func _floor_sound() -> AudioStream:
+	var p := global_position
+	if p.y < -0.5:
+		return STEPS_CONCRETE  # basement
+	var in_house := absf(p.x) < 7.0 and absf(p.z) < 6.0
+	var on_porch := absf(p.x) < 1.7 and p.z > 6.0 and p.z < 8.1
+	return STEPS_WOOD if in_house or on_porch else STEPS_GRASS

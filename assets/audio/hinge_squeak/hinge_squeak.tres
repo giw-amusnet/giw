@@ -1,0 +1,11 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" uid="uid://cnii70vsyv24s" path="res://assets/audio/hinge_squeak/hinge_1.ogg" id="1"]
+[ext_resource type="AudioStream" uid="uid://dvjfpx15m4yww" path="res://assets/audio/hinge_squeak/hinge_2.ogg" id="2"]
+
+[resource]
+random_pitch = 1.1
+random_volume_offset_db = 4.0
+streams_count = 2
+stream_0/stream = ExtResource("1")
+stream_1/stream = ExtResource("2")

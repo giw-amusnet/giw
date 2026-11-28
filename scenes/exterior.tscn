@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/stony_dirt_path/stony_dirt_path_nor.jpg" id="17_gcgnj"]
 [ext_resource type="Texture2D" path="res://assets/textures/stony_dirt_path/stony_dirt_path_rough.jpg" id="18_phavq"]
 [ext_resource type="Script" path="res://scripts/interactable.gd" id="19_mns0o"]
-[ext_resource type="AudioStream" path="res://assets/audio/door_locked/door_locked.wav" id="20_b2iou"]
+[ext_resource type="AudioStream" uid="uid://t5gt77130dtr" path="res://assets/audio/door_locked/door_locked.ogg" id="20_b2iou"]
 [ext_resource type="Script" path="res://scripts/bare_tree.gd" id="21_y6hv1"]
 [ext_resource type="Texture2D" path="res://assets/textures/pine_bark/pine_bark_diff.jpg" id="22_53s1t"]
 [ext_resource type="Texture2D" path="res://assets/textures/pine_bark/pine_bark_nor.jpg" id="23_bqavu"]
@@ -36,7 +36,9 @@
 [ext_resource type="Texture2D" path="res://assets/textures/wood_peeling_paint_weathered/wood_peeling_paint_weathered_diff.jpg" id="34_dgrd8"]
 [ext_resource type="Texture2D" path="res://assets/textures/wood_peeling_paint_weathered/wood_peeling_paint_weathered_nor.jpg" id="35_ad8dc"]
 [ext_resource type="Texture2D" path="res://assets/textures/wood_peeling_paint_weathered/wood_peeling_paint_weathered_rough.jpg" id="36_pesvf"]
-[ext_resource type="AudioStream" path="res://assets/audio/wind_loop/wind_loop.wav" id="37_68nrq"]
+[ext_resource type="AudioStream" uid="uid://o8mqr04nigji" path="res://assets/audio/wind_loop/wind_loop.ogg" id="37_68nrq"]
+[ext_resource type="Script" path="res://scripts/random_sound.gd" id="90_rsnd"]
+[ext_resource type="AudioStream" path="res://assets/audio/hinge_squeak/hinge_squeak.tres" id="91_hinge"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lerav"]
 albedo_color = Color(0.55, 0.55, 0.53, 1)
@@ -1868,5 +1870,14 @@ material = SubResource("FogMaterial_op8gh")
 stream = ExtResource("37_68nrq")
 volume_db = -9.0
 autoplay = true
+
+[node name="GateHinge" type="AudioStreamPlayer3D" parent="Now/Fence/Gate" groups=["ambience"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+stream = ExtResource("91_hinge")
+volume_db = -10.0
+unit_size = 4.0
+script = ExtResource("90_rsnd")
+min_gap = 12.0
+max_gap = 35.0
 
 [node name="Then" type="Node3D" parent="." unique_id=138306092 groups=["era_then"]]

@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_003/concrete_wall_003_rough.jpg" id="4_nwv06"]
 [ext_resource type="ArrayMesh" path="res://assets/models/six_panel_door/six_panel_door.obj" id="5_513mb"]
 [ext_resource type="Script" path="res://scripts/interactable.gd" id="9_interactable"]
+[ext_resource type="AudioStream" path="res://assets/audio/door_creak/door_creak.tres" id="10_creak"]
+[ext_resource type="AudioStream" uid="uid://cvqljo77yushe" path="res://assets/audio/door_shut/door_shut.ogg" id="11_shut"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2s2so"]
 albedo_color = Color(0.82, 0.8, 0.74, 1)
@@ -170,3 +172,15 @@ script = ExtResource("9_interactable")
 [node name="Shape" type="CollisionShape3D" parent="LeafBody/Interactable"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.025, 0)
 shape = SubResource("BoxShape3D_use")
+
+[node name="Creak" type="AudioStreamPlayer3D" parent="Hinge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+stream = ExtResource("10_creak")
+volume_db = -4.0
+unit_size = 3.0
+
+[node name="Shut" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1, 0)
+stream = ExtResource("11_shut")
+volume_db = -2.0
+unit_size = 3.0

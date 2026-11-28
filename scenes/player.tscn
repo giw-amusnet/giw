@@ -89,3 +89,7 @@ margin = 0.15
 
 [node name="ThirdPersonCamera" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=372187231]
 fov = 70.0
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="."]
+volume_db = -8.0
+max_polyphony = 2
