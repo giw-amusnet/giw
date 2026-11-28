@@ -15,10 +15,19 @@
 [ext_resource type="PackedScene" path="res://scenes/props/potting_bench.tscn" id="13_r"]
 [ext_resource type="PackedScene" path="res://scenes/props/watering_can.tscn" id="14_r"]
 [ext_resource type="PackedScene" path="res://scenes/props/tear_calendar.tscn" id="15_r"]
-[ext_resource type="PackedScene" path="res://assets/models/small_wooden_table_01/small_wooden_table_01.gltf" id="16_r"]
-[ext_resource type="PackedScene" path="res://assets/models/painted_wooden_chair_02/painted_wooden_chair_02.gltf" id="17_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/garden_side_table.tscn" id="16_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/workshop_phone.tscn" id="17_phone"]
 [ext_resource type="AudioStream" path="res://assets/audio/pull_swell/pull_swell.wav" id="18_r"]
 [ext_resource type="PackedScene" path="res://scenes/props/wooden_bird.tscn" id="19_r"]
+[ext_resource type="Script" path="res://scripts/gesture.gd" id="20_gesture"]
+
+[sub_resource type="StandardMaterial3D" id="Material_peg"]
+albedo_color = Color(0.96, 0.75, 0.41, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Material_bore"]
+albedo_color = Color(0.25, 0.14, 0.075, 1)
+roughness = 1.0
 
 [sub_resource type="Shader" id="Shader_1"]
 code = "shader_type canvas_item;
@@ -47,6 +56,10 @@ roughness = 0.45
 [sub_resource type="BoxShape3D" id="BoxShape3D_arthur"]
 size = Vector3(0.7, 1.4, 0.8)
 
+[sub_resource type="CapsuleShape3D" id="ArthurBody"]
+radius = 0.255
+height = 1.4
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_take"]
 size = Vector3(0.5, 0.85, 0.3)
 
@@ -64,8 +77,8 @@ script = ExtResource("1_r")
 [node name="Player" parent="." instance=ExtResource("3_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, 2.9)
 view = 1
+eye_height = 1.0
 third_person_speed = 1.0
-walk_clip_speed = 0.85
 body_scene = ExtResource("4_r")
 
 [node name="Steps" type="AudioStreamPlayer3D" parent="Player"]
@@ -86,6 +99,21 @@ mouse_filter = 2
 
 [node name="HUD" parent="." instance=ExtResource("5_r")]
 
+[node name="FitMeter" type="ProgressBar" parent="HUD"]
+visible = false
+anchor_left = 0.42
+anchor_top = 0.84
+anchor_right = 0.58
+anchor_bottom = 0.84
+offset_bottom = 10.0
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+show_percentage = false
+
+[node name="Gesture" type="Node" parent="."]
+script = ExtResource("20_gesture")
+
 [node name="Marks" type="Node3D" parent="."]
 
 [node name="ChildStart" type="Marker3D" parent="Marks"]
@@ -98,22 +126,49 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.52, 0.62)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 0.95, 1.3)
 
 [node name="ArthurStool" type="Marker3D" parent="Marks"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.42, -0.126, -2.45)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.00, -0.126, -2.12)
 
 [node name="ArthurBench" type="Marker3D" parent="Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.95, -0.126, -2.42)
-
-[node name="ArthurChair" type="Marker3D" parent="Marks"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.2, -0.126, -2)
+position = Vector3(10.86, -0.126, -2.22)
 
 [node name="DannyBench" type="Marker3D" parent="Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, -0.126, -2.4)
+position = Vector3(11.37, -0.126, -2.53)
+
+[node name="DannyShow" type="Marker3D" parent="Marks"]
+position = Vector3(11.06, -0.126, -1.62)
+
+[node name="DannyClamp" type="Marker3D" parent="Marks"]
+position = Vector3(11.31, -0.126, -2.53)
+
+[node name="BirdShelf" type="Marker3D" parent="Marks"]
+position = Vector3(10.95, -0.126, -2.516)
+
+[node name="ClampShelf" type="Marker3D" parent="Marks"]
+position = Vector3(11.38, -0.126, -2.516)
+
+[node name="Aisle" type="Node3D" parent="Marks"]
+
+[node name="Outside" type="Marker3D" parent="Marks/Aisle"]
+position = Vector3(11.0, -0.126, 0.18)
+
+[node name="Door" type="Marker3D" parent="Marks/Aisle"]
+position = Vector3(11.0, -0.126, -1.38)
+
+[node name="Left" type="Marker3D" parent="Marks/Aisle"]
+position = Vector3(10.10, -0.126, -1.42)
+
+[node name="Right" type="Marker3D" parent="Marks/Aisle"]
+position = Vector3(11.52, -0.126, -1.66)
+
+[node name="BenchEnd" type="Marker3D" parent="Marks/Aisle"]
+position = Vector3(10.35, -0.126, -2.46)
 
 [node name="BirdOnBench" type="Marker3D" parent="Marks"]
-transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, 11.45, 0.746, -2.9)
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, 11.45, 0.746, -2.918)
 
-[node name="ClampOnChair" type="Marker3D" parent="Marks"]
-transform = Transform3D(0.5, 0, -0.87, 0, 1, 0, 0.87, 0, 0.5, 10.62, 0.335, -1.62)
+[node name="ClampOnBench" type="Marker3D" parent="Marks"]
+position = Vector3(11.13, 0.746, -2.86)
+rotation = Vector3(0, 1.5707963, 0)
 
 [node name="Stage" type="Node" parent="." node_paths=PackedStringArray("marks", "hud")]
 script = ExtResource("6_r")
@@ -123,6 +178,15 @@ hud = NodePath("../HUD")
 
 [node name="Arthur" parent="." instance=ExtResource("7_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 10.42, -0.126, -2.45)
+
+[node name="Solid" type="AnimatableBody3D" parent="Arthur"]
+collision_layer = 4
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Shape" type="CollisionShape3D" parent="Arthur/Solid"]
+position = Vector3(0, 0.70, -0.19)
+shape = SubResource("ArthurBody")
 
 [node name="Steps" type="AudioStreamPlayer3D" parent="Arthur"]
 script = ExtResource("8_r")
@@ -140,8 +204,42 @@ shape = SubResource("BoxShape3D_arthur")
 
 [node name="Workshop" type="Node3D" parent="."]
 
-[node name="Bird" parent="Workshop" instance=ExtResource("19_r")]
+[node name="BenchHand" type="Marker3D" parent="Workshop"]
+
+[node name="Elbow" type="Marker3D" parent="Workshop"]
+
+[node name="RepairCamera" type="Camera3D" parent="Workshop"]
+fov = 45.0
+near = 0.02
+
+[node name="BenchLight" type="OmniLight3D" parent="Workshop/RepairCamera"]
+visible = false
+position = Vector3(-0.15, 0.11, -0.13)
+light_color = Color(1, 0.89, 0.74, 1)
+light_energy = 0.55
+omni_range = 0.75
+
+[node name="Bird" parent="Workshop" node_paths=PackedStringArray("grip") instance=ExtResource("19_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.05, 0.047, -2.86)
+bone = &"RightMiddleProximal"
+grip = NodePath("Grip")
+
+[node name="Grip" type="Marker3D" parent="Workshop/Bird"]
+position = Vector3(0.012, 0.065, 0.040)
+
+[node name="Peg" type="CSGCylinder3D" parent="Workshop/Bird/WingMended"]
+visible = false
+position = Vector3(0, 0.01, -0.01)
+material = SubResource("Material_peg")
+radius = 0.0042
+height = 0.012
+
+[node name="PegHole" type="CSGTorus3D" parent="Workshop/Bird/Wing"]
+position = Vector3(0, 0.004, -0.01)
+scale = Vector3(1, 0.3, 1)
+material = SubResource("Material_bore")
+inner_radius = 0.0043
+outer_radius = 0.0058
 
 [node name="Take" type="Area3D" parent="Workshop/Bird"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.273, 0.28)
@@ -175,10 +273,14 @@ max_distance = 3.0
 [node name="Shape" type="CollisionShape3D" parent="Workshop/Hold"]
 shape = SubResource("BoxShape3D_bench")
 
-[node name="Clamp" type="Node3D" parent="Workshop"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.55, 0.047, -2.88)
+[node name="Clamp" type="Node3D" parent="Workshop" node_paths=PackedStringArray("grip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.55, 0.047, -2.84)
 script = ExtResource("10_r")
-offset = Vector3(0.02, -0.08, -0.12)
+bone = &"RightMiddleProximal"
+grip = NodePath("Grip")
+
+[node name="Grip" type="Marker3D" parent="Workshop/Clamp"]
+position = Vector3(-0.09, 0.048, 0.08)
 
 [node name="Bar" type="CSGBox3D" parent="Workshop/Clamp"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.008, 0)
@@ -211,8 +313,9 @@ max_distance = 3.0
 [node name="Shape" type="CollisionShape3D" parent="Workshop/Clamp/Take"]
 shape = SubResource("BoxShape3D_take")
 
-[node name="HenryChair" parent="Workshop" instance=ExtResource("17_r")]
-transform = Transform3D(0.5, 0, -0.87, 0, 1, 0, 0.87, 0, 0.5, 10.62, -0.126, -1.62)
+[node name="Phone" parent="Workshop" instance=ExtResource("17_phone")]
+position = Vector3(10.32, 0.746, -2.95)
+rotation = Vector3(0, -0.16, 0)
 
 [node name="Calendar" parent="Workshop" instance=ExtResource("15_r")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 12.6, 1.1, -1.75)
@@ -226,20 +329,6 @@ one_shot = false
 [node name="Shape" type="CollisionShape3D" parent="Workshop/Calendar/Look"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0.06)
 shape = SubResource("BoxShape3D_calendar")
-
-[node name="Marks" type="Node3D" parent="Workshop"]
-
-[node name="WingLeft" type="Marker3D" parent="Workshop/Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.4, 0.8, -2.84)
-
-[node name="WingRight" type="Marker3D" parent="Workshop/Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.52, 0.8, -2.84)
-
-[node name="ElbowLeft" type="Marker3D" parent="Workshop/Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.15, 0.5, -2.3)
-
-[node name="ElbowRight" type="Marker3D" parent="Workshop/Marks"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.85, 0.5, -2.3)
 
 [node name="Garden" type="Node3D" parent="."]
 
@@ -282,13 +371,13 @@ soil = 0.9
 pot_seed = 4
 
 [node name="Bench1" type="Node3D" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0.71, 6.48)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0.49, 6.48)
 script = ExtResource("11_r")
 soil = 1.0
 pot_seed = 5
 
 [node name="Bench2" type="Node3D" parent="Garden/Pots"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 0.71, 6.52)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 0.49, 6.52)
 script = ExtResource("11_r")
 soil = 0.8
 pot_seed = 6
@@ -297,5 +386,6 @@ pot_seed = 6
 
 [node name="Swell" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("18_r")
-volume_db = -8.0
+volume_db = -7.0
 pitch_scale = 0.8
+bus = &"Effects"

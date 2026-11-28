@@ -57,6 +57,8 @@ func _run() -> void:
 	await frames(5)
 	var apt := current_scene
 	check(apt != null and apt.name == "Apartment", "apartment loaded")
+	var score: AudioStreamPlayer = root.get_node("GameplayMusic")
+	var playback := score.get_stream_playback()
 	var player: CharacterBody3D = apt.get_node("Player")
 	var cam: Camera3D = player.get_node("Camera3D")
 	var interactor: Interactor = player.get_node("Camera3D/Interactor")
@@ -86,7 +88,7 @@ func _run() -> void:
 	check(not player.input_locked and not interactor.locked, "control handed over after the opening")
 	await create_timer(0.4).timeout
 	check((hud.get_node("BarTop") as Control).offset_bottom < 1.0, "cinematic bars gone")
-	check(absf(cam.position.y - 1.6) < 0.01, "standing (eye %.2f)" % cam.position.y)
+	check(absf(cam.position.y - player.eye_height) < 0.01, "standing (eye %.2f)" % cam.position.y)
 	check(envelope.global_position.distance_to(apt.get_node("Hall/EnvelopeRest").global_position) < 0.01 and start_z > 4.4,
 		"envelope slid in under the door to the shoe")
 	check(pickup.enabled, "envelope can be picked up")
@@ -116,7 +118,7 @@ func _run() -> void:
 		var spot := a.global_position + (Vector3(0, 0, 0) if t != "Window/Look" else Vector3.ZERO)
 		var best := Vector3.ZERO
 		for c: Vector3 in [Vector3(-0.15, 0, -0.55), Vector3(-1.4, 0, 0.9), Vector3(1.6, 0, 0.2), Vector3(-0.2, 0, -0.5), Vector3(-1.5, 0, -0.6), Vector3(1.2, 0, -1.2), Vector3(-1.8, 0, 1.4)]:
-			var eye := c + Vector3(0, 1.6, 0)
+			var eye: Vector3 = c + Vector3.UP * player.eye_height
 			if eye.distance_to(spot) < 2.0 and (best == Vector3.ZERO or eye.distance_to(spot) < best.distance_to(spot) + 1.6 * 0.0):
 				best = c
 		player.global_position = best
@@ -232,6 +234,8 @@ func _run() -> void:
 	await frames(10)
 	check(current_scene != null and current_scene.name == "Main", "arrived: the house scene (%s)" % (current_scene.name if current_scene else "none"))
 	check(not root.get_node("Transition").busy, "transition finished")
+	check(score.playing and playback != null and score.get_stream_playback() == playback,
+		"the same music playback continues from the flat through the drive to Bellwash")
 	if current_scene and current_scene.name == "Main":
 		var p := current_scene.get_node("Player") as Node3D
 		check(p.global_position.z > 17.5, "standing by the gate")

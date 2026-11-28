@@ -9,6 +9,7 @@ const KITCHEN_PENDANT := preload("res://scenes/props/kitchen_pendant.tscn")
 
 
 static func apply(house: Node3D) -> void:
+	house.get_node("Doors/FrontDoor").weathered_wood = false
 	var exterior := house.get_node("Exterior")
 	var shell := exterior.get_node("Shell")
 	var cladding := shell.get_node("Cladding")

@@ -58,6 +58,7 @@ func _ready() -> void:
 	env.environment = menu_environment
 	$House/MorningSun.visible = false
 	$House/Exterior/Now/Car.visible = false  # Daniel hasn't come yet
+	$House/Exterior/Now/Wind.stop()  # The menu fades its own copy of the same wind loop.
 	_home = _camera.global_transform
 	_target = $LookAt.global_position
 	_t = drift_period * 0.25  # start mid-sway, already moving

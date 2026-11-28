@@ -61,9 +61,13 @@ func _run() -> void:
 	var menu := current_scene
 	check(menu != null and menu.name == "MainMenu", "main menu loaded")
 	var music: AudioStreamPlayer = menu.get_node("Music")
+	var score: AudioStreamPlayer = root.get_node("GameplayMusic")
 	check(music.playing, "menu music plays")
 	check((music.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD, "menu music loops")
-	check(menu.get_node("Wind").playing, "wind plays under it")
+	check(music.stream.resource_path == "res://assets/audio/menu_theme/menu_theme.wav" and not score.playing,
+		"the title has its own music")
+	check(menu.get_node("Wind").playing and not menu.get_node("House/Exterior/Now/Wind").playing,
+		"one wind loop plays under the title music")
 	check(not menu.get_node("House/Exterior/Now/Car").visible, "Daniel's car isn't at the house yet")
 	check(menu.find_children("Gate", "", true, false).filter(func(g: Node) -> bool: return g.is_visible_in_tree()).size() == 1, "one gate in sight (the dark house hides the old fence)")
 	check(menu.get_node_or_null("House/Exterior/Fence/Gate") != null, "the fence and its gate are there in 2026")
@@ -111,6 +115,9 @@ func _run() -> void:
 	check(black.color.a > 0.15 and black.color.a < 0.95, "Play fades to black gradually (%.2f after 1.5 s)" % black.color.a)
 	check(play.disabled, "the menu can't be used again while it fades")
 	check(await arrive(FLAT, 15.0), "Play arrives in the flat")
+	check(score.playing and score.stream.resource_path == "res://assets/audio/theme_music/05-Between-the-Rings.wav",
+		"Between the Rings starts in the flat")
+	score.seek(score.stream.get_length() - 0.25)
 	check(not story.grandma_saved and not story.visited_past and not story.door_unlocked, "a new game starts with Story reset")
 
 	# --- pause in the flat, during the opening cutscene ---
@@ -119,8 +126,10 @@ func _run() -> void:
 	var fade: ColorRect = flat.get_node("HUD/Fade")
 	var yaw0 := player.rotation.y
 	await wait(3.0)
+	check(score.playing and score.get_playback_position() < 5.0, "the gameplay track wraps past its end")
 	await esc()
 	check(paused, "Esc pauses the game")
+	check(score.stream_paused, "the score pauses with the scene")
 	check(pause.visible and pause.is_open, "the pause menu shows")
 	check(pause.get_node("Card/Text/Place").text == "Brinport", "it says where: Brinport")
 	check(pause.get_node("Card/Text/Date").text == "24 November 2026", "and when: 24 November 2026")
@@ -133,6 +142,7 @@ func _run() -> void:
 	check(is_equal_approx(player.rotation.y, yaw0), "the cutscene doesn't move on while paused")
 	await esc()
 	check(not paused, "Esc again resumes")
+	check(score.playing and not score.stream_paused, "the score resumes with the scene")
 	await wait(0.5)
 	check(not pause.visible, "the pause menu has gone")
 	await wait(0.5)
@@ -154,11 +164,13 @@ func _run() -> void:
 	check(await arrive(MENU, 15.0), "Exit goes back to the main menu")
 	check(not paused and Engine.time_scale == 1.0, "not paused and normal speed in the menu")
 	check(not pause.visible, "the pause menu is hidden in the menu")
+	await wait(1.0)  # Era removes the past dressing at the end of the scene-change frame.
 	check(root.get_node("Era").current == 0 and is_instance_valid(current_scene.get_node_or_null("House/Exterior/Now")), "the menu is in 2026 after leaving the past")
 	var then_dressing := current_scene.get_node_or_null("House/Exterior/Then")
 	check(then_dressing == null or then_dressing.is_queued_for_deletion(), "no 2001 dressing in the menu (gone, or going at the end of this frame)")
 	await wait(1.0)
 	check(current_scene.get_node("Music").playing, "the menu music plays again")
+	check(not score.playing, "the gameplay score stops on returning to the title")
 
 	print("DONE fails=%d" % fails)
 	quit(fails)

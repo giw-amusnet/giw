@@ -31,6 +31,9 @@ var travel := 0.0
 ## How far the hand has moved since E went down, and the fastest it went (widths per second).
 var pull := Vector2.ZERO
 var peak := 0.0
+## Fastest downward stroke during this press, in work-area widths per real second.
+var peak_down := 0.0
+var _down_speed := 0.0
 ## How fast the hand is moving now (widths per second, smoothed).
 var speed := 0.0
 
@@ -63,6 +66,8 @@ func reset() -> void:
 	travel = 0.0
 	pull = Vector2.ZERO
 	peak = 0.0
+	peak_down = 0.0
+	_down_speed = 0.0
 	_dir = Vector2.ZERO
 	_moved = Vector2.ZERO
 
@@ -86,6 +91,8 @@ func _process(delta: float) -> void:
 		held = true
 		pull = Vector2.ZERO
 		peak = 0.0
+		peak_down = 0.0
+		_down_speed = 0.0
 		_dir = Vector2.ZERO
 		pressed.emit()
 	elif held and not down:
@@ -94,6 +101,8 @@ func _process(delta: float) -> void:
 	delta /= maxf(Engine.time_scale, 0.01)  # a hand's speed is in real seconds
 	speed = lerpf(speed, _moved.length() / maxf(delta, 0.001), 1.0 - exp(-14.0 * delta))
 	if held:
+		_down_speed = lerpf(_down_speed, maxf(_moved.y, 0.0) / maxf(delta, 0.001), 1.0 - exp(-14.0 * delta))
+		peak_down = maxf(peak_down, _down_speed)
 		pull += _moved
 		travel += _moved.length()
 		peak = maxf(peak, speed)

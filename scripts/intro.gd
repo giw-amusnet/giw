@@ -45,7 +45,6 @@ const HINT_AFTER := 45.0
 @onready var _hud: CanvasLayer = $"../HUD"
 @onready var _stage: Stage = $"../Stage"
 @onready var _girl: Node3D = $"../Girl"
-@onready var _girl_flower: Node3D = $"../Girl/Flower"
 @onready var _front: Node3D = $"../House/Doors/FrontDoor"
 @onready var _door: Interactable = get_tree().get_first_node_in_group(&"intro_door")
 @onready var _portrait: FamilyPortrait = get_tree().get_first_node_in_group(&"family_portrait")
@@ -63,7 +62,6 @@ var _base_fov: float
 var _regret_shown := 0
 var _idle := 0.0
 var _hinted := false
-var _watching := false  # Daniel's view follows the girl while she comes in past him
 
 
 func _ready() -> void:
@@ -113,13 +111,6 @@ func _process(delta: float) -> void:
 				_hud.say(HINT)
 
 
-func _physics_process(_delta: float) -> void:
-	if _watching:
-		var look := _look_angles(_camera.global_position, _girl.global_position + Vector3(0, 0.8, 0))
-		_player.rotation.y = lerp_angle(_player.rotation.y, look.x, 0.07)
-		_camera.rotation.x = lerpf(_camera.rotation.x, look.y, 0.07)
-
-
 func _unhandled_input(event: InputEvent) -> void:
 	# debug builds: F9 jumps straight into the past
 	if OS.is_debug_build() and event is InputEventKey and event.pressed and event.keycode == KEY_F9 and not Story.grandma_saved:
@@ -152,11 +143,10 @@ func _on_front_door() -> void:
 
 
 ## She is already in the house when he opens the door: in the living room, by the fireplace, looking up at the
-## photograph, out of sight from the porch.
+## photograph, out of sight from the porch, empty-handed.
 func _girl_waits() -> void:
 	_stage.stand(_girl, &"GirlCabinet")
 	_stage.face(_girl, _portrait.global_position, 0.01)
-	_girl_flower.carry(_girl)
 	_girl.visible = true
 
 
@@ -171,12 +161,12 @@ func _inside() -> void:
 	if not _girl.visible:
 		_girl_waits()
 	await _stage.wait(0.6)
-	_watching = true  # his view drifts to her
+	_player.frame_subject(_girl, 0.8)  # his view drifts to her
 	await _stage.wait(1.6)
 	await _stage.face(_girl, _camera.global_position, 0.8).finished
 	await _stage.line(ASK)
 	await _stage.ghost_line(THIS_WAY)
-	_watching = false
+	_player.clear_focus()
 	_stage.face(_girl, _portrait.global_position, 0.8)
 	beat = Beat.FOLLOW
 	_lock(false)
@@ -185,11 +175,14 @@ func _inside() -> void:
 ## He comes into the room after her: she points up at the photograph.
 func _show_portrait() -> void:
 	beat = Beat.SHOWN
+	_player.frame_subject(_girl, 0.8)
+	await _stage.wait(0.6)
 	_stage.face(_girl, _portrait.global_position, 0.4)
 	var point := _stage.reach(_girl, "Right", $"../Marks/GirlPoint", $"../Marks/GirlPointElbow", 0.5)
 	await _stage.ghost_line(THERE)
 	await _stage.line(KNOW)
 	_stage.release(point, 0.6)
+	_player.clear_focus()
 	_portrait.use.mode = Interactable.Mode.PRESS
 	_portrait.use.prompt = "Look at the photograph"
 	_portrait.use.one_shot = false

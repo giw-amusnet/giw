@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/small_wooden_table_01/small_wooden_table_01.gltf" id="1_table"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_table"]
+size = Vector3(0.916, 0.533, 0.44)
+
+[node name="SideTable" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_table")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.2665, 0)
+shape = SubResource("BoxShape_table")

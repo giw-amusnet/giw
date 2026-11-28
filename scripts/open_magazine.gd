@@ -6,6 +6,12 @@ extends "res://scripts/carried.gd"
 const PAGE := Vector2(0.21, 0.27)
 
 @export var page := Magazine.COSMOS
+var _hinges: Array[Node3D] = []
+var fold_degrees := 12.0:
+	set(value):
+		fold_degrees = value
+		for i in _hinges.size():
+			_hinges[i].rotation.y = deg_to_rad(value if i == 0 else -value)
 
 
 func _ready() -> void:
@@ -32,7 +38,8 @@ func _ready() -> void:
 		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		m.material_override = mat
 		var hinge := Node3D.new()
-		hinge.rotation.y = side * deg_to_rad(-12.0)
+		hinge.rotation.y = side * deg_to_rad(-fold_degrees)
+		_hinges.append(hinge)
 		holder.add_child(hinge)
 		m.position = Vector3(side * PAGE.x / 2.0, 0, 0)
 		hinge.add_child(m)

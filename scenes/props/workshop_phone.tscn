@@ -1,0 +1,169 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="1_use"]
+[ext_resource type="AudioStream" path="res://assets/audio/phone_ring/phone_ring.wav" id="2_ring"]
+
+[sub_resource type="StandardMaterial3D" id="Ivory"]
+albedo_color = Color(0.66, 0.62, 0.51, 1)
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="Charcoal"]
+albedo_color = Color(0.095, 0.092, 0.077, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Keys"]
+albedo_color = Color(0.36, 0.35, 0.30, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Green"]
+albedo_color = Color(0.22, 0.7, 0.36, 1)
+emission_enabled = true
+emission = Color(0.12, 0.69, 0.24, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="BoxMesh" id="Key"]
+material = SubResource("Keys")
+size = Vector3(0.018, 0.006, 0.011)
+
+[sub_resource type="BoxMesh" id="Slot"]
+material = SubResource("Charcoal")
+size = Vector3(0.053, 0.001, 0.0025)
+
+[sub_resource type="BoxShape3D" id="AnswerShape"]
+size = Vector3(0.31, 0.22, 0.23)
+
+[node name="WorkshopPhone" type="Node3D"]
+
+[node name="Base" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.023, 0)
+size = Vector3(0.235, 0.046, 0.178)
+material = SubResource("Ivory")
+
+[node name="Panel" type="Node3D" parent="."]
+position = Vector3(0, 0.053, 0)
+rotation = Vector3(0.18, 0, 0)
+
+[node name="Face" type="CSGBox3D" parent="Panel"]
+position = Vector3(0, -0.009, 0)
+size = Vector3(0.228, 0.018, 0.169)
+material = SubResource("Ivory")
+
+[node name="Grip" type="CSGSphere3D" parent="Panel"]
+position = Vector3(-0.057, 0.032, 0)
+scale = Vector3(0.48, 0.35, 1)
+radius = 0.074
+radial_segments = 18
+rings = 8
+material = SubResource("Charcoal")
+
+[node name="Ear" type="CSGSphere3D" parent="Panel"]
+position = Vector3(-0.057, 0.028, -0.061)
+scale = Vector3(1, 0.73, 1)
+radius = 0.029
+radial_segments = 18
+rings = 8
+material = SubResource("Charcoal")
+
+[node name="Mouth" type="CSGSphere3D" parent="Panel"]
+position = Vector3(-0.057, 0.028, 0.061)
+scale = Vector3(1, 0.73, 1)
+radius = 0.029
+radial_segments = 18
+rings = 8
+material = SubResource("Charcoal")
+
+[node name="Key1" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.010, 0.003, -0.005)
+mesh = SubResource("Key")
+
+[node name="Key2" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.039, 0.003, -0.005)
+mesh = SubResource("Key")
+
+[node name="Key3" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.068, 0.003, -0.005)
+mesh = SubResource("Key")
+
+[node name="Key4" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.010, 0.003, 0.015)
+mesh = SubResource("Key")
+
+[node name="Key5" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.039, 0.003, 0.015)
+mesh = SubResource("Key")
+
+[node name="Key6" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.068, 0.003, 0.015)
+mesh = SubResource("Key")
+
+[node name="Key7" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.010, 0.003, 0.035)
+mesh = SubResource("Key")
+
+[node name="Key8" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.039, 0.003, 0.035)
+mesh = SubResource("Key")
+
+[node name="Key9" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.068, 0.003, 0.035)
+mesh = SubResource("Key")
+
+[node name="Key10" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.010, 0.003, 0.055)
+mesh = SubResource("Key")
+
+[node name="Key11" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.039, 0.003, 0.055)
+mesh = SubResource("Key")
+
+[node name="Key12" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.068, 0.003, 0.055)
+mesh = SubResource("Key")
+
+[node name="SpeakerSlot1" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.039, 0.001, -0.068)
+mesh = SubResource("Slot")
+
+[node name="SpeakerSlot2" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.039, 0.001, -0.063)
+mesh = SubResource("Slot")
+
+[node name="SpeakerSlot3" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.039, 0.001, -0.058)
+mesh = SubResource("Slot")
+
+[node name="SpeakerSlot4" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.039, 0.001, -0.053)
+mesh = SubResource("Slot")
+
+[node name="SpeakerSlot5" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.039, 0.001, -0.048)
+mesh = SubResource("Slot")
+
+[node name="SpeakerButton" type="MeshInstance3D" parent="Panel"]
+position = Vector3(0.094, 0.003, 0.041)
+scale = Vector3(0.78, 1, 2)
+mesh = SubResource("Key")
+
+[node name="SpeakerLight" type="CSGSphere3D" parent="Panel"]
+visible = false
+position = Vector3(0.094, 0.003, 0.017)
+radius = 0.004
+material = SubResource("Green")
+
+[node name="Ring" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("2_ring")
+volume_db = -9.0
+unit_size = 2.0
+max_distance = 22.0
+bus = &"Effects"
+
+[node name="Answer" type="Area3D" parent="."]
+script = ExtResource("1_use")
+prompt = "Answer the workshop phone"
+enabled = false
+max_distance = 3.0
+
+[node name="Shape" type="CollisionShape3D" parent="Answer"]
+position = Vector3(0, 0.09, 0)
+shape = SubResource("AnswerShape")
