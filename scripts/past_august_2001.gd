@@ -1092,7 +1092,9 @@ func _reach_dad() -> void:
 	_hud.set_letterbox(true, 0.65)
 	var contact := _thomas.global_position - toward * 0.342 + side * 0.005
 	var postures := _embrace_posture(_thomas, contact, 20.0)
-	await _stage.walk(_player, [contact - toward * 0.10], 1.45)
+	# He gathers his hands to his chest before his last step past Dad's knees.
+	var gather := _welcome_arms(_body)
+	await _stage.walk(_player, [contact - toward * 0.16], 1.45)
 	await _stage.turn(_stage.facing(_player), atan2(-toward.x, -toward.z), 0.22).finished
 	_settle_hug_idle($Player/Body)
 	postures.append_array(_embrace_posture(_body, _thomas.global_position + side * 0.25, 17.0))
@@ -1104,6 +1106,7 @@ func _reach_dad() -> void:
 		Hug.wrap_arm(_stage, _thomas, _body, "Left", -toward, "Spine", Vector3(0.160, 0.110, 0.086), 0.34, 0.9, Vector3(1.16, -0.62, 0.77)),
 	]
 	arms[3].enter_after(0.22)
+	_stage.release(gather, 0.75)
 	# His fingers curve over the back of Danny's hair.
 	arms[2].grip.wrist_limit = deg_to_rad(76.0)
 	var across := (side + Vector3.UP * 0.37 + toward * 0.63).normalized()
@@ -1281,13 +1284,18 @@ func _embrace_posture(who: Node3D, partner: Vector3, lean: float, ready_arms := 
 	gaze.face(partner)
 	var layers: Array[SkeletonModifier3D] = [posture, gaze]
 	if who != _body or ready_arms:
-		var welcome := WelcomingArms.new()
-		welcome.close_to_chest = who == _body
-		welcome.influence = 0.0
-		sk.add_child(welcome)
-		create_tween().set_trans(Tween.TRANS_SINE).tween_property(welcome, "influence", 1.0, 0.45)
-		layers.append(welcome)
+		layers.append(_welcome_arms(who))
 	return layers
+
+
+func _welcome_arms(who: Node3D) -> WelcomingArms:
+	var sk: Skeleton3D = who.find_child("GeneralSkeleton", true, false)
+	var welcome := WelcomingArms.new()
+	welcome.close_to_chest = who == _body
+	welcome.influence = 0.0
+	sk.add_child(welcome)
+	create_tween().set_trans(Tween.TRANS_SINE).tween_property(welcome, "influence", 1.0, 0.45)
+	return welcome
 
 
 func _wrap_parents() -> Array[Hug.Arm]:

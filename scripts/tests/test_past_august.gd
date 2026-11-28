@@ -232,11 +232,16 @@ func over(item: Node3D) -> void:
 ## Send a real downward mouse stroke at the requested speed. Gesture smooths
 ## single-frame motion at about thirteen work-area widths per second.
 func flick(peak: float) -> void:
-	await hold(true)
+	Input.action_press(&"interact")
+	await process_frame
+	await process_frame
 	mouse(Vector2(0, peak / (13.0 * gesture.sensitivity)))
-	await frames(2)
-	await hold(false)
-	await frames(5)
+	# Gesture samples mouse motion on rendered frames. Several physics ticks
+	# can occur before a single sample in the accelerated story playthrough.
+	await process_frame
+	await process_frame
+	Input.action_release(&"interact")
+	await create_timer(0.20).timeout
 
 
 ## Presses and releases E as real input events (the full-screen reader listens for those, not for the key's state).
@@ -328,12 +333,11 @@ func _run() -> void:
 	await frames(10)
 	check(main.beat == B.CUT, "holding E alone doesn't cut")
 	mouse(Vector2(0, 82))
-	await frames(5)
-	check(blade_a.rotation.y > 0.06 and blade_a.rotation.y < 0.40 and flower.has_node("StemTip"),
+	var partly_closed := await until(func() -> bool: return blade_a.rotation.y < 0.40, 0.5)
+	check(partly_closed and blade_a.rotation.y > 0.06 and flower.has_node("StemTip"),
 		"a short pull partly closes the scissors around the uncut stem")
 	await hold(false)
-	await frames(12)
-	check(blade_a.rotation.y > 0.44, "releasing a partial pull reopens the scissors")
+	check(await until(func() -> bool: return blade_a.rotation.y > 0.44, 0.5), "releasing a partial pull reopens the scissors")
 	await hold(true)
 	for i in 8:
 		mouse(Vector2(0, 30))
@@ -523,7 +527,17 @@ func _run() -> void:
 	check(await until(func() -> bool: return prompt.modulate.a > 0.9 and prompt.label == "Hold to hug Mom and Dad", 10.0), "prompt: hold to hug Mom and Dad")
 	watch_hug_clearance(player, [thomas, claire], 28, "Family approach, hold and release")
 	await hold(true)
-	await create_timer(1.15).timeout
+	var settled := func() -> bool:
+		var hands := 0
+		for who: Node3D in [player, thomas, claire]:
+			var rig: Skeleton3D = who.find_child("GeneralSkeleton", true, false)
+			for child in rig.get_children():
+				if child is Hug.Arm:
+					if child.approach.is_valid():
+						return false
+					hands += 1
+		return hands == 6
+	check(await until(settled, 3.0), "all six hands finish reaching before checking the embrace")
 	check(sk.find_children("*", "TwoBoneIK3D", false, false).size() == 2, "holding E: he holds on to both")
 	await check_hug_contacts([player, thomas, claire], player)
 	var touch := ChildHugClearance.new([
