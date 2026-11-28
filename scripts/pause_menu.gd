@@ -10,6 +10,7 @@ const PLACES := {
 	"res://scenes/apartment.tscn": ["Brinport", "24 November 2008", ""],
 	"res://scenes/main.tscn": ["Bellwash", "24 November 2008", ""],
 	"res://scenes/memory_1977.tscn": ["Bellwash", "3 February 1977", "Senna's memory"],
+	"res://scenes/present_honey.tscn": ["Bellwash", "24 November 2008", ""],
 }
 
 var is_open := false

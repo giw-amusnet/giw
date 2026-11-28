@@ -51,7 +51,7 @@ See the [apartment prologue spec](superpowers/specs/2026-11-28-apartment-prologu
 2. Clone the repo. Git LFS downloads the models and textures automatically. If the assets come down as tiny text files, run `git lfs pull`.
 3. Open `project.godot` in Godot and press Play (F5). The game starts at the main menu (`scenes/main_menu.tscn`); *Play* goes to the prologue in `scenes/apartment.tscn`. To start in the flat straight away, open `scenes/apartment.tscn` and press F6 (Run Current Scene). To start at the house, open `scenes/main.tscn` and press F6 (Run Current Scene). To skip the apartment cutscene while testing, tick **Skip Cutscene** on the `Prologue` node.
 
-4. **Tests:** `scripts/tests/` has play-throughs that print PASS/FAIL and exit with the number of failures: `test_prologue.gd` (the flat and the drive), `test_intro.gd` (the opening at the house, and 2008 after the memory), `test_memory.gd` (Senna's memory and the 2008 side; add `-- hit` or `-- miss` for the key moment), `test_menus.gd` (the main menu, Play, and pausing in the flat) and `test_packing.gd` (the packing rule). Run one with `godot --headless --path . -s res://scripts/tests/test_intro.gd`. They play in real time, one to two minutes each. Run them before you push.
+4. **Tests:** `scripts/tests/` has play-throughs that print PASS/FAIL and exit with the number of failures: `test_prologue.gd` (the flat and the drive), `test_intro.gd` (the opening at the house, and 2008 after the memory), `test_memory.gd` (Senna's memory and the 2008 side; add `-- hit` or `-- miss` for the key moment), `test_menus.gd` (the main menu, Play, and pausing in the flat), `test_present_honey.gd` (the call, the grandparents and the girl) and `test_packing.gd` (the packing rule). Run one with `godot --headless --path . -s res://scripts/tests/test_intro.gd`. They play in real time, one to two minutes each. Run them before you push.
 
 Controls: WASD / arrows to walk, mouse to look, **E** to use (press for doors and things to look at; hold to wipe the window, focus on a photo or leave the flat), **Esc** pauses (Resume, or Exit to the main menu). **V** switches between first and third person and **F9** jumps straight into Senna's memory (debug builds only, for testing).
 
@@ -82,6 +82,7 @@ scenes/
   then/               1977 dressing and lights per floor (ground_floor_then, upstairs_then, exterior_then) + night_environment.tres
   hud.tscn            centre dot, E prompt (hold ring, label, time-left bar), subtitles, captions, cinematic bars, timer, objective list, focus effect, fades
   memory_1977.tscn    Senna's memory: house + player (as Senna) + Davor, Leda, the car, cameras, marks, story props
+  present_honey.tscn  the present after the grandfather's memory: the call from Honey (Audrey), the grandparents in the yard, the girl who runs inside and vanishes (open it and press F6; nothing loads it yet)
   return_2008.tscn    the present after the memory: spawn point, side window, keys on the hall table, what Senna left upstairs (the loose stone is in exterior.tscn)
   characters/         one scene per story character (senna_venn, bram_venn, audrey…): model + AnimationPlayer, to drop into a scene
   player.tscn         the player: first-person camera + Interactor, third-person spring-arm camera, Body (heir model + animation)
@@ -103,6 +104,7 @@ scripts/
   highlight.gd        Highlight.set_on(node, strength): the glow on things that can be taken
   memory_1977.gd      Senna's memory, start to finish
   packing.gd          the one-minute packing rule (tests/test_packing.gd checks it)
+  present_honey.gd    runs present_honey.tscn: the ring, the call, talking to the grandparents, the girl's run (marks under Beat/Marks)
   return_2008.gd      the present after the memory: the door as she left it, the stone and the side window
   carried.gd          a prop that follows one of a character's bones (suitcases, the exercise book)
   era_environment.gd  on WorldEnvironment: swaps in the night environment in 1977

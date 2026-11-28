@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/house.tscn" id="1_house"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/present_honey.gd" id="4_beat"]
+[ext_resource type="AudioStream" path="res://assets/audio/phone_ring/phone_ring.wav" id="5_ring"]
+[ext_resource type="PackedScene" path="res://scenes/characters/grandmother.tscn" id="6_grandma"]
+[ext_resource type="PackedScene" path="res://scenes/characters/ferryman.tscn" id="7_grandpa"]
+[ext_resource type="PackedScene" path="res://scenes/characters/daughter.tscn" id="8_girl"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="9_interactable"]
+[ext_resource type="Script" path="res://scripts/walker_steps.gd" id="10_steps"]
+
+[sub_resource type="Shader" id="Shader_vignette"]
+code = "shader_type canvas_item;
+
+uniform float strength = 0.5;
+
+void fragment() {
+	float d = distance(UV, vec2(0.5));
+	COLOR = vec4(0.0, 0.0, 0.0, smoothstep(0.3, 0.85, d) * strength);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = SubResource("Shader_vignette")
+shader_parameter/strength = 0.75
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_talk"]
+size = Vector3(1.8, 1.8, 0.8)
+
+[node name="PresentHoney" type="Node3D"]
+
+[node name="House" parent="." instance=ExtResource("1_house")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 7)
+
+[node name="Grandmother" parent="." instance=ExtResource("6_grandma")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -0.1, 12)
+
+[node name="Grandfather" parent="." instance=ExtResource("7_grandpa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, -0.1, 12)
+
+[node name="Daughter" parent="." instance=ExtResource("8_girl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, -0.1, 10)
+
+[node name="Steps" type="AudioStreamPlayer3D" parent="Daughter"]
+volume_db = -6.0
+script = ExtResource("10_steps")
+stride = 0.45
+
+[node name="Vignette" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Vignette"]
+material = SubResource("ShaderMaterial_vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="Beat" type="Node" parent="."]
+script = ExtResource("4_beat")
+
+[node name="Ring" type="AudioStreamPlayer" parent="Beat"]
+stream = ExtResource("5_ring")
+volume_db = -4.0
+
+[node name="Talk" type="Area3D" parent="Beat"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1, 0.9, 12)
+script = ExtResource("9_interactable")
+prompt = "Talk"
+max_distance = 3.5
+
+[node name="Shape" type="CollisionShape3D" parent="Beat/Talk"]
+shape = SubResource("BoxShape3D_talk")
+
+[node name="Marks" type="Node3D" parent="Beat"]
+
+[node name="GirlCorner" type="Marker3D" parent="Beat/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, -0.1, 10)
+
+[node name="GirlStop" type="Marker3D" parent="Beat/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, -0.1, 12.4)
+
+[node name="GirlStep" type="Marker3D" parent="Beat/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 8.6)
+
+[node name="GirlDoor" type="Marker3D" parent="Beat/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.8)
+
+[node name="GirlHall" type="Marker3D" parent="Beat/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.6)
+
+[node name="GirlDoorway" type="Marker3D" parent="Beat/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 3)
+
+[node name="GirlRoom" type="Marker3D" parent="Beat/Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, 3)
