@@ -51,7 +51,7 @@ Controls: WASD / arrows to walk, mouse to look, **E** to use (press for doors, h
 assets/
   models/<id>/        CC0 furniture, plants and logs from Poly Haven; front door from Polyscann, room door from OpenGameArt
   models/player/      the heir (player character): heir.glb, editable source in source/heir.blend
-  models/characters/  Senna, Davor and Leda Venn (source/venn_couple.blend holds all three)
+  models/characters/  story characters, one folder each; editable sources in source/ (venn_couple, lower_bell, red_parcel .blend)
   models/car_saloon/  the family's 1970s saloon, modelled for this project (source/car_saloon.blend)
   animations/         Mixamo motion-capture clips (mixamo/), old Quaternius UAL pack (ual/), humanoid bone maps for retargeting
   textures/<id>/      CC0 textures (Poly Haven, ambientCG) + our cobweb, dust, wall crack and Senna's portrait
@@ -68,7 +68,7 @@ scenes/
   hud.tscn            centre dot, E prompt with hold ring, subtitles, timer, focus effect, fades
   memory_1977.tscn    Senna's memory: house + player (as Senna) + Davor, Leda, the car, cameras, marks, story props
   return_2008.tscn    the present after the memory: spawn point, loose stone, side window, keys on the hall table
-  characters/         senna_venn, davor_venn, leda_venn: model + AnimationPlayer, to drop into a scene
+  characters/         one scene per story character (senna_venn, bram_venn, neris_venn…): model + AnimationPlayer, to drop into a scene
   player.tscn         the player: first-person camera + Interactor, third-person spring-arm camera, Body (heir model + animation)
   props/              reusable pieces: front_door, room_door, cobweb, dust_motes, dust_decal, senna_portrait, house_keys
 scripts/
@@ -237,7 +237,7 @@ How it's put together:
 
 ### Story characters (NPCs)
 
-Built the same way as the heir: MakeHuman/MPFB, with the same 52-bone Mixamo-named rig, retargeted with `heir_bone_map.tres`, "fix silhouette" on (as on the animation library), and the shared Mixamo animation library. Each one comes from its sheet in `docs/characters/` (branch `feature/initial-story`).
+Built the same way as the heir: MakeHuman/MPFB, with the same 52-bone Mixamo-named rig, retargeted with `heir_bone_map.tres`, "fix silhouette" on (as on the animation library), and the shared Mixamo animation library. Each one comes from its sheet in `docs/characters/`.
 
 | Character | Scene to drop into a level | Model | Look |
 |---|---|---|---|
@@ -245,8 +245,32 @@ Built the same way as the heir: MakeHuman/MPFB, with the same 52-bone Mixamo-nam
 | Leda Venn | `scenes/characters/leda_venn.tscn` | `assets/models/characters/leda_venn/` | 1977: fourteen, lanky, warm olive-brown skin, dark hair with a heavy side fringe and a braid, dull mulberry top, dark skirt and stockings, lace-up boots |
 | Davor Venn | `scenes/characters/davor_venn.tscn` | `assets/models/characters/davor_venn/` | 1977: late thirties, wiry, long face, strong straight nose, slightly downturned eyes, light olive skin, dark hair receding at the temples, tobacco-brown work jacket over a pale shirt, charcoal trousers |
 
+**The Lower Bell (1946)** — source `assets/models/characters/source/lower_bell.blend`, viewer `scenes/debug/lower_bell_cast.tscn`:
+
+| Character | Scene | Look |
+|---|---|---|
+| Bram Venn | `scenes/characters/bram_venn.tscn` | late twenties, broad shoulders, short neck, wide jaw, dense low brows, chestnut hair, smoke-brown work jacket, grey shirt, charcoal trousers, heavy boots (dry, as in the rehearsal) |
+| Sive Venn | `scenes/characters/sive_venn.tscn` | about thirty, broad jaw, dense brows, faded indigo work coat with the cream blouse at the neck, dark skirt, thick stockings, laced boots, plain headscarf (`Sive_headscarf` mesh) |
+| Ferryman | `scenes/characters/ferryman.tscn` | fifties, broad hips, grey moustache, weather-red nose, blue-grey eyes, low dark cap, mustard-brown oilskin, dark trousers, river boots |
+| Mill foreman | `scenes/characters/mill_foreman.tscn` | early fifties, thick waist, narrow chin, flattened dark hair, dark wool vest over a pale shirt, ink on the right cuff |
+| Relieved mill worker | `scenes/characters/relieved_mill_worker.tscn` | early forties, lean, high cheekbones, fair-brown hair, close cap, brown twill coat with a stitched patch on one elbow |
+| Ridge watchkeeper | `scenes/characters/ridge_watchkeeper.tscn` | forties, tall and long-limbed, grey-green coat with a pale shoulder patch, knit cap, scarf at the neck, brown gloves |
+
+**The Red Parcel (1960)** — source `assets/models/characters/source/red_parcel.blend`, viewer `scenes/debug/red_parcel_cast.tscn`:
+
+| Character | Scene | Look |
+|---|---|---|
+| Neris Venn | `scenes/characters/neris_venn.tscn` | about twenty-three, short, light olive-brown skin, dark-brown bob, chalk-blue shirt, utility apron with a pocket, charcoal skirt, round-toed lace-ups |
+| Tovin Pell | `scenes/characters/tovin_pell.tscn` | about twenty-five, tall and narrow, brown skin, black tightly curled hair, sand shirt, asphalt-grey jacket, slate trousers, old lace-ups |
+| Ansel | `scenes/characters/ansel.tscn` | five, round cheeks, dark curls, oatmeal shirt, ink-blue shorts with braces, pale socks, red paper hat (`Ansel_paperhat` mesh); he only appears in the household photograph |
+| Depot porter | `scenes/characters/depot_porter.tscn` | late thirties, compact, flushed light-brown skin, cropped hair, navy depot jacket, soft-brimmed cap, grey cloth at one wrist |
+
+- **These ten are generated by script.** Each `.blend` holds two text blocks: `character_tools.py` (build, recolour, headwear, export) and `character_specs.py` (one entry per character: body sliders, face targets, outfit, colours). To change a character, edit its entry, run both blocks in Blender's Scripting tab, then `build(SPECS['Neris']); dress(SPECS['Neris']); export('Neris', '<path>.glb')`. Texture work files go to the `TEX` folder named at the top of the tools block (a temp path: change it on another machine). The script needs the MPFB add-on with the MakeHuman system assets, and macOS `sips`.
+- **How their look is made with one outfit mesh each:** colours are painted through the UVs by position (sleeves, apron, braces, patches), and stockings, socks, gloves, the moustache, cropped hair and the blouse or scarf in a neckline are painted onto the skin texture. Caps and the headscarf are simple fitted shells that follow the head bone.
+- **Their opaque textures are JPEG** (about 3–5 MB per model instead of 12). They are converted with `sips`, because Godot's loader rejects the JPEG files Blender writes itself.
+- **Not modelled for these ten:** Bram's flood-soaked state and the ferry-steps photo pose, Sive in 1994, Neris and Tovin's later ages, the watchkeeper's chin scarf, Neris's workbag and grey coat, the porter's metal button, the foreman's tie-less collar (the suit mesh has a tie, painted as shirt). The foreman, worker and watchkeeper sheets are "if shown" references, so those three are first passes.
 - **Using a character scene:** each one is the model, turned to face −Z, plus an `AnimationPlayer` that autoplays `Idle`. Call `$AnimationPlayer.play("Talking")` (or `Sad_Idle`, `Sad_Walk`, `Walk`, `Standing_Idle`…) for other clips.
-- **Editable source:** all three characters are in `assets/models/characters/source/venn_couple.blend`, with textures packed in.
+- **Editable source (Venn family, 1977):** Senna, Davor and Leda are in `assets/models/characters/source/venn_couple.blend`, with textures packed in.
 - **Recoloured outfits and skin** are packed images inside that file (`senna_outfit_diffuse`, `davor_outfit_diffuse`, `senna_skin_diffuse` with the beauty mark, and so on). The original MakeHuman pack files are untouched.
 - **Re-exporting:** the same steps as the heir, including `straighten_spine.py` for Davor and for Leda (her teen skeleton has the same zigzag as the male one; Senna's is straight).
 - **After re-exporting a character over an existing `.glb`,** delete its extracted `.png` files (and their `.import` files) next to it before Godot reimports: Godot keeps the old extracted textures otherwise. Check that edited images were re-packed in Blender first: the exporter writes the packed bytes, not the pixels in memory. Make an export copy, bake modifiers and remove helpers, apply shape keys, then export a GLB without animations to `assets/models/characters/<name>/<name>.glb`.
