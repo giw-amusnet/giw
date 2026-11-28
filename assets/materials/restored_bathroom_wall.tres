@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/long_white_tiles/long_white_tiles_diff.jpg" id="1_tiles"]
+[ext_resource type="Texture2D" path="res://assets/textures/long_white_tiles/long_white_tiles_nor.jpg" id="2_normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/long_white_tiles/long_white_tiles_rough.jpg" id="3_rough"]
+
+[resource]
+albedo_color = Color(0.63, 0.84, 0.77, 1)
+albedo_texture = ExtResource("1_tiles")
+roughness = 0.68
+roughness_texture = ExtResource("3_rough")
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_normal")
+uv1_scale = Vector3(0.42, 0.42, 0.42)
+uv1_triplanar = true

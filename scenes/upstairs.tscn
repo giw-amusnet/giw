@@ -40,6 +40,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/dust_decal.tscn" id="62_w2fde"]
 [ext_resource type="PackedScene" path="res://scenes/then/upstairs_then.tscn" id="90_then"]
 [ext_resource type="Material" path="res://assets/materials/csg_box_sage.tres" id="csg_box_sage"]
+[ext_resource type="Material" path="res://assets/materials/warm_beige_wall_paint.tres" id="wall_beige"]
 [ext_resource type="Shader" path="res://shaders/dust_sheet.gdshader" id="99_sheet"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ivry3"]
@@ -522,42 +523,42 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="Structure/Walls" unique_id=612317791]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.35, -6)
 size = Vector3(14.2, 2.7, 0.2)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="Structure/Walls" unique_id=1925978152]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.35, 6)
 size = Vector3(14.2, 2.7, 0.2)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="Structure/Walls" unique_id=1147199223]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4.35, 0)
 size = Vector3(0.2, 2.7, 12)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="Structure/Walls" unique_id=1891764571]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 4.35, 0)
 size = Vector3(0.2, 2.7, 12)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="Structure/Walls" unique_id=902492975]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 4.35, 0)
 size = Vector3(0.2, 2.7, 12)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="Structure/Walls" unique_id=245933068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4.35, 0)
 size = Vector3(0.2, 2.7, 12)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="Structure/Walls" unique_id=131873859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 4.35, 0)
 size = Vector3(5.5, 2.7, 0.2)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="Structure/Walls" unique_id=916565052]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 4.35, 0)
 size = Vector3(5.5, 2.7, 0.2)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D9" type="CSGBox3D" parent="Structure/Walls" unique_id=1694567202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 4.35, 0.105)
@@ -582,22 +583,22 @@ material = ExtResource("csg_box_sage")
 [node name="CSGBox3D13" type="CSGBox3D" parent="Structure/Walls" unique_id=713928312]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 4.35, -5.895)
 size = Vector3(5.3, 2.7, 0.01)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D14" type="CSGBox3D" parent="Structure/Walls" unique_id=377965545]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 4.35, -0.105)
 size = Vector3(5.3, 2.7, 0.01)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D15" type="CSGBox3D" parent="Structure/Walls" unique_id=1795831145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.895, 4.35, -3)
 size = Vector3(0.01, 2.7, 5.8)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D16" type="CSGBox3D" parent="Structure/Walls" unique_id=956721755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.605, 4.35, -3)
 size = Vector3(0.01, 2.7, 5.8)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D17" type="CSGBox3D" parent="Structure/Walls" unique_id=62864819]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 4.35, -5.895)

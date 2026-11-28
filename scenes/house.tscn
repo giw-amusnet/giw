@@ -60,6 +60,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/house_creaks/house_creaks.tres" id="94_creaks"]
 [ext_resource type="Script" path="res://scripts/random_sound.gd" id="95_rsnd"]
 [ext_resource type="Material" path="res://assets/materials/csg_box_sage.tres" id="csg_box_sage"]
+[ext_resource type="Material" path="res://assets/materials/warm_beige_wall_paint.tres" id="wall_beige"]
 [ext_resource type="Shader" path="res://shaders/dust_sheet.gdshader" id="99_sheet"]
 
 [sub_resource type="Shader" id="Shader_predawn"]
@@ -701,62 +702,62 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="Structure/Walls" unique_id=2057087612]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -6)
 size = Vector3(14.2, 2.8, 0.2)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="Structure/Walls" unique_id=1811847179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 6)
 size = Vector3(14.2, 2.8, 0.2)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="Structure/Walls" unique_id=1266039660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.4, 0)
 size = Vector3(0.2, 2.8, 12)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="Structure/Walls" unique_id=596343059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.4, 0)
 size = Vector3(0.2, 2.8, 12)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D5" type="CSGBox3D" parent="Structure/Walls" unique_id=359542011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.4, 0)
 size = Vector3(0.2, 2.8, 12)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D6" type="CSGBox3D" parent="Structure/Walls" unique_id=1840430638]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.4, 0)
 size = Vector3(0.2, 2.8, 12)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D7" type="CSGBox3D" parent="Structure/Walls" unique_id=2000546541]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.4, 0)
 size = Vector3(5.5, 2.8, 0.2)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D8" type="CSGBox3D" parent="Structure/Walls" unique_id=380109215]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.4, 0)
 size = Vector3(5.5, 2.8, 0.2)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D9" type="CSGBox3D" parent="Structure/Walls" unique_id=1100844817]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.4, 0.105)
 size = Vector3(5.3, 2.8, 0.01)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D10" type="CSGBox3D" parent="Structure/Walls" unique_id=1866954200]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.4, 5.895)
 size = Vector3(5.3, 2.8, 0.01)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D11" type="CSGBox3D" parent="Structure/Walls" unique_id=177790421]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.895, 1.4, 3)
 size = Vector3(0.01, 2.8, 5.8)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D12" type="CSGBox3D" parent="Structure/Walls" unique_id=1026288233]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.605, 1.4, 3)
 size = Vector3(0.01, 2.8, 5.8)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D13" type="CSGBox3D" parent="Structure/Walls" unique_id=1212995950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.4, -5.895)
@@ -801,22 +802,22 @@ material = ExtResource("csg_box_sage")
 [node name="CSGBox3D21" type="CSGBox3D" parent="Structure/Walls" unique_id=22330800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.4, -5.895)
 size = Vector3(5.3, 2.8, 0.01)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D22" type="CSGBox3D" parent="Structure/Walls" unique_id=138431276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.4, -0.105)
 size = Vector3(5.3, 2.8, 0.01)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D23" type="CSGBox3D" parent="Structure/Walls" unique_id=852692070]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.605, 1.4, -3)
 size = Vector3(0.01, 2.8, 5.8)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D24" type="CSGBox3D" parent="Structure/Walls" unique_id=311401920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.895, 1.4, -3)
 size = Vector3(0.01, 2.8, 5.8)
-material = ExtResource("csg_box_sage")
+material = ExtResource("wall_beige")
 
 [node name="CSGBox3D25" type="CSGBox3D" parent="Structure/Walls" unique_id=1781299727]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.05, 3)

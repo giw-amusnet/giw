@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/restored_garden.tscn" id="garden"]
+[ext_resource type="Script" path="res://scripts/grandmother_lunchtime.gd" id="lunchtime"]
+[ext_resource type="Shader" path="res://shaders/garden_evening_sky.gdshader" id="clouds"]
+[ext_resource type="Shader" path="res://shaders/garden_window_glass.gdshader" id="glass"]
+[ext_resource type="Shader" path="res://shaders/lunchtime_window_glint.gdshader" id="glint"]
+
+[sub_resource type="FastNoiseLite" id="Clouds"]
+noise_type = 1
+seed = 53
+frequency = 0.009
+fractal_octaves = 4
+
+[sub_resource type="NoiseTexture2D" id="CloudTexture"]
+width = 512
+height = 512
+seamless = true
+noise = SubResource("Clouds")
+
+[sub_resource type="ShaderMaterial" id="SkyMaterial"]
+shader = ExtResource("clouds")
+shader_parameter/cloud_noise = SubResource("CloudTexture")
+shader_parameter/sky_top = Color(0.42, 0.57, 0.72, 1)
+shader_parameter/sky_horizon = Color(0.88, 0.82, 0.72, 1)
+shader_parameter/cloud_shadow = Color(0.57, 0.60, 0.66, 1)
+shader_parameter/cloud_peach = Color(1.0, 0.90, 0.72, 1)
+shader_parameter/overcast = 0.36
+shader_parameter/sun_glow = 0.84
+shader_parameter/daylight = true
+
+[sub_resource type="Sky" id="Sky"]
+process_mode = 1
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Lunchtime"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.87, 0.84, 0.78, 1)
+ambient_light_sky_contribution = 0.50
+ambient_light_energy = 0.59
+reflected_light_source = 2
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 0.58
+ssao_intensity = 2.3
+ssao_power = 1.5
+ssao_detail = 0.8
+ssao_light_affect = 0.28
+ssil_enabled = true
+ssil_radius = 2.8
+ssil_intensity = 0.85
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_length = 28.0
+volumetric_fog_anisotropy = 0.32
+volumetric_fog_gi_inject = 0.0
+volumetric_fog_ambient_inject = 0.055
+volumetric_fog_sky_affect = 0.0
+glow_enabled = true
+glow_intensity = 0.36
+glow_hdr_threshold = 1.35
+
+[sub_resource type="ShaderMaterial" id="SunlitGlassGlint"]
+shader = ExtResource("glint")
+
+[sub_resource type="ShaderMaterial" id="DayGlass"]
+next_pass = SubResource("SunlitGlassGlint")
+shader = ExtResource("glass")
+shader_parameter/face_reflectance = 0.115
+
+[sub_resource type="FogMaterial" id="IndoorDust"]
+density = 0.035
+albedo = Color(0.87, 0.89, 0.93, 1)
+edge_fade = 0.15
+
+[node name="RestoredGarden" instance=ExtResource("garden")]
+script = ExtResource("lunchtime")
+garden_environment = SubResource("Lunchtime")
+front_window_glass = SubResource("DayGlass")
+
+[node name="EveningSun" parent="." index="2"]
+rotation_degrees = Vector3(-51, 40, 0)
+light_color = Color(1.0, 0.84, 0.59, 1)
+light_energy = 3.35
+light_angular_distance = 0.68
+light_volumetric_fog_energy = 1.25
+
+[node name="LensGlare" parent="EveningSun" index="0"]
+instance_shader_parameters/halo_tint = Vector3(1.0, 0.71, 0.37)
+instance_shader_parameters/ghost_strength = 1.0
+instance_shader_parameters/check_camera_shadow = true
+
+[node name="WindowReflections" parent="." index="3"]
+intensity = 1.30
+
+[node name="IndoorDust" type="FogVolume" parent="."]
+position = Vector3(0, 2.85, 0)
+size = Vector3(13.68, 5.52, 11.7)
+material = SubResource("IndoorDust")

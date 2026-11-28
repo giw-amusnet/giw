@@ -10,6 +10,13 @@ func _ready() -> void:
 	super()
 	if not lit:
 		_put_out()
+	var wick := get_node_or_null("DimLamplight")
+	if wick and not wick.is_queued_for_deletion():
+		# The imported chimney has an opaque JPEG albedo. Let the wick show through its glass.
+		var glass: MeshInstance3D = get_node("vintage_oil_lamp_glass")
+		var material: BaseMaterial3D = glass.get_active_material(0).duplicate()
+		material.albedo_color.a = 0.2
+		glass.set_surface_override_material(0, material)
 
 
 func _put_out() -> void:

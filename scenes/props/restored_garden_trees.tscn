@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/daylight_yard/broad_ash.scn" id="4_broad"]
+[ext_resource type="PackedScene" path="res://assets/models/daylight_yard/slender_ash.scn" id="5_slender"]
+[ext_resource type="PackedScene" path="res://assets/models/daylight_yard/copper_ash.scn" id="6_copper"]
+
+[node name="Trees" type="Node3D" unique_id=1086196084]
+
+[node name="BroadAsh01" parent="." unique_id=555812935 instance=ExtResource("4_broad")]
+transform = Transform3D(0.70652735, 0, 0.20259346, 0, 0.735, 0, -0.20259346, 0, 0.70652735, -9.1, 0.306, 12)
+
+[node name="CopperAsh02" parent="." unique_id=407343534 instance=ExtResource("6_copper")]
+transform = Transform3D(-0.3172545, 0, 0.7125655, 0, 0.78, 0, -0.7125655, 0, -0.3172545, 8.7, -0.347, 13.8)
+
+[node name="CopperAsh03" parent="." unique_id=1846500916 instance=ExtResource("6_copper")]
+transform = Transform3D(0.5964906, 0, -0.33064014, 0, 0.682, 0, 0.33064014, 0, 0.5964906, -12.7, 0.737, 16.3)
+
+[node name="SlenderAsh04" parent="." unique_id=1473417031 instance=ExtResource("5_slender")]
+transform = Transform3D(0.3123149, 0, 0.6697615, 0, 0.739, 0, -0.6697615, 0, 0.3123149, 12.1, 0.502, 9)
+
+[node name="SlenderAsh05" parent="." unique_id=1862716119 instance=ExtResource("5_slender")]
+transform = Transform3D(-0.2333078, 0, -0.7180477, 0, 0.755, 0, 0.7180477, 0, -0.2333078, -11.7, 0.289, 2.3)
+
+[node name="BroadAsh06" parent="." unique_id=1159653586 instance=ExtResource("4_broad")]
+transform = Transform3D(0.04638808, 0, 0.66338015, 0, 0.665, 0, -0.66338015, 0, 0.04638808, -13.2, -0.196, -4.3)
+
+[node name="CopperAsh07" parent="." unique_id=2129068464 instance=ExtResource("6_copper")]
+transform = Transform3D(-0.81847084, 0, 0.18895893, 0, 0.84, 0, -0.18895893, 0, -0.81847084, -12, 0.278, -10.9)
+
+[node name="BroadAsh08" parent="." unique_id=2055530751 instance=ExtResource("4_broad")]
+transform = Transform3D(-0.3288054, 0, 0.4874741, 0, 0.588, 0, -0.4874741, 0, -0.3288054, 13.73818, 1.42481, 1.90888)
+
+[node name="CopperAsh09" parent="." unique_id=312633246 instance=ExtResource("6_copper")]
+transform = Transform3D(0.014136431, 0, 0.8098766, 0, 0.81, 0, -0.8098766, 0, 0.014136431, 13.4, 0.067, -6.5)
+
+[node name="SlenderAsh10" parent="." unique_id=596254942 instance=ExtResource("5_slender")]
+transform = Transform3D(0.75317365, 0, 0.16009201, 0, 0.77, 0, -0.16009201, 0, 0.75317365, -7.8, 0.784, -14.8)
+
+[node name="BroadAsh11" parent="." unique_id=1226756136 instance=ExtResource("4_broad")]
+transform = Transform3D(0.6480185, 0, 0.38936877, 0, 0.756, 0, -0.38936877, 0, 0.6480185, 3.4, 0.399, -15.2)
+
+[node name="SlenderAsh12" parent="." unique_id=963160751 instance=ExtResource("5_slender")]
+transform = Transform3D(0.012897312, 0, -0.7388875, 0, 0.739, 0, 0.7388875, 0, 0.012897312, 9.3, 0.078, -12.6)
+
+[node name="BroadAsh13" parent="." unique_id=781959556 instance=ExtResource("4_broad")]
+transform = Transform3D(-0.36400002, 0, 0.63046646, 0, 0.728, 0, -0.63046646, 0, -0.36400002, -17.5, 0.725, -13.7)
+
+[node name="BroadAsh14" parent="." unique_id=1200727359 instance=ExtResource("4_broad")]
+transform = Transform3D(0.6547152, 0, 0.378, 0, 0.756, 0, -0.378, 0, 0.6547152, 15.4, 1.062, 18)
+
+[node name="SlenderAsh15" parent="." unique_id=151552865 instance=ExtResource("5_slender")]
+transform = Transform3D(-0.70219475, 0, 0.47363648, 0, 0.847, 0, -0.47363648, 0, -0.70219475, 18.4, 0.583, 7.4)
+
+[node name="BroadAsh16" parent="." unique_id=1381948609 instance=ExtResource("4_broad")]
+transform = Transform3D(-0.72401196, 0, 0.07609674, 0, 0.728, 0, -0.07609674, 0, -0.72401196, 17, 0.116, -10.7)
+
+[node name="CopperAsh17" parent="." unique_id=766780327 instance=ExtResource("6_copper")]
+transform = Transform3D(-0.18857585, 0, 0.8871799, 0, 0.907, 0, -0.8871799, 0, -0.18857585, -18.5, 0.107, 4.8)
+
+[node name="SlenderAsh18" parent="." unique_id=2138201148 instance=ExtResource("5_slender")]
+transform = Transform3D(-0.63538885, 0, 0.5721067, 0, 0.855, 0, -0.5721067, 0, -0.63538885, -20.1, 1.647, 13.9)
+
+[node name="SlenderAsh19" parent="." unique_id=894422023 instance=ExtResource("5_slender")]
+transform = Transform3D(0.6911741, 0, 0.2379903, 0, 0.731, 0, -0.2379903, 0, 0.6911741, -22.1, 0.797, -9.8)
+
+[node name="BroadAsh20" parent="." unique_id=1029210795 instance=ExtResource("4_broad")]
+transform = Transform3D(0.7874088, 0, -0.16736892, 0, 0.805, 0, 0.16736892, 0, 0.7874088, -23.9, 3.253, -19.6)
+
+[node name="BroadAsh21" parent="." unique_id=1535399163 instance=ExtResource("4_broad")]
+transform = Transform3D(-0.5543717, 0, 0.5543717, 0, 0.784, 0, -0.5543717, 0, -0.5543717, -10.1, 2.398, -22.7)
+
+[node name="CopperAsh22" parent="." unique_id=1721335213 instance=ExtResource("6_copper")]
+transform = Transform3D(0.6416511, 0, 0.6196353, 0, 0.892, 0, -0.6196353, 0, 0.6416511, 4.9, 0.742, -23.2)
+
+[node name="SlenderAsh23" parent="." unique_id=723000087 instance=ExtResource("5_slender")]
+transform = Transform3D(0.45238706, 0, 0.6706914, 0, 0.809, 0, -0.6706914, 0, 0.45238706, 16, 1.701, -22.8)
+
+[node name="CopperAsh24" parent="." unique_id=941000786 instance=ExtResource("6_copper")]
+transform = Transform3D(0.79688877, 0, 0.21352571, 0, 0.825, 0, -0.21352571, 0, 0.79688877, 23.9, 1.553, -11.8)
+
+[node name="SlenderAsh25" parent="." unique_id=1030701259 instance=ExtResource("5_slender")]
+transform = Transform3D(0.64237046, 0, -0.62033, 0, 0.893, 0, 0.62033, 0, 0.64237046, 23.1, 1.023, 2.5)
+
+[node name="BroadAsh26" parent="." unique_id=1597788865 instance=ExtResource("4_broad")]
+transform = Transform3D(0.20291415, 0, 0.75728583, 0, 0.784, 0, -0.75728583, 0, 0.20291415, 22.2, 1.539, 11.7)

@@ -1,0 +1,30 @@
+[gd_resource type="Sky" format=3]
+
+[ext_resource type="Shader" path="res://shaders/garden_evening_sky.gdshader" id="1_sky"]
+
+[sub_resource type="FastNoiseLite" id="Noise_overcast"]
+noise_type = 1
+seed = 63
+frequency = 0.005
+fractal_octaves = 4
+fractal_gain = 0.50
+
+[sub_resource type="NoiseTexture2D" id="Texture_overcast"]
+width = 512
+height = 512
+seamless = true
+noise = SubResource("Noise_overcast")
+
+[sub_resource type="ShaderMaterial" id="Material_arrival"]
+shader = ExtResource("1_sky")
+shader_parameter/cloud_noise = SubResource("Texture_overcast")
+shader_parameter/sky_top = Color(0.20, 0.21, 0.22, 1)
+shader_parameter/sky_horizon = Color(0.39, 0.40, 0.41, 1)
+shader_parameter/cloud_shadow = Color(0.14, 0.15, 0.16, 1)
+shader_parameter/cloud_peach = Color(0.49, 0.50, 0.51, 1)
+shader_parameter/overcast = 1.0
+shader_parameter/sun_glow = 0.0
+
+[resource]
+process_mode = 1
+sky_material = SubResource("Material_arrival")

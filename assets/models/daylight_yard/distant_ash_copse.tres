@@ -1,0 +1,13 @@
+[gd_resource type="QuadMesh" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/daylight_yard/distant_ash_copse.png" id="copse"]
+[ext_resource type="Shader" path="res://shaders/distant_woodland.gdshader" id="woodland"]
+
+[sub_resource type="ShaderMaterial" id="DistantLeaves"]
+shader = ExtResource("woodland")
+shader_parameter/trees = ExtResource("copse")
+
+[resource]
+material = SubResource("DistantLeaves")
+size = Vector2(38.4, 12)
+center_offset = Vector3(0, 6, 0)

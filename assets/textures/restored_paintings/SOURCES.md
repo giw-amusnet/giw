@@ -1,0 +1,22 @@
+# Paintings in the restored house
+
+These reproductions come from The Metropolitan Museum of Art’s public-domain collection. [Open Access policy](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access)
+
+- **Still Life with Apples and a Pot of Primroses** by Paul Cézanne, ca. 1890. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/435882)
+- **Young Woman with a Water Pitcher** by Johannes Vermeer, ca. 1662. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/437881)
+- **Poplars, Eragny** by Camille Pissarro, 1895. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/437307)
+- **Self-Portrait with Two Pupils, Marie Gabrielle Capet (1761–1818) and Marie Marguerite Carraux de Rosemond (1765–1788)** by Adélaïde Labille-Guiard, 1785. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/436840)
+- **A Woodland Road with Travelers** by Jan Brueghel the Elder, 1607. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/435810)
+- **Wheat Field with Cypresses** by Vincent van Gogh, 1889. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/436535)
+- **A Woman Seated beside a Vase of Flowers (Madame Paul Valpinçon?)** by Edgar Degas, 1865. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/436121)
+- **Léon Pallière (1787–1820) in His Room at the Villa Medici, Rome** by Jean Alaux, 1817. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/438545)
+- **Merry Company on a Terrace** by Jan Steen, ca. 1670. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/437749)
+- **Race Horses** by Edgar Degas, ca. 1885–88. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/437994)
+- **The Hidden Brook** by Gustave Courbet, ca. 1873–77. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/436013)
+- **Oleanders** by Vincent van Gogh, 1888. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/436530)
+- **L'Arlésienne: Madame Joseph-Michel Ginoux (Marie Julien, 1848–1911)** by Vincent van Gogh, 1888–89. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/436529)
+- **Young Woman with a Lute** by Johannes Vermeer, ca. 1662–63. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/437880)
+- **The Harvesters** by Pieter Bruegel the Elder, 1565. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/435809)
+- **Bouquet of Flowers in a Vase** by Vincent van Gogh, 1890. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/436525)
+- **Madame Cézanne (Hortense Fiquet, 1850–1922) in the Conservatory** by Paul Cézanne, 1891. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/435875)
+- **The Spanish Singer** by Edouard Manet, 1860. [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/436944)

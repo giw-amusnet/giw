@@ -1,0 +1,208 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/front_garden.tscn" id="1_flowers"]
+[ext_resource type="Script" path="res://scripts/restored_flower_beds.gd" id="2_backlight"]
+
+[node name="GrandmotherFlowerBeds" instance=ExtResource("1_flowers")]
+script = ExtResource("2_backlight")
+
+[node name="LeftBed" parent="." index="0"]
+position = Vector3(-0.95, 0, 3.7)
+
+[node name="Lavender09" parent="LeftBed" index="8"]
+position = Vector3(-5.989140, -0.117540, 7.655130)
+
+[node name="Poppy01" parent="LeftBed" index="20"]
+position = Vector3(-5.995311, -0.039169, 9.095019)
+
+[node name="Poppy03" parent="LeftBed" index="22"]
+position = Vector3(-6.302775, -0.004781, 9.105015)
+
+[node name="Poppy04" parent="LeftBed" index="23"]
+position = Vector3(-5.629716, 0.011780, 9.511621)
+
+[node name="Poppy06" parent="LeftBed" index="25"]
+position = Vector3(-5.049723, -0.067073, 9.224773)
+
+[node name="Poppy07" parent="LeftBed" index="26"]
+position = Vector3(-5.259556, -0.017379, 9.454492)
+
+[node name="Poppy08" parent="LeftBed" index="27"]
+position = Vector3(-5.905936, 0.040857, 9.564496)
+
+[node name="Poppy09" parent="LeftBed" index="28"]
+position = Vector3(-5.718563, -0.031998, 9.251841)
+
+[node name="Poppy10" parent="LeftBed" index="29"]
+position = Vector3(-5.842800, -0.116028, 8.494456)
+
+[node name="Daisy01" parent="LeftBed" index="39"]
+position = Vector3(-5.464159, -0.059367, 9.184479)
+
+[node name="Daisy02" parent="LeftBed" index="40"]
+position = Vector3(-4.385420, -0.054346, 9.538719)
+
+[node name="Daisy03" parent="LeftBed" index="41"]
+position = Vector3(-5.446338, 0.003838, 9.543623)
+
+[node name="Daisy04" parent="LeftBed" index="42"]
+position = Vector3(-4.997181, -0.029428, 9.467182)
+
+[node name="Daisy07" parent="LeftBed" index="45"]
+position = Vector3(-2.631432, -0.154012, 9.396854)
+
+[node name="Daisy10" parent="LeftBed" index="48"]
+position = Vector3(-4.135141, -0.073888, 9.446287)
+
+[node name="Daisy11" parent="LeftBed" index="49"]
+position = Vector3(-5.075725, -0.096453, 9.040442)
+
+[node name="Daisy16" parent="LeftBed" index="54"]
+position = Vector3(-2.823457, -0.143434, 9.784175)
+
+[node name="Daisy18" parent="LeftBed" index="56"]
+position = Vector3(-4.827878, -0.013680, 9.748483)
+
+[node name="Daisy19" parent="LeftBed" index="57"]
+position = Vector3(-3.860421, -0.074583, 9.730995)
+
+[node name="RightBed" parent="." index="1"]
+position = Vector3(0, -0.017, 0)
+
+[node name="Poppy01" parent="RightBed" index="18"]
+position = Vector3(6.647246, -0.161957, 10.43761)
+
+[node name="Poppy04" parent="RightBed" index="21"]
+position = Vector3(6.33155, -0.158773, 7.297509)
+
+[node name="Poppy05" parent="RightBed" index="22"]
+position = Vector3(4.56316, -0.188389, 9.443069)
+
+[node name="Poppy06" parent="RightBed" index="23"]
+position = Vector3(5.669087, -0.211907, 10.96087)
+
+[node name="Poppy15" parent="RightBed" index="32"]
+position = Vector3(6.221032, -0.157854, 8.130441)
+
+[node name="Daisy01" parent="RightBed" index="45"]
+position = Vector3(4.899125, -0.239454, 11.40305)
+
+[node name="Daisy03" parent="RightBed" index="47"]
+position = Vector3(6.268742, -0.187176, 10.81277)
+
+[node name="Daisy04" parent="RightBed" index="48"]
+position = Vector3(5.238977, -0.170101, 8.924253)
+
+[node name="Daisy06" parent="RightBed" index="50"]
+position = Vector3(5.54817, -0.313108, 12.77185)
+
+[node name="Daisy14" parent="RightBed" index="58"]
+position = Vector3(2.110307, -0.151236, 9.859712)
+
+[node name="Daisy19" parent="RightBed" index="63"]
+position = Vector3(4.124004, -0.191554, 9.58123)
+
+[node name="WildflowerMargins" parent="." index="2"]
+position = Vector3(0, -0.017, 0)
+
+[node name="WildflowerPatch01" parent="WildflowerMargins" index="0"]
+position = Vector3(-6.500000, -0.133017, 8.240000)
+
+[node name="WildflowerPatch02" parent="WildflowerMargins" index="1"]
+position = Vector3(-6.920000, -0.124391, 9.130000)
+
+[node name="WildflowerPatch03" parent="WildflowerMargins" index="2"]
+position = Vector3(-6.410000, -0.133017, 9.680000)
+
+[node name="WildflowerPatch04" parent="WildflowerMargins" index="3"]
+visible = false
+
+[node name="WildflowerPatch05" parent="WildflowerMargins" index="4"]
+visible = false
+
+[node name="WildflowerPatch06" parent="WildflowerMargins" index="5"]
+visible = false
+
+[node name="WildflowerPatch07" parent="WildflowerMargins" index="6"]
+visible = false
+
+[node name="WildflowerPatch08" parent="WildflowerMargins" index="7"]
+visible = false
+
+[node name="WildflowerPatch09" parent="WildflowerMargins" index="8"]
+position = Vector3(-1.750000, -0.133017, 10.350000)
+
+[node name="WildflowerPatch12" parent="WildflowerMargins" index="11"]
+position = Vector3(-2.020000, -0.147636, 12.720000)
+
+[node name="WildflowerPatch14" parent="WildflowerMargins" index="13"]
+position = Vector3(5.587508, -0.159879, 7.876795)
+
+[node name="WildflowerPatch15" parent="WildflowerMargins" index="14"]
+position = Vector3(8.684282, -0.061292, 9.797477)
+
+[node name="WildflowerPatch16" parent="WildflowerMargins" index="15"]
+position = Vector3(4.543769, -0.169721, 8.671986)
+
+[node name="WildflowerPatch17" parent="WildflowerMargins" index="16"]
+position = Vector3(3.628146, -0.175929, 9.076184)
+
+[node name="WildflowerPatch18" parent="WildflowerMargins" index="17"]
+position = Vector3(3.065016, -0.177789, 9.58359)
+
+[node name="WildflowerPatch19" parent="WildflowerMargins" index="18"]
+position = Vector3(2.341987, -0.158704, 8.913769)
+
+[node name="WildflowerPatch20" parent="WildflowerMargins" index="19"]
+position = Vector3(2.27881, -0.162679, 9.994377)
+
+[node name="WildflowerPatch21" parent="WildflowerMargins" index="20"]
+position = Vector3(1.77, -0.14011, 9.46)
+
+[node name="WildflowerPatch22" parent="WildflowerMargins" index="21"]
+position = Vector3(2.03, -0.148771, 10.29)
+
+[node name="WildflowerPatch23" parent="WildflowerMargins" index="22"]
+position = Vector3(3.803815, -0.290419, 13.50185)
+
+[node name="WildflowerPatch24" parent="WildflowerMargins" index="23"]
+position = Vector3(2.713738, -0.222053, 13.51481)
+
+[node name="LawnWildflowers" parent="." index="3"]
+position = Vector3(0, -0.017, 0)
+
+[node name="LawnPatch06" parent="LawnWildflowers" index="5"]
+position = Vector3(-4.001327, -0.133017, 11.485800)
+
+[node name="LawnPatch07" parent="LawnWildflowers" index="6"]
+position = Vector3(-5.075092, -0.130592, 12.069790)
+
+[node name="LawnPatch08" parent="LawnWildflowers" index="7"]
+position = Vector3(-4.039890, -0.126200, 12.538090)
+
+[node name="LawnPatch09" parent="LawnWildflowers" index="8"]
+visible = false
+
+[node name="LawnPatch10" parent="LawnWildflowers" index="9"]
+visible = false
+
+[node name="LawnPatch11" parent="LawnWildflowers" index="10"]
+position = Vector3(-6.716566, -0.118568, 11.361400)
+
+[node name="LawnPatch12" parent="LawnWildflowers" index="11"]
+position = Vector3(-7.132877, -0.091167, 10.802450)
+
+[node name="LawnPatch26" parent="LawnWildflowers" index="25"]
+position = Vector3(4.89923, -0.267973, 12.02033)
+
+[node name="LawnPatch27" parent="LawnWildflowers" index="26"]
+position = Vector3(3.751285, -0.259751, 12.60613)
+
+[node name="LawnPatch28" parent="LawnWildflowers" index="27"]
+position = Vector3(5.41212, -0.246716, 11.65631)
+
+[node name="LawnPatch30" parent="LawnWildflowers" index="29"]
+position = Vector3(6.892847, -0.244952, 12.04407)
+
+[node name="LawnPatch32" parent="LawnWildflowers" index="31"]
+position = Vector3(7.473709, -0.125488, 10.55361)

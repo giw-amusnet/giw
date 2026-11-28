@@ -1,0 +1,286 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/restored_interior.gd" id="interior"]
+[ext_resource type="PackedScene" path="res://assets/models/antique_ceramic_vase_01/antique_ceramic_vase_01.gltf" id="vase"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_bowl_01/wooden_bowl_01.gltf" id="bowl"]
+[ext_resource type="PackedScene" path="res://assets/models/food_apple_01/food_apple_01.gltf" id="apple"]
+[ext_resource type="PackedScene" path="res://assets/models/jug_01/jug_01.gltf" id="jug"]
+[ext_resource type="PackedScene" path="res://assets/models/ornate_mirror_01/ornate_mirror_01.gltf" id="mirror"]
+[ext_resource type="PackedScene" path="res://assets/models/tea_set_01/tea_set_01.gltf" id="tea"]
+[ext_resource type="PackedScene" path="res://assets/models/carrot_cake/carrot_cake.gltf" id="cake"]
+[ext_resource type="PackedScene" path="res://assets/models/potted_plant_04/potted_plant_04.gltf" id="pot"]
+[ext_resource type="ArrayMesh" path="res://assets/models/daylight_garden/tulip.res" id="tulip"]
+[ext_resource type="ArrayMesh" path="res://assets/models/daylight_garden/poppy.res" id="poppy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/daylight_garden/daisy.res" id="daisy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/daylight_garden/lavender.res" id="lavender"]
+[ext_resource type="PackedScene" path="res://scenes/props/daylight_hearth.tscn" id="hearth"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/pupils.jpg" id="pupils"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/harvesters.jpg" id="harvesters"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/water_pitcher.jpg" id="water_pitcher"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/oleanders.jpg" id="oleanders"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/singer.jpg" id="singer"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/woodland_road.jpg" id="woodland_road"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/artist_room.jpg" id="artist_room"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/arlesienne.jpg" id="arlesienne"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/primroses.jpg" id="primroses"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/lute.jpg" id="lute"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/conservatory.jpg" id="conservatory"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/poplars.jpg" id="poplars"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/vase_of_flowers.jpg" id="vase_of_flowers"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/bouquet.jpg" id="bouquet"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/cypresses.jpg" id="cypresses"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/race_horses.jpg" id="race_horses"]
+[ext_resource type="Texture2D" path="res://assets/textures/restored_paintings/hidden_brook.jpg" id="hidden_brook"]
+[ext_resource type="PackedScene" path="res://scenes/props/kitchen_pendant.tscn" id="pendant"]
+
+[sub_resource type="StandardMaterial3D" id="Ceramic"]
+albedo_color = Color(0.72, 0.73, 0.62, 1)
+roughness = 0.33
+
+[sub_resource type="CylinderMesh" id="CakePlate"]
+material = SubResource("Ceramic")
+top_radius = 0.152
+bottom_radius = 0.129
+height = 0.014
+
+[node name="RestoredInterior" type="Node3D"]
+script = ExtResource("interior")
+paintings = Dictionary[NodePath, Texture2D]({
+NodePath("Hallway/Pictures/HallPicture1"): ExtResource("pupils"),
+NodePath("Hallway/Pictures/HallPicture2"): ExtResource("harvesters"),
+NodePath("Hallway/Pictures/HallPicture3"): ExtResource("water_pitcher"),
+NodePath("Hallway/Pictures/HallPicture4"): ExtResource("oleanders"),
+NodePath("Hallway/Pictures/HallPicture5"): ExtResource("singer"),
+NodePath("Hallway/Pictures/HallPicture6"): ExtResource("woodland_road"),
+NodePath("Study/Pictures/StudyPicture"): ExtResource("artist_room"),
+NodePath("Study/Pictures/LeaningPicture"): ExtResource("arlesienne"),
+NodePath("LivingRoom/Pictures/LivingPicture"): ExtResource("vase_of_flowers"),
+NodePath("Kitchen/Pictures/KitchenPicture"): ExtResource("primroses"),
+NodePath("Bedroom/Pictures/DresserPicture"): ExtResource("lute"),
+NodePath("Bedroom/Pictures/BedPicture"): ExtResource("conservatory"),
+NodePath("Upstairs/Landing/Pictures/LandingPicture1"): ExtResource("poplars"),
+NodePath("Upstairs/Landing/Pictures/LandingPicture2"): ExtResource("vase_of_flowers"),
+NodePath("Upstairs/Landing/Pictures/EndOfHallPortrait"): ExtResource("bouquet"),
+NodePath("Upstairs/SewingRoom/Pictures/SewingRoomPicture"): ExtResource("cypresses"),
+NodePath("Upstairs/ChildsRoom/Pictures/ChildsRoomPicture"): ExtResource("race_horses"),
+NodePath("Upstairs/Bathroom/Pictures/BathroomPicture"): ExtResource("hidden_brook")
+})
+
+[node name="SittingRoom" type="Node3D" parent="."]
+
+[node name="TeaTray" parent="SittingRoom" instance=ExtResource("tea")]
+position = Vector3(-3.54, 0.55, 4.84)
+rotation_degrees = Vector3(0, -90, 0)
+scale = Vector3(0.75, 0.75, 0.75)
+
+[node name="CakePlate" type="MeshInstance3D" parent="SittingRoom"]
+position = Vector3(-3.53, 0.557, 5.26)
+mesh = SubResource("CakePlate")
+
+[node name="CarrotCake" parent="SittingRoom" instance=ExtResource("cake")]
+position = Vector3(-3.53, 0.566, 5.26)
+rotation_degrees = Vector3(0, 26, 0)
+
+[node name="Hearth" parent="SittingRoom" instance=ExtResource("hearth")]
+position = Vector3(-4.25, 0, 0.5)
+
+[node name="Kitchen" type="Node3D" parent="."]
+
+[node name="FruitBowl" type="Node3D" parent="Kitchen"]
+position = Vector3(3.28, 0.962, 3.26)
+scale = Vector3(1, 1, 1)
+
+[node name="Bowl" parent="Kitchen/FruitBowl" instance=ExtResource("bowl")]
+position = Vector3(0, 0, 0)
+
+[node name="Apple1" parent="Kitchen/FruitBowl" instance=ExtResource("apple")]
+position = Vector3(-0.059, 0.038, 0.02)
+rotation_degrees = Vector3(0, 14, 0)
+
+[node name="Apple2" parent="Kitchen/FruitBowl" instance=ExtResource("apple")]
+position = Vector3(0.046, 0.038, 0.04)
+rotation_degrees = Vector3(8, -68, 7)
+
+[node name="Apple3" parent="Kitchen/FruitBowl" instance=ExtResource("apple")]
+position = Vector3(0.011, 0.037, -0.051)
+rotation_degrees = Vector3(16, 82, 14)
+
+[node name="Apple4" parent="Kitchen/FruitBowl" instance=ExtResource("apple")]
+position = Vector3(-0.012, 0.101, -0.011)
+rotation_degrees = Vector3(24, 38, 21)
+
+[node name="MilkJug" parent="Kitchen" instance=ExtResource("jug")]
+position = Vector3(4.35, 0.962, 2.66)
+rotation_degrees = Vector3(0, -25, 0)
+
+[node name="CounterVase" parent="Kitchen" instance=ExtResource("vase")]
+position = Vector3(6.56, 0.921, 2.05)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="CutFlowers" type="Node3D" parent="Kitchen"]
+position = Vector3(6.56, 1.155, 2.05)
+
+[node name="Tulip1" type="MeshInstance3D" parent="Kitchen/CutFlowers"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(-7, 20, 9)
+scale = Vector3(0.72, 0.88, 0.72)
+mesh = ExtResource("tulip")
+
+[node name="Poppy2" type="MeshInstance3D" parent="Kitchen/CutFlowers"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(6, -45, -12)
+scale = Vector3(0.42, 0.65, 0.42)
+mesh = ExtResource("poppy")
+
+[node name="Daisy3" type="MeshInstance3D" parent="Kitchen/CutFlowers"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(10, 79, 8)
+scale = Vector3(0.6, 0.68, 0.6)
+mesh = ExtResource("daisy")
+
+[node name="KitchenPendant" parent="Kitchen" instance=ExtResource("pendant")]
+
+[node name="Hall" type="Node3D" parent="."]
+
+[node name="HallVase" parent="Hall" instance=ExtResource("vase")]
+position = Vector3(-1.13, 0.762, 4.75)
+scale = Vector3(0.67, 0.67, 0.67)
+
+[node name="EntranceFlowers" type="Node3D" parent="Hall"]
+position = Vector3(-1.13, 0.996, 4.75)
+
+[node name="Tulip1" type="MeshInstance3D" parent="Hall/EntranceFlowers"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(1, -23, 7)
+scale = Vector3(0.58, 0.8, 0.58)
+mesh = ExtResource("tulip")
+
+[node name="Daisy2" type="MeshInstance3D" parent="Hall/EntranceFlowers"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(-10, 44, -3)
+scale = Vector3(0.67, 0.73, 0.67)
+mesh = ExtResource("daisy")
+
+[node name="Lavender3" type="MeshInstance3D" parent="Hall/EntranceFlowers"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(5, 54, -5)
+scale = Vector3(0.49, 0.75, 0.49)
+mesh = ExtResource("lavender")
+
+[node name="FrontBulb" type="OmniLight3D" parent="Hall"]
+position = Vector3(0, 2.28, 2)
+light_color = Color(1, 0.80, 0.60, 1)
+light_energy = 1.35
+light_size = 0.18
+light_specular = 0.3
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 4.6
+
+[node name="StairBulb" type="OmniLight3D" parent="Hall"]
+position = Vector3(0, 2.28, -3)
+light_color = Color(1, 0.80, 0.60, 1)
+light_energy = 1.1
+light_size = 0.18
+light_specular = 0.3
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 4.4
+
+[node name="Study" type="Node3D" parent="."]
+
+[node name="DeskPlant" parent="Study" instance=ExtResource("pot")]
+position = Vector3(-4.66, 0.955, -5.73)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="DeskLamp" type="OmniLight3D" parent="Study"]
+position = Vector3(-3.7, 1.46, -5.45)
+light_color = Color(1, 0.80, 0.60, 1)
+light_energy = 1.3
+light_size = 0.18
+light_specular = 0.3
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 4.7
+
+[node name="Bedroom" type="Node3D" parent="."]
+
+[node name="DresserMirror" parent="Bedroom" instance=ExtResource("mirror")]
+position = Vector3(4.6, 1.75, -0.11)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="BedsideLamp" type="OmniLight3D" parent="Bedroom"]
+position = Vector3(6.5, 1.38, -3.1)
+light_color = Color(1, 0.80, 0.60, 1)
+light_energy = 1.3
+light_size = 0.18
+light_specular = 0.3
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 4.4
+
+[node name="Upstairs" type="Node3D" parent="."]
+
+[node name="LandingFlowers" type="Node3D" parent="Upstairs"]
+position = Vector3(1.13, 3.9, 1.35)
+
+[node name="Lavender1" type="MeshInstance3D" parent="Upstairs/LandingFlowers"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(4, 30, 8)
+scale = Vector3(0.75, 0.93, 0.75)
+mesh = ExtResource("lavender")
+
+[node name="Daisy2" type="MeshInstance3D" parent="Upstairs/LandingFlowers"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(3, -30, -9)
+scale = Vector3(0.73, 0.84, 0.73)
+mesh = ExtResource("daisy")
+
+[node name="Poppy3" type="MeshInstance3D" parent="Upstairs/LandingFlowers"]
+position = Vector3(0, 0, 0)
+rotation_degrees = Vector3(-4, 32, -5)
+scale = Vector3(0.62, 0.85, 0.62)
+mesh = ExtResource("poppy")
+
+[node name="LandingBulb" type="OmniLight3D" parent="Upstairs"]
+position = Vector3(0, 5.25, -3.8)
+light_color = Color(1, 0.80, 0.60, 1)
+light_energy = 1.6
+light_size = 0.18
+light_specular = 0.3
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 5.6
+
+[node name="SewingLight" type="OmniLight3D" parent="Upstairs"]
+position = Vector3(-2.3, 4.02, -5.5)
+light_color = Color(1, 0.80, 0.60, 1)
+light_energy = 1.2
+light_size = 0.18
+light_specular = 0.3
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 4.3
+
+[node name="ReadingLantern" type="OmniLight3D" parent="Upstairs"]
+position = Vector3(-6.55, 4.12, 4.4)
+light_color = Color(1, 0.80, 0.60, 1)
+light_energy = 1.05
+light_size = 0.18
+light_specular = 0.3
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 4.3
+
+[node name="Cellar" type="Node3D" parent="."]
+
+[node name="StorageBulb" type="OmniLight3D" parent="Cellar"]
+position = Vector3(3.2, -0.66, -1.5)
+light_color = Color(1, 0.80, 0.60, 1)
+light_energy = 1.1
+light_size = 0.18
+light_specular = 0.3
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 3.9

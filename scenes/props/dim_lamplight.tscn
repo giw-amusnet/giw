@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="WickMaterial"]
+shading_mode = 0
+albedo_color = Color(1, 0.86, 0.59, 1)
+
+[sub_resource type="SphereMesh" id="Wick"]
+material = SubResource("WickMaterial")
+radius = 0.011
+height = 0.035
+radial_segments = 8
+rings = 4
+
+[node name="DimLamplight" type="OmniLight3D" groups=["era_now"]]
+light_color = Color(1, 0.57, 0.19, 1)
+light_energy = 3.8
+light_size = 0.045
+light_specular = 0.42
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+shadow_bias = 0.025
+shadow_normal_bias = 0.22
+omni_range = 3.45
+omni_attenuation = 1.75
+
+[node name="Wick" type="MeshInstance3D" parent="."]
+mesh = SubResource("Wick")
+cast_shadow = 0

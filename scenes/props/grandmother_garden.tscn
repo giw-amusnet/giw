@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/garden_layout.tscn" id="18_layout"]
+[ext_resource type="Script" path="res://scripts/flower_pot.gd" id="19_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/grandmother_flower_beds.tscn" id="23_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/garden_label.tscn" id="27_r"]
+[ext_resource type="Script" path="res://scripts/grandmother_garden.gd" id="garden_light"]
+
+[node name="Garden" instance=ExtResource("18_layout")]
+script = ExtResource("garden_light")
+
+[node name="Stacked1" parent="Pots" index="0"]
+flowers = 6
+
+[node name="Stacked2" parent="Pots" index="1"]
+flowers = 4
+
+[node name="Empty1" parent="Pots" index="2"]
+flowers = 8
+
+[node name="Empty2" parent="Pots" index="3"]
+flowers = 5
+
+[node name="Tipped1" parent="Pots" index="4"]
+flowers = 7
+tipped = false
+
+[node name="Tipped2" parent="Pots" index="5"]
+flowers = 6
+tipped = false
+
+[node name="Empty3" parent="Pots" index="6"]
+flowers = 4
+
+[node name="FrontGarden" parent="." instance=ExtResource("23_r")]
+
+[node name="BenchPot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.54, 0.3831, 8.175)
+script = ExtResource("19_r")
+flowers = 7
+pot_seed = 4
+
+[node name="Stem" type="Marker3D" parent="BenchPot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035, 0.39, 0.04)
+
+[node name="ByTheDoor" type="Node3D" parent="Pots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 6.45)
+script = ExtResource("19_r")
+flowers = 9
+pot_seed = 21
+
+[node name="ByTheDoor2" type="Node3D" parent="Pots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.13, 0, 6.66)
+script = ExtResource("19_r")
+flowers = 6
+pot_seed = 2
+
+[node name="ByTheDoor3" type="Node3D" parent="Pots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0, 6.47)
+script = ExtResource("19_r")
+flowers = 7
+pot_seed = 3
+
+[node name="Label" parent="." instance=ExtResource("27_r")]
+transform = Transform3D(0.98481, 0, 0.17365, 0, 1, 0, -0.17365, 0, 0.98481, -2.90, -0.15, 10.29)

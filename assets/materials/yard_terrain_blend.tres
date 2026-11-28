@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/garden_path_blend.gdshader" id="3_blend"]
+[ext_resource type="Texture2D" path="res://assets/textures/withered_grass/withered_grass_diff.jpg" id="4_grass"]
+[ext_resource type="Texture2D" path="res://assets/textures/withered_grass/withered_grass_nor.jpg" id="5_grass_normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/withered_grass/withered_grass_rough.jpg" id="6_grass_roughness"]
+[ext_resource type="Texture2D" path="res://assets/textures/stony_dirt_path/stony_dirt_path_diff.jpg" id="7_dirt"]
+[ext_resource type="Texture2D" path="res://assets/textures/stony_dirt_path/stony_dirt_path_nor.jpg" id="8_dirt_normal"]
+[ext_resource type="Texture2D" path="res://assets/models/daylight_garden/entry_path_blend_mask.png" id="9_mask"]
+[ext_resource type="Texture2D" path="res://assets/models/daylight_yard/workshop_path_mask.png" id="10_workshop"]
+
+[resource]
+shader = ExtResource("3_blend")
+shader_parameter/grass_albedo = ExtResource("4_grass")
+shader_parameter/grass_normal = ExtResource("5_grass_normal")
+shader_parameter/grass_roughness = ExtResource("6_grass_roughness")
+shader_parameter/path_albedo = ExtResource("7_dirt")
+shader_parameter/path_normal = ExtResource("8_dirt_normal")
+shader_parameter/path_mask = ExtResource("9_mask")
+shader_parameter/mask_origin = Vector2(-1.8, 7.7)
+shader_parameter/mask_size = Vector2(3.6, 13.9)
+shader_parameter/workshop_mask = ExtResource("10_workshop")
+shader_parameter/workshop_mask_rect = Vector4(-1, -8, 14, 22)
