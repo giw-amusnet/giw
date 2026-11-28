@@ -17,6 +17,8 @@ func _ready() -> void:
 	_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_black.visible = false
 	add_child(_black)
+	_audio.bus = &"Effects"
+	_audio.volume_db = -7.0
 	add_child(_audio)
 
 

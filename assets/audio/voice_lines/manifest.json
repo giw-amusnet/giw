@@ -1,6 +1,6 @@
 {
   "script": "Story_Script.md",
-  "script_sha256": "55bdd3800101d22af56e67f0cc5f78617236d3b9138a57a7bc431684bd98e604",
+  "script_sha256": "c28130857a0b3109d9b2292a42805220ba6803f0f51fd7aba34a89ecc367b28e",
   "audio_root": "res://assets/audio/voice_lines/",
   "cues": [
     {
@@ -241,6 +241,7 @@
       "context": "Playable beats",
       "text": "The big one for the front. I still remember that.",
       "audio": "daniel_reed/s01_001_the_big_one_for_the_front_i.mp3",
+      "gain_db": -0.9,
       "status": "exported"
     },
     {
@@ -256,6 +257,7 @@
       "context": "Playable beats",
       "text": "I should have come sooner.",
       "audio": "daniel_reed/s01_002_i_should_have_come_sooner.mp3",
+      "gain_db": -1.3,
       "status": "exported"
     },
     {
@@ -271,6 +273,7 @@
       "context": "Playable beats",
       "text": "Hello? Are you here with someone?",
       "audio": "daniel_reed/s01_003_hello_are_you_here_with_someone.mp3",
+      "gain_db": -1.2,
       "status": "exported"
     },
     {
@@ -286,6 +289,7 @@
       "context": "Playable beats",
       "text": "This way.",
       "audio": "lily_reed/s01_004_this_way.mp3",
+      "gain_db": 1.1,
       "status": "exported"
     },
     {
@@ -301,6 +305,7 @@
       "context": "Optional inspections",
       "text": "Grandpa's coat used to cover three of these.",
       "audio": "daniel_reed/s01_005_grandpas_coat_used_to_cover_three_of.mp3",
+      "gain_db": 0.6,
       "status": "exported"
     },
     {
@@ -316,6 +321,7 @@
       "context": "Optional inspections",
       "text": "Someone's covered his chair.",
       "audio": "daniel_reed/s01_006_someones_covered_his_chair.mp3",
+      "gain_db": 0.4,
       "status": "exported"
     },
     {
@@ -331,6 +337,7 @@
       "context": "Optional inspections",
       "text": "Hello? Is anyone out there?",
       "audio": "daniel_reed/s01_007_hello_is_anyone_out_there.mp3",
+      "gain_db": -1.6,
       "status": "exported"
     },
     {
@@ -346,6 +353,7 @@
       "context": "Fallback hint, from the portrait room",
       "text": "In here.",
       "audio": "lily_reed/s01_008_in_here.mp3",
+      "gain_db": -0.5,
       "status": "exported"
     },
     {
@@ -361,6 +369,7 @@
       "context": "Completed repeat, at the letter",
       "text": "I'll deal with the papers later.",
       "audio": "daniel_reed/s01_009_ill_deal_with_the_papers_later.mp3",
+      "gain_db": 0.2,
       "status": "exported"
     },
     {
@@ -511,6 +520,7 @@
       "context": "Playable beats",
       "text": "There.",
       "audio": "lily_reed/s02_001_there.mp3",
+      "gain_db": -1.8,
       "status": "exported"
     },
     {
@@ -526,6 +536,7 @@
       "context": "Playable beats",
       "text": "Do you know these people?",
       "audio": "daniel_reed/s02_002_do_you_know_these_people.mp3",
+      "gain_db": -0.1,
       "status": "exported"
     },
     {
@@ -541,6 +552,7 @@
       "context": "Playable beats",
       "text": "Mom always said I moved just before the shutter.",
       "audio": "daniel_reed/s02_003_mom_always_said_i_moved_just_before.mp3",
+      "gain_db": -1.1,
       "status": "exported"
     },
     {
@@ -556,6 +568,7 @@
       "context": "Playable beats",
       "text": "She was right.",
       "audio": "daniel_reed/s02_004_she_was_right.mp3",
+      "gain_db": 2.7,
       "status": "exported"
     },
     {
@@ -571,6 +584,7 @@
       "context": "Playable beats",
       "text": "Grandma?",
       "audio": "daniel_reed/s02_005_grandma.mp3",
+      "gain_db": -1.3,
       "status": "exported"
     },
     {
@@ -586,6 +600,7 @@
       "context": "Optional inspections",
       "text": "Two years. I still reach for the phone sometimes.",
       "audio": "daniel_reed/s02_006_two_years_i_still_reach_for_the.mp3",
+      "gain_db": 0.5,
       "status": "exported"
     },
     {
@@ -601,6 +616,7 @@
       "context": "Optional inspections",
       "text": "Where did you go?",
       "audio": "daniel_reed/s02_007_where_did_you_go.mp3",
+      "gain_db": -2.5,
       "status": "exported"
     },
     {
@@ -616,6 +632,7 @@
       "context": "Fallback hint",
       "text": "I can barely see Grandma through the dust.",
       "audio": "daniel_reed/s02_008_i_can_barely_see_grandma_through_the.mp3",
+      "gain_db": 0.0,
       "status": "exported"
     },
     {
@@ -631,6 +648,7 @@
       "context": "Completed repeat, before the touch",
       "text": "All five of us.",
       "audio": "daniel_reed/s02_009_all_five_of_us.mp3",
+      "gain_db": -1.7,
       "status": "exported"
     },
     {
@@ -691,6 +709,7 @@
       "context": "Playable beats",
       "text": "These are my hands. When I was little.",
       "audio": "daniel_reed/s03_001_these_are_my_hands_when_i_was.mp3",
+      "gain_db": 0.1,
       "status": "exported"
     },
     {
@@ -706,6 +725,7 @@
       "context": "Playable beats",
       "text": "Two thousand and one. I was eight.",
       "audio": "daniel_reed/s03_002_two_thousand_and_one_i_was_eight.mp3",
+      "gain_db": -0.1,
       "status": "exported"
     },
     {
@@ -721,6 +741,7 @@
       "context": "Playable beats",
       "text": "I nearly phoned you this morning, Maggie.",
       "audio": "eleanor_reed/s03_003_i_nearly_phoned_you_this_morning_maggie.mp3",
+      "gain_db": -0.3,
       "status": "exported"
     },
     {
@@ -736,6 +757,7 @@
       "context": "Playable beats",
       "text": "Grandma?",
       "audio": "daniel_reed/s03_004_child_grandma.mp3",
+      "gain_db": -9.8,
       "status": "exported"
     },
     {
@@ -751,6 +773,7 @@
       "context": "Playable beats",
       "text": "Hello, Danny.",
       "audio": "eleanor_reed/s03_005_hello_danny.mp3",
+      "gain_db": -2.3,
       "status": "exported"
     },
     {
@@ -766,6 +789,7 @@
       "context": "Playable beats",
       "text": "Her voice. She's been gone since 2009.",
       "audio": "daniel_reed/s03_006_her_voice_shes_been_gone_since_2009.mp3",
+      "gain_db": 0.2,
       "status": "exported"
     },
     {
@@ -781,6 +805,7 @@
       "context": "Playable beats",
       "text": "Are you all right?",
       "audio": "daniel_reed/s03_007_child_are_you_all_right.mp3",
+      "gain_db": -5.2,
       "status": "exported"
     },
     {
@@ -796,6 +821,7 @@
       "context": "Playable beats",
       "text": "Not very, today.",
       "audio": "eleanor_reed/s03_008_not_very_today.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
@@ -811,6 +837,7 @@
       "context": "Playable beats",
       "text": "Because of Aunt Maggie?",
       "audio": "daniel_reed/s03_009_child_because_of_aunt_maggie.mp3",
+      "gain_db": -4.3,
       "status": "exported"
     },
     {
@@ -826,6 +853,7 @@
       "context": "Playable beats",
       "text": "Yes.",
       "audio": "eleanor_reed/s03_010_yes.mp3",
+      "gain_db": -2.9,
       "status": "exported"
     },
     {
@@ -841,6 +869,7 @@
       "context": "Playable beats",
       "text": "You can stay, if you like.",
       "audio": "eleanor_reed/s03_011_you_can_stay_if_you_like.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
@@ -856,6 +885,7 @@
       "context": "Playable beats",
       "text": "Did she send you these?",
       "audio": "daniel_reed/s03_012_child_did_she_send_you_these.mp3",
+      "gain_db": -6.8,
       "status": "exported"
     },
     {
@@ -871,6 +901,7 @@
       "context": "Playable beats",
       "text": "Every spring. Always more than I had room for.",
       "audio": "eleanor_reed/s03_013_every_spring_always_more_than_i_had.mp3",
+      "gain_db": -1.3,
       "status": "exported"
     },
     {
@@ -886,6 +917,7 @@
       "context": "Playable beats",
       "text": "Did she grow them too?",
       "audio": "daniel_reed/s03_014_child_did_she_grow_them_too.mp3",
+      "gain_db": -7.2,
       "status": "exported"
     },
     {
@@ -901,6 +933,7 @@
       "context": "Playable beats",
       "text": "All along her path. You could hardly get to the door.",
       "audio": "eleanor_reed/s03_015_all_along_her_path_you_could_hardly.mp3",
+      "gain_db": -1.6,
       "status": "exported"
     },
     {
@@ -916,6 +949,7 @@
       "context": "Playable beats",
       "text": "The same flowers.",
       "audio": "daniel_reed/s03_016_the_same_flowers.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
@@ -931,6 +965,7 @@
       "context": "Optional inspections",
       "text": "She hated that hat. Wore it all summer anyway.",
       "audio": "eleanor_reed/s03_017_she_hated_that_hat_wore_it_all.mp3",
+      "gain_db": -0.9,
       "status": "exported"
     },
     {
@@ -946,6 +981,7 @@
       "context": "Optional inspections",
       "text": "Our path never looked that tidy.",
       "audio": "daniel_reed/s03_018_our_path_never_looked_that_tidy.mp3",
+      "gain_db": -0.3,
       "status": "exported"
     },
     {
@@ -961,6 +997,7 @@
       "context": "Optional inspections",
       "text": "Grandma's bench is still under the window.",
       "audio": "daniel_reed/s03_019_grandmas_bench_is_still_under_the_window.mp3",
+      "gain_db": 0.4,
       "status": "exported"
     },
     {
@@ -976,6 +1013,7 @@
       "context": "Fallback hint",
       "text": "Cosmos. There was a picture of them in the magazine.",
       "audio": "daniel_reed/s03_020_cosmos_there_was_a_picture_of_them.mp3",
+      "gain_db": -0.1,
       "status": "exported"
     },
     {
@@ -991,6 +1029,7 @@
       "context": "Completed repeat, at the packet",
       "text": "There's room for it in the tin. Don't lose it.",
       "audio": "eleanor_reed/s03_021_theres_room_for_it_in_the_tin.mp3",
+      "gain_db": -1.6,
       "status": "exported"
     },
     {
@@ -1006,6 +1045,7 @@
       "context": "Early portrait touch throughout this visit · The glass stays solid; no transition.",
       "text": "I'm not ready to go.",
       "audio": "daniel_reed/s03_022_im_not_ready_to_go.mp3",
+      "gain_db": -3.9,
       "status": "exported"
     },
     {
@@ -1036,6 +1076,7 @@
       "context": "Playable beats",
       "text": "These are the ones, aren't they?",
       "audio": "daniel_reed/s04_001_child_these_are_the_ones_arent_they.mp3",
+      "gain_db": -5.8,
       "status": "exported"
     },
     {
@@ -1051,6 +1092,7 @@
       "context": "Playable beats",
       "text": "Yes. That's them.",
       "audio": "eleanor_reed/s04_002_yes_thats_them.mp3",
+      "gain_db": -2.3,
       "status": "exported"
     },
     {
@@ -1066,6 +1108,7 @@
       "context": "Playable beats",
       "text": "One pot. I could manage one.",
       "audio": "eleanor_reed/s04_003_one_pot_i_could_manage_one.mp3",
+      "gain_db": -0.1,
       "status": "exported"
     },
     {
@@ -1081,6 +1124,7 @@
       "context": "Playable beats",
       "text": "Would you hold this steady, Danny?",
       "audio": "eleanor_reed/s04_004_would_you_hold_this_steady_danny.mp3",
+      "gain_db": -0.9,
       "status": "exported"
     },
     {
@@ -1096,6 +1140,7 @@
       "context": "Playable beats",
       "text": "There. That's enough. You can let go.",
       "audio": "eleanor_reed/s04_005_there_thats_enough_you_can_let_go.mp3",
+      "gain_db": -1.1,
       "status": "exported"
     },
     {
@@ -1111,6 +1156,7 @@
       "context": "Playable beats",
       "text": "Does it go by the door?",
       "audio": "daniel_reed/s04_006_child_does_it_go_by_the_door.mp3",
+      "gain_db": -6.5,
       "status": "exported"
     },
     {
@@ -1126,6 +1172,7 @@
       "context": "Playable beats",
       "text": "For now. I'll see it when I make the tea.",
       "audio": "eleanor_reed/s04_007_for_now_ill_see_it_when_i.mp3",
+      "gain_db": -2.1,
       "status": "exported"
     },
     {
@@ -1141,6 +1188,7 @@
       "context": "Playable beats",
       "text": "I wish I could tell her.",
       "audio": "eleanor_reed/s04_008_i_wish_i_could_tell_her.mp3",
+      "gain_db": 1.9,
       "status": "exported"
     },
     {
@@ -1156,6 +1204,7 @@
       "context": "Playable beats",
       "text": "Thank you for holding that.",
       "audio": "eleanor_reed/s04_009_thank_you_for_holding_that.mp3",
+      "gain_db": 0.7,
       "status": "exported"
     },
     {
@@ -1171,6 +1220,7 @@
       "context": "Playable beats",
       "text": "The photograph. I need to look at it again.",
       "audio": "daniel_reed/s04_010_the_photograph_i_need_to_look_at.mp3",
+      "gain_db": 0.3,
       "status": "exported"
     },
     {
@@ -1186,6 +1236,7 @@
       "context": "Optional inspections",
       "text": "Nothing to see yet. Give it a chance.",
       "audio": "eleanor_reed/s04_011_nothing_to_see_yet_give_it_a.mp3",
+      "gain_db": -1.2,
       "status": "exported"
     },
     {
@@ -1201,6 +1252,7 @@
       "context": "Optional inspections",
       "text": "I'll do that in a moment.",
       "audio": "eleanor_reed/s04_012_ill_do_that_in_a_moment.mp3",
+      "gain_db": -0.1,
       "status": "exported"
     },
     {
@@ -1216,6 +1268,7 @@
       "context": "Fallback hint before assistance",
       "text": "Just hold the sides for me.",
       "audio": "eleanor_reed/s04_013_just_hold_the_sides_for_me.mp3",
+      "gain_db": -2.8,
       "status": "exported"
     },
     {
@@ -1231,6 +1284,7 @@
       "context": "Completed repeat, at Eleanor",
       "text": "I'm going to sit out here a little longer.",
       "audio": "eleanor_reed/s04_014_im_going_to_sit_out_here_a.mp3",
+      "gain_db": -1.1,
       "status": "exported"
     },
     {
@@ -1246,6 +1300,7 @@
       "context": "Playable beats",
       "text": "Her dress is green.",
       "audio": "daniel_reed/s05_001_her_dress_is_green.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
@@ -1261,6 +1316,7 @@
       "context": "Playable beats",
       "text": "I was there.",
       "audio": "daniel_reed/s05_002_i_was_there.mp3",
+      "gain_db": -2.2,
       "status": "exported"
     },
     {
@@ -1276,6 +1332,7 @@
       "context": "Playable beats",
       "text": "Wait. Where did you get that flower?",
       "audio": "daniel_reed/s05_003_wait_where_did_you_get_that_flower.mp3",
+      "gain_db": -0.5,
       "status": "exported"
     },
     {
@@ -1291,6 +1348,7 @@
       "context": "Playable beats",
       "text": "Come and see.",
       "audio": "lily_reed/s05_004_come_and_see.mp3",
+      "gain_db": -1.4,
       "status": "exported"
     },
     {
@@ -1306,6 +1364,7 @@
       "context": "Optional inspections",
       "text": "There used to be nothing here but broken pots.",
       "audio": "daniel_reed/s05_005_there_used_to_be_nothing_here_but.mp3",
+      "gain_db": -0.7,
       "status": "exported"
     },
     {
@@ -1321,6 +1380,7 @@
       "context": "Optional inspections",
       "text": "Still shut.",
       "audio": "daniel_reed/s05_006_still_shut.mp3",
+      "gain_db": -1.3,
       "status": "exported"
     },
     {
@@ -1336,6 +1396,7 @@
       "context": "Fallback hint, before the girl leaves sight",
       "text": "Over here.",
       "audio": "lily_reed/s05_007_over_here.mp3",
+      "gain_db": -0.9,
       "status": "exported"
     },
     {
@@ -1351,6 +1412,7 @@
       "context": "Completed repeat, at the photograph",
       "text": "Only Grandma has changed.",
       "audio": "daniel_reed/s05_008_only_grandma_has_changed.mp3",
+      "gain_db": -1.2,
       "status": "exported"
     },
     {
@@ -1396,6 +1458,7 @@
       "context": "Playable beats",
       "text": "There you are, Danny.",
       "audio": "eleanor_reed/s06_001_there_you_are_danny.mp3",
+      "gain_db": -2.6,
       "status": "exported"
     },
     {
@@ -1411,6 +1474,7 @@
       "context": "Playable beats",
       "text": "Grandma?",
       "audio": "daniel_reed/s06_002_grandma.mp3",
+      "gain_db": -0.9,
       "status": "exported"
     },
     {
@@ -1426,6 +1490,7 @@
       "context": "Playable beats",
       "text": "Have you been here long?",
       "audio": "eleanor_reed/s06_003_have_you_been_here_long.mp3",
+      "gain_db": 0.3,
       "status": "exported"
     },
     {
@@ -1441,6 +1506,7 @@
       "context": "Playable beats",
       "text": "What's all this?",
       "audio": "eleanor_reed/s06_004_whats_all_this.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
@@ -1456,6 +1522,7 @@
       "context": "Playable beats",
       "text": "I've missed you.",
       "audio": "daniel_reed/s06_005_ive_missed_you.mp3",
+      "gain_db": -0.4,
       "status": "exported"
     },
     {
@@ -1471,6 +1538,7 @@
       "context": "Playable beats",
       "text": "You were here on Sunday.",
       "audio": "eleanor_reed/s06_006_you_were_here_on_sunday.mp3",
+      "gain_db": 0.1,
       "status": "exported"
     },
     {
@@ -1486,6 +1554,7 @@
       "context": "Playable beats",
       "text": "Can I stay a while?",
       "audio": "daniel_reed/s06_007_can_i_stay_a_while.mp3",
+      "gain_db": -0.8,
       "status": "exported"
     },
     {
@@ -1501,6 +1570,7 @@
       "context": "Playable beats",
       "text": "Of course you can.",
       "audio": "eleanor_reed/s06_008_of_course_you_can.mp3",
+      "gain_db": -1.4,
       "status": "exported"
     },
     {
@@ -1516,6 +1586,7 @@
       "context": "Playable beats",
       "text": "You kept growing them.",
       "audio": "daniel_reed/s06_009_you_kept_growing_them.mp3",
+      "gain_db": -3.9,
       "status": "exported"
     },
     {
@@ -1531,6 +1602,7 @@
       "context": "Playable beats",
       "text": "Started with one pot. Couldn't face much else that year.",
       "audio": "eleanor_reed/s06_010_started_with_one_pot_couldnt_face_much.mp3",
+      "gain_db": -0.7,
       "status": "exported"
     },
     {
@@ -1546,6 +1618,7 @@
       "context": "Playable beats",
       "text": "Did it help?",
       "audio": "daniel_reed/s06_011_did_it_help.mp3",
+      "gain_db": -0.8,
       "status": "exported"
     },
     {
@@ -1561,6 +1634,7 @@
       "context": "Playable beats",
       "text": "Some days. Some days I just sat here.",
       "audio": "eleanor_reed/s06_012_some_days_some_days_i_just_sat.mp3",
+      "gain_db": 0.1,
       "status": "exported"
     },
     {
@@ -1576,6 +1650,7 @@
       "context": "Playable beats",
       "text": "I still see things Maggie would like. Catch myself thinking I must tell her.",
       "audio": "eleanor_reed/s06_013_i_still_see_things_maggie_would_like.mp3",
+      "gain_db": -1.0,
       "status": "exported"
     },
     {
@@ -1591,6 +1666,7 @@
       "context": "Playable beats",
       "text": "I remember her sending the seeds.",
       "audio": "daniel_reed/s06_014_i_remember_her_sending_the_seeds.mp3",
+      "gain_db": -0.3,
       "status": "exported"
     },
     {
@@ -1606,6 +1682,7 @@
       "context": "Playable beats",
       "text": "Always too many.",
       "audio": "eleanor_reed/s06_015_always_too_many.mp3",
+      "gain_db": -1.1,
       "status": "exported"
     },
     {
@@ -1621,6 +1698,7 @@
       "context": "Playable beats",
       "text": "I'll be in when I've finished here.",
       "audio": "eleanor_reed/s06_016_ill_be_in_when_ive_finished_here.mp3",
+      "gain_db": -1.3,
       "status": "exported"
     },
     {
@@ -1636,6 +1714,7 @@
       "context": "Playable beats",
       "text": "Grandpa used to ask if I wanted to help in the workshop. I always had somewhere else to be.",
       "audio": "daniel_reed/s06_017_grandpa_used_to_ask_if_i_wanted.mp3",
+      "gain_db": -0.3,
       "status": "exported"
     },
     {
@@ -1651,6 +1730,7 @@
       "context": "Optional inspection",
       "text": "I know which ones they are. I like seeing her name.",
       "audio": "eleanor_reed/s06_018_i_know_which_ones_they_are_i.mp3",
+      "gain_db": -1.5,
       "status": "exported"
     },
     {
@@ -1666,6 +1746,7 @@
       "context": "Fallback hint after the garden conversation",
       "text": "The photograph wasn't finished changing.",
       "audio": "daniel_reed/s06_019_the_photograph_wasnt_finished_changing.mp3",
+      "gain_db": -0.8,
       "status": "exported"
     },
     {
@@ -1681,6 +1762,7 @@
       "context": "Completed repeat, at Eleanor",
       "text": "Take your time, love.",
       "audio": "eleanor_reed/s06_020_take_your_time_love.mp3",
+      "gain_db": 3.4,
       "status": "exported"
     },
     {
@@ -1726,6 +1808,7 @@
       "context": "1. Find the workshop",
       "text": "She kept planting.",
       "audio": "daniel_reed/s07_001_she_kept_planting.mp3",
+      "gain_db": 1.0,
       "status": "exported"
     },
     {
@@ -1741,6 +1824,7 @@
       "context": "1. Find the workshop",
       "text": "Grandpa?",
       "audio": "daniel_reed/s07_002_child_grandpa.mp3",
+      "gain_db": -9.4,
       "status": "exported"
     },
     {
@@ -1756,6 +1840,7 @@
       "context": "1. Find the workshop",
       "text": "In here, Danny. Mind the box by your feet.",
       "audio": "arthur_reed/s07_003_in_here_danny_mind_the_box_by.mp3",
+      "gain_db": -4.3,
       "status": "exported"
     },
     {
@@ -1771,6 +1856,7 @@
       "context": "1. Find the workshop",
       "text": "Only a few weeks after the flowers.",
       "audio": "daniel_reed/s07_004_only_a_few_weeks_after_the_flowers.mp3",
+      "gain_db": 1.3,
       "status": "exported"
     },
     {
@@ -1786,6 +1872,7 @@
       "context": "2. Bring him the bird",
       "text": "He made this for me. I remember the broken wing.",
       "audio": "daniel_reed/s07_005_he_made_this_for_me_i_remember.mp3",
+      "gain_db": 0.7,
       "status": "exported"
     },
     {
@@ -1801,6 +1888,7 @@
       "context": "2. Bring him the bird",
       "text": "Did you make this?",
       "audio": "daniel_reed/s07_006_child_did_you_make_this.mp3",
+      "gain_db": -7.3,
       "status": "exported"
     },
     {
@@ -1816,6 +1904,7 @@
       "context": "2. Bring him the bird",
       "text": "Every crooked inch.",
       "audio": "arthur_reed/s07_007_every_crooked_inch.mp3",
+      "gain_db": -0.1,
       "status": "exported"
     },
     {
@@ -1831,6 +1920,7 @@
       "context": "2. Bring him the bird",
       "text": "Can you fix it?",
       "audio": "daniel_reed/s07_008_child_can_you_fix_it.mp3",
+      "gain_db": -2.4,
       "status": "exported"
     },
     {
@@ -1846,6 +1936,7 @@
       "context": "2. Bring him the bird",
       "text": "I suppose I could.",
       "audio": "arthur_reed/s07_009_i_suppose_i_could.mp3",
+      "gain_db": 0.9,
       "status": "exported"
     },
     {
@@ -1861,6 +1952,7 @@
       "context": "2. Bring him the bird",
       "text": "Could you show me?",
       "audio": "daniel_reed/s07_010_child_could_you_show_me.mp3",
+      "gain_db": -6.1,
       "status": "exported"
     },
     {
@@ -1876,6 +1968,7 @@
       "context": "2. Bring him the bird",
       "text": "You want to mend it?",
       "audio": "arthur_reed/s07_011_you_want_to_mend_it.mp3",
+      "gain_db": -0.4,
       "status": "exported"
     },
     {
@@ -1891,6 +1984,7 @@
       "context": "2. Bring him the bird",
       "text": "Yes.",
       "audio": "daniel_reed/s07_012_child_yes.mp3",
+      "gain_db": -6.4,
       "status": "exported"
     },
     {
@@ -1906,6 +2000,7 @@
       "context": "2. Bring him the bird",
       "text": "All right. Bring it here. Assistants do the sweeping, though.",
       "audio": "arthur_reed/s07_013_all_right_bring_it_here_assistants_do.mp3",
+      "gain_db": -2.7,
       "status": "exported"
     },
     {
@@ -1921,6 +2016,7 @@
       "context": "2. Bring him the bird",
       "text": "Even if it's your mess?",
       "audio": "daniel_reed/s07_014_child_even_if_its_your_mess.mp3",
+      "gain_db": -4.9,
       "status": "exported"
     },
     {
@@ -1936,6 +2032,7 @@
       "context": "2. Bring him the bird",
       "text": "Especially then.",
       "audio": "arthur_reed/s07_015_especially_then.mp3",
+      "gain_db": -2.1,
       "status": "exported"
     },
     {
@@ -1951,13 +2048,14 @@
       "context": "3. Help with one repair",
       "text": "Line these edges up. That's it. Hold it there.",
       "audio": "arthur_reed/s07_016_line_these_edges_up_thats_it_hold.mp3",
+      "gain_db": -2.4,
       "status": "exported"
     },
     {
       "id": "S07_017",
       "scene": "S07",
       "scene_title": "The Wooden Bird",
-      "source_line": 932,
+      "source_line": 934,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -1966,13 +2064,14 @@
       "context": "3. Help with one repair",
       "text": "Good. Let go slowly.",
       "audio": "arthur_reed/s07_017_good_let_go_slowly.mp3",
+      "gain_db": -0.7,
       "status": "exported"
     },
     {
       "id": "S07_018",
       "scene": "S07",
       "scene_title": "The Wooden Bird",
-      "source_line": 938,
+      "source_line": 940,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -1981,13 +2080,14 @@
       "context": "3. Help with one repair",
       "text": "We fixed it.",
       "audio": "daniel_reed/s07_018_child_we_fixed_it.mp3",
+      "gain_db": -5.4,
       "status": "exported"
     },
     {
       "id": "S07_019",
       "scene": "S07",
       "scene_title": "The Wooden Bird",
-      "source_line": 942,
+      "source_line": 944,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -1996,13 +2096,14 @@
       "context": "3. Help with one repair",
       "text": "We did. Leave it flat while the glue sets.",
       "audio": "arthur_reed/s07_019_we_did_leave_it_flat_while_the.mp3",
+      "gain_db": -2.3,
       "status": "exported"
     },
     {
       "id": "S07_020",
       "scene": "S07",
       "scene_title": "The Wooden Bird",
-      "source_line": 946,
+      "source_line": 948,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2011,13 +2112,14 @@
       "context": "3. Help with one repair",
       "text": "I remember this bench. I don't remember standing beside him.",
       "audio": "daniel_reed/s07_020_i_remember_this_bench_i_dont_remember.mp3",
+      "gain_db": 0.6,
       "status": "exported"
     },
     {
       "id": "S07_021",
       "scene": "S07",
       "scene_title": "The Wooden Bird",
-      "source_line": 952,
+      "source_line": null,
       "speaker": "Henry Mercer",
       "casting": "henry_mercer",
       "script_speaker": "HENRY",
@@ -2026,13 +2128,14 @@
       "context": "3. Help with one repair",
       "text": "Arthur? Have you got a minute?",
       "audio": "henry_mercer/s07_021_arthur_have_you_got_a_minute.mp3",
+      "gain_db": -3.8,
       "status": "exported"
     },
     {
       "id": "S07_022",
       "scene": "S07",
       "scene_title": "The Wooden Bird",
-      "source_line": 956,
+      "source_line": null,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2041,13 +2144,14 @@
       "context": "3. Help with one repair",
       "text": "Depends what you've broken.",
       "audio": "arthur_reed/s07_022_depends_what_youve_broken.mp3",
+      "gain_db": -1.1,
       "status": "exported"
     },
     {
       "id": "S07_023",
       "scene": "S07",
       "scene_title": "The Wooden Bird",
-      "source_line": 960,
+      "source_line": null,
       "speaker": "Henry Mercer",
       "casting": "henry_mercer",
       "script_speaker": "HENRY",
@@ -2056,13 +2160,14 @@
       "context": "3. Help with one repair",
       "text": "A chair. I thought I'd start small.",
       "audio": "henry_mercer/s07_023_a_chair_i_thought_id_start_small.mp3",
+      "gain_db": -5.8,
       "status": "exported"
     },
     {
       "id": "S07_024",
       "scene": "S07",
       "scene_title": "The Wooden Bird",
-      "source_line": 970,
+      "source_line": 958,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2071,13 +2176,14 @@
       "context": "Fallback hint, once if Daniel has not found the toy",
       "text": "There's a little wooden bird on that bottom shelf. I wondered where its wing had gone.",
       "audio": "arthur_reed/s07_024_theres_a_little_wooden_bird_on_that.mp3",
+      "gain_db": -0.8,
       "status": "exported"
     },
     {
       "id": "S07_025",
       "scene": "S07",
       "scene_title": "The Wooden Bird",
-      "source_line": 976,
+      "source_line": 964,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2086,13 +2192,14 @@
       "context": "If Arthur is approached before the bird is found",
       "text": "Have a look around, Danny. Just mind the bench.",
       "audio": "arthur_reed/s07_025_have_a_look_around_danny_just_mind.mp3",
+      "gain_db": -1.8,
       "status": "exported"
     },
     {
       "id": "S07_026",
       "scene": "S07",
       "scene_title": "The Wooden Bird",
-      "source_line": 982,
+      "source_line": 970,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2101,13 +2208,14 @@
       "context": "Completed-repeat interaction",
       "text": "Leave it flat while the glue sets.",
       "audio": "arthur_reed/s07_026_leave_it_flat_while_the_glue_sets.mp3",
+      "gain_db": -0.8,
       "status": "exported"
     },
     {
       "id": "S07_027",
       "scene": "S07",
       "scene_title": "The Wooden Bird",
-      "source_line": 988,
+      "source_line": 976,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2116,13 +2224,14 @@
       "context": "Early portrait interaction",
       "text": "There's something I can do with him first.",
       "audio": "daniel_reed/s07_027_theres_something_i_can_do_with_him.mp3",
+      "gain_db": 1.5,
       "status": "exported"
     },
     {
       "id": "S08_001",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1007,
+      "source_line": null,
       "speaker": "Henry Mercer",
       "casting": "henry_mercer",
       "script_speaker": "HENRY",
@@ -2131,13 +2240,14 @@
       "context": "1. An ordinary request",
       "text": "Heard you working. Thought you might have a look at this.",
       "audio": "henry_mercer/s08_001_heard_you_working_thought_you_might_have.mp3",
+      "gain_db": -5.6,
       "status": "exported"
     },
     {
       "id": "S08_002",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1011,
+      "source_line": 1014,
       "speaker": "Henry Mercer",
       "casting": "henry_mercer",
       "script_speaker": "HENRY",
@@ -2146,13 +2256,14 @@
       "context": "1. An ordinary request",
       "text": "It wobbles whenever anyone sits down.",
       "audio": "henry_mercer/s08_002_it_wobbles_whenever_anyone_sits_down.mp3",
+      "gain_db": -4.0,
       "status": "exported"
     },
     {
       "id": "S08_003",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1015,
+      "source_line": 1018,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2161,13 +2272,14 @@
       "context": "1. An ordinary request",
       "text": "And you've tried sitting somewhere else?",
       "audio": "arthur_reed/s08_003_and_youve_tried_sitting_somewhere_else.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
       "id": "S08_004",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1019,
+      "source_line": null,
       "speaker": "Henry Mercer",
       "casting": "henry_mercer",
       "script_speaker": "HENRY",
@@ -2176,13 +2288,14 @@
       "context": "1. An ordinary request",
       "text": "Very helpful. Shall I take it home?",
       "audio": "henry_mercer/s08_004_very_helpful_shall_i_take_it_home.mp3",
+      "gain_db": -4.4,
       "status": "exported"
     },
     {
       "id": "S08_005",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1023,
+      "source_line": null,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2191,13 +2304,14 @@
       "context": "1. An ordinary request",
       "text": "No, bring it through. Let's have a look.",
       "audio": "arthur_reed/s08_005_no_bring_it_through_lets_have_a.mp3",
+      "gain_db": -2.9,
       "status": "exported"
     },
     {
       "id": "S08_006",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1029,
+      "source_line": null,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2206,13 +2320,14 @@
       "context": "1. An ordinary request",
       "text": "Stay a moment, Henry. Hold this end for me.",
       "audio": "arthur_reed/s08_006_stay_a_moment_henry_hold_this_end.mp3",
+      "gain_db": -3.1,
       "status": "exported"
     },
     {
       "id": "S08_007",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1033,
+      "source_line": null,
       "speaker": "Henry Mercer",
       "casting": "henry_mercer",
       "script_speaker": "HENRY",
@@ -2221,13 +2336,14 @@
       "context": "1. An ordinary request",
       "text": "Here?",
       "audio": "henry_mercer/s08_007_here.mp3",
+      "gain_db": -3.3,
       "status": "exported"
     },
     {
       "id": "S08_008",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1037,
+      "source_line": null,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2236,13 +2352,14 @@
       "context": "1. An ordinary request",
       "text": "A little higher. There. Danny, pass us that clamp.",
       "audio": "arthur_reed/s08_008_a_little_higher_there_danny_pass_us.mp3",
+      "gain_db": -4.1,
       "status": "exported"
     },
     {
       "id": "S08_009",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1051,
+      "source_line": null,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2251,13 +2368,14 @@
       "context": "2. Pass the clamp",
       "text": "Thank you. Keep holding it, Henry.",
       "audio": "arthur_reed/s08_009_thank_you_keep_holding_it_henry.mp3",
+      "gain_db": -3.7,
       "status": "exported"
     },
     {
       "id": "S08_010",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1055,
+      "source_line": null,
       "speaker": "Henry Mercer",
       "casting": "henry_mercer",
       "script_speaker": "HENRY",
@@ -2266,13 +2384,14 @@
       "context": "2. Pass the clamp",
       "text": "I haven't moved.",
       "audio": "henry_mercer/s08_010_i_havent_moved.mp3",
+      "gain_db": -3.6,
       "status": "exported"
     },
     {
       "id": "S08_011",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1059,
+      "source_line": null,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2281,13 +2400,14 @@
       "context": "2. Pass the clamp",
       "text": "Good. You've a talent for it.",
       "audio": "arthur_reed/s08_011_good_youve_a_talent_for_it.mp3",
+      "gain_db": -0.2,
       "status": "exported"
     },
     {
       "id": "S08_012",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1065,
+      "source_line": null,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2296,13 +2416,14 @@
       "context": "2. Pass the clamp",
       "text": "That'll do. We'll leave it overnight.",
       "audio": "arthur_reed/s08_012_thatll_do_well_leave_it_overnight.mp3",
+      "gain_db": -3.4,
       "status": "exported"
     },
     {
       "id": "S08_013",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1069,
+      "source_line": 1022,
       "speaker": "Henry Mercer",
       "casting": "henry_mercer",
       "script_speaker": "HENRY",
@@ -2311,13 +2432,14 @@
       "context": "2. Pass the clamp",
       "text": "I was trying to get the garden ready before my granddaughter comes round.",
       "audio": "henry_mercer/s08_013_i_was_trying_to_get_the_garden.mp3",
+      "gain_db": -4.8,
       "status": "exported"
     },
     {
       "id": "S08_014",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1073,
+      "source_line": 1026,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2326,13 +2448,14 @@
       "context": "2. Pass the clamp",
       "text": "What's her name?",
       "audio": "arthur_reed/s08_014_whats_her_name.mp3",
+      "gain_db": -2.5,
       "status": "exported"
     },
     {
       "id": "S08_015",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1077,
+      "source_line": 1030,
       "speaker": "Henry Mercer",
       "casting": "henry_mercer",
       "script_speaker": "HENRY",
@@ -2341,13 +2464,14 @@
       "context": "2. Pass the clamp",
       "text": "Audrey. She's seven. She'll want to know who broke her chair.",
       "audio": "henry_mercer/s08_015_audrey_shes_seven_shell_want_to_know.mp3",
+      "gain_db": -6.0,
       "status": "exported"
     },
     {
       "id": "S08_016",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1081,
+      "source_line": 1034,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2356,13 +2480,14 @@
       "context": "2. Pass the clamp",
       "text": "Tell her the truth. Furniture leads a difficult life.",
       "audio": "arthur_reed/s08_016_tell_her_the_truth_furniture_leads_a.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
       "id": "S08_017",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1089,
+      "source_line": 1042,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2371,13 +2496,14 @@
       "context": "3. Make room for another visit",
       "text": "Bring Audrey over tomorrow. Danny's here. They can paint this bird while we sort out the rest of that chair.",
       "audio": "arthur_reed/s08_017_bring_audrey_over_tomorrow_dannys_here_they.mp3",
+      "gain_db": -3.0,
       "status": "exported"
     },
     {
       "id": "S08_018",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1093,
+      "source_line": 1046,
       "speaker": "Henry Mercer",
       "casting": "henry_mercer",
       "script_speaker": "HENRY",
@@ -2386,13 +2512,14 @@
       "context": "3. Make room for another visit",
       "text": "You don't mind?",
       "audio": "henry_mercer/s08_018_you_dont_mind.mp3",
+      "gain_db": -3.7,
       "status": "exported"
     },
     {
       "id": "S08_019",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1097,
+      "source_line": 1050,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2401,13 +2528,14 @@
       "context": "3. Make room for another visit",
       "text": "Wouldn't have asked if I did.",
       "audio": "arthur_reed/s08_019_wouldnt_have_asked_if_i_did.mp3",
+      "gain_db": -2.9,
       "status": "exported"
     },
     {
       "id": "S08_020",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1101,
+      "source_line": 1054,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -2416,13 +2544,14 @@
       "context": "3. Make room for another visit",
       "text": "She can paint the wings.",
       "audio": "daniel_reed/s08_020_child_she_can_paint_the_wings.mp3",
+      "gain_db": -4.2,
       "status": "exported"
     },
     {
       "id": "S08_021",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1105,
+      "source_line": 1058,
       "speaker": "Henry Mercer",
       "casting": "henry_mercer",
       "script_speaker": "HENRY",
@@ -2431,13 +2560,14 @@
       "context": "3. Make room for another visit",
       "text": "She'll like that.",
       "audio": "henry_mercer/s08_021_shell_like_that.mp3",
+      "gain_db": -4.5,
       "status": "exported"
     },
     {
       "id": "S08_022",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1109,
+      "source_line": 1062,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2446,13 +2576,14 @@
       "context": "3. Make room for another visit",
       "text": "After lunch?",
       "audio": "arthur_reed/s08_022_after_lunch.mp3",
+      "gain_db": 0.0,
       "status": "exported"
     },
     {
       "id": "S08_023",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1113,
+      "source_line": 1066,
       "speaker": "Henry Mercer",
       "casting": "henry_mercer",
       "script_speaker": "HENRY",
@@ -2461,13 +2592,14 @@
       "context": "3. Make room for another visit",
       "text": "After lunch. I'll bring something for tea.",
       "audio": "henry_mercer/s08_023_after_lunch_ill_bring_something_for_tea.mp3",
+      "gain_db": -4.7,
       "status": "exported"
     },
     {
       "id": "S08_024",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1117,
+      "source_line": 1070,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2476,13 +2608,14 @@
       "context": "3. Make room for another visit",
       "text": "Then we're agreed.",
       "audio": "arthur_reed/s08_024_then_were_agreed.mp3",
+      "gain_db": -3.8,
       "status": "exported"
     },
     {
       "id": "S08_025",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1123,
+      "source_line": 1090,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2491,13 +2624,14 @@
       "context": "3. Make room for another visit",
       "text": "You were a help today, Danny.",
       "audio": "arthur_reed/s08_025_you_were_a_help_today_danny.mp3",
+      "gain_db": -1.0,
       "status": "exported"
     },
     {
       "id": "S08_026",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1127,
+      "source_line": 1094,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -2506,13 +2640,14 @@
       "context": "3. Make room for another visit",
       "text": "Can we make something else?",
       "audio": "daniel_reed/s08_026_child_can_we_make_something_else.mp3",
+      "gain_db": -5.1,
       "status": "exported"
     },
     {
       "id": "S08_027",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1131,
+      "source_line": 1098,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2521,13 +2656,14 @@
       "context": "3. Make room for another visit",
       "text": "We can. Let's finish one thing at a time.",
       "audio": "arthur_reed/s08_027_we_can_lets_finish_one_thing_at.mp3",
+      "gain_db": -1.6,
       "status": "exported"
     },
     {
       "id": "S08_028",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1143,
+      "source_line": 1110,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2536,13 +2672,14 @@
       "context": "4. Return",
       "text": "Tomorrow. He had something planned for tomorrow.",
       "audio": "daniel_reed/s08_028_tomorrow_he_had_something_planned_for_tomorrow.mp3",
+      "gain_db": -1.7,
       "status": "exported"
     },
     {
       "id": "S08_029",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1153,
+      "source_line": 1120,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2551,13 +2688,14 @@
       "context": "Fallback hint",
       "text": "The clamp's on the lower shelf, Danny. Red handle.",
       "audio": "arthur_reed/s08_029_the_clamps_on_the_lower_shelf_danny.mp3",
+      "gain_db": -2.4,
       "status": "exported"
     },
     {
       "id": "S08_030",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1159,
+      "source_line": 1126,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2566,13 +2704,14 @@
       "context": "Completed-repeat interaction",
       "text": "We'll let the glue dry now. Thank you, lad.",
       "audio": "arthur_reed/s08_030_well_let_the_glue_dry_now_thank.mp3",
+      "gain_db": -1.3,
       "status": "exported"
     },
     {
       "id": "S08_031",
       "scene": "S08",
       "scene_title": "Someone to Hold the Other End",
-      "source_line": 1165,
+      "source_line": null,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2581,13 +2720,14 @@
       "context": "Early portrait interaction",
       "text": "They're still waiting for me at the bench.",
       "audio": "daniel_reed/s08_031_theyre_still_waiting_for_me_at_the.mp3",
+      "gain_db": 0.7,
       "status": "exported"
     },
     {
       "id": "S09_001",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1184,
+      "source_line": 1151,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2596,13 +2736,14 @@
       "context": "1. The changed house",
       "text": "Grandpa, too.",
       "audio": "daniel_reed/s09_001_grandpa_too.mp3",
+      "gain_db": -1.7,
       "status": "exported"
     },
     {
       "id": "S09_002",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1192,
+      "source_line": 1159,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2611,13 +2752,14 @@
       "context": "1. The changed house",
       "text": "I don't remember a wedding.",
       "audio": "daniel_reed/s09_002_i_dont_remember_a_wedding.mp3",
+      "gain_db": 0.4,
       "status": "exported"
     },
     {
       "id": "S09_003",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1204,
+      "source_line": 1171,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2626,13 +2768,14 @@
       "context": "2. The call",
       "text": "Hello?",
       "audio": "daniel_reed/s09_003_hello.mp3",
+      "gain_db": -1.8,
       "status": "exported"
     },
     {
       "id": "S09_004",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1208,
+      "source_line": 1175,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -2641,13 +2784,14 @@
       "context": "2. The call",
       "text": "Hi. What time will you be home?",
       "audio": "audrey_reed/s09_004_hi_what_time_will_you_be_home.mp3",
+      "gain_db": 4.0,
       "status": "exported"
     },
     {
       "id": "S09_005",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1212,
+      "source_line": 1179,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2656,13 +2800,14 @@
       "context": "2. The call",
       "text": "I'm sorry—who is this?",
       "audio": "daniel_reed/s09_005_im_sorrywho_is_this.mp3",
+      "gain_db": -0.5,
       "status": "exported"
     },
     {
       "id": "S09_006",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1216,
+      "source_line": 1183,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -2671,13 +2816,14 @@
       "context": "2. The call",
       "text": "Daniel? It's Audrey. Your wife. Can you hear me?",
       "audio": "audrey_reed/s09_006_daniel_its_audrey_your_wife_can_you.mp3",
+      "gain_db": 2.8,
       "status": "exported"
     },
     {
       "id": "S09_007",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1220,
+      "source_line": 1187,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2686,13 +2832,14 @@
       "context": "2. The call",
       "text": "Audrey.",
       "audio": "daniel_reed/s09_007_audrey.mp3",
+      "gain_db": 0.7,
       "status": "exported"
     },
     {
       "id": "S09_008",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1224,
+      "source_line": 1191,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -2701,13 +2848,14 @@
       "context": "2. The call",
       "text": "Yes. Are you all right?",
       "audio": "audrey_reed/s09_008_yes_are_you_all_right.mp3",
+      "gain_db": 4.8,
       "status": "exported"
     },
     {
       "id": "S09_009",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1228,
+      "source_line": 1195,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2716,13 +2864,14 @@
       "context": "2. The call",
       "text": "I am. I found some old things. I'm a bit lost in my head.",
       "audio": "daniel_reed/s09_009_i_am_i_found_some_old_things.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
       "id": "S09_010",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1232,
+      "source_line": 1199,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -2731,13 +2880,14 @@
       "context": "2. The call",
       "text": "Okay. Take a minute. Lily wants to show you her drawing.",
       "audio": "audrey_reed/s09_010_okay_take_a_minute_lily_wants_to.mp3",
+      "gain_db": 4.3,
       "status": "exported"
     },
     {
       "id": "S09_011",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1236,
+      "source_line": 1203,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2746,13 +2896,14 @@
       "context": "2. The call",
       "text": "Lily's there with you?",
       "audio": "daniel_reed/s09_011_lilys_there_with_you.mp3",
+      "gain_db": 1.3,
       "status": "exported"
     },
     {
       "id": "S09_012",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1240,
+      "source_line": 1207,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -2761,13 +2912,14 @@
       "context": "2. The call",
       "text": "Yes, here at home. She's been asking when Daddy's coming back.",
       "audio": "audrey_reed/s09_012_yes_here_at_home_shes_been_asking.mp3",
+      "gain_db": 4.2,
       "status": "exported"
     },
     {
       "id": "S09_013",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1244,
+      "source_line": 1211,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -2776,13 +2928,14 @@
       "context": "2. The call",
       "text": "Mom! Ask Dad if he's coming!",
       "audio": "lily_reed/s09_013_mom_ask_dad_if_hes_coming.mp3",
+      "gain_db": -0.9,
       "status": "exported"
     },
     {
       "id": "S09_014",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1248,
+      "source_line": 1215,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -2791,13 +2944,14 @@
       "context": "2. The call",
       "text": "I'm asking him.",
       "audio": "audrey_reed/s09_014_im_asking_him.mp3",
+      "gain_db": 4.6,
       "status": "exported"
     },
     {
       "id": "S09_015",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1252,
+      "source_line": 1219,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2806,13 +2960,14 @@
       "context": "2. The call",
       "text": "I can hear her.",
       "audio": "daniel_reed/s09_015_i_can_hear_her.mp3",
+      "gain_db": -1.3,
       "status": "exported"
     },
     {
       "id": "S09_016",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1256,
+      "source_line": 1223,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -2821,13 +2976,14 @@
       "context": "2. The call",
       "text": "She wants you to see it before she adds anything else.",
       "audio": "audrey_reed/s09_016_she_wants_you_to_see_it_before.mp3",
+      "gain_db": 4.0,
       "status": "exported"
     },
     {
       "id": "S09_017",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1260,
+      "source_line": 1227,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2836,13 +2992,14 @@
       "context": "2. The call",
       "text": "Tell her I'd like that.",
       "audio": "daniel_reed/s09_017_tell_her_id_like_that.mp3",
+      "gain_db": -1.9,
       "status": "exported"
     },
     {
       "id": "S09_018",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1264,
+      "source_line": 1231,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -2851,13 +3008,14 @@
       "context": "2. The call",
       "text": "If you're going to be a while, we can come over later.",
       "audio": "audrey_reed/s09_018_if_youre_going_to_be_a_while.mp3",
+      "gain_db": 2.8,
       "status": "exported"
     },
     {
       "id": "S09_019",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1268,
+      "source_line": 1235,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2866,13 +3024,14 @@
       "context": "2. The call",
       "text": "Yes. Please.",
       "audio": "daniel_reed/s09_019_yes_please.mp3",
+      "gain_db": -0.1,
       "status": "exported"
     },
     {
       "id": "S09_020",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1272,
+      "source_line": 1239,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -2881,13 +3040,14 @@
       "context": "2. The call",
       "text": "All right. Keep your phone on.",
       "audio": "audrey_reed/s09_020_all_right_keep_your_phone_on.mp3",
+      "gain_db": 2.4,
       "status": "exported"
     },
     {
       "id": "S09_021",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1276,
+      "source_line": 1243,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2896,13 +3056,14 @@
       "context": "2. The call",
       "text": "I will.",
       "audio": "daniel_reed/s09_021_i_will.mp3",
+      "gain_db": 1.9,
       "status": "exported"
     },
     {
       "id": "S09_022",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1282,
+      "source_line": 1249,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2911,13 +3072,14 @@
       "context": "2. The call",
       "text": "A wife. A daughter. Lives I haven't lived.",
       "audio": "daniel_reed/s09_022_a_wife_a_daughter_lives_i_havent.mp3",
+      "gain_db": 0.2,
       "status": "exported"
     },
     {
       "id": "S09_023",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1313,
+      "source_line": 1280,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2926,13 +3088,14 @@
       "context": "3. An invitation instead of an inheritance",
       "text": "He was expecting a visit. This is still their house.",
       "audio": "daniel_reed/s09_023_he_was_expecting_a_visit_this_is.mp3",
+      "gain_db": -1.0,
       "status": "exported"
     },
     {
       "id": "S09_024",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1319,
+      "source_line": 1286,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2941,13 +3104,14 @@
       "context": "3. An invitation instead of an inheritance",
       "text": "The same dent in the beak. The wing we repaired.",
       "audio": "daniel_reed/s09_024_the_same_dent_in_the_beak_the.mp3",
+      "gain_db": -0.1,
       "status": "exported"
     },
     {
       "id": "S09_025",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1325,
+      "source_line": 1292,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -2956,13 +3120,14 @@
       "context": "3. An invitation instead of an inheritance",
       "text": "Ellie, did you put the cups out?",
       "audio": "arthur_reed/s09_025_ellie_did_you_put_the_cups_out.mp3",
+      "gain_db": -1.0,
       "status": "exported"
     },
     {
       "id": "S09_026",
       "scene": "S09",
       "scene_title": "Honey",
-      "source_line": 1329,
+      "source_line": 1296,
       "speaker": "Eleanor Reed",
       "casting": "eleanor_reed",
       "script_speaker": "ELEANOR",
@@ -2971,13 +3136,14 @@
       "context": "3. An invitation instead of an inheritance",
       "text": "On the little table.",
       "audio": "eleanor_reed/s09_026_on_the_little_table.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
       "id": "S10_001",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1358,
+      "source_line": 1325,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -2986,13 +3152,14 @@
       "context": "1. Arthur",
       "text": "Grandpa.",
       "audio": "daniel_reed/s10_001_grandpa.mp3",
+      "gain_db": -1.6,
       "status": "exported"
     },
     {
       "id": "S10_002",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1362,
+      "source_line": 1329,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -3001,13 +3168,14 @@
       "context": "1. Arthur",
       "text": "Danny. There you are.",
       "audio": "arthur_reed/s10_002_danny_there_you_are.mp3",
+      "gain_db": -3.8,
       "status": "exported"
     },
     {
       "id": "S10_003",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1366,
+      "source_line": 1333,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3016,13 +3184,14 @@
       "context": "1. Arthur",
       "text": "I thought…",
       "audio": "daniel_reed/s10_003_i_thought.mp3",
+      "gain_db": -3.2,
       "status": "exported"
     },
     {
       "id": "S10_004",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1370,
+      "source_line": 1337,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -3031,13 +3200,14 @@
       "context": "1. Arthur",
       "text": "What's the matter?",
       "audio": "arthur_reed/s10_004_whats_the_matter.mp3",
+      "gain_db": -0.8,
       "status": "exported"
     },
     {
       "id": "S10_005",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1374,
+      "source_line": 1341,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3046,13 +3216,14 @@
       "context": "1. Arthur",
       "text": "Can I hug you?",
       "audio": "daniel_reed/s10_005_can_i_hug_you.mp3",
+      "gain_db": -0.5,
       "status": "exported"
     },
     {
       "id": "S10_006",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1378,
+      "source_line": 1345,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -3061,13 +3232,14 @@
       "context": "1. Arthur",
       "text": "Course you can.",
       "audio": "arthur_reed/s10_006_course_you_can.mp3",
+      "gain_db": -0.4,
       "status": "exported"
     },
     {
       "id": "S10_007",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1384,
+      "source_line": 1351,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -3076,13 +3248,14 @@
       "context": "1. Arthur",
       "text": "Good to see you, lad.",
       "audio": "arthur_reed/s10_007_good_to_see_you_lad.mp3",
+      "gain_db": -2.1,
       "status": "exported"
     },
     {
       "id": "S10_008",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1388,
+      "source_line": 1355,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3091,13 +3264,14 @@
       "context": "1. Arthur",
       "text": "You too.",
       "audio": "daniel_reed/s10_008_you_too.mp3",
+      "gain_db": 0.0,
       "status": "exported"
     },
     {
       "id": "S10_009",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1392,
+      "source_line": 1359,
       "speaker": "Eleanor Reed",
       "casting": "eleanor_reed",
       "script_speaker": "ELEANOR",
@@ -3106,13 +3280,14 @@
       "context": "1. Arthur",
       "text": "I told him you'd come today.",
       "audio": "eleanor_reed/s10_009_i_told_him_youd_come_today.mp3",
+      "gain_db": 1.1,
       "status": "exported"
     },
     {
       "id": "S10_010",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1396,
+      "source_line": 1363,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -3121,13 +3296,14 @@
       "context": "1. Arthur",
       "text": "I had it in writing.",
       "audio": "arthur_reed/s10_010_i_had_it_in_writing.mp3",
+      "gain_db": -1.5,
       "status": "exported"
     },
     {
       "id": "S10_011",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1402,
+      "source_line": 1369,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3136,13 +3312,14 @@
       "context": "2. The connection",
       "text": "You fixed the house.",
       "audio": "daniel_reed/s10_011_you_fixed_the_house.mp3",
+      "gain_db": 1.9,
       "status": "exported"
     },
     {
       "id": "S10_012",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1406,
+      "source_line": 1373,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -3151,13 +3328,14 @@
       "context": "2. The connection",
       "text": "Henry and I did a bit each week. Fix a door, you notice a window. Kept us busy.",
       "audio": "arthur_reed/s10_012_henry_and_i_did_a_bit_each.mp3",
+      "gain_db": -2.2,
       "status": "exported"
     },
     {
       "id": "S10_013",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1410,
+      "source_line": 1377,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3166,13 +3344,14 @@
       "context": "2. The connection",
       "text": "Henry Mercer?",
       "audio": "daniel_reed/s10_013_henry_mercer.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
       "id": "S10_014",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1414,
+      "source_line": 1381,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -3181,13 +3360,14 @@
       "context": "2. The connection",
       "text": "Audrey's grandpa. Still claims that chair introduced the two of you.",
       "audio": "arthur_reed/s10_014_audreys_grandpa_still_claims_that_chair_introduced.mp3",
+      "gain_db": -2.4,
       "status": "exported"
     },
     {
       "id": "S10_015",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1418,
+      "source_line": 1385,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3196,13 +3376,14 @@
       "context": "2. The connection",
       "text": "Audrey is Henry's granddaughter.",
       "audio": "daniel_reed/s10_015_audrey_is_henrys_granddaughter.mp3",
+      "gain_db": 0.6,
       "status": "exported"
     },
     {
       "id": "S10_016",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1422,
+      "source_line": 1389,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -3211,13 +3392,14 @@
       "context": "2. The connection",
       "text": "That's right. They used to come over on Sundays.",
       "audio": "arthur_reed/s10_016_thats_right_they_used_to_come_over.mp3",
+      "gain_db": -1.7,
       "status": "exported"
     },
     {
       "id": "S10_017",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1426,
+      "source_line": 1393,
       "speaker": "Eleanor Reed",
       "casting": "eleanor_reed",
       "script_speaker": "ELEANOR",
@@ -3226,13 +3408,14 @@
       "context": "2. The connection",
       "text": "We've photographs somewhere. You children painted everything you could reach.",
       "audio": "eleanor_reed/s10_017_weve_photographs_somewhere_you_children_painted_ever.mp3",
+      "gain_db": -0.3,
       "status": "exported"
     },
     {
       "id": "S10_018",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1430,
+      "source_line": 1397,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3241,13 +3424,14 @@
       "context": "2. The connection",
       "text": "I'd like to see them.",
       "audio": "daniel_reed/s10_018_id_like_to_see_them.mp3",
+      "gain_db": -1.8,
       "status": "exported"
     },
     {
       "id": "S10_019",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1434,
+      "source_line": 1401,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -3256,13 +3440,14 @@
       "context": "2. The connection",
       "text": "We'll dig them out.",
       "audio": "arthur_reed/s10_019_well_dig_them_out.mp3",
+      "gain_db": -3.4,
       "status": "exported"
     },
     {
       "id": "S10_020",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1444,
+      "source_line": null,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -3271,13 +3456,14 @@
       "context": "3. Lily",
       "text": "Lily! Come and show us that flower.",
       "audio": "arthur_reed/s10_020_lily_come_and_show_us_that_flower.mp3",
+      "gain_db": -3.8,
       "status": "exported"
     },
     {
       "id": "S10_021",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1448,
+      "source_line": null,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -3286,13 +3472,14 @@
       "context": "3. Lily",
       "text": "I picked the pink one.",
       "audio": "lily_reed/s10_021_i_picked_the_pink_one.mp3",
+      "gain_db": -0.8,
       "status": "exported"
     },
     {
       "id": "S10_022",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1452,
+      "source_line": 1411,
       "speaker": "Eleanor Reed",
       "casting": "eleanor_reed",
       "script_speaker": "ELEANOR",
@@ -3301,13 +3488,14 @@
       "context": "3. Lily",
       "text": "You didn't tell us Lily was with you.",
       "audio": "eleanor_reed/s10_022_you_didnt_tell_us_lily_was_with.mp3",
+      "gain_db": 0.8,
       "status": "exported"
     },
     {
       "id": "S10_023",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1458,
+      "source_line": 1417,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3316,13 +3504,14 @@
       "context": "3. Lily",
       "text": "Lily?",
       "audio": "daniel_reed/s10_023_lily.mp3",
+      "gain_db": 0.0,
       "status": "exported"
     },
     {
       "id": "S10_024",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1462,
+      "source_line": 1421,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -3331,13 +3520,14 @@
       "context": "3. Lily",
       "text": "Dad, come on. I want to show you something.",
       "audio": "lily_reed/s10_024_dad_come_on_i_want_to_show.mp3",
+      "gain_db": -0.5,
       "status": "exported"
     },
     {
       "id": "S10_025",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1466,
+      "source_line": 1425,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3346,13 +3536,14 @@
       "context": "3. Lily",
       "text": "Audrey said she was at home. I heard her.",
       "audio": "daniel_reed/s10_025_audrey_said_she_was_at_home_i.mp3",
+      "gain_db": 1.9,
       "status": "exported"
     },
     {
       "id": "S10_026",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1472,
+      "source_line": 1431,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3361,13 +3552,14 @@
       "context": "3. Lily",
       "text": "Lily—wait.",
       "audio": "daniel_reed/s10_026_lilywait.mp3",
+      "gain_db": -3.9,
       "status": "exported"
     },
     {
       "id": "S10_027",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1482,
+      "source_line": 1441,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -3376,13 +3568,14 @@
       "context": "4. The empty room",
       "text": "Dad, look.",
       "audio": "lily_reed/s10_027_dad_look.mp3",
+      "gain_db": -0.1,
       "status": "exported"
     },
     {
       "id": "S10_028",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1488,
+      "source_line": 1447,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3391,13 +3584,14 @@
       "context": "4. The empty room",
       "text": "Lily?",
       "audio": "daniel_reed/s10_028_lily.mp3",
+      "gain_db": -1.6,
       "status": "exported"
     },
     {
       "id": "S10_029",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1494,
+      "source_line": 1453,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3406,13 +3600,14 @@
       "context": "4. The empty room",
       "text": "Mom. Dad.",
       "audio": "daniel_reed/s10_029_mom_dad.mp3",
+      "gain_db": -2.0,
       "status": "exported"
     },
     {
       "id": "S10_030",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1506,
+      "source_line": 1465,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -3421,13 +3616,14 @@
       "context": "Fallback hint while following",
       "text": "Dad? In here.",
       "audio": "lily_reed/s10_030_dad_in_here.mp3",
+      "gain_db": -2.5,
       "status": "exported"
     },
     {
       "id": "S10_031",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1512,
+      "source_line": 1471,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -3436,13 +3632,14 @@
       "context": "Completed-repeat interaction with Arthur before touching the portrait",
       "text": "We'll be here when you're ready.",
       "audio": "arthur_reed/s10_031_well_be_here_when_youre_ready.mp3",
+      "gain_db": -3.4,
       "status": "exported"
     },
     {
       "id": "S10_032",
       "scene": "S10",
       "scene_title": "You Didn't Tell Us",
-      "source_line": 1518,
+      "source_line": 1477,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3451,13 +3648,14 @@
       "context": "If the portrait is touched before the garden conversation",
       "text": "I heard Grandpa outside. I need to see him.",
       "audio": "daniel_reed/s10_032_i_heard_grandpa_outside_i_need_to.mp3",
+      "gain_db": -0.7,
       "status": "exported"
     },
     {
       "id": "S11_001",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1537,
+      "source_line": 1496,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -3466,13 +3664,14 @@
       "context": "Playable beats",
       "text": "You said you'd be home by six.",
       "audio": "claire_reed/s11_001_you_said_youd_be_home_by_six.mp3",
+      "gain_db": -0.7,
       "status": "exported"
     },
     {
       "id": "S11_002",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1541,
+      "source_line": 1500,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -3481,13 +3680,14 @@
       "context": "Playable beats",
       "text": "The job wasn't finished.",
       "audio": "thomas_reed/s11_002_the_job_wasnt_finished.mp3",
+      "gain_db": 0.1,
       "status": "exported"
     },
     {
       "id": "S11_003",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1545,
+      "source_line": 1504,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -3496,13 +3696,14 @@
       "context": "Playable beats",
       "text": "I know. I needed you to call.",
       "audio": "claire_reed/s11_003_i_know_i_needed_you_to_call.mp3",
+      "gain_db": -1.3,
       "status": "exported"
     },
     {
       "id": "S11_004",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1549,
+      "source_line": 1508,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -3511,13 +3712,14 @@
       "context": "Playable beats",
       "text": "And tell you what? That I was late again?",
       "audio": "thomas_reed/s11_004_and_tell_you_what_that_i_was.mp3",
+      "gain_db": -0.8,
       "status": "exported"
     },
     {
       "id": "S11_005",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1553,
+      "source_line": 1512,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -3526,13 +3728,14 @@
       "context": "Playable beats",
       "text": "Yes. So I wasn't standing at the window.",
       "audio": "claire_reed/s11_005_yes_so_i_wasnt_standing_at_the.mp3",
+      "gain_db": -1.4,
       "status": "exported"
     },
     {
       "id": "S11_006",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1557,
+      "source_line": 1516,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -3541,13 +3744,14 @@
       "context": "Playable beats",
       "text": "Claire, I'm tired.",
       "audio": "thomas_reed/s11_006_claire_im_tired.mp3",
+      "gain_db": 1.9,
       "status": "exported"
     },
     {
       "id": "S11_007",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1561,
+      "source_line": 1520,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -3556,13 +3760,14 @@
       "context": "Playable beats",
       "text": "So am I.",
       "audio": "claire_reed/s11_007_so_am_i.mp3",
+      "gain_db": -1.7,
       "status": "exported"
     },
     {
       "id": "S11_008",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1567,
+      "source_line": 1526,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3571,13 +3776,14 @@
       "context": "Playable beats",
       "text": "I used to count the quiet seconds. Wait to see if it was over.",
       "audio": "daniel_reed/s11_008_i_used_to_count_the_quiet_seconds.mp3",
+      "gain_db": 0.1,
       "status": "exported"
     },
     {
       "id": "S11_009",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1573,
+      "source_line": 1532,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3586,13 +3792,14 @@
       "context": "Playable beats",
       "text": "They were arguing when they left the day of the crash. Seventeenth of November. Two years ago.",
       "audio": "daniel_reed/s11_009_they_were_arguing_when_they_left_the.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
       "id": "S11_010",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1579,
+      "source_line": 1538,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3601,13 +3808,14 @@
       "context": "Playable beats",
       "text": "I can't know what changes that. But I can do something here.",
       "audio": "daniel_reed/s11_010_i_cant_know_what_changes_that_but.mp3",
+      "gain_db": 0.3,
       "status": "exported"
     },
     {
       "id": "S11_011",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1591,
+      "source_line": 1550,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -3616,13 +3824,14 @@
       "context": "Playable beats",
       "text": "Grandma, can I have one of these?",
       "audio": "daniel_reed/s11_011_child_grandma_can_i_have_one_of_these.mp3",
+      "gain_db": -6.6,
       "status": "exported"
     },
     {
       "id": "S11_012",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1595,
+      "source_line": 1554,
       "speaker": "Eleanor Reed",
       "casting": "eleanor_reed",
       "script_speaker": "ELEANOR",
@@ -3631,13 +3840,14 @@
       "context": "Playable beats",
       "text": "Who is it for?",
       "audio": "eleanor_reed/s11_012_who_is_it_for.mp3",
+      "gain_db": 0.2,
       "status": "exported"
     },
     {
       "id": "S11_013",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1599,
+      "source_line": 1558,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -3646,13 +3856,14 @@
       "context": "Playable beats",
       "text": "Mom.",
       "audio": "daniel_reed/s11_013_child_mom.mp3",
+      "gain_db": -4.1,
       "status": "exported"
     },
     {
       "id": "S11_014",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1605,
+      "source_line": 1564,
       "speaker": "Eleanor Reed",
       "casting": "eleanor_reed",
       "script_speaker": "ELEANOR",
@@ -3661,13 +3872,14 @@
       "context": "Playable beats",
       "text": "This one, then. There's a little jar on the table.",
       "audio": "eleanor_reed/s11_014_this_one_then_theres_a_little_jar.mp3",
+      "gain_db": -1.2,
       "status": "exported"
     },
     {
       "id": "S11_015",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1613,
+      "source_line": 1572,
       "speaker": "Eleanor Reed",
       "casting": "eleanor_reed",
       "script_speaker": "ELEANOR",
@@ -3676,13 +3888,14 @@
       "context": "Playable beats",
       "text": "From that first little pot. They've done rather well, haven't they?",
       "audio": "eleanor_reed/s11_015_from_that_first_little_pot_theyve_done.mp3",
+      "gain_db": -0.7,
       "status": "exported"
     },
     {
       "id": "S11_016",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1617,
+      "source_line": 1576,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -3691,13 +3904,14 @@
       "context": "Playable beats",
       "text": "They have.",
       "audio": "daniel_reed/s11_016_child_they_have.mp3",
+      "gain_db": -7.1,
       "status": "exported"
     },
     {
       "id": "S11_017",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1621,
+      "source_line": 1580,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3706,13 +3920,14 @@
       "context": "Playable beats",
       "text": "I wouldn't have had this to give her.",
       "audio": "daniel_reed/s11_017_i_wouldnt_have_had_this_to_give.mp3",
+      "gain_db": 0.0,
       "status": "exported"
     },
     {
       "id": "S11_018",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1626,
+      "source_line": 1585,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3721,13 +3936,14 @@
       "context": "Optional inspections",
       "text": "August. The garden's had a summer.",
       "audio": "daniel_reed/s11_018_august_the_gardens_had_a_summer.mp3",
+      "gain_db": -1.8,
       "status": "exported"
     },
     {
       "id": "S11_019",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1629,
+      "source_line": 1588,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3736,13 +3952,14 @@
       "context": "Optional inspections",
       "text": "I'll give them a minute.",
       "audio": "daniel_reed/s11_019_ill_give_them_a_minute.mp3",
+      "gain_db": -0.7,
       "status": "exported"
     },
     {
       "id": "S11_020",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1632,
+      "source_line": 1591,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3751,13 +3968,14 @@
       "context": "Fallback hint",
       "text": "Grandma might let me take one of her flowers.",
       "audio": "daniel_reed/s11_020_grandma_might_let_me_take_one_of.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
       "id": "S11_021",
       "scene": "S11",
       "scene_title": "Upstairs Voices",
-      "source_line": 1633,
+      "source_line": 1592,
       "speaker": "Eleanor Reed",
       "casting": "eleanor_reed",
       "script_speaker": "ELEANOR",
@@ -3766,13 +3984,14 @@
       "context": "Completed repeat, at Eleanor",
       "text": "Keep it upright, love.",
       "audio": "eleanor_reed/s11_021_keep_it_upright_love.mp3",
+      "gain_db": -0.9,
       "status": "exported"
     },
     {
       "id": "S12_001",
       "scene": "S12",
       "scene_title": "Mrs. Wife",
-      "source_line": 1654,
+      "source_line": 1613,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3781,13 +4000,14 @@
       "context": "Playable beats",
       "text": "Something to make her smile.",
       "audio": "daniel_reed/s12_001_something_to_make_her_smile.mp3",
+      "gain_db": 1.2,
       "status": "exported"
     },
     {
       "id": "S12_002",
       "scene": "S12",
       "scene_title": "Mrs. Wife",
-      "source_line": 1666,
+      "source_line": 1625,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3796,13 +4016,14 @@
       "context": "Playable beats",
       "text": "That's probably enough pretending to be Dad.",
       "audio": "daniel_reed/s12_002_thats_probably_enough_pretending_to_be_dad.mp3",
+      "gain_db": -0.3,
       "status": "exported"
     },
     {
       "id": "S12_003",
       "scene": "S12",
       "scene_title": "Mrs. Wife",
-      "source_line": 1678,
+      "source_line": 1637,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3811,13 +4032,14 @@
       "context": "Playable beats",
       "text": "She'll know it was me.",
       "audio": "daniel_reed/s12_003_shell_know_it_was_me.mp3",
+      "gain_db": 3.3,
       "status": "exported"
     },
     {
       "id": "S12_004",
       "scene": "S12",
       "scene_title": "Mrs. Wife",
-      "source_line": 1684,
+      "source_line": 1643,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3826,13 +4048,14 @@
       "context": "Playable beats",
       "text": "Maybe that's all right.",
       "audio": "daniel_reed/s12_004_maybe_thats_all_right.mp3",
+      "gain_db": -1.6,
       "status": "exported"
     },
     {
       "id": "S12_005",
       "scene": "S12",
       "scene_title": "Mrs. Wife",
-      "source_line": 1690,
+      "source_line": 1649,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -3841,13 +4064,14 @@
       "context": "Playable beats",
       "text": "Mrs. Wife.",
       "audio": "claire_reed/s12_005_mrs_wife.mp3",
+      "gain_db": -1.4,
       "status": "exported"
     },
     {
       "id": "S12_006",
       "scene": "S12",
       "scene_title": "Mrs. Wife",
-      "source_line": 1707,
+      "source_line": 1666,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3856,13 +4080,14 @@
       "context": "Optional inspections",
       "text": "Definitely my handwriting.",
       "audio": "daniel_reed/s12_006_definitely_my_handwriting.mp3",
+      "gain_db": -0.4,
       "status": "exported"
     },
     {
       "id": "S12_007",
       "scene": "S12",
       "scene_title": "Mrs. Wife",
-      "source_line": 1709,
+      "source_line": 1668,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3871,13 +4096,14 @@
       "context": "Optional inspections",
       "text": "I used about three pages of this. Mostly drawings.",
       "audio": "daniel_reed/s12_007_i_used_about_three_pages_of_this.mp3",
+      "gain_db": -0.2,
       "status": "exported"
     },
     {
       "id": "S12_008",
       "scene": "S12",
       "scene_title": "Mrs. Wife",
-      "source_line": 1712,
+      "source_line": 1671,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3886,13 +4112,14 @@
       "context": "Fallback hint",
       "text": "She keeps her book beside the bed. She'll see it there.",
       "audio": "daniel_reed/s12_008_she_keeps_her_book_beside_the_bed.mp3",
+      "gain_db": 1.0,
       "status": "exported"
     },
     {
       "id": "S12_009",
       "scene": "S12",
       "scene_title": "Mrs. Wife",
-      "source_line": 1713,
+      "source_line": 1672,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3901,13 +4128,14 @@
       "context": "Early portrait interaction",
       "text": "I want to see her in the morning.",
       "audio": "daniel_reed/s12_009_i_want_to_see_her_in_the.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
       "id": "S13_001",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1733,
+      "source_line": 1692,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -3916,13 +4144,14 @@
       "context": "Playable beats",
       "text": "No shouting.",
       "audio": "daniel_reed/s13_001_no_shouting.mp3",
+      "gain_db": -2.0,
       "status": "exported"
     },
     {
       "id": "S13_002",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1739,
+      "source_line": 1698,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -3931,13 +4160,14 @@
       "context": "Playable beats",
       "text": "Morning, sleepyhead.",
       "audio": "claire_reed/s13_002_morning_sleepyhead.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
       "id": "S13_003",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1745,
+      "source_line": 1704,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -3946,13 +4176,14 @@
       "context": "Playable beats",
       "text": "Mom, can we make a cake?",
       "audio": "daniel_reed/s13_003_child_mom_can_we_make_a_cake.mp3",
+      "gain_db": -2.5,
       "status": "exported"
     },
     {
       "id": "S13_004",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1749,
+      "source_line": 1708,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -3961,13 +4192,14 @@
       "context": "Playable beats",
       "text": "A cake?",
       "audio": "claire_reed/s13_004_a_cake.mp3",
+      "gain_db": 1.5,
       "status": "exported"
     },
     {
       "id": "S13_005",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1753,
+      "source_line": 1712,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -3976,13 +4208,14 @@
       "context": "Playable beats",
       "text": "Together. For when Dad gets home.",
       "audio": "daniel_reed/s13_005_child_together_for_when_dad_gets_home.mp3",
+      "gain_db": -2.0,
       "status": "exported"
     },
     {
       "id": "S13_006",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1759,
+      "source_line": 1718,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -3991,13 +4224,14 @@
       "context": "Playable beats",
       "text": "All right. Wash your hands. I'll find the big bowl.",
       "audio": "claire_reed/s13_006_all_right_wash_your_hands_ill_find.mp3",
+      "gain_db": -2.7,
       "status": "exported"
     },
     {
       "id": "S13_007",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1767,
+      "source_line": 1726,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4006,13 +4240,14 @@
       "context": "Playable beats",
       "text": "The tray's beside the cupboard. Can you bring it over?",
       "audio": "claire_reed/s13_007_the_trays_beside_the_cupboard_can_you.mp3",
+      "gain_db": -0.8,
       "status": "exported"
     },
     {
       "id": "S13_008",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1775,
+      "source_line": 1734,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4021,13 +4256,14 @@
       "context": "Playable beats",
       "text": "Did you leave something in my room last night?",
       "audio": "claire_reed/s13_008_did_you_leave_something_in_my_room.mp3",
+      "gain_db": -0.9,
       "status": "exported"
     },
     {
       "id": "S13_009",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1779,
+      "source_line": 1738,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -4036,13 +4272,14 @@
       "context": "Playable beats",
       "text": "Maybe.",
       "audio": "daniel_reed/s13_009_child_maybe.mp3",
+      "gain_db": -8.1,
       "status": "exported"
     },
     {
       "id": "S13_010",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1783,
+      "source_line": 1742,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4051,13 +4288,14 @@
       "context": "Playable beats",
       "text": "Your father doesn't usually call me Mrs. Wife.",
       "audio": "claire_reed/s13_010_your_father_doesnt_usually_call_me_mrs.mp3",
+      "gain_db": -0.9,
       "status": "exported"
     },
     {
       "id": "S13_011",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1789,
+      "source_line": 1748,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -4066,13 +4304,14 @@
       "context": "Playable beats",
       "text": "I thought you might like it.",
       "audio": "daniel_reed/s13_011_child_i_thought_you_might_like_it.mp3",
+      "gain_db": -4.3,
       "status": "exported"
     },
     {
       "id": "S13_012",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1793,
+      "source_line": 1752,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4081,13 +4320,14 @@
       "context": "Playable beats",
       "text": "I did. Thank you.",
       "audio": "claire_reed/s13_012_i_did_thank_you.mp3",
+      "gain_db": 0.2,
       "status": "exported"
     },
     {
       "id": "S13_013",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1803,
+      "source_line": 1762,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -4096,13 +4336,14 @@
       "context": "Playable beats",
       "text": "Are you still angry with Dad?",
       "audio": "daniel_reed/s13_013_child_are_you_still_angry_with_dad.mp3",
+      "gain_db": -5.0,
       "status": "exported"
     },
     {
       "id": "S13_014",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1809,
+      "source_line": 1768,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4111,13 +4352,14 @@
       "context": "Playable beats",
       "text": "We've been finding it hard to talk to each other.",
       "audio": "claire_reed/s13_014_weve_been_finding_it_hard_to_talk.mp3",
+      "gain_db": 0.3,
       "status": "exported"
     },
     {
       "id": "S13_015",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1813,
+      "source_line": 1772,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -4126,13 +4368,14 @@
       "context": "Playable beats",
       "text": "I just wanted you to stop.",
       "audio": "daniel_reed/s13_015_child_i_just_wanted_you_to_stop.mp3",
+      "gain_db": -4.0,
       "status": "exported"
     },
     {
       "id": "S13_016",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1819,
+      "source_line": 1778,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4141,13 +4384,14 @@
       "context": "Playable beats",
       "text": "I know, sweetheart. But that's for us to work on. You don't have to make it right.",
       "audio": "claire_reed/s13_016_i_know_sweetheart_but_thats_for_us.mp3",
+      "gain_db": 2.3,
       "status": "exported"
     },
     {
       "id": "S13_017",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1825,
+      "source_line": 1784,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -4156,13 +4400,14 @@
       "context": "Playable beats",
       "text": "Can we still have cake?",
       "audio": "daniel_reed/s13_017_child_can_we_still_have_cake.mp3",
+      "gain_db": -6.1,
       "status": "exported"
     },
     {
       "id": "S13_018",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1829,
+      "source_line": 1788,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4171,13 +4416,14 @@
       "context": "Playable beats",
       "text": "Oh, absolutely.",
       "audio": "claire_reed/s13_018_oh_absolutely.mp3",
+      "gain_db": -0.4,
       "status": "exported"
     },
     {
       "id": "S13_019",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1841,
+      "source_line": 1800,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4186,13 +4432,14 @@
       "context": "Playable beats",
       "text": "You missed a bit.",
       "audio": "claire_reed/s13_019_you_missed_a_bit.mp3",
+      "gain_db": -1.3,
       "status": "exported"
     },
     {
       "id": "S13_020",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1845,
+      "source_line": 1804,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -4201,13 +4448,14 @@
       "context": "Playable beats",
       "text": "That's the design.",
       "audio": "daniel_reed/s13_020_child_thats_the_design.mp3",
+      "gain_db": -5.9,
       "status": "exported"
     },
     {
       "id": "S13_021",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1849,
+      "source_line": 1808,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4216,13 +4464,14 @@
       "context": "Playable beats",
       "text": "Of course. My mistake.",
       "audio": "claire_reed/s13_021_of_course_my_mistake.mp3",
+      "gain_db": -0.2,
       "status": "exported"
     },
     {
       "id": "S13_022",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1863,
+      "source_line": 1822,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4231,13 +4480,14 @@
       "context": "Optional inspection",
       "text": "She kept it.",
       "audio": "daniel_reed/s13_022_she_kept_it.mp3",
+      "gain_db": 1.1,
       "status": "exported"
     },
     {
       "id": "S13_023",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1866,
+      "source_line": 1825,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4246,13 +4496,14 @@
       "context": "Fallback hint",
       "text": "Come on, chef. I need someone to stir.",
       "audio": "claire_reed/s13_023_come_on_chef_i_need_someone_to.mp3",
+      "gain_db": -1.6,
       "status": "exported"
     },
     {
       "id": "S13_024",
       "scene": "S13",
       "scene_title": "The Cake",
-      "source_line": 1867,
+      "source_line": 1826,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4261,13 +4512,14 @@
       "context": "Completed repeat, at the cake",
       "text": "Save a piece for your dad.",
       "audio": "claire_reed/s13_024_save_a_piece_for_your_dad.mp3",
+      "gain_db": -0.9,
       "status": "exported"
     },
     {
       "id": "S14_001",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1884,
+      "source_line": 1843,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4276,13 +4528,14 @@
       "context": "Playable beats",
       "text": "Hello?",
       "audio": "thomas_reed/s14_001_hello.mp3",
+      "gain_db": -1.3,
       "status": "exported"
     },
     {
       "id": "S14_002",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1892,
+      "source_line": 1851,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -4291,13 +4544,14 @@
       "context": "Playable beats",
       "text": "Dad! Mom made you a cake!",
       "audio": "daniel_reed/s14_002_child_dad_mom_made_you_a_cake.mp3",
+      "gain_db": -7.2,
       "status": "exported"
     },
     {
       "id": "S14_003",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1898,
+      "source_line": 1857,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4306,13 +4560,14 @@
       "context": "Playable beats",
       "text": "Did she now?",
       "audio": "thomas_reed/s14_003_did_she_now.mp3",
+      "gain_db": 0.2,
       "status": "exported"
     },
     {
       "id": "S14_004",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1902,
+      "source_line": 1861,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4321,13 +4576,14 @@
       "context": "Playable beats",
       "text": "I had help.",
       "audio": "claire_reed/s14_004_i_had_help.mp3",
+      "gain_db": -1.5,
       "status": "exported"
     },
     {
       "id": "S14_005",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1906,
+      "source_line": 1865,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4336,13 +4592,14 @@
       "context": "Playable beats",
       "text": "Important help?",
       "audio": "thomas_reed/s14_005_important_help.mp3",
+      "gain_db": -0.1,
       "status": "exported"
     },
     {
       "id": "S14_006",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1910,
+      "source_line": 1869,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -4351,13 +4608,14 @@
       "context": "Playable beats",
       "text": "I did the design.",
       "audio": "daniel_reed/s14_006_child_i_did_the_design.mp3",
+      "gain_db": -4.7,
       "status": "exported"
     },
     {
       "id": "S14_007",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1916,
+      "source_line": 1875,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4366,13 +4624,14 @@
       "context": "Playable beats",
       "text": "I can see that.",
       "audio": "thomas_reed/s14_007_i_can_see_that.mp3",
+      "gain_db": 1.2,
       "status": "exported"
     },
     {
       "id": "S14_008",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1924,
+      "source_line": 1883,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4381,13 +4640,14 @@
       "context": "Playable beats",
       "text": "I was unfair to you last night.",
       "audio": "thomas_reed/s14_008_i_was_unfair_to_you_last_night.mp3",
+      "gain_db": -0.2,
       "status": "exported"
     },
     {
       "id": "S14_009",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1930,
+      "source_line": 1889,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4396,13 +4656,14 @@
       "context": "Playable beats",
       "text": "You asked for a phone call. I acted like you'd given me another job.",
       "audio": "thomas_reed/s14_009_you_asked_for_a_phone_call_i.mp3",
+      "gain_db": -1.1,
       "status": "exported"
     },
     {
       "id": "S14_010",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1934,
+      "source_line": 1893,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4411,13 +4672,14 @@
       "context": "Playable beats",
       "text": "I wanted to know what was happening. I don't like spending the evening worrying.",
       "audio": "claire_reed/s14_010_i_wanted_to_know_what_was_happening.mp3",
+      "gain_db": -1.0,
       "status": "exported"
     },
     {
       "id": "S14_011",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1938,
+      "source_line": 1897,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4426,13 +4688,14 @@
       "context": "Playable beats",
       "text": "I'll call. Even if all I can say is that I'm late.",
       "audio": "thomas_reed/s14_011_ill_call_even_if_all_i_can.mp3",
+      "gain_db": 0.8,
       "status": "exported"
     },
     {
       "id": "S14_012",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1942,
+      "source_line": 1901,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4441,13 +4704,14 @@
       "context": "Playable beats",
       "text": "Thank you. But we still need to talk.",
       "audio": "claire_reed/s14_012_thank_you_but_we_still_need_to.mp3",
+      "gain_db": 0.1,
       "status": "exported"
     },
     {
       "id": "S14_013",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1946,
+      "source_line": 1905,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4456,13 +4720,14 @@
       "context": "Playable beats",
       "text": "After dinner? Just us. I won't find something urgent to do in the shed.",
       "audio": "thomas_reed/s14_013_after_dinner_just_us_i_wont_find.mp3",
+      "gain_db": -0.3,
       "status": "exported"
     },
     {
       "id": "S14_014",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1952,
+      "source_line": 1911,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4471,13 +4736,14 @@
       "context": "Playable beats",
       "text": "I'd like that.",
       "audio": "claire_reed/s14_014_id_like_that.mp3",
+      "gain_db": 0.5,
       "status": "exported"
     },
     {
       "id": "S14_015",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1958,
+      "source_line": 1917,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4486,13 +4752,14 @@
       "context": "Playable beats",
       "text": "I'm sorry we upset you, Danny.",
       "audio": "thomas_reed/s14_015_im_sorry_we_upset_you_danny.mp3",
+      "gain_db": 0.2,
       "status": "exported"
     },
     {
       "id": "S14_016",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1962,
+      "source_line": 1921,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -4501,13 +4768,14 @@
       "context": "Playable beats",
       "text": "Can we all sit here?",
       "audio": "daniel_reed/s14_016_child_can_we_all_sit_here.mp3",
+      "gain_db": -3.9,
       "status": "exported"
     },
     {
       "id": "S14_017",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1966,
+      "source_line": 1925,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4516,13 +4784,14 @@
       "context": "Playable beats",
       "text": "Yes. We can.",
       "audio": "thomas_reed/s14_017_yes_we_can.mp3",
+      "gain_db": -0.7,
       "status": "exported"
     },
     {
       "id": "S14_018",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1976,
+      "source_line": 1935,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4531,13 +4800,14 @@
       "context": "Playable beats",
       "text": "Dad's coat still smells the same.",
       "audio": "daniel_reed/s14_018_dads_coat_still_smells_the_same.mp3",
+      "gain_db": -0.8,
       "status": "exported"
     },
     {
       "id": "S14_019",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1982,
+      "source_line": 1941,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4546,13 +4816,14 @@
       "context": "Playable beats",
       "text": "I'd forgotten that.",
       "audio": "daniel_reed/s14_019_id_forgotten_that.mp3",
+      "gain_db": -0.9,
       "status": "exported"
     },
     {
       "id": "S14_020",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1990,
+      "source_line": 1949,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4561,13 +4832,14 @@
       "context": "Playable beats",
       "text": "The designer gets to choose his piece.",
       "audio": "claire_reed/s14_020_the_designer_gets_to_choose_his_piece.mp3",
+      "gain_db": -0.7,
       "status": "exported"
     },
     {
       "id": "S14_021",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1994,
+      "source_line": 1953,
       "speaker": "Daniel Reed",
       "casting": "daniel_child",
       "script_speaker": "DANIEL",
@@ -4576,13 +4848,14 @@
       "context": "Playable beats",
       "text": "The big one.",
       "audio": "daniel_reed/s14_021_child_the_big_one.mp3",
+      "gain_db": -7.8,
       "status": "exported"
     },
     {
       "id": "S14_022",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 1998,
+      "source_line": 1957,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4591,13 +4864,14 @@
       "context": "Playable beats",
       "text": "Excellent design decision.",
       "audio": "thomas_reed/s14_022_excellent_design_decision.mp3",
+      "gain_db": 0.0,
       "status": "exported"
     },
     {
       "id": "S14_023",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 2005,
+      "source_line": 1964,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4606,13 +4880,14 @@
       "context": "Optional inspection",
       "text": "I want to remember this one.",
       "audio": "daniel_reed/s14_023_i_want_to_remember_this_one.mp3",
+      "gain_db": -1.8,
       "status": "exported"
     },
     {
       "id": "S14_024",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 2009,
+      "source_line": 1968,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4621,13 +4896,14 @@
       "context": "Fallback hint",
       "text": "There's paper upstairs. And something I want that boy to know.",
       "audio": "daniel_reed/s14_024_theres_paper_upstairs_and_something_i_want.mp3",
+      "gain_db": -0.4,
       "status": "exported"
     },
     {
       "id": "S14_025",
       "scene": "S14",
       "scene_title": "A Chair at the Table",
-      "source_line": 2010,
+      "source_line": 1969,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4636,13 +4912,14 @@
       "context": "Completed repeat, at Thomas",
       "text": "Leave me a bit of that corner, will you?",
       "audio": "thomas_reed/s14_025_leave_me_a_bit_of_that_corner.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
       "id": "S15_001",
       "scene": "S15",
       "scene_title": "To the Boy I Used to Be",
-      "source_line": 2031,
+      "source_line": 1990,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4651,13 +4928,14 @@
       "context": "Playable beats",
       "text": "I spent years thinking computers were for people cleverer than me.",
       "audio": "daniel_reed/s15_001_i_spent_years_thinking_computers_were_for.mp3",
+      "gain_db": 0.3,
       "status": "exported"
     },
     {
       "id": "S15_002",
       "scene": "S15",
       "scene_title": "To the Boy I Used to Be",
-      "source_line": 2037,
+      "source_line": 1996,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4666,13 +4944,14 @@
       "context": "Playable beats",
       "text": "Maybe we can start a little earlier.",
       "audio": "daniel_reed/s15_002_maybe_we_can_start_a_little_earlier.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
       "id": "S15_003",
       "scene": "S15",
       "scene_title": "To the Boy I Used to Be",
-      "source_line": 2061,
+      "source_line": 2020,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4681,13 +4960,14 @@
       "context": "Letter to his younger self, second page",
       "text": "To the boy I used to be,\n\nPlease keep a diary.\n\nWrite about Grandma's flowers and the things Grandpa teaches you. Write about the people you meet, the questions you ask, and whatever makes Mom and Dad laugh at dinner.\n\nWrite about the difficult days too. You don't owe these pages a happy story. Just an honest one.\n\nI used to think the important moments would announce themselves. Most of them don't. They look like someone asking you to hold a flowerpot, or offering you a chair, or calling you downstairs.\n\nWhen you have something kind to say, say it. When you want to spend a little longer with someone, stay. You won't always know what those moments mean to them.\n\nYou don't have to put everyone's life right. Be curious. Let people help you. Make a little room for them when you can.\n\nAnd write it down, even when nothing extraordinary happens.\n\nOne day, I'd like to know the life you lived.\n\nWhen someone calls you downstairs, go. There will be time to finish the page afterward.\n\nWith love,\nYou, a little older.",
       "audio": "daniel_reed/s15_003_to_the_boy_i_used_to_be.mp3",
+      "gain_db": 0.4,
       "status": "exported"
     },
     {
       "id": "S15_004",
       "scene": "S15",
       "scene_title": "To the Boy I Used to Be",
-      "source_line": 2094,
+      "source_line": 2053,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4696,13 +4976,14 @@
       "context": "Playable beats",
       "text": "I hope you write back.",
       "audio": "daniel_reed/s15_004_i_hope_you_write_back.mp3",
+      "gain_db": -1.0,
       "status": "exported"
     },
     {
       "id": "S15_005",
       "scene": "S15",
       "scene_title": "To the Boy I Used to Be",
-      "source_line": 2107,
+      "source_line": 2066,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4711,13 +4992,14 @@
       "context": "Optional inspection",
       "text": "I was always making things. I just didn't know what to call it.",
       "audio": "daniel_reed/s15_005_i_was_always_making_things_i_just.mp3",
+      "gain_db": -0.1,
       "status": "exported"
     },
     {
       "id": "S15_006",
       "scene": "S15",
       "scene_title": "To the Boy I Used to Be",
-      "source_line": 2110,
+      "source_line": 2069,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4726,13 +5008,14 @@
       "context": "Fallback hint",
       "text": "If I want him to find this, it needs to stay here.",
       "audio": "daniel_reed/s15_006_if_i_want_him_to_find_this.mp3",
+      "gain_db": 0.4,
       "status": "exported"
     },
     {
       "id": "S15_007",
       "scene": "S15",
       "scene_title": "To the Boy I Used to Be",
-      "source_line": 2111,
+      "source_line": 2070,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4741,13 +5024,14 @@
       "context": "Early portrait interaction",
       "text": "One more thing. For me.",
       "audio": "daniel_reed/s15_007_one_more_thing_for_me.mp3",
+      "gain_db": -0.5,
       "status": "exported"
     },
     {
       "id": "S16_001",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2135,
+      "source_line": 2094,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4756,13 +5040,14 @@
       "context": "Playable beats",
       "text": "Thomas, have you seen the serving spoon?",
       "audio": "claire_reed/s16_001_thomas_have_you_seen_the_serving_spoon.mp3",
+      "gain_db": -0.7,
       "status": "exported"
     },
     {
       "id": "S16_002",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2139,
+      "source_line": 2098,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4771,13 +5056,14 @@
       "context": "Playable beats",
       "text": "Beside the plates.",
       "audio": "thomas_reed/s16_002_beside_the_plates.mp3",
+      "gain_db": -0.8,
       "status": "exported"
     },
     {
       "id": "S16_003",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2143,
+      "source_line": 2102,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4786,13 +5072,14 @@
       "context": "Playable beats",
       "text": "Of course it is.",
       "audio": "claire_reed/s16_003_of_course_it_is.mp3",
+      "gain_db": 0.3,
       "status": "exported"
     },
     {
       "id": "S16_004",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2147,
+      "source_line": 2106,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4801,13 +5088,14 @@
       "context": "Playable beats",
       "text": "Mom?",
       "audio": "daniel_reed/s16_004_mom.mp3",
+      "gain_db": -5.6,
       "status": "exported"
     },
     {
       "id": "S16_005",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2157,
+      "source_line": 2116,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4816,13 +5104,14 @@
       "context": "Playable beats",
       "text": "There you are. Your grandma said you were upstairs.",
       "audio": "claire_reed/s16_005_there_you_are_your_grandma_said_you.mp3",
+      "gain_db": -1.7,
       "status": "exported"
     },
     {
       "id": "S16_006",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2163,
+      "source_line": 2122,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4831,13 +5120,14 @@
       "context": "Playable beats",
       "text": "Everything all right?",
       "audio": "thomas_reed/s16_006_everything_all_right.mp3",
+      "gain_db": -0.3,
       "status": "exported"
     },
     {
       "id": "S16_007",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2171,
+      "source_line": 2130,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4846,13 +5136,14 @@
       "context": "Playable beats",
       "text": "You're shaking.",
       "audio": "claire_reed/s16_007_youre_shaking.mp3",
+      "gain_db": 1.1,
       "status": "exported"
     },
     {
       "id": "S16_008",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2175,
+      "source_line": 2134,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4861,13 +5152,14 @@
       "context": "Playable beats",
       "text": "Just give me a second.",
       "audio": "daniel_reed/s16_008_just_give_me_a_second.mp3",
+      "gain_db": -0.6,
       "status": "exported"
     },
     {
       "id": "S16_009",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2179,
+      "source_line": 2138,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4876,13 +5168,14 @@
       "context": "Playable beats",
       "text": "Take your time.",
       "audio": "thomas_reed/s16_009_take_your_time.mp3",
+      "gain_db": -0.4,
       "status": "exported"
     },
     {
       "id": "S16_010",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2187,
+      "source_line": 2146,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4891,13 +5184,14 @@
       "context": "Playable beats",
       "text": "We've saved you a place.",
       "audio": "claire_reed/s16_010_weve_saved_you_a_place.mp3",
+      "gain_db": -1.6,
       "status": "exported"
     },
     {
       "id": "S16_011",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2191,
+      "source_line": 2150,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4906,13 +5200,14 @@
       "context": "Playable beats",
       "text": "Thank you.",
       "audio": "daniel_reed/s16_011_thank_you.mp3",
+      "gain_db": 0.1,
       "status": "exported"
     },
     {
       "id": "S16_012",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2196,
+      "source_line": 2155,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4921,13 +5216,14 @@
       "context": "Optional inspection",
       "text": "I don't remember that day. I want to hear about it.",
       "audio": "daniel_reed/s16_012_i_dont_remember_that_day_i_want.mp3",
+      "gain_db": 0.8,
       "status": "exported"
     },
     {
       "id": "S16_013",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2199,
+      "source_line": 2158,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -4936,13 +5232,14 @@
       "context": "Fallback hint · Claire calls from the kitchen once",
       "text": "Danny?",
       "audio": "claire_reed/s16_013_danny.mp3",
+      "gain_db": -0.2,
       "status": "exported"
     },
     {
       "id": "S16_014",
       "scene": "S16",
       "scene_title": "Downstairs",
-      "source_line": 2200,
+      "source_line": 2159,
       "speaker": "Thomas Reed",
       "casting": "thomas_reed",
       "script_speaker": "THOMAS",
@@ -4951,13 +5248,14 @@
       "context": "Completed repeat, at the table",
       "text": "We'll be here.",
       "audio": "thomas_reed/s16_014_well_be_here.mp3",
+      "gain_db": -3.2,
       "status": "exported"
     },
     {
       "id": "S17_001",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2217,
+      "source_line": 2176,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -4966,13 +5264,14 @@
       "context": "Playable beats",
       "text": "Hello? We made it.",
       "audio": "audrey_reed/s17_001_hello_we_made_it.mp3",
+      "gain_db": 0.6,
       "status": "exported"
     },
     {
       "id": "S17_002",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2223,
+      "source_line": 2182,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -4981,13 +5280,14 @@
       "context": "Playable beats",
       "text": "Daddy!",
       "audio": "lily_reed/s17_002_daddy.mp3",
+      "gain_db": -4.2,
       "status": "exported"
     },
     {
       "id": "S17_003",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2231,
+      "source_line": 2190,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -4996,13 +5296,14 @@
       "context": "Playable beats",
       "text": "There you are.",
       "audio": "daniel_reed/s17_003_there_you_are.mp3",
+      "gain_db": -0.2,
       "status": "exported"
     },
     {
       "id": "S17_004",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2235,
+      "source_line": 2194,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -5011,13 +5312,14 @@
       "context": "Playable beats",
       "text": "You went without me.",
       "audio": "lily_reed/s17_004_you_went_without_me.mp3",
+      "gain_db": 1.2,
       "status": "exported"
     },
     {
       "id": "S17_005",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2239,
+      "source_line": 2198,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -5026,13 +5328,14 @@
       "context": "Playable beats",
       "text": "Have you been here today? Before now?",
       "audio": "daniel_reed/s17_005_have_you_been_here_today_before_now.mp3",
+      "gain_db": -1.1,
       "status": "exported"
     },
     {
       "id": "S17_006",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2243,
+      "source_line": 2202,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -5041,13 +5344,14 @@
       "context": "Playable beats",
       "text": "No. I was with Mom. We couldn't find my shoes.",
       "audio": "lily_reed/s17_006_no_i_was_with_mom_we_couldnt.mp3",
+      "gain_db": 0.7,
       "status": "exported"
     },
     {
       "id": "S17_007",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2247,
+      "source_line": 2206,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -5056,13 +5360,14 @@
       "context": "Playable beats",
       "text": "They were in the toy box. Both of them, somehow.",
       "audio": "audrey_reed/s17_007_they_were_in_the_toy_box_both.mp3",
+      "gain_db": 3.2,
       "status": "exported"
     },
     {
       "id": "S17_008",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2253,
+      "source_line": 2212,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -5071,13 +5376,14 @@
       "context": "Playable beats",
       "text": "Same ribbon. Same voice.",
       "audio": "daniel_reed/s17_008_same_ribbon_same_voice.mp3",
+      "gain_db": -0.5,
       "status": "exported"
     },
     {
       "id": "S17_009",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2259,
+      "source_line": 2218,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -5086,13 +5392,14 @@
       "context": "Playable beats",
       "text": "You sounded strange on the phone. Are you all right?",
       "audio": "audrey_reed/s17_009_you_sounded_strange_on_the_phone_are.mp3",
+      "gain_db": 4.9,
       "status": "exported"
     },
     {
       "id": "S17_010",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2263,
+      "source_line": 2222,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -5101,13 +5408,14 @@
       "context": "Playable beats",
       "text": "I think so. There's a lot I want to catch up on.",
       "audio": "daniel_reed/s17_010_i_think_so_theres_a_lot_i.mp3",
+      "gain_db": 4.4,
       "status": "exported"
     },
     {
       "id": "S17_011",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2267,
+      "source_line": 2226,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -5116,13 +5424,14 @@
       "context": "Playable beats",
       "text": "All right. We have the drive home.",
       "audio": "audrey_reed/s17_011_all_right_we_have_the_drive_home.mp3",
+      "gain_db": 3.6,
       "status": "exported"
     },
     {
       "id": "S17_012",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2273,
+      "source_line": 2232,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -5131,13 +5440,14 @@
       "context": "Playable beats",
       "text": "Can I see the wooden bird?",
       "audio": "lily_reed/s17_012_can_i_see_the_wooden_bird.mp3",
+      "gain_db": -1.2,
       "status": "exported"
     },
     {
       "id": "S17_013",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2277,
+      "source_line": 2236,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -5146,13 +5456,14 @@
       "context": "Playable beats",
       "text": "It's where you left it.",
       "audio": "arthur_reed/s17_013_its_where_you_left_it.mp3",
+      "gain_db": -1.3,
       "status": "exported"
     },
     {
       "id": "S17_014",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2283,
+      "source_line": 2242,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -5161,13 +5472,14 @@
       "context": "Playable beats",
       "text": "Danny. I've got a box for you.",
       "audio": "arthur_reed/s17_014_danny_ive_got_a_box_for_you.mp3",
+      "gain_db": -1.6,
       "status": "exported"
     },
     {
       "id": "S17_015",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2286,
+      "source_line": 2245,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -5176,13 +5488,14 @@
       "context": "Fallback hint",
       "text": "In here. Before I forget again.",
       "audio": "arthur_reed/s17_015_in_here_before_i_forget_again.mp3",
+      "gain_db": -2.1,
       "status": "exported"
     },
     {
       "id": "S17_016",
       "scene": "S17",
       "scene_title": "The Girl at the Door",
-      "source_line": 2287,
+      "source_line": 2246,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -5191,13 +5504,14 @@
       "context": "Completed repeat, at Audrey",
       "text": "I'll give your grandma a hand.",
       "audio": "audrey_reed/s17_016_ill_give_your_grandma_a_hand.mp3",
+      "gain_db": 2.2,
       "status": "exported"
     },
     {
       "id": "S18_001",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2306,
+      "source_line": 2265,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -5206,13 +5520,14 @@
       "context": "Playable beats",
       "text": "You left the last box here when you moved. I've been meaning to give it back.",
       "audio": "arthur_reed/s18_001_you_left_the_last_box_here_when.mp3",
+      "gain_db": -1.1,
       "status": "exported"
     },
     {
       "id": "S18_002",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2310,
+      "source_line": 2269,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -5221,13 +5536,14 @@
       "context": "Playable beats",
       "text": "I kept all of these?",
       "audio": "daniel_reed/s18_002_i_kept_all_of_these.mp3",
+      "gain_db": -1.5,
       "status": "exported"
     },
     {
       "id": "S18_003",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2314,
+      "source_line": 2273,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -5236,13 +5552,14 @@
       "context": "Playable beats",
       "text": "You told me they were important. So I put them somewhere sensible.",
       "audio": "arthur_reed/s18_003_you_told_me_they_were_important_so.mp3",
+      "gain_db": -2.3,
       "status": "exported"
     },
     {
       "id": "S18_004",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2320,
+      "source_line": 2279,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -5251,13 +5568,14 @@
       "context": "Playable beats",
       "text": "Took me a while to remember where.",
       "audio": "arthur_reed/s18_004_took_me_a_while_to_remember_where.mp3",
+      "gain_db": -1.5,
       "status": "exported"
     },
     {
       "id": "S18_005",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2328,
+      "source_line": 2287,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -5266,13 +5584,14 @@
       "context": "Playable beats",
       "text": "He did. He wrote it down.",
       "audio": "daniel_reed/s18_005_he_did_he_wrote_it_down.mp3",
+      "gain_db": -0.2,
       "status": "exported"
     },
     {
       "id": "S18_006",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2420,
+      "source_line": 2379,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -5281,13 +5600,14 @@
       "context": "Playable beats",
       "text": "The seventeenth.",
       "audio": "daniel_reed/s18_006_the_seventeenth.mp3",
+      "gain_db": 3.3,
       "status": "exported"
     },
     {
       "id": "S18_007",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2438,
+      "source_line": 2397,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -5296,13 +5616,14 @@
       "context": "Playable beats",
       "text": "There's a next day.",
       "audio": "daniel_reed/s18_007_theres_a_next_day.mp3",
+      "gain_db": -0.5,
       "status": "exported"
     },
     {
       "id": "S18_008",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2448,
+      "source_line": 2407,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -5311,13 +5632,14 @@
       "context": "Playable beats",
       "text": "Everything there?",
       "audio": "arthur_reed/s18_008_everything_there.mp3",
+      "gain_db": -1.9,
       "status": "exported"
     },
     {
       "id": "S18_009",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2452,
+      "source_line": 2411,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -5326,13 +5648,14 @@
       "context": "Playable beats",
       "text": "More than I thought.",
       "audio": "daniel_reed/s18_009_more_than_i_thought.mp3",
+      "gain_db": 2.5,
       "status": "exported"
     },
     {
       "id": "S18_010",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2458,
+      "source_line": null,
       "speaker": "Eleanor Reed",
       "casting": "eleanor_reed",
       "script_speaker": "ELEANOR",
@@ -5341,13 +5664,14 @@
       "context": "Playable beats",
       "text": "Would you like one for your room?",
       "audio": "eleanor_reed/s18_010_would_you_like_one_for_your_room.mp3",
+      "gain_db": -0.4,
       "status": "exported"
     },
     {
       "id": "S18_011",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2462,
+      "source_line": null,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -5356,13 +5680,14 @@
       "context": "Playable beats",
       "text": "The pink one.",
       "audio": "lily_reed/s18_011_the_pink_one.mp3",
+      "gain_db": 0.2,
       "status": "exported"
     },
     {
       "id": "S18_012",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2466,
+      "source_line": null,
       "speaker": "Eleanor Reed",
       "casting": "eleanor_reed",
       "script_speaker": "ELEANOR",
@@ -5371,13 +5696,14 @@
       "context": "Playable beats",
       "text": "Here you are.",
       "audio": "eleanor_reed/s18_012_here_you_are.mp3",
+      "gain_db": -3.5,
       "status": "exported"
     },
     {
       "id": "S18_013",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2475,
+      "source_line": 2420,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -5386,13 +5712,14 @@
       "context": "Optional inspection",
       "text": "I started with a house. Of course I did.",
       "audio": "daniel_reed/s18_013_i_started_with_a_house_of_course.mp3",
+      "gain_db": 0.6,
       "status": "exported"
     },
     {
       "id": "S18_014",
       "scene": "S18",
       "scene_title": "The Life in the Notebooks",
-      "source_line": 2479,
+      "source_line": 2424,
       "speaker": "Arthur Reed",
       "casting": "arthur_reed",
       "script_speaker": "ARTHUR",
@@ -5401,13 +5728,14 @@
       "context": "Completed repeat, at Arthur",
       "text": "Take the whole box. It's yours.",
       "audio": "arthur_reed/s18_014_take_the_whole_box_its_yours.mp3",
+      "gain_db": -3.8,
       "status": "exported"
     },
     {
       "id": "S19_001",
       "scene": "S19",
       "scene_title": "This Way",
-      "source_line": 2496,
+      "source_line": 2441,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -5416,13 +5744,14 @@
       "context": "Playable beats",
       "text": "Daddy, come and look.",
       "audio": "lily_reed/s19_001_daddy_come_and_look.mp3",
+      "gain_db": -2.5,
       "status": "exported"
     },
     {
       "id": "S19_002",
       "scene": "S19",
       "scene_title": "This Way",
-      "source_line": 2508,
+      "source_line": 2453,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -5431,6 +5760,7 @@
       "context": "Playable beats",
       "text": "I should have come sooner.",
       "audio": "daniel_reed/s01_002_i_should_have_come_sooner.mp3",
+      "gain_db": -1.3,
       "reuse_of": "S01_002",
       "status": "exported"
     },
@@ -5438,7 +5768,7 @@
       "id": "S19_003",
       "scene": "S19",
       "scene_title": "This Way",
-      "source_line": 2512,
+      "source_line": 2457,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -5447,13 +5777,14 @@
       "context": "Playable beats",
       "text": "Why are you on your own?",
       "audio": "lily_reed/s19_003_why_are_you_on_your_own.mp3",
+      "gain_db": 0.1,
       "status": "exported"
     },
     {
       "id": "S19_004",
       "scene": "S19",
       "scene_title": "This Way",
-      "source_line": 2516,
+      "source_line": 2461,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -5462,13 +5793,14 @@
       "context": "Playable beats",
       "text": "I didn't know you were here yet.",
       "audio": "daniel_reed/s19_004_i_didnt_know_you_were_here_yet.mp3",
+      "gain_db": -0.5,
       "status": "exported"
     },
     {
       "id": "S19_005",
       "scene": "S19",
       "scene_title": "This Way",
-      "source_line": 2522,
+      "source_line": 2467,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -5477,6 +5809,7 @@
       "context": "Playable beats",
       "text": "This way.",
       "audio": "lily_reed/s19_005_this_way.mp3",
+      "gain_db": 1.1,
       "reused_recording_from": "S01_004",
       "status": "exported"
     },
@@ -5484,7 +5817,7 @@
       "id": "S19_006",
       "scene": "S19",
       "scene_title": "This Way",
-      "source_line": 2532,
+      "source_line": 2477,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -5493,13 +5826,14 @@
       "context": "Playable beats",
       "text": "Did he see me?",
       "audio": "lily_reed/s19_006_did_he_see_me.mp3",
+      "gain_db": 2.3,
       "status": "exported"
     },
     {
       "id": "S19_007",
       "scene": "S19",
       "scene_title": "This Way",
-      "source_line": 2536,
+      "source_line": 2481,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -5508,13 +5842,14 @@
       "context": "Playable beats",
       "text": "He did.",
       "audio": "daniel_reed/s19_007_he_did.mp3",
+      "gain_db": -0.4,
       "status": "exported"
     },
     {
       "id": "S19_008",
       "scene": "S19",
       "scene_title": "This Way",
-      "source_line": 2540,
+      "source_line": 2485,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -5523,13 +5858,14 @@
       "context": "Playable beats",
       "text": "Good.",
       "audio": "lily_reed/s19_008_good.mp3",
+      "gain_db": 1.4,
       "status": "exported"
     },
     {
       "id": "S19_009",
       "scene": "S19",
       "scene_title": "This Way",
-      "source_line": 2548,
+      "source_line": 2493,
       "speaker": "Claire Reed",
       "casting": "claire_reed",
       "script_speaker": "CLAIRE",
@@ -5538,13 +5874,14 @@
       "context": "Playable beats",
       "text": "Danny? It's getting cold.",
       "audio": "claire_reed/s19_009_danny_its_getting_cold.mp3",
+      "gain_db": 0.1,
       "status": "exported"
     },
     {
       "id": "S19_010",
       "scene": "S19",
       "scene_title": "This Way",
-      "source_line": 2552,
+      "source_line": 2497,
       "speaker": "Audrey Reed",
       "casting": "audrey_reed",
       "script_speaker": "AUDREY",
@@ -5553,13 +5890,14 @@
       "context": "Playable beats",
       "text": "That includes you, Lily.",
       "audio": "audrey_reed/s19_010_that_includes_you_lily.mp3",
+      "gain_db": 3.1,
       "status": "exported"
     },
     {
       "id": "S19_011",
       "scene": "S19",
       "scene_title": "This Way",
-      "source_line": 2558,
+      "source_line": 2503,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -5568,13 +5906,14 @@
       "context": "Playable beats",
       "text": "You're coming, aren't you?",
       "audio": "lily_reed/s19_011_youre_coming_arent_you.mp3",
+      "gain_db": 1.2,
       "status": "exported"
     },
     {
       "id": "S19_012",
       "scene": "S19",
       "scene_title": "This Way",
-      "source_line": 2564,
+      "source_line": 2509,
       "speaker": "Daniel Reed",
       "casting": "daniel_reed",
       "script_speaker": "DANIEL",
@@ -5583,13 +5922,14 @@
       "context": "Playable beats",
       "text": "Yes. I'm coming.",
       "audio": "daniel_reed/s19_012_yes_im_coming.mp3",
+      "gain_db": -2.0,
       "status": "exported"
     },
     {
       "id": "S19_013",
       "scene": "S19",
       "scene_title": "This Way",
-      "source_line": 2575,
+      "source_line": 2520,
       "speaker": "Lily Reed",
       "casting": "lily_reed",
       "script_speaker": "LILY",
@@ -5598,6 +5938,7 @@
       "context": "Fallback hint",
       "text": "Come on, Daddy.",
       "audio": "lily_reed/s19_013_come_on_daddy.mp3",
+      "gain_db": 0.0,
       "status": "exported"
     }
   ]

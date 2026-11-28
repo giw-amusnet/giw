@@ -130,41 +130,41 @@ S06_020  s06_020_take_your_time_love.mp3  [exported]
   Take your time, love.
 
 S09_026  s09_026_on_the_little_table.mp3  [exported]
-  Honey · Story_Script.md line 1329 · spoken · offscreen
+  Honey · Story_Script.md line 1296 · spoken · offscreen
   On the little table.
 
 S10_009  s10_009_i_told_him_youd_come_today.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1392 · spoken
+  You Didn't Tell Us · Story_Script.md line 1359 · spoken
   I told him you'd come today.
 
 S10_017  s10_017_weve_photographs_somewhere_you_children_painted_ever.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1426 · spoken
+  You Didn't Tell Us · Story_Script.md line 1393 · spoken
   We've photographs somewhere. You children painted everything you could reach.
 
 S10_022  s10_022_you_didnt_tell_us_lily_was_with.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1452 · spoken
+  You Didn't Tell Us · Story_Script.md line 1411 · spoken
   You didn't tell us Lily was with you.
 
 S11_012  s11_012_who_is_it_for.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1595 · spoken
+  Upstairs Voices · Story_Script.md line 1554 · spoken
   Who is it for?
 
 S11_014  s11_014_this_one_then_theres_a_little_jar.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1605 · spoken
+  Upstairs Voices · Story_Script.md line 1564 · spoken
   This one, then. There's a little jar on the table.
 
 S11_015  s11_015_from_that_first_little_pot_theyve_done.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1613 · spoken
+  Upstairs Voices · Story_Script.md line 1572 · spoken
   From that first little pot. They've done rather well, haven't they?
 
 S11_021  s11_021_keep_it_upright_love.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1633 · repeat
+  Upstairs Voices · Story_Script.md line 1592 · repeat
   Keep it upright, love.
 
 S18_010  s18_010_would_you_like_one_for_your_room.mp3  [exported]
-  The Life in the Notebooks · Story_Script.md line 2458 · spoken · to Lily
+  The Life in the Notebooks · Earlier script draft · spoken · to Lily
   Would you like one for your room?
 
 S18_012  s18_012_here_you_are.mp3  [exported]
-  The Life in the Notebooks · Story_Script.md line 2466 · spoken
+  The Life in the Notebooks · Earlier script draft · spoken
   Here you are.

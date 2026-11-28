@@ -16,17 +16,34 @@ const TAIL := 0.3
 ## Story_Script.md scenes this stage speaks ("S07", "S08").
 @export var scenes: PackedStringArray
 
-var _clips := {}  # spoken text (see _key) -> Array of clip paths, in script order
-var _voice := AudioStreamPlayer.new()
+var _clips := {}  # spoken text (see _key) -> takes, in script order
+## Plays the current take at its measured dialogue level.
+var voice := AudioStreamPlayer.new()
+## The audio bus line() and say() speak through (a scene can muffle it).
+var bus := &"Dialogue"
+## Stops the line's clock and its clip for a moment (the voices behind a door falling silent); the line carries on
+## from where it stopped when it's cleared.
+var hush := false:
+	set(v):
+		if hush and not v and _text != "":
+			hud.say([_text], maxf(0.5, _left - 0.9))  # its subtitle may have gone meanwhile
+		hush = v
+		voice.stream_paused = v
 var _skip := false
+var _text := ""
+var _left := 0.0
 
 
 func _ready() -> void:
-	add_child(_voice)
+	voice.bus = bus
+	add_child(voice)
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
 	for cue: Dictionary in manifest.cues:
 		if cue.scene in scenes and cue.status == "exported":
-			_clips.get_or_add(_key(cue.text), []).append(manifest.audio_root + cue.audio)
+			_clips.get_or_add(_key(cue.text), []).append({
+				"path": manifest.audio_root + cue.audio,
+				"gain_db": cue.get("gain_db", 0.0),
+			})
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -39,31 +56,53 @@ func has_voice(text: String) -> bool:
 	return not _takes(text).is_empty()
 
 
-## Starts the clip for a line, on the audio bus `bus`; returns its length in seconds, 0 if there is none.
-func speak(text: String, bus := &"Master") -> float:
-	var clip := _take_clip(text)
-	if not clip:
+## Starts the clip at the requested offset and returns its remaining duration, or zero if there is no recording.
+func speak(text: String, output_bus := &"Dialogue", from_seconds := 0.0) -> float:
+	var takes := _takes(text)
+	if takes.is_empty():
 		push_warning("No voice line for: " + text)
 		return 0.0
-	_voice.stream = clip
-	_voice.bus = bus
-	_voice.play()
-	return clip.get_length()
+	var take: Dictionary = takes[0]
+	voice.stream = load(take.path)
+	voice.volume_db = take.gain_db
+	voice.bus = output_bus
+	if takes.size() > 1:
+		takes.pop_front()  # the next time it's said, the next take; the last one repeats
+	voice.play(from_seconds)
+	return voice.stream.get_length() - from_seconds
 
 
 func thoughts(lines: PackedStringArray, seconds_per_line := 2.8) -> void:
-	await hud.say(lines, seconds_per_line, false, _take_clip)
+	await hud.say(lines, seconds_per_line, false, _take_thought)
 
 
 ## One line: spoken, shown, and waited for. "" is a beat of silence.
 func line(text: String) -> void:
 	var up := READ_BASE + text.length() * READ_PER_CHAR
 	if text != "":
-		var heard := speak(text)
+		var heard := speak(text, bus)
 		if heard > 0.0:
 			up = heard + TAIL
 		hud.say([text], up - text.length() * 0.02)  # say() adds 0.02 s per character itself
+		_text = text
 	await _hold(up + 0.9)
+	_text = ""
+
+
+## A phrase from an existing take, for dialogue that continues after a player's action.
+func line_part(take: String, caption: String, from_seconds: float, end_seconds := -1.0) -> void:
+	var duration := speak(take, bus, from_seconds)
+	if duration <= 0.0:
+		duration = READ_BASE + caption.length() * READ_PER_CHAR
+	elif end_seconds >= 0.0:
+		duration = minf(duration, end_seconds - from_seconds)
+	else:
+		duration += TAIL
+	hud.say([caption], maxf(0.0, duration - caption.length() * 0.02))
+	_text = caption
+	await _hold(duration)
+	voice.stop()
+	_text = ""
 
 
 ## The guide girl's line (Stage.ghost_line): her clip through the echoing "Ghost" bus and an echoing subtitle. With
@@ -81,28 +120,28 @@ func ghost_line(text: String, voice: AudioStream = null) -> void:
 ## Waits `seconds` of unpaused game time, or until the line is skipped (Space, debug builds).
 func _hold(seconds: float) -> void:
 	_skip = false
-	var left := seconds
-	while left > 0.0 and not _skip:
+	_left = seconds
+	while _left > 0.0 and not _skip:
 		await get_tree().process_frame
-		if not get_tree().paused:
-			left -= get_process_delta_time()
+		if not get_tree().paused and not hush:
+			_left -= get_process_delta_time()
 	if _skip:
-		_voice.stop()
+		voice.stop()
 
 
 ## A line in passing (a thought, a hint): spoken and shown, not waited for.
 func say(text: String) -> void:
-	hud.say([text], maxf(2.8, speak(text) + TAIL))
+	hud.say([text], maxf(2.8, speak(text, bus) + TAIL))
 
 
-func _take_clip(text: String) -> AudioStream:
+func _take_thought(text: String) -> Dictionary:
 	var takes := _takes(text)
 	if takes.is_empty():
-		return null
-	var clip := load(takes[0]) as AudioStream
+		return {}
+	var take: Dictionary = takes[0]
 	if takes.size() > 1:
 		takes.pop_front()  # the next time it's said, the next take; the last one repeats
-	return clip
+	return {"clip": load(take.path), "gain_db": take.gain_db, "bus": bus}
 
 
 func _takes(text: String) -> Array:

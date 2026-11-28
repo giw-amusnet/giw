@@ -4,11 +4,12 @@ extends Node
 ## marker's -Z is the way they face), turn, put a hand somewhere (two-bone IK) and play clips; lines of dialogue
 ## show as subtitles and wait until they've been read.
 ## "Who" is a character scene's root (scenes/characters/*.tscn, with an AnimationPlayer), or the Player: it is
-## moved by setting cutscene_walk, and turns its Body in third person or itself in first person.
+## moved at cutscene_walk_speed, and turns its Body in third person or itself in first person.
 
 const WALK_SPEED := 1.2
-const WALK_CLIP_SPEED := 1.4  # m/s the Mixamo "Walk" clip covers at normal speed, on an adult
-const ADULT_HIPS := 0.95  # metres from the ground to an adult's hips
+## Planted foot travel per metre of retargeted hip height.
+const WALK_PACE := 1.8
+const SAD_WALK_PACE := 0.8
 ## Reading time for a line: this much, plus READ_PER_CHAR seconds per character.
 const READ_BASE := 1.6
 const READ_PER_CHAR := 0.055
@@ -98,7 +99,7 @@ func reach(who: Node3D, side: String, target: Node3D, elbow: Node3D, ease_in := 
 	return ik
 
 
-func release(ik: TwoBoneIK3D, seconds: float) -> void:
+func release(ik: SkeletonModifier3D, seconds: float) -> void:
 	if not is_instance_valid(ik):
 		return
 	var out := create_tween()
@@ -110,7 +111,7 @@ func release(ik: TwoBoneIK3D, seconds: float) -> void:
 ## when standing, under the back of the seat (garden_bench.tscn's Seat1 / Seat2).
 func sit(who: Node3D, seat: Node3D, seconds := 1.0) -> void:
 	var pose := SitPose.on(who)
-	turn(facing(who), seat.global_rotation.y, minf(0.5, seconds))
+	await turn(facing(who), seat.global_rotation.y, minf(0.45, seconds)).finished
 	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.tween_property(who, "global_position", seat.global_position, seconds)
 	t.tween_property(pose, "influence", 1.0, seconds)
@@ -118,12 +119,12 @@ func sit(who: Node3D, seat: Node3D, seconds := 1.0) -> void:
 
 
 ## Gets someone up from sitting, a short step forward from the seat.
-func stand_up(who: Node3D, seconds := 1.0) -> void:
+func stand_up(who: Node3D, seconds := 1.0, step_length := 0.48) -> void:
 	var pose := SitPose.on(who)
 	var ahead := -facing(who).global_basis.z
 	ahead.y = 0.0
 	var t := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	t.tween_property(who, "global_position", who.global_position + ahead.normalized() * 0.35, seconds)
+	t.tween_property(who, "global_position", who.global_position + ahead.normalized() * step_length, seconds)
 	t.tween_property(pose, "influence", 0.0, seconds)
 	await t.finished
 
@@ -137,12 +138,12 @@ func play(who: Node3D, clip: StringName, then := &"Idle", speed := 1.0) -> void:
 
 
 ## Walks someone through the marks, a straight line to each. Await it, or call it bare to let it run alongside.
-func walk(who: Node3D, to: Array, speed := WALK_SPEED) -> void:
-	_set_walking(who, true, speed)
-	for m: StringName in to:
+func walk(who: Node3D, to: Array, speed := WALK_SPEED, clip := &"Walk", settle := &"Idle") -> void:
+	_set_walking(who, true, speed, clip)
+	for destination in to:
 		if not is_instance_valid(who):
 			return
-		var at := mark(m).global_position
+		var at: Vector3 = destination if destination is Vector3 else mark(destination).global_position
 		var flat := Vector2(at.x - who.global_position.x, at.z - who.global_position.z)
 		if flat.length() > 0.05:
 			turn(facing(who), atan2(-flat.x, -flat.y), 0.3)
@@ -150,30 +151,22 @@ func walk(who: Node3D, to: Array, speed := WALK_SPEED) -> void:
 		step.tween_property(who, "global_position", at, who.global_position.distance_to(at) / speed)
 		await step.finished
 	if is_instance_valid(who):
-		_set_walking(who, false, speed)
+		_set_walking(who, false, speed, settle)
 
 
-func _set_walking(who: Node3D, on: bool, speed: float) -> void:
+func _set_walking(who: Node3D, on: bool, speed: float, clip := &"Walk") -> void:
 	if who.has_method(&"set_view_mode"):
-		who.cutscene_walk = 1.0 if on else 0.0
+		who.cutscene_walk_speed = speed if on else 0.0
 		return
 	var anim: AnimationPlayer = who.get_node("AnimationPlayer")
 	if on:
-		anim.play(&"Walk", 0.3, speed / (WALK_CLIP_SPEED * _leg_scale(who)))
+		var clip_speed := 2.7 if clip == &"Lily/Run" else walk_clip_speed(who, clip)
+		anim.play(clip, 0.3, speed / clip_speed)
 	else:
-		anim.play(&"Idle", 0.3)
+		anim.play(clip, 0.3)
 
 
-## How long someone's legs are next to an adult's (hip height / ADULT_HIPS): a child's stride is shorter, so the
-## walk clip has to run faster for the same speed or the feet slide.
-func _leg_scale(who: Node3D) -> float:
-	if who.has_meta(&"leg_scale"):
-		return who.get_meta(&"leg_scale")
-	var k := 1.0
-	var sk: Skeleton3D = who.find_child("GeneralSkeleton", true, false)
-	var hips := sk.find_bone("Hips") if sk else -1
-	if hips >= 0:
-		var y := (sk.global_transform * sk.get_bone_global_rest(hips).origin).y - who.global_position.y
-		k = clampf(y / ADULT_HIPS, 0.4, 1.3)
-	who.set_meta(&"leg_scale", k)
-	return k
+static func walk_clip_speed(who: Node3D, clip := &"Walk") -> float:
+	var rig := who.find_child("GeneralSkeleton", true, false) as Skeleton3D
+	var hip_height := rig.motion_scale * rig.global_basis.y.length() if rig else 0.95
+	return maxf(hip_height, 0.01) * (SAD_WALK_PACE if clip == &"Sad_Walk" else WALK_PACE)

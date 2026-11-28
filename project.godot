@@ -21,6 +21,7 @@ Story="*res://scripts/story.gd"
 Transition="*res://scripts/transition.gd"
 Graphics="*res://scripts/graphics.gd"
 Pause="*res://scenes/pause_menu.tscn"
+GameplayMusic="*res://scripts/gameplay_music.gd"
 
 [display]
 

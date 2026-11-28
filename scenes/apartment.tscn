@@ -47,6 +47,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/drive_to_bellwash/drive_to_bellwash.wav" id="44_dg4fs"]
 [ext_resource type="AudioStream" path="res://assets/audio/landing_steps/landing_steps.wav" id="45_heh31"]
 [ext_resource type="AudioStream" path="res://assets/audio/chair_scrape/chair_scrape.wav" id="46_1td7u"]
+[ext_resource type="PackedScene" path="res://assets/models/wool_coat/wool_coat.gltf" id="47_woolcoat"]
 
 [sub_resource type="Environment" id="Environment_3j6cv"]
 background_mode = 1
@@ -275,10 +276,6 @@ size = Vector3(0.9, 2, 0.06)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4jpkw"]
 size = Vector3(0.95, 2.1, 0.06)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qvc8m"]
-albedo_color = Color(0.46, 0.39, 0.29, 1)
-roughness = 0.95
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wko0w"]
 albedo_color = Color(0.03, 0.03, 0.03, 1)
@@ -587,8 +584,10 @@ shape = SubResource("BoxShape3D_7wo38")
 [node name="Rain" type="AudioStreamPlayer3D" parent="Window" unique_id=93093280 groups=["ambience"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.5, -2.55)
 stream = ExtResource("13_alhl3")
-volume_db = -6.0
+volume_db = -12.0
 unit_size = 4.0
+bus = &"Ambience"
+max_db = -10.0
 autoplay = true
 
 [node name="Daylight" type="SpotLight3D" parent="Window" unique_id=381143810]
@@ -774,8 +773,10 @@ transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, -2.42, 0
 [node name="FridgeHum" type="AudioStreamPlayer3D" parent="." unique_id=791020583 groups=["ambience"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0.4, 0.82)
 stream = ExtResource("18_67jh8")
-volume_db = -16.0
+volume_db = -22.0
 unit_size = 1.5
+bus = &"Ambience"
+max_db = -21.0
 autoplay = true
 
 [node name="Calendar" type="Node3D" parent="." unique_id=1008457542]
@@ -998,8 +999,10 @@ shape = SubResource("BoxShape3D_600qy")
 [node name="Jingle" type="AudioStreamPlayer3D" parent="Table/CarKeys" unique_id=454710566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
 stream = ExtResource("24_2vgag")
-volume_db = -4.0
+volume_db = 3.0
 unit_size = 2.0
+bus = &"Effects"
+max_db = 4.0
 
 [node name="Lamp" type="CSGCombiner3D" parent="Table" unique_id=1749937217]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, -1.55)
@@ -1210,34 +1213,12 @@ material = SubResource("StandardMaterial3D_2c8ct")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.48, 0, 3)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Hall/Coat" unique_id=1432473680]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 1.78, 0)
-size = Vector3(0.05, 0.02, 0.02)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.075, 1.78, 0)
+size = Vector3(0.15, 0.02, 0.02)
 material = SubResource("StandardMaterial3D_pmyi6")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Hall/Coat" unique_id=806496599]
-transform = Transform3D(0.99939084, -0.034899496, 0, 0.034899496, 0.99939084, 0, 0, 0, 1, -0.06, 1.66, 0)
-size = Vector3(0.08, 0.16, 0.3)
-material = SubResource("StandardMaterial3D_qvc8m")
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="Hall/Coat" unique_id=563321271]
-transform = Transform3D(0.9986295, -0.05233596, 0, 0.05233596, 0.9986295, 0, 0, 0, 1, -0.075, 1.2, 0)
-size = Vector3(0.11, 0.8, 0.44)
-material = SubResource("StandardMaterial3D_qvc8m")
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="Hall/Coat" unique_id=96468946]
-transform = Transform3D(0.9986295, -0.05233596, 0, 0.052208472, 0.9961969, 0.06975647, -0.0036507717, -0.06966087, 0.9975641, -0.08, 1.35, 0.235)
-size = Vector3(0.07, 0.55, 0.06)
-material = SubResource("StandardMaterial3D_qvc8m")
-
-[node name="CSGBox3D5" type="CSGBox3D" parent="Hall/Coat" unique_id=1486291013]
-transform = Transform3D(0.9986295, -0.05233596, 0, 0.052208472, 0.9961969, -0.06975647, 0.0036507717, 0.06966087, 0.9975641, -0.08, 1.35, -0.235)
-size = Vector3(0.07, 0.55, 0.06)
-material = SubResource("StandardMaterial3D_qvc8m")
-
-[node name="CSGBox3D6" type="CSGBox3D" parent="Hall/Coat" unique_id=1376301758]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13, 1.25, 0)
-size = Vector3(0.012, 0.25, 0.04)
-material = SubResource("StandardMaterial3D_qvc8m")
+[node name="wool_coat" parent="Hall/Coat" instance=ExtResource("47_woolcoat")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.015, 1.77, 0)
 
 [node name="Shoe1" type="CSGCombiner3D" parent="Hall" unique_id=1330097533]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.24, 0, 3.6)
@@ -1346,6 +1327,9 @@ shape = SubResource("BoxShape3D_8oj0a")
 [node name="Slide" type="AudioStreamPlayer3D" parent="Hall/Envelope" unique_id=509921333]
 stream = ExtResource("30_n5gvc")
 unit_size = 3.0
+bus = &"Effects"
+volume_db = -8.0
+max_db = -6.0
 
 [node name="Light" type="CSGCombiner3D" parent="Hall" unique_id=225417869]
 
@@ -1543,16 +1527,21 @@ journey = ExtResource("44_dg4fs")
 [node name="LandingSteps" type="AudioStreamPlayer3D" parent="Prologue" unique_id=1715572235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.3, 5)
 stream = ExtResource("45_heh31")
-volume_db = 2.0
+volume_db = 1.0
 unit_size = 4.0
+bus = &"Effects"
+max_db = -2.0
 
 [node name="HouseKey" type="AudioStreamPlayer" parent="Prologue"]
 stream = ExtResource("24_2vgag")
-volume_db = -6.0
+volume_db = 3.0
+bus = &"Effects"
 
 [node name="ChairScrape" type="AudioStreamPlayer3D" parent="Prologue" unique_id=218406414]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.3, -0.95)
 stream = ExtResource("46_1td7u")
-volume_db = -4.0
+volume_db = -3.0
 unit_size = 3.0
+bus = &"Effects"
+max_db = -2.0
 

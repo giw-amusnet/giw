@@ -105,9 +105,12 @@ func say(lines: PackedStringArray, seconds_per_line := 2.8, ghost := false, thou
 		_tween_subtitle(1.0, 0.35)
 		var duration := seconds_per_line + line.length() * 0.02
 		if thought_clip.is_valid() and not line.is_empty():
-			var clip: AudioStream = thought_clip.call(line)
-			if clip:
+			var take: Dictionary = thought_clip.call(line)
+			if not take.is_empty():
+				var clip: AudioStream = take.clip
 				_thought_voice.stream = clip
+				_thought_voice.volume_db = take.gain_db
+				_thought_voice.bus = take.bus
 				_thought_voice.play()
 				duration = maxf(duration, clip.get_length() + 0.3)
 		if ghost:

@@ -1,0 +1,1342 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="1_r"]
+[ext_resource type="Script" path="res://scripts/walker_steps.gd" id="2_r"]
+[ext_resource type="Script" path="res://scripts/carried.gd" id="3_r"]
+[ext_resource type="Script" path="res://scripts/careful_carry.gd" id="4_r"]
+[ext_resource type="Script" path="res://scripts/flower_pot.gd" id="5_r"]
+[ext_resource type="Script" path="res://scripts/past_august_2001.gd" id="6_r"]
+[ext_resource type="PackedScene" path="res://scenes/house.tscn" id="7_r"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="8_r"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/ansel/ansel.glb" id="9_r"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="10_r"]
+[ext_resource type="Script" path="res://scripts/voiced_stage.gd" id="11_r"]
+[ext_resource type="Script" path="res://scripts/gesture.gd" id="12_r"]
+[ext_resource type="PackedScene" path="res://scenes/characters/grandmother.tscn" id="13_r"]
+[ext_resource type="PackedScene" path="res://scenes/characters/sive_venn.tscn" id="14_r"]
+[ext_resource type="PackedScene" path="res://scenes/characters/bram_venn.tscn" id="15_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/garden_bench.tscn" id="16_r"]
+[ext_resource type="PackedScene" path="res://assets/models/small_wooden_table_01/small_wooden_table_01.gltf" id="17_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/potting_bench.tscn" id="18_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/watering_can.tscn" id="19_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/flower.tscn" id="20_r"]
+[ext_resource type="PackedScene" path="res://assets/models/GothicBed_01/GothicBed_01.gltf" id="21_r"]
+[ext_resource type="PackedScene" path="res://assets/models/ClassicNightstand_01/ClassicNightstand_01.gltf" id="22_r"]
+[ext_resource type="PackedScene" path="res://assets/models/binder_notebook/binder_notebook.gltf" id="23_r"]
+[ext_resource type="Script" path="res://scripts/paint_surface.gd" id="24_r"]
+[ext_resource type="Script" path="res://scripts/cake.gd" id="25_r"]
+[ext_resource type="PackedScene" path="res://scenes/props/tear_calendar.tscn" id="26_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/house_creaks/creak_2.ogg" id="27_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/scissors_snip/scissors_snip.wav" id="28_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/water_slosh/water_slosh.wav" id="29_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/pencil_scratch/pencil_scratch.wav" id="30_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/paper_rustle/paper_rustle.wav" id="31_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/plate_clink/plate_clink.wav" id="32_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/water_wash/water_wash.wav" id="33_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/dry_pour/dry_pour.wav" id="34_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/egg_crack/egg_crack.wav" id="35_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/stir_batter/stir_batter.wav" id="36_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/icing_spread/icing_spread.wav" id="37_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/keys/keys.ogg" id="38_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/door_shut/door_shut.ogg" id="39_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/chair_scrape/chair_scrape.wav" id="40_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/knife_cut/knife_cut.wav" id="41_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/pull_swell/pull_swell.wav" id="42_r"]
+[ext_resource type="PackedScene" path="res://assets/models/painted_wooden_stool/painted_wooden_stool.gltf" id="43_stool"]
+
+[sub_resource type="StandardMaterial3D" id="M_wood"]
+albedo_color = Color(0.55, 0.4, 0.26, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="M_steel"]
+albedo_color = Color(0.66, 0.67, 0.7, 1)
+roughness = 0.4
+metallic = 0.6
+
+[sub_resource type="StandardMaterial3D" id="M_red"]
+albedo_color = Color(0.75, 0.14, 0.1, 1)
+roughness = 0.5
+
+[sub_resource type="TorusMesh" id="ScissorLoop"]
+material = SubResource("M_red")
+inner_radius = 0.009
+outer_radius = 0.017
+rings = 18
+ring_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="M_stem"]
+albedo_color = Color(0.3, 0.45, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="M_cream"]
+albedo_color = Color(0.92, 0.88, 0.78, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="M_white"]
+albedo_color = Color(0.96, 0.95, 0.92, 1)
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="M_paper"]
+albedo_color = Color(0.95, 0.93, 0.86, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="M_glass"]
+albedo_color = Color(0.8, 0.9, 0.92, 0.3)
+roughness = 0.08
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="M_water"]
+albedo_color = Color(0.55, 0.72, 0.8, 0.55)
+roughness = 0.05
+transparency = 1
+
+[sub_resource type="StandardMaterial3D" id="M_batter"]
+albedo_color = Color(0.93, 0.82, 0.5, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="M_yolk"]
+albedo_color = Color(0.96, 0.7, 0.12, 1)
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="M_dark"]
+albedo_color = Color(0.2, 0.17, 0.15, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="M_pencil"]
+albedo_color = Color(0.85, 0.65, 0.15, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="M_lead"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="M_cursor"]
+albedo_color = Color(1, 1, 1, 0.45)
+roughness = 1.0
+transparency = 1
+shading_mode = 0
+
+[sub_resource type="Shader" id="Shader_vignette"]
+code = "shader_type canvas_item;
+
+uniform float strength = 0.5;
+
+void fragment() {
+	float d = distance(UV, vec2(0.5));
+	COLOR = vec4(0.0, 0.0, 0.0, smoothstep(0.3, 0.85, d) * strength);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = SubResource("Shader_vignette")
+shader_parameter/strength = 0.45
+
+[sub_resource type="BoxShape3D" id="B_person"]
+size = Vector3(0.7, 1.6, 0.7)
+
+[sub_resource type="BoxShape3D" id="B_small"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[sub_resource type="CylinderMesh" id="Mesh_cursor"]
+top_radius = 0.016
+bottom_radius = 0.016
+height = 0.002
+
+[sub_resource type="BoxShape3D" id="B_pocket"]
+size = Vector3(0.22, 0.25, 0.22)
+
+[sub_resource type="SphereMesh" id="Mesh_drop"]
+radius = 0.006
+height = 0.012
+radial_segments = 6
+rings = 3
+material = SubResource("M_water")
+
+[sub_resource type="BoxShape3D" id="B_bed"]
+size = Vector3(2.04, 0.6, 1.49)
+
+[sub_resource type="BoxShape3D" id="B_nightstand"]
+size = Vector3(0.42, 0.7, 0.56)
+
+[sub_resource type="BoxShape3D" id="B_leave"]
+size = Vector3(0.6, 0.35, 0.45)
+
+[sub_resource type="BoxShape3D" id="B_note"]
+size = Vector3(0.3, 0.2, 0.2)
+
+[sub_resource type="BoxShape3D" id="B_write"]
+size = Vector3(0.45, 0.3, 0.4)
+
+[sub_resource type="BoxShape3D" id="B_notebook"]
+size = Vector3(0.3, 0.25, 0.3)
+
+[sub_resource type="BoxShape3D" id="B_drawer"]
+size = Vector3(0.9, 0.3, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="M_crayon0"]
+albedo_color = Color(0.82, 0.3, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="M_crayon1"]
+albedo_color = Color(0.25, 0.45, 0.75, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="M_crayon2"]
+albedo_color = Color(0.3, 0.62, 0.32, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="B_drawings"]
+size = Vector3(1.0, 0.4, 0.2)
+
+[sub_resource type="BoxShape3D" id="B_sleep"]
+size = Vector3(1.0, 0.9, 2.0)
+
+[sub_resource type="BoxShape3D" id="B_listen"]
+size = Vector3(0.3, 2.0, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="M_salt"]
+albedo_color = Color(0.72, 0.8, 0.86, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="M_egg"]
+albedo_color = Color(0.93, 0.84, 0.72, 1)
+roughness = 0.6
+
+[sub_resource type="BoxShape3D" id="B_tray"]
+size = Vector3(0.45, 0.3, 0.35)
+
+[sub_resource type="BoxShape3D" id="B_cake"]
+size = Vector3(0.4, 0.3, 0.4)
+
+[sub_resource type="BoxShape3D" id="B_table"]
+size = Vector3(1.7, 0.4, 1.15)
+
+[sub_resource type="BoxShape3D" id="B_wash"]
+size = Vector3(0.5, 0.4, 0.5)
+
+[sub_resource type="BoxShape3D" id="B_calendar"]
+size = Vector3(0.14, 0.34, 0.28)
+
+[node name="PastAugust2001" type="Node3D"]
+script = ExtResource("6_r")
+
+[node name="House" parent="." instance=ExtResource("7_r")]
+
+[node name="Player" parent="." instance=ExtResource("8_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, 2.9)
+view = 1
+third_person_speed = 1.0
+walk_clip_speed = 0.85
+body_scene = ExtResource("9_r")
+
+[node name="Steps" type="AudioStreamPlayer3D" parent="Player"]
+script = ExtResource("2_r")
+stride = 0.5
+volume_db = -6.0
+
+[node name="ElbowLeft" type="Marker3D" parent="Player/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.5, 0.12)
+
+[node name="ElbowRight" type="Marker3D" parent="Player/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.5, 0.12)
+
+[node name="Vignette" type="CanvasLayer" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Vignette"]
+material = SubResource("ShaderMaterial_vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HUD" parent="." instance=ExtResource("10_r")]
+
+[node name="Marks" type="Node3D" parent="."]
+
+[node name="ChildStart" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, 2.9)
+
+[node name="GlassTouch" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.52, 0.62)
+
+[node name="GlassElbow" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.95, 0.95, 1.3)
+
+[node name="EleanorPots" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.6, -0.15, 8.8)
+
+[node name="DannyCut" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.85, -0.15, 8.8)
+
+[node name="StemHeld" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.22, 0.82, 8.8)
+
+[node name="StemElbow" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.45, 0.7, 9.15)
+
+[node name="JarOnDesk" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.52, 3.536, 0.5)
+
+[node name="DannyDesk" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.6, 3, 0.62)
+
+[node name="DannyNightstand" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.95, 3, 3.02)
+
+[node name="HallFoot" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0, 2.6)
+
+[node name="StairTop" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 3, -2.6)
+
+[node name="LandingTurn" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 3, -2.6)
+
+[node name="LandingDoor" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 3, 3)
+
+[node name="TheirRoomIn" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 3, 3)
+
+[node name="ByNightstand" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.95, 3, 3.1)
+
+[node name="PeekElbow" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.75, 3.75, 3.5)
+
+[node name="DannyPeek" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.15, 3, 2.72)
+
+[node name="PeekEye" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.74, 4.0, 2.7)
+
+[node name="DannyBedside" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -5.3, 3, 2.9)
+
+[node name="ClaireCounter" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.16, 0, 1.56)
+
+[node name="DannyStool" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.12, 0.347, 2.0)
+
+[node name="DannyCounter" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.95, 0, 2.2)
+
+[node name="TrayOnCounter" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.393, 0.92, 1.58)
+
+[node name="ClaireElbowLeft" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 1.0, 1.1)
+
+[node name="ClaireElbowRight" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.7, 1.0, 1.75)
+
+[node name="Missed" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.0, 1.9)
+
+[node name="CakeOnTable" type="Marker3D" parent="Marks"]
+position = Vector3(2.89, 0.960, 3.335)
+
+[node name="DannyPlate" type="Marker3D" parent="Marks"]
+position = Vector3(3.13, 0.972, 3.448)
+
+[node name="KnifeRest" type="Marker3D" parent="Marks"]
+position = Vector3(2.78, 0.9605, 3.526)
+rotation = Vector3(1.570796, 0.0, 0.034907)
+
+[node name="DannyAfternoon" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.0, 0, 4.6)
+
+[node name="ThomasDoor" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.2)
+
+[node name="DoorHugCamera" type="Marker3D" parent="Marks"]
+position = Vector3(0.78, 1.18, 3.70)
+
+[node name="ClaireDoorway" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.0, 0, 3.1)
+
+[node name="HallDoor" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 3.0)
+
+[node name="ThomasTalk" type="Marker3D" parent="Marks"]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.1, 0, 4.5)
+
+[node name="ClaireTalk" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0, 5.4)
+
+[node name="DannyTalk" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.35, 0, 5.0)
+
+[node name="HugDad" type="Marker3D" parent="Marks"]
+position = Vector3(4.64, 0, 4.73)
+
+[node name="HugMom" type="Marker3D" parent="Marks"]
+position = Vector3(4.62, 0, 5.24)
+
+[node name="ClaireCut" type="Marker3D" parent="Marks"]
+position = Vector3(2.76, 0, 3.77)
+
+[node name="DannyTable" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.5, 0, 3.05)
+
+[node name="ThomasBeforeSeat" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 4.6)
+
+[node name="ThomasSeat" type="Marker3D" parent="Marks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 4.02)
+
+[node name="Stage" type="Node" parent="." node_paths=PackedStringArray("marks", "hud")]
+script = ExtResource("11_r")
+scenes = PackedStringArray("S11", "S12", "S13", "S14", "S15")
+marks = NodePath("../Marks")
+hud = NodePath("../HUD")
+
+[node name="Gesture" type="Node" parent="."]
+script = ExtResource("12_r")
+
+[node name="ActivityCamera" type="Camera3D" parent="."]
+
+[node name="Hand" type="Marker3D" parent="."]
+
+[node name="Cursor" type="MeshInstance3D" parent="Hand"]
+mesh = SubResource("Mesh_cursor")
+material_override = SubResource("M_cursor")
+cast_shadow = 0
+
+[node name="Eleanor" parent="." instance=ExtResource("13_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.6, -0.15, 8.8)
+
+[node name="Steps" type="AudioStreamPlayer3D" parent="Eleanor"]
+script = ExtResource("2_r")
+volume_db = -4.0
+
+[node name="Talk" type="Area3D" parent="Eleanor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_r")
+prompt = "Ask Grandma for a flower"
+max_distance = 3.0
+enabled = false
+one_shot = false
+
+[node name="Shape" type="CollisionShape3D" parent="Eleanor/Talk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("B_person")
+
+[node name="Claire" parent="." instance=ExtResource("14_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.95, 0, 1.35)
+
+[node name="Steps" type="AudioStreamPlayer3D" parent="Claire"]
+script = ExtResource("2_r")
+volume_db = -2.0
+
+[node name="Talk" type="Area3D" parent="Claire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_r")
+prompt = "Ask Mom to bake a cake"
+max_distance = 3.0
+enabled = false
+one_shot = false
+
+[node name="Shape" type="CollisionShape3D" parent="Claire/Talk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("B_person")
+
+[node name="Pocket" type="Area3D" parent="Claire"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.86, -0.12)
+script = ExtResource("1_r")
+prompt = "Look at folded paper"
+max_distance = 2.4
+enabled = false
+one_shot = false
+
+[node name="Shape" type="CollisionShape3D" parent="Claire/Pocket"]
+shape = SubResource("B_pocket")
+
+[node name="Thomas" parent="." instance=ExtResource("15_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.2)
+
+[node name="Steps" type="AudioStreamPlayer3D" parent="Thomas"]
+script = ExtResource("2_r")
+volume_db = -2.0
+
+[node name="Talk" type="Area3D" parent="Thomas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_r")
+prompt = "Speak to Dad"
+max_distance = 3.0
+enabled = false
+one_shot = false
+
+[node name="Shape" type="CollisionShape3D" parent="Thomas/Talk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("B_person")
+
+[node name="Garden" type="Node3D" parent="."]
+
+[node name="Bench" parent="Garden" instance=ExtResource("16_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -4.6, -0.15, 9.3)
+
+[node name="SideTable" parent="Garden" instance=ExtResource("17_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55, -0.15, 8.05)
+
+[node name="PottingBench" parent="Garden" instance=ExtResource("18_r")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4.25, -0.15, 6.48)
+
+[node name="WateringCan" parent="Garden" instance=ExtResource("19_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, -0.15, 9.75)
+
+[node name="Pots" type="Node3D" parent="Garden"]
+
+[node name="Pot1" type="Node3D" parent="Garden/Pots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 0, 6.45)
+script = ExtResource("5_r")
+flowers = 8
+pot_seed = 40
+
+[node name="Pot2" type="Node3D" parent="Garden/Pots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.13, 0, 6.66)
+script = ExtResource("5_r")
+flowers = 5
+pot_seed = 41
+
+[node name="Pot3" type="Node3D" parent="Garden/Pots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 0, 6.47)
+script = ExtResource("5_r")
+flowers = 6
+pot_seed = 42
+
+[node name="Pot4" type="Node3D" parent="Garden/Pots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.12, 0, 6.68)
+script = ExtResource("5_r")
+flowers = 4
+pot_seed = 43
+
+[node name="Pot5" type="Node3D" parent="Garden/Pots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 0.49, 6.48)
+script = ExtResource("5_r")
+flowers = 5
+pot_seed = 44
+
+[node name="Pot6" type="Node3D" parent="Garden/Pots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.82, 0.49, 6.52)
+script = ExtResource("5_r")
+flowers = 4
+pot_seed = 45
+
+[node name="Pot7" type="Node3D" parent="Garden/Pots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.12, -0.15, 8.4)
+script = ExtResource("5_r")
+flowers = 7
+pot_seed = 46
+
+[node name="Pot8" type="Node3D" parent="Garden/Pots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.05, -0.15, 9.25)
+script = ExtResource("5_r")
+flowers = 6
+pot_seed = 47
+
+[node name="Pot9" type="Node3D" parent="Garden/Pots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.75, -0.15, 9.7)
+script = ExtResource("5_r")
+flowers = 5
+pot_seed = 48
+
+[node name="Flower" parent="Garden" instance=ExtResource("20_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0.5, 8.8)
+
+[node name="StemTip" type="CSGCylinder3D" parent="Garden/Flower"]
+position = Vector3(0, -0.035, 0)
+radius = 0.004
+height = 0.07
+sides = 6
+material = SubResource("M_stem")
+
+[node name="Scissors" type="Node3D" parent="Garden"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -3.2, 0.8, 8.8)
+
+[node name="BladeA" type="Node3D" parent="Garden/Scissors"]
+position = Vector3(0, 0.0015, 0)
+
+[node name="Steel" type="CSGBox3D" parent="Garden/Scissors/BladeA"]
+position = Vector3(0, 0, -0.025)
+size = Vector3(0.009, 0.003, 0.13)
+material = SubResource("M_steel")
+
+[node name="Grip" type="MeshInstance3D" parent="Garden/Scissors/BladeA"]
+position = Vector3(0.012, 0, 0.053)
+scale = Vector3(1, 0.75, 1.35)
+mesh = SubResource("ScissorLoop")
+
+[node name="BladeB" type="Node3D" parent="Garden/Scissors"]
+position = Vector3(0, -0.0015, 0)
+
+[node name="Steel" type="CSGBox3D" parent="Garden/Scissors/BladeB"]
+position = Vector3(0, 0, -0.025)
+size = Vector3(0.009, 0.003, 0.13)
+material = SubResource("M_steel")
+
+[node name="Grip" type="MeshInstance3D" parent="Garden/Scissors/BladeB"]
+position = Vector3(-0.012, 0, 0.053)
+scale = Vector3(1, 0.75, 1.35)
+mesh = SubResource("ScissorLoop")
+
+[node name="Jar" type="Node3D" parent="Garden"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.55, 0.38, 8.05)
+script = ExtResource("4_r")
+bone = &"Chest"
+offset = Vector3(0, -0.14, 0.2)
+
+[node name="Glass" type="CSGCylinder3D" parent="Garden/Jar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0)
+radius = 0.042
+height = 0.11
+sides = 14
+material = SubResource("M_glass")
+
+[node name="Water" type="CSGCylinder3D" parent="Garden/Jar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.034, 0)
+radius = 0.036
+height = 0.06
+sides = 14
+material = SubResource("M_water")
+
+[node name="Left" type="Marker3D" parent="Garden/Jar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.058, 0.045, -0.055)
+
+[node name="Right" type="Marker3D" parent="Garden/Jar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.058, 0.045, -0.055)
+
+[node name="Take" type="Area3D" parent="Garden/Jar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_r")
+prompt = "Take the flower and jar"
+max_distance = 3.0
+enabled = false
+
+[node name="Shape" type="CollisionShape3D" parent="Garden/Jar/Take"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("B_small")
+
+[node name="Drips" type="CPUParticles3D" parent="Garden/Jar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+emitting = false
+amount = 7
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.8
+mesh = SubResource("Mesh_drop")
+direction = Vector3(0, 1, 0)
+spread = 50.0
+initial_velocity_min = 0.5
+initial_velocity_max = 1.0
+
+[node name="Upstairs" type="Node3D" parent="."]
+
+[node name="TheirRoom" type="Node3D" parent="Upstairs"]
+
+[node name="Bed" parent="Upstairs/TheirRoom" instance=ExtResource("21_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.84, 3, 1.9)
+
+[node name="Nightstand" parent="Upstairs/TheirRoom" instance=ExtResource("22_r")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.65, 3, 3.1)
+
+[node name="Book" parent="Upstairs/TheirRoom" instance=ExtResource("23_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.74, 3.7, 3.3)
+
+[node name="Collision" type="StaticBody3D" parent="Upstairs/TheirRoom"]
+
+[node name="BedShape" type="CollisionShape3D" parent="Upstairs/TheirRoom/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.87, 3.3, 1.93)
+shape = SubResource("B_bed")
+
+[node name="NightstandShape" type="CollisionShape3D" parent="Upstairs/TheirRoom/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.65, 3.35, 3.1)
+shape = SubResource("B_nightstand")
+
+[node name="NightstandArea" type="Marker3D" parent="Upstairs"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.6, 3.7, 3.02)
+
+[node name="Leave" type="Area3D" parent="Upstairs/NightstandArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_r")
+prompt = "Leave the flower and note"
+max_distance = 3.0
+enabled = false
+
+[node name="Shape" type="CollisionShape3D" parent="Upstairs/NightstandArea/Leave"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("B_leave")
+
+[node name="Note" type="Node3D" parent="Upstairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 3.536, 0.44)
+
+[node name="Sheet" type="CSGBox3D" parent="Upstairs/Note"]
+size = Vector3(0.3, 0.002, 0.2)
+material = SubResource("M_paper")
+
+[node name="Guide" type="Node3D" parent="Upstairs/Note"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.003, 0)
+
+[node name="Line1" type="Label3D" parent="Upstairs/Note/Guide"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, -0.056)
+pixel_size = 0.0005
+modulate = Color(0.3, 0.3, 0.38, 0.6)
+outline_size = 0
+font_size = 44
+text = "To Mrs. Wife,"
+shaded = false
+
+[node name="Line2" type="Label3D" parent="Upstairs/Note/Guide"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0.0)
+pixel_size = 0.0005
+modulate = Color(0.3, 0.3, 0.38, 0.6)
+outline_size = 0
+font_size = 44
+text = "I love you."
+shaded = false
+
+[node name="Line3" type="Label3D" parent="Upstairs/Note/Guide"]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0.056)
+pixel_size = 0.0005
+modulate = Color(0.3, 0.3, 0.38, 0.6)
+outline_size = 0
+font_size = 44
+text = "From your husband."
+shaded = false
+
+[node name="Ink" type="MeshInstance3D" parent="Upstairs/Note"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 0)
+script = ExtResource("24_r")
+size = Vector2(0.3, 0.2)
+resolution = 512
+colour = Color(0.16, 0.17, 0.26, 1)
+brush = 0.007
+
+[node name="Look" type="Area3D" parent="Upstairs/Note"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_r")
+prompt = "Look at note"
+max_distance = 2.4
+enabled = false
+one_shot = false
+
+[node name="Shape" type="CollisionShape3D" parent="Upstairs/Note/Look"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+shape = SubResource("B_note")
+
+[node name="Pencil" type="Node3D" parent="Upstairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1, 3.54, 0.44)
+
+[node name="Wood" type="CSGCylinder3D" parent="Upstairs/Pencil"]
+transform = Transform3D(0.925, 0.349, -0.152, -0.381, 0.848, -0.369, 0, 0.399, 0.917, 0.029, 0.0704, 0.0331)
+radius = 0.004
+height = 0.13
+sides = 6
+material = SubResource("M_pencil")
+
+[node name="Point" type="CSGCylinder3D" parent="Upstairs/Pencil"]
+transform = Transform3D(0.925, -0.349, 0.152, -0.381, -0.848, 0.369, 0, -0.399, -0.917, 0.0031, 0.0076, 0.0036)
+radius = 0.004
+height = 0.018
+sides = 6
+cone = true
+material = SubResource("M_wood")
+
+[node name="Lead" type="CSGCylinder3D" parent="Upstairs/Pencil"]
+transform = Transform3D(0.925, -0.349, 0.152, -0.381, -0.848, 0.369, 0, -0.399, -0.917, 0.001, 0.0025, 0.0012)
+radius = 0.0016
+height = 0.006
+sides = 6
+cone = true
+material = SubResource("M_lead")
+
+[node name="Desk" type="Node3D" parent="Upstairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 3, 0.42)
+
+[node name="Write" type="Area3D" parent="Upstairs/Desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.68, 0.02)
+script = ExtResource("1_r")
+prompt = "Write a note"
+max_distance = 3.0
+enabled = false
+
+[node name="Shape" type="CollisionShape3D" parent="Upstairs/Desk/Write"]
+shape = SubResource("B_write")
+
+[node name="NotebookModel" parent="Upstairs/Desk" instance=ExtResource("23_r")]
+transform = Transform3D(0.94, 0, 0.34, 0, 1, 0, -0.34, 0, 0.94, -0.32, 0.536, -0.08)
+
+[node name="Notebook" type="Area3D" parent="Upstairs/Desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.62, -0.08)
+script = ExtResource("1_r")
+prompt = "Examine notebook"
+max_distance = 2.4
+one_shot = false
+
+[node name="Shape" type="CollisionShape3D" parent="Upstairs/Desk/Notebook"]
+shape = SubResource("B_notebook")
+
+[node name="Letter" type="Area3D" parent="Upstairs/Desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.68, 0.02)
+script = ExtResource("1_r")
+prompt = "Write to your younger self"
+max_distance = 3.0
+enabled = false
+one_shot = false
+
+[node name="Shape" type="CollisionShape3D" parent="Upstairs/Desk/Letter"]
+shape = SubResource("B_write")
+
+[node name="Drawer" type="Area3D" parent="Upstairs/Desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.3)
+script = ExtResource("1_r")
+prompt = "Leave the letter and notebook"
+max_distance = 3.0
+enabled = false
+
+[node name="Shape" type="CollisionShape3D" parent="Upstairs/Desk/Drawer"]
+shape = SubResource("B_drawer")
+
+[node name="Pages" type="Node3D" parent="Upstairs/Desk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.537, 0.02)
+visible = false
+
+[node name="Page1" type="CSGBox3D" parent="Upstairs/Desk/Pages"]
+transform = Transform3D(0.98, 0, 0.17, 0, 1, 0, -0.17, 0, 0.98, -0.02, 0, 0)
+size = Vector3(0.21, 0.002, 0.28)
+material = SubResource("M_paper")
+
+[node name="Page2" type="CSGBox3D" parent="Upstairs/Desk/Pages"]
+transform = Transform3D(0.99, 0, -0.1, 0, 1, 0, 0.1, 0, 0.99, 0.06, 0.003, 0.02)
+size = Vector3(0.21, 0.002, 0.28)
+material = SubResource("M_paper")
+
+[node name="Drawings" type="Node3D" parent="Upstairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 4.15, 0.07)
+
+[node name="Sheet1" type="CSGBox3D" parent="Upstairs/Drawings"]
+transform = Transform3D(1.000, -0.060, 0, 0.060, 1.000, 0, 0, 0, 1, -0.3, 0.05, 0)
+size = Vector3(0.24, 0.18, 0.004)
+material = SubResource("M_paper")
+
+[node name="Crayon" type="CSGBox3D" parent="Upstairs/Drawings/Sheet1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, -0.01, 0.003)
+size = Vector3(0.10, 0.07, 0.002)
+material = SubResource("M_crayon0")
+
+[node name="Sheet2" type="CSGBox3D" parent="Upstairs/Drawings"]
+transform = Transform3D(1.000, 0.050, 0, -0.050, 1.000, 0, 0, 0, 1, 0.02, -0.02, 0)
+size = Vector3(0.24, 0.18, 0.004)
+material = SubResource("M_paper")
+
+[node name="Crayon" type="CSGBox3D" parent="Upstairs/Drawings/Sheet2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, -0.01, 0.003)
+size = Vector3(0.13, 0.07, 0.002)
+material = SubResource("M_crayon1")
+
+[node name="Sheet3" type="CSGBox3D" parent="Upstairs/Drawings"]
+transform = Transform3D(1.000, -0.090, 0, 0.090, 1.000, 0, 0, 0, 1, 0.33, 0.06, 0)
+size = Vector3(0.24, 0.18, 0.004)
+material = SubResource("M_paper")
+
+[node name="Crayon" type="CSGBox3D" parent="Upstairs/Drawings/Sheet3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01, -0.01, 0.003)
+size = Vector3(0.16, 0.07, 0.002)
+material = SubResource("M_crayon2")
+
+[node name="Look" type="Area3D" parent="Upstairs/Drawings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_r")
+prompt = "Look at drawings"
+max_distance = 2.8
+one_shot = false
+
+[node name="Shape" type="CollisionShape3D" parent="Upstairs/Drawings/Look"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+shape = SubResource("B_drawings")
+
+[node name="Bed" type="Node3D" parent="Upstairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 3, 2.9)
+
+[node name="Sleep" type="Area3D" parent="Upstairs/Bed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_r")
+prompt = "Go to sleep"
+max_distance = 3.0
+enabled = false
+
+[node name="Shape" type="CollisionShape3D" parent="Upstairs/Bed/Sleep"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("B_sleep")
+
+[node name="Listen" type="Area3D" parent="Upstairs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 4.0, 3.0)
+script = ExtResource("1_r")
+prompt = "Listen"
+max_distance = 2.6
+one_shot = false
+
+[node name="Shape" type="CollisionShape3D" parent="Upstairs/Listen"]
+shape = SubResource("B_listen")
+
+[node name="Kitchen" type="Node3D" parent="."]
+
+[node name="TrayTable" parent="Kitchen" instance=ExtResource("17_r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 5.45)
+
+[node name="Tray" type="Node3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0.535, 5.45)
+script = ExtResource("3_r")
+bone = &"Chest"
+offset = Vector3(0, -0.2, 0.3)
+
+[node name="Board" type="CSGBox3D" parent="Kitchen/Tray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0075, 0)
+size = Vector3(0.38, 0.015, 0.28)
+material = SubResource("M_wood")
+
+[node name="Left" type="Marker3D" parent="Kitchen/Tray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, -0.035, -0.03)
+
+[node name="Right" type="Marker3D" parent="Kitchen/Tray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, -0.035, -0.03)
+
+[node name="Things" type="Node3D" parent="Kitchen/Tray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
+
+[node name="Flour" type="Node3D" parent="Kitchen/Tray/Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, 0, -0.06)
+
+[node name="Jar" type="CSGCylinder3D" parent="Kitchen/Tray/Things/Flour"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+radius = 0.036
+height = 0.1
+sides = 12
+material = SubResource("M_cream")
+
+[node name="Label" type="Label3D" parent="Kitchen/Tray/Things/Flour"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0.038)
+pixel_size = 0.0005
+modulate = Color(0.2, 0.17, 0.15, 1)
+outline_size = 0
+font_size = 30
+text = "FLOUR"
+
+[node name="Sugar" type="Node3D" parent="Kitchen/Tray/Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0, -0.06)
+
+[node name="Jar" type="CSGCylinder3D" parent="Kitchen/Tray/Things/Sugar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+radius = 0.036
+height = 0.1
+sides = 12
+material = SubResource("M_white")
+
+[node name="Label" type="Label3D" parent="Kitchen/Tray/Things/Sugar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0.038)
+pixel_size = 0.0005
+modulate = Color(0.2, 0.17, 0.15, 1)
+outline_size = 0
+font_size = 30
+text = "SUGAR"
+
+[node name="Salt" type="Node3D" parent="Kitchen/Tray/Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, 0, -0.06)
+
+[node name="Jar" type="CSGCylinder3D" parent="Kitchen/Tray/Things/Salt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+radius = 0.036
+height = 0.1
+sides = 12
+material = SubResource("M_salt")
+
+[node name="Label" type="Label3D" parent="Kitchen/Tray/Things/Salt"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, 0.038)
+pixel_size = 0.0005
+modulate = Color(0.2, 0.17, 0.15, 1)
+outline_size = 0
+font_size = 30
+text = "SALT"
+
+[node name="Egg1" type="CSGSphere3D" parent="Kitchen/Tray/Things"]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, -0.05, 0.026, 0.08)
+radius = 0.02
+radial_segments = 10
+rings = 6
+material = SubResource("M_egg")
+
+[node name="Egg2" type="CSGSphere3D" parent="Kitchen/Tray/Things"]
+transform = Transform3D(1, 0, 0, 0, 1.3, 0, 0, 0, 1, 0.06, 0.026, 0.08)
+radius = 0.02
+radial_segments = 10
+rings = 6
+material = SubResource("M_egg")
+
+[node name="Bring" type="Area3D" parent="Kitchen/Tray"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_r")
+prompt = "Bring the ingredients"
+max_distance = 3.0
+enabled = false
+
+[node name="Shape" type="CollisionShape3D" parent="Kitchen/Tray/Bring"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("B_tray")
+
+[node name="CounterArea" type="Marker3D" parent="Kitchen"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.50, 0.92, 1.80)
+
+[node name="Stool" parent="Kitchen" instance=ExtResource("43_stool")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 6.12, 0, 2.0)
+
+[node name="Bowl" type="Node3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.45, 0.92, 1.93)
+
+[node name="Shape" type="CSGCombiner3D" parent="Kitchen/Bowl"]
+
+[node name="Outside" type="CSGCylinder3D" parent="Kitchen/Bowl/Shape"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+radius = 0.14
+height = 0.1
+sides = 20
+material = SubResource("M_cream")
+
+[node name="Inside" type="CSGCylinder3D" parent="Kitchen/Bowl/Shape"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062, 0)
+operation = 2
+radius = 0.127
+height = 0.1
+sides = 20
+material = SubResource("M_cream")
+
+[node name="Batter" type="CSGCylinder3D" parent="Kitchen/Bowl"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+visible = false
+radius = 0.124
+height = 0.02
+sides = 20
+material = SubResource("M_batter")
+
+[node name="Lumps" type="Node3D" parent="Kitchen/Bowl"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.045, 0)
+visible = false
+
+[node name="Lump1" type="CSGSphere3D" parent="Kitchen/Bowl/Lumps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0, 0.03)
+radius = 0.017
+radial_segments = 8
+rings = 4
+material = SubResource("M_white")
+
+[node name="Lump2" type="CSGSphere3D" parent="Kitchen/Bowl/Lumps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0, 0.02)
+radius = 0.017
+radial_segments = 8
+rings = 4
+material = SubResource("M_white")
+
+[node name="Lump3" type="CSGSphere3D" parent="Kitchen/Bowl/Lumps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01, 0, -0.07)
+radius = 0.017
+radial_segments = 8
+rings = 4
+material = SubResource("M_white")
+
+[node name="Lump4" type="CSGSphere3D" parent="Kitchen/Bowl/Lumps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03, 0, 0.07)
+radius = 0.017
+radial_segments = 8
+rings = 4
+material = SubResource("M_white")
+
+[node name="Lump5" type="CSGSphere3D" parent="Kitchen/Bowl/Lumps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0, -0.04)
+radius = 0.017
+radial_segments = 8
+rings = 4
+material = SubResource("M_white")
+
+[node name="Lump6" type="CSGSphere3D" parent="Kitchen/Bowl/Lumps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0, -0.05)
+radius = 0.017
+radial_segments = 8
+rings = 4
+material = SubResource("M_white")
+
+[node name="Yolks" type="Node3D" parent="Kitchen/Bowl"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+
+[node name="Yolk1" type="CSGSphere3D" parent="Kitchen/Bowl/Yolks"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0.035, 0, 0.02)
+visible = false
+radius = 0.022
+radial_segments = 10
+rings = 5
+material = SubResource("M_yolk")
+
+[node name="Yolk2" type="CSGSphere3D" parent="Kitchen/Bowl/Yolks"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, -0.03, 0, -0.03)
+visible = false
+radius = 0.022
+radial_segments = 10
+rings = 5
+material = SubResource("M_yolk")
+
+[node name="Shell" type="CSGBox3D" parent="Kitchen/Bowl"]
+transform = Transform3D(0.87, 0.3, 0.4, -0.35, 0.93, 0.07, -0.35, -0.2, 0.92, 0.02, 0.058, -0.02)
+visible = false
+size = Vector3(0.022, 0.003, 0.016)
+material = SubResource("M_white")
+
+[node name="Spoon" type="Node3D" parent="Kitchen/Bowl"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.06, 0)
+visible = false
+
+[node name="Handle" type="CSGCylinder3D" parent="Kitchen/Bowl/Spoon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+radius = 0.008
+height = 0.24
+sides = 8
+material = SubResource("M_wood")
+
+[node name="RimFar" type="Marker3D" parent="Kitchen/Bowl"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.14)
+
+[node name="RimNear" type="Marker3D" parent="Kitchen/Bowl"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.164, 0.069, -0.054)
+
+[node name="CakeHolder" type="Node3D" parent="Kitchen"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 6.53, 0.92, 1.9)
+script = ExtResource("4_r")
+bone = &"Chest"
+offset = Vector3(0, -0.2, 0.3)
+limit = 0.26
+
+[node name="Plate" type="CSGCylinder3D" parent="Kitchen/CakeHolder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.006, 0)
+radius = 0.155
+height = 0.012
+sides = 24
+material = SubResource("M_white")
+
+[node name="Cake" type="Node3D" parent="Kitchen/CakeHolder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+script = ExtResource("25_r")
+
+[node name="Icing" type="MeshInstance3D" parent="Kitchen/CakeHolder/Cake"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.068, 0)
+script = ExtResource("24_r")
+size = Vector2(0.24, 0.24)
+colour = Color(0.98, 0.95, 0.9, 1)
+brush = 0.11
+round = true
+
+[node name="Left" type="Marker3D" parent="Kitchen/CakeHolder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.165, -0.035, -0.03)
+
+[node name="Right" type="Marker3D" parent="Kitchen/CakeHolder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.165, -0.035, -0.03)
+
+[node name="Take" type="Area3D" parent="Kitchen/CakeHolder"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_r")
+prompt = "Take the cake"
+max_distance = 3.0
+enabled = false
+
+[node name="Shape" type="CollisionShape3D" parent="Kitchen/CakeHolder/Take"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+shape = SubResource("B_cake")
+
+[node name="Spatula" type="Node3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.0, 1.9)
+
+[node name="Blade" type="CSGBox3D" parent="Kitchen/Spatula"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.004, 0)
+size = Vector3(0.1, 0.003, 0.026)
+material = SubResource("M_steel")
+
+[node name="Handle" type="CSGBox3D" parent="Kitchen/Spatula"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.012, 0)
+size = Vector3(0.1, 0.014, 0.02)
+material = SubResource("M_wood")
+
+[node name="Knife" type="Node3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 1.05, 3.05)
+visible = false
+
+[node name="Blade" type="CSGBox3D" parent="Kitchen/Knife"]
+position = Vector3(0.0775, 0, 0)
+size = Vector3(0.155, 0.022, 0.003)
+material = SubResource("M_steel")
+
+[node name="Handle" type="CSGBox3D" parent="Kitchen/Knife"]
+position = Vector3(0.202, 0.002, 0)
+size = Vector3(0.095, 0.02, 0.014)
+material = SubResource("M_dark")
+
+[node name="FirstCut" type="Node3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 1.05, 3.05)
+visible = false
+
+[node name="Line" type="CSGBox3D" parent="Kitchen/FirstCut"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0, 0)
+size = Vector3(0.12, 0.002, 0.004)
+material = SubResource("M_dark")
+
+[node name="Plates" type="Node3D" parent="Kitchen"]
+
+[node name="Plate1" type="CSGCylinder3D" parent="Kitchen/Plates"]
+position = Vector3(3.13, 0.966, 3.448)
+radius = 0.1
+height = 0.01
+sides = 20
+material = SubResource("M_white")
+
+[node name="Plate2" type="CSGCylinder3D" parent="Kitchen/Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0.972, 3.38)
+radius = 0.1
+height = 0.01
+sides = 20
+material = SubResource("M_white")
+
+[node name="Plate3" type="CSGCylinder3D" parent="Kitchen/Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.45, 0.972, 2.72)
+radius = 0.1
+height = 0.01
+sides = 20
+material = SubResource("M_white")
+
+[node name="Table" type="Node3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0.96, 3.0)
+
+[node name="Set" type="Area3D" parent="Kitchen/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_r")
+prompt = "Set the cake on the table"
+max_distance = 3.0
+enabled = false
+
+[node name="Shape" type="CollisionShape3D" parent="Kitchen/Table/Set"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("B_table")
+
+[node name="Look" type="Area3D" parent="Kitchen/Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_r")
+prompt = "Look around the table"
+max_distance = 3.0
+enabled = false
+one_shot = false
+
+[node name="Shape" type="CollisionShape3D" parent="Kitchen/Table/Look"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("B_table")
+
+[node name="Wash" type="Area3D" parent="Kitchen"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 1.0, 3.0)
+script = ExtResource("1_r")
+prompt = "Wash hands"
+max_distance = 3.0
+enabled = false
+
+[node name="Shape" type="CollisionShape3D" parent="Kitchen/Wash"]
+shape = SubResource("B_wash")
+
+[node name="Calendar" parent="." instance=ExtResource("26_r")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.655, 1.45, 2.05)
+
+[node name="Look" type="Area3D" parent="Calendar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_r")
+prompt = "Read calendar"
+max_distance = 2.8
+one_shot = false
+
+[node name="Shape" type="CollisionShape3D" parent="Calendar/Look"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0.06)
+shape = SubResource("B_calendar")
+
+[node name="Sounds" type="Node" parent="."]
+
+[node name="Creak" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("27_r")
+volume_db = 8.0
+bus = &"Effects"
+
+[node name="Snip" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("28_r")
+volume_db = -4.0
+bus = &"Effects"
+
+[node name="Slosh" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("29_r")
+volume_db = -4.0
+bus = &"Effects"
+
+[node name="Pencil" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("30_r")
+volume_db = -10.0
+bus = &"Effects"
+
+[node name="Paper" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("31_r")
+volume_db = -5.0
+bus = &"Effects"
+
+[node name="Plate" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("32_r")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="Wash" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("33_r")
+volume_db = -10.0
+bus = &"Effects"
+
+[node name="Pour" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("34_r")
+volume_db = -8.0
+bus = &"Effects"
+
+[node name="Egg" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("35_r")
+volume_db = -3.0
+bus = &"Effects"
+
+[node name="Stir" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("36_r")
+volume_db = -6.0
+bus = &"Effects"
+
+[node name="Icing" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("37_r")
+volume_db = -9.0
+bus = &"Effects"
+
+[node name="Keys" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("38_r")
+volume_db = 3.0
+bus = &"Effects"
+
+[node name="Door" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("39_r")
+volume_db = 4.0
+bus = &"Effects"
+
+[node name="Chair" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("40_r")
+volume_db = -4.0
+bus = &"Effects"
+
+[node name="Knife" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("41_r")
+volume_db = -5.0
+bus = &"Effects"
+
+[node name="Swell" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("42_r")
+volume_db = -7.0
+bus = &"Effects"

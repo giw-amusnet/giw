@@ -56,7 +56,7 @@ The same house layout persists throughout: central entrance hall; portrait room 
 | S05 — Green in the Glass | First revised present | See the color change and follow the flower. |
 | S06 — An Ordinary Visit | First revised present | Hug and sit with Grandma. |
 | S07 — The Wooden Bird | 9 June 2001 | Ask Grandpa to teach a repair. |
-| S08 — Someone to Hold the Other End | 9 June 2001 | Help Arthur and Henry, then return. |
+| S08 — Someone to Hold the Other End | 9 June 2001 | Answer Henry’s call and set out a tool for tomorrow. |
 | S09 — Honey | Second revised present | Answer Audrey and read Arthur's changed letter. |
 | S10 — You Didn't Tell Us | Second revised present | Meet Grandpa, learn the connection, follow Lily's echo. |
 | S11 — Upstairs Voices | 24 August 2001 | Hear the argument and ask for a flower. |
@@ -183,7 +183,7 @@ I never found anything to put in it.
 **Present characters:** Daniel, 33; the girl, briefly.  
 **Entry:** Daniel stands at the closed front door with a key and folded letter.  
 **Objective:** Enter the inherited house and follow the child.  
-**Required props:** House key, inheritance letter, hall table, coat hooks, yellow cardigan and blue ribbon on the girl, and the pink cosmos stem she carries throughout her echo appearances.
+**Required props:** House key, inheritance letter, hall table, coat hooks, and the girl’s yellow cardigan and blue ribbon.
 
 ### Playable beats
 
@@ -228,7 +228,7 @@ I should have come sooner.
 
 **3. Notice the girl.**
 
-[Small footsteps sound on the threshold behind him. A blonde girl in a yellow cardigan passes through the already open doorway. A blue ribbon holds back her hair. She carries a pink cosmos stem low at her side, partly hidden by the cardigan; do not highlight it yet. She stops beside the west doorway, looks back, and gestures for him to follow.]
+[Small footsteps sound on the threshold behind him. A blonde girl in a yellow cardigan passes through the already open doorway. A blue ribbon holds back her hair. She stops beside the west doorway, looks back, and gestures for him to follow.]
 
 **DANIEL — adult spoken voice:**
 
@@ -490,7 +490,7 @@ All along her path. You could hardly get to the door.
 
 **4. Find the matching spread.**
 
-**Prompt, at the magazine beneath the table:** `[E] Open gardening magazine`
+**Prompt, at the magazine on the sitting-room coffee table:** `[E] Open gardening magazine`
 
 **Prompts while open:** `[A / D] Turn page`; on the first two spreads, `[E] Inspect page`; on the cosmos spread, `[E] Keep this page open`.
 
@@ -745,7 +745,7 @@ Of course you can.
 
 **Prompt, at the chair beside her:** `[E] Sit with Grandma`
 
-[Daniel sits. Eleanor straightens the fallen stem of a cosmos.]
+[Daniel sits beside Eleanor. The camera settles in front of the bench, framing them both between black bars. Eleanor straightens the fallen stem of a cosmos and turns to him.]
 
 **DANIEL:**
 
@@ -923,9 +923,11 @@ Especially then.
 
 Line these edges up. That's it. Hold it there.
 
-**Prompt:** `[Hold E] Keep the wing steady`
+[The view comes close to the workbench. Danny slides the loose wing across the wood with the mouse or arrow keys. Its peg hole lines up with the wooden peg and the wing settles against the bird.]
 
-[A two-second uninterrupted hold completes the assistance. Releasing early simply lets Daniel try again; there is no damage or failure dialogue. Arthur handles the tool.]
+**Prompt:** `Hold the wing steady`
+
+[Hold E or the left mouse button for two seconds while Arthur seats the peg. Letting go early keeps the wing aligned for another try.]
 
 **ARTHUR:**
 
@@ -945,23 +947,9 @@ We did. Leave it flat while the glue sets.
 
 I remember this bench. I don't remember standing beside him.
 
-[A voice comes from the east garden fence.]
+[The telephone rings at the far end of the workshop bench. Arthur looks up. The mended bird stays flat on the wood.]
 
-**HENRY — offscreen:**
-
-Arthur? Have you got a minute?
-
-**ARTHUR:**
-
-Depends what you've broken.
-
-**HENRY — offscreen:**
-
-A chair. I thought I'd start small.
-
-[Arthur smiles and turns toward the workshop door. Continue directly into S08.]
-
-**Exit gate:** The wing is repaired, Arthur has acknowledged their shared work, and Henry has called. The bird remains on the past workbench.
+**Exit gate:** The wing is repaired and the workshop phone is ringing.
 
 **Fallback hint, once if Daniel has not found the toy:**
 
@@ -991,78 +979,43 @@ There's something I can do with him first.
 
 ## S08 — Someone to Hold the Other End
 
-**Where:** East garden fence, then workshop doorway and bench.  
-**When/world state:** The same afternoon, immediately after S07.  
-**Present characters:** Daniel; Arthur; Henry Mercer, fifty-four, primarily an offscreen voice.  
-**Entry:** Arthur answers Henry's call.  
-**Objective:** Help with the chair and remain until Arthur and Henry make a plan to meet again.  
-**Required props:** Garden chair with a loose wooden rung, red-handled clamp, repaired bird from S07. Henry can remain outside the camera's composition while holding the chair; a full neighbor character performance is unnecessary.
+**Where:** Arthur’s workshop. Henry is at home.
 
-### 1. An ordinary request
+**When/world state:** The same afternoon, immediately after S07.
 
-[Henry has brought the chair to the garden gate. Arthur examines its loose rung. The action returns to the workshop bench without an extended carrying sequence.]
+**Present characters:** Daniel and Arthur, with Henry Mercer on speakerphone.
 
-**HENRY:**
+**Entry:** The workbench telephone is ringing beside the mended bird.
 
-Heard you working. Thought you might have a look at this.
+**Objective:** Answer the call and help Arthur get ready for Henry and Audrey’s visit tomorrow.
 
-**HENRY:**
+**Required props:** Workshop speakerphone, red-handled clamp and the repaired wooden bird.
+
+### 1. Answer the workshop phone
+
+**Prompt:** `[E] Answer the workshop phone`
+
+[Danny presses the speaker button. Henry’s voice comes through the little grille.]
+
+**HENRY — phone:**
+
+Arthur? Have you got a minute?
+
+**ARTHUR:**
+
+Depends what you've broken.
+
+**HENRY — phone:**
+
+A chair. I thought I'd start small.
+
+**HENRY — phone:**
 
 It wobbles whenever anyone sits down.
 
 **ARTHUR:**
 
 And you've tried sitting somewhere else?
-
-**HENRY:**
-
-Very helpful. Shall I take it home?
-
-**ARTHUR:**
-
-No, bring it through. Let's have a look.
-
-[Arthur tests the joint, then reaches for the glue. Henry starts to step away.]
-
-**ARTHUR:**
-
-Stay a moment, Henry. Hold this end for me.
-
-**HENRY:**
-
-Here?
-
-**ARTHUR:**
-
-A little higher. There. Danny, pass us that clamp.
-
-### 2. Pass the clamp
-
-**Objective text:** `Bring Grandpa the red-handled clamp.`
-
-**Prompt at the lower tool shelf:** `[E] Take the clamp`
-
-**Prompt at Arthur:** `[E] Pass Grandpa the clamp`
-
-[Daniel passes it. Arthur secures the joint while Henry holds the opposite end. The repair is deliberately small and cooperative.]
-
-**ARTHUR:**
-
-Thank you. Keep holding it, Henry.
-
-**HENRY:**
-
-I haven't moved.
-
-**ARTHUR:**
-
-Good. You've a talent for it.
-
-[Henry gives a short laugh. Arthur tightens the clamp and checks the alignment.]
-
-**ARTHUR:**
-
-That'll do. We'll leave it overnight.
 
 **HENRY:**
 
@@ -1080,7 +1033,7 @@ Audrey. She's seven. She'll want to know who broke her chair.
 
 Tell her the truth. Furniture leads a difficult life.
 
-### 3. Make room for another visit
+### 2. Plan tomorrow’s visit
 
 [Arthur notices Daniel looking at the bird.]
 
@@ -1116,7 +1069,21 @@ After lunch. I'll bring something for tea.
 
 Then we're agreed.
 
-[Henry leaves by the garden gate. Arthur starts clearing a second place at the bench rather than putting all the tools away.]
+[The call ends. Henry will bring the chair and Audrey tomorrow after lunch. Arthur looks over at the clear space beside the bird.]
+
+### 3. Set out the clamp
+
+**ARTHUR:**
+
+Danny, pass us that clamp.
+
+**Objective text:** `Set out the red-handled clamp for tomorrow.`
+
+**Prompt at the lower tool shelf:** `[E] Take the clamp`
+
+**Prompt at Arthur:** `[E] Set the clamp on Grandpa's bench`
+
+[Danny lays the clamp on the workbench within Arthur’s reach. The chair stays at Henry’s house until the visit they have just arranged.]
 
 **ARTHUR:**
 
@@ -1134,7 +1101,7 @@ We can. Let's finish one thing at a time.
 
 ### 4. Return
 
-[The player walks back through the garden and rear hall. The bird and chair remain in the past. At the portrait, Arthur's face is still monochrome until the return is completed.]
+[The player walks back through the garden and rear hall. The bird and clamp remain on the workbench. At the portrait, Arthur's face is still monochrome until the return is completed.]
 
 **Prompt:** `[E] Touch Grandpa's face in the portrait`
 
@@ -1144,7 +1111,7 @@ Tomorrow. He had something planned for tomorrow.
 
 [The portrait transition returns Daniel to the adult present.]
 
-**Exit gate:** The clamp has been passed, Arthur has completed the joint, Henry has accepted tomorrow's invitation, and Arthur has acknowledged Daniel. Only then can the portrait return Daniel.
+**Exit gate:** Arthur and Henry have agreed to meet tomorrow, Danny has set out the clamp, and Arthur has acknowledged his help. Only then can the portrait return Daniel.
 
 **Fallback hint:**
 
@@ -1162,7 +1129,7 @@ We'll let the glue dry now. Thank you, lad.
 
 **DANIEL — adult inner voice:**
 
-They're still waiting for me at the bench.
+There's something I can do with him first.
 
 ---
 
@@ -1437,15 +1404,7 @@ We'll dig them out.
 
 ### 3. Lily
 
-[The blonde girl appears at the rear doorway in her yellow cardigan and blue ribbon, carrying a cosmos flower. Both grandparents turn toward her.]
-
-**ARTHUR:**
-
-Lily! Come and show us that flower.
-
-**LILY — echo:**
-
-I picked the pink one.
+[Lily appears at the rear doorway in her yellow cardigan and blue ribbon. She looks solid and her voice sounds as clear as the voices beside Daniel. Both grandparents turn toward her.]
 
 **ELEANOR:**
 
@@ -1481,7 +1440,7 @@ Lily—wait.
 
 Dad, look.
 
-[As Daniel enters, she fades beside the frame. There is no frightening sound or jump cut. The flower vanishes with her. The unchanged room is empty.]
+[As Daniel enters, she fades beside the frame. There is no frightening sound or jump cut. The room is empty.]
 
 **DANIEL — adult spoken voice:**
 
@@ -2451,21 +2410,7 @@ Everything there?
 
 More than I thought.
 
-[Arthur rests a hand briefly on Daniel's shoulder. Eleanor passes the doorway with a few flowers for the table. Lily sets the wooden bird down.]
-
-**ELEANOR — to Lily:**
-
-Would you like one for your room?
-
-**LILY:**
-
-The pink one.
-
-**ELEANOR:**
-
-Here you are.
-
-[She gives Lily a pink cosmos stem. This is the flower the portrait echo will carry.]
+[Arthur rests a hand briefly on Daniel's shoulder. Eleanor passes the doorway with a few flowers for the table. Lily sets the wooden bird down and heads toward the portrait room.]
 
 ### Optional inspection
 
@@ -2483,9 +2428,9 @@ Here you are.
 **Where:** Portrait room, then the route to the dining table.  
 **When/world state:** Final present, immediately before dinner. The portrait briefly connects to S01's original arrival.  
 **Present characters:** Daniel and the real Lily; the girl echo appears inside the portrait's connection. Claire, Audrey, and the rest of the family are heard nearby.  
-**Entry:** Daniel closes the diaries. Lily is at the portrait-room doorway holding one cosmos flower in her free hand. The wooden bird has been placed safely on the sitting-room table.  
+**Entry:** Daniel closes the diaries. Lily is at the portrait-room doorway. The wooden bird has been placed safely on the sitting-room table.\
 **Objective:** See the connection, then join the family.  
-**Required props:** The same frame, final family photograph, cosmos flower, exact original arrival audio and composition.
+**Required props:** The same frame, final family photograph, exact original arrival audio and composition.
 
 ### Playable beats
 
@@ -2497,7 +2442,7 @@ Daddy, come and look.
 
 **Prompt:** `Join Lily at the portrait`
 
-[She stands beneath the frame. Daniel kneels beside her. The reflection initially behaves normally. She places her fingertips on the glass while holding the flower in her other hand.]
+[She stands beneath the frame. Daniel kneels beside her. The reflection initially behaves normally. She places her fingertips on the glass.]
 
 **2. Show where the guide came from.**
 
@@ -2525,7 +2470,7 @@ This way.
 
 [A brief sequence connects the echo's appearances: the opening doorway; the flower by the garden; the turn back toward the portrait after the grandparents recognize her. These are reused moments, not new playable scenes.]
 
-[The glass clears. The seven-person photograph returns. The flower is still in the real Lily's hand.]
+[The glass clears. The seven-person photograph returns. Lily stands beside Daniel.]
 
 **LILY:**
 
@@ -2563,11 +2508,11 @@ You're coming, aren't you?
 
 Yes. I'm coming.
 
-[The player walks with her out of the portrait room and toward the occupied table. The diary box remains in the sitting room, available for another day. The camera stays with the living family rather than returning for another ominous look at the frame.]
+[The player walks with her out of the portrait room and toward the occupied table. The diary box remains in the sitting room, available for another day.]
 
-[As they reach the table, fade gently.]
+[As they reach the table, the camera draws back along the corridor and through the open front door. It rises slowly across the yard until the house fills the frame. The picture darkens and FIN appears.]
 
-**End title:** `NO BEGINNING`
+**End title:** `FIN`
 
 [Short credits follow. There is no additional moral paragraph or sequel sting.]
 

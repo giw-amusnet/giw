@@ -1,18 +1,22 @@
 extends Node
 ## The present after the second visit (Story_Script.md, S09 "Honey" and S10 "You Didn't Tell Us"). Grandpa is alive
-## too: the house is looked after (FamilyHouse.mend), Grandma's garden is where reunion.gd left it, and the two of
-## them are out there, she on her bench, he beside Henry's old chair. Daniel comes back in front of the portrait and
+## too. The scene is origin's house map for this stage (scenes/stages/03_grandfather.tscn: house_map.gd builds the
+## House with Grandma's garden and Grandpa's repairs to the outside), and the two of them are out there, she on her
+## bench, he beside Henry's old chair. Daniel comes back in front of the portrait and
 ## Grandpa's part of it fills with colour; a ring he doesn't remember is on his hand; his phone rings ("Honey":
 ## Audrey, his wife, with Lily at home). The estate notice on the hall table is now a note from Grandpa asking him
 ## over; the mended bird is on the mantel. In the garden he speaks to Grandpa and learns Audrey is Henry Mercer's
-## granddaughter; then Lily comes out of the house with her cosmos, runs back in, waits at the portrait-room doorway
+## granddaughter; then Lily comes out of the house and runs back in, waits at the portrait-room doorway
 ## and is gone when he gets there. memory_grandpa.tscn loads it when Danny touches the portrait.
-## Not staged yet: the hug (a beat of silence instead), her fading (she's gone in a frame), and the touch that
-## opens the third visit (S11 isn't built).
+## Then *Touch your parents' faces* takes him into the third visit (past_august_2001.tscn).
+## Arthur gives Daniel a quiet hug and pats his back beside the old chair.
 ## Lines: "Name: ..." is spoken, Daniel's own words are in quotes, the rest is his inner voice; "" is a beat of
 ## silence. The Stage is a VoicedStage, so each line plays its clip.
 
 const LETTER_SCENE := preload("res://scenes/letter.tscn")
+const PAST_SCENE := "res://scenes/past_august_2001.tscn"
+const PULL_TIME := 1.6
+const FamilyPose = preload("res://scripts/present_family_pose.gd")
 ## Story_Script.md, S09.3, word for word.
 const LETTER := """[i]November 2026
 
@@ -58,14 +62,15 @@ const AFTER_LETTER := [
 	"Grandma: On the little table.",
 ]
 const BIRD := "The same dent in the beak. The wing we repaired."
-const TALK := [
+const GREETING := [
 	"\"Grandpa.\"",
 	"Grandpa: Danny. There you are.",
 	"\"I thought…\"",
 	"Grandpa: What's the matter?",
 	"\"Can I hug you?\"",
 	"Grandpa: Course you can.",
-	"",
+]
+const TALK := [
 	"Grandpa: Good to see you, lad.",
 	"\"You too.\"",
 	"Grandma: I told him you'd come today.",
@@ -81,8 +86,6 @@ const TALK := [
 	"Grandpa: We'll dig them out.",
 ]
 const LILY := [
-	"Grandpa: Lily! Come and show us that flower.",
-	"Lily: I picked the pink one.",
 	"Grandma: You didn't tell us Lily was with you.",
 	"\"Lily?\"",
 	"Lily: Dad, come on. I want to show you something.",
@@ -100,6 +103,7 @@ const HINT_LETTER: PackedStringArray = ["The letter on the hall table has change
 const HINT_AFTER := 45.0
 const GIRL_WALK := 1.0
 const GIRL_RUN := 2.4  # faster than the player (2.0), so she's out of sight before he catches up
+const GIRL_RUN_CLIP_SPEED := 2.7
 
 enum Beat { ARRIVED, RINGING, CALL, LETTER, GARDEN, TALKING, FOLLOW, EMPTY }
 var beat := Beat.ARRIVED
@@ -109,35 +113,37 @@ var beat := Beat.ARRIVED
 @onready var _interactor: Interactor = $"../Player/Camera3D/Interactor"
 @onready var _hud: CanvasLayer = $"../HUD"
 @onready var _stage: VoicedStage = $"../Stage"
-@onready var _front: Node3D = $"../House/Doors/FrontDoor"
+var _front: Node3D
 @onready var _eleanor: Node3D = $"../Eleanor"
 @onready var _arthur: Node3D = $"../Arthur"
 @onready var _talk: Interactable = $"../Arthur/Talk"
 @onready var _girl: Node3D = $"../Girl"
-@onready var _flower: Node3D = $"../Girl/Flower"
 @onready var _read: Interactable = $"../Hall/Letter/Read"
 @onready var _bird: Node3D = $"../Bird"
 @onready var _ring: AudioStreamPlayer = $Ring
-@onready var _portrait: FamilyPortrait = get_tree().get_first_node_in_group(&"family_portrait")
+var _portrait: FamilyPortrait
 
 var _letter: CanvasLayer
 var _letter_read := false
-var _chat_id := 0  # bumped to end the grandparents' turn-taking loop
+var _at_portrait := false
 var _idle := 0.0
 var _hinted := false
+var _eleanor_pose: FamilyPose
+var _arthur_pose: FamilyPose
 
 
 func _ready() -> void:
-	FamilyHouse.mend($"../House", FamilyHouse.KEEP_IN_AUTUMN)
+	await get_parent().ready  # house_map.gd builds the House in its own _ready, after ours
+	_front = $"../House/Doors/FrontDoor"
+	_portrait = get_tree().get_first_node_in_group(&"family_portrait")
 	Cast.dress(_arthur)
 	_portrait.set_dust(0.0)
 	_portrait.set_colour(FamilyPortrait.Part.ELEANOR, 1.0)
 	_portrait.use.mode = Interactable.Mode.PRESS
 	_portrait.use.prompt = "Touch family portrait"
 	_portrait.use.one_shot = false
-	_portrait.use.max_distance = 2.8
 	_portrait.use.enabled = false
-	_portrait.use.interacted.connect(func() -> void: if beat < Beat.TALKING: _stage.say(GRANDPA_FIRST))
+	_portrait.use.interacted.connect(_on_portrait)
 	_front.locked = false
 	_front.set_open(1.0)  # the grandparents left it open; Lily runs in and out through it
 	$"../House/Doors/LivingRoomDoor".set_open(1.0)  # her way to the portrait
@@ -152,15 +158,17 @@ func _ready() -> void:
 	(_bird.get_node("Wing") as Node3D).transform = (_bird.get_node("WingMended") as Node3D).transform  # still holding
 	(_bird.get_node("Look") as Interactable).interacted.connect(func() -> void: _stage.say(BIRD))
 	_girl.visible = false
-	_flower.carry(_girl)
 	_stage.stand(_eleanor, &"EleanorSeat")
 	SitPose.on(_eleanor).influence = 1.0
 	_stage.stand(_arthur, &"ArthurSpot")
-	_gossip()
+	_eleanor_pose = _pose_family_member(_eleanor, "Left", &"Idle", 0.91, 1.7)
+	_eleanor_pose.turn_body = false  # she keeps her seat while following the conversation
+	_arthur_pose = _pose_family_member(_arthur, "Right", &"Idle", 0.98, 4.1)
+	_eleanor_pose.face(_arthur.global_position)
+	_arthur_pose.face(_eleanor.global_position, 0.42)
 	_talk.enabled = false
 	_talk.interacted.connect(_on_talk)
 	_ring.finished.connect(func() -> void: if beat == Beat.RINGING: _ring.play())
-	_hud.watch(_interactor)
 	_stage.stand(_player, &"PortraitSpot")
 	_camera.rotation.x = 0.22
 	_lock(true)
@@ -172,6 +180,7 @@ func _ready() -> void:
 		await _stage.line(text)
 	beat = Beat.RINGING
 	_ring.play()
+	_player.input_locked = false
 	_hud.show_prompt(true, "Answer: Honey")  # the script's phone display "Honey" and prompt "Answer", in one
 
 
@@ -182,8 +191,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	var p := _player.global_position
-	if beat == Beat.FOLLOW and p.x < -1.7 and p.z > 0.0 and p.z < 6.0 and p.y < 2.0:  # inside the portrait room
+	if beat == Beat.FOLLOW and _at_portrait and _in_portrait_room():  # inside the portrait room
 		_room_empty()
 	if beat == Beat.LETTER and not _letter_read and not _letter.is_open and not _hinted:
 		_idle += delta
@@ -233,33 +241,102 @@ func _on_talk() -> void:
 	_hud.set_objective("")
 	_lock(true)
 	_hud.set_cutscene(true)
-	_chat_id += 1  # stop their gossip: the lines now say who talks
-	_stage.face(_arthur, _player.global_position, 0.6)
-	_listen(_eleanor)
-	_listen(_arthur)
-	await _lines(TALK)
+	_player.frame_subject(_arthur, 1.42)
+	_eleanor_pose.face(_player.global_position)
+	_arthur_pose.face(_player.global_position, 0.0, 0.12)
+	await _lines(GREETING, {1: &"welcome"})
+	await _hug_grandpa()
+	await _lines(TALK, {7: &"nod", 10: &"nod"})
 	# Lily comes out of the house; Grandpa turns to her
 	_stage.stand(_girl, &"GirlAppear")
 	_girl.visible = true
-	_stage.face(_arthur, _stage.mark(&"GirlStop").global_position, 0.8)
+	var stop := _stage.mark(&"GirlStop")
+	if stop.global_position.distance_to(_player.global_position) < 1.25:
+		stop.global_position = Vector3(0.05, -0.15, 8.85)
+	var arrival := stop.global_position
+	_player.frame_subject(_girl, 0.78)
+	_eleanor_pose.face(arrival)
+	_arthur_pose.face(arrival, 0.1, 0.12)
 	await _stage.walk(_girl, [&"GirlStep", &"GirlStop"], GIRL_WALK)
-	_stage.face(_girl, _player.global_position, 0.4)
-	await _lines(LILY)
+	await _stage.face(_girl, _player.global_position, 0.4).finished
+	var greeting: AnimationPlayer = _girl.get_node("AnimationPlayer")
+	greeting.set_blend_time(&"Lily/Wave", &"Idle", 0.18)
+	_stage.play(_girl, &"Lily/Wave")
+	await _lines(LILY, {})
+	if greeting.current_animation == &"Lily/Wave":
+		await greeting.animation_finished
+		await _stage.wait(0.18)  # let the queued idle finish blending if the dialogue was skipped
 	beat = Beat.FOLLOW  # before she runs, so she waits for him at the doorway however fast the lines go
-	_lily_run()
-	await _stage.line(WAIT)
 	_hud.set_cutscene(false)
 	_lock(false)
+	_player.clear_focus()
 	_hud.set_objective("Follow Lily.")
-	_stage.face(_arthur, _eleanor.global_position, 0.8)
-	_gossip()
+	_lily_run()
+	await _stage.line(WAIT)
+	_eleanor_pose.face(_arthur.global_position)
+	_arthur_pose.face(_eleanor.global_position, 0.42)
+
+
+## Beside the chair, Arthur keeps one arm around Daniel while the other hand pats his jacket.
+func _hug_grandpa() -> void:
+	var previous_view: int = _player.view
+	var start := _stage.mark(&"DanielAtChair").global_position
+	var toward := (_arthur.global_position - start).slide(Vector3.UP).normalized()
+	var contact := _arthur.global_position - toward * 0.235 + toward.cross(Vector3.UP) * 0.135
+	var body: Node3D = _player.get_node("Body/Heir")
+	_player.clear_focus()
+	_player.global_rotation.y = atan2(-toward.x, -toward.z)
+	_player.set_view_mode(1)
+	_player.global_position = start
+	_arthur_pose.face(start)
+	_eleanor_pose.face(_arthur.global_position)
+	_hud.set_letterbox(true, 0.55)
+	var camera: Camera3D = $"../GrandpaHugCamera"
+	camera.look_at(_arthur.global_position + Vector3(0.15, 1.28, 0.08))
+	camera.make_current()
+	await _stage.walk(_player, [contact - toward * 0.23], 0.95)
+	_stage.turn(_stage.facing(_player), _player.rotation.y, 0.30)
+	var posture: PostureFix = body.find_child("PostureFix", true, false)
+	var upright := posture.waist_forward_deg
+	var close := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	close.tween_property(_player, "global_position", contact, 0.65)
+	close.tween_property(posture, "waist_forward_deg", upright + 7.0, 0.75)
+	var arms: Array[Hug.Arm] = []
+	arms.append(Hug.wrap_arm(_stage, body, _arthur, "Right", toward, "UpperChest", Vector3(0.14, 0.07, 0.15)))
+	var lower := Hug.wrap_arm(_stage, body, _arthur, "Left", toward, "UpperChest", Vector3(0.15, -0.08, 0.109))
+	lower.elbow.global_position.y -= 0.24
+	lower.hand.rotate_object_local(Vector3.RIGHT, deg_to_rad(8.0))
+	arms.append(lower)
+	var pat := Hug.wrap_arm(_stage, _arthur, body, "Right", -toward, "UpperChest", Vector3(0.15, -0.045, 0.14), 0.4, 0.95)
+	pat.elbow.global_position.y += 0.085
+	arms.append(pat)
+	var waist := Hug.wrap_arm(_stage, _arthur, body, "Left", -toward, "UpperChest", Vector3(0.15, -0.155, 0.106), 0.45, 1.05)
+	waist.elbow.global_position.y -= 0.20
+	waist.hand.rotate_object_local(Vector3.RIGHT, deg_to_rad(14.0))
+	arms.append(waist)
+	await _stage.wait(1.26)
+	var rest := pat.hand.position
+	var lift := -pat.hand.basis.z.normalized() * 0.065 + pat.hand.basis.y.normalized() * 0.015
+	var touch := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	touch.tween_property(pat.hand, "position", rest + lift, 0.29)
+	touch.tween_property(pat.hand, "position", rest, 0.24)
+	await touch.finished
+	await _stage.wait(0.56)
+	var step_back := create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	step_back.tween_property(posture, "waist_forward_deg", upright, 0.7)
+	step_back.tween_property(_player, "global_position", start, 0.82).set_delay(0.18)
+	Hug.release(_stage, arms)
+	await step_back.finished
+	_player.set_view_mode(previous_view)
+	_player.frame_subject(_arthur, 1.42)
+	_hud.set_letterbox(false, 0.6)
 
 
 ## Back into the house to the portrait-room doorway; she waits there until he can see her, then goes to the frame.
 func _lily_run() -> void:
-	await _stage.walk(_girl, [&"GirlStep", &"GirlDoor", &"GirlHall", &"GirlDoorway"], GIRL_RUN)
+	await _run_to_doorway()
 	var waited := 0.0
-	while beat == Beat.FOLLOW and not _in_hall():
+	while beat == Beat.FOLLOW and not (_in_hall() or _in_portrait_room()):
 		_stage.face(_girl, _player.global_position, 0.2)
 		await _stage.wait(0.25)
 		waited += 0.25
@@ -268,9 +345,61 @@ func _lily_run() -> void:
 	if beat != Beat.FOLLOW:
 		return
 	_stage.face(_girl, _player.global_position, 0.3)
+	_player.frame_subject(_girl, 0.78)
 	await _stage.line(LOOK)
 	if beat == Beat.FOLLOW:
-		await _stage.walk(_girl, [&"GirlRoom"], GIRL_WALK)
+		await _stage.walk(_girl, [&"GirlInside", &"GirlRoom"], GIRL_WALK)
+		_at_portrait = true
+		_player.clear_focus()
+
+
+func _run_to_doorway() -> void:
+	var route := _girl_route([&"GirlStep", &"GirlDoor", &"GirlHall", &"GirlDoorway"])
+	var length := route.get_baked_length()
+	var anim: AnimationPlayer = _girl.get_node("AnimationPlayer")
+	var footsteps: WalkerSteps = _girl.get_node("Steps")
+	var walk_stride := footsteps.stride
+	footsteps.stride = GIRL_RUN_CLIP_SPEED * anim.get_animation(&"Lily/Run").length * 0.5
+	anim.play(&"Lily/Run", 0.2)
+	const ACCELERATION := 7.5
+	var pace := 0.0
+	var distance := 0.0
+	while distance < length and beat == Beat.FOLLOW:
+		await get_tree().physics_frame
+		if get_tree().paused:
+			continue
+		var delta := get_physics_process_delta_time()
+		var braking_speed := sqrt(2.0 * ACCELERATION * (length - distance))
+		pace = move_toward(pace, minf(GIRL_RUN, braking_speed), ACCELERATION * delta)
+		distance = minf(distance + pace * delta, length)
+		var heading := route.sample_baked(minf(distance + 0.18, length)) - _girl.global_position
+		if Vector2(heading.x, heading.z).length_squared() > 0.000001:
+			var yaw := atan2(-heading.x, -heading.z)
+			_girl.global_rotation.y = lerp_angle(_girl.global_rotation.y, yaw, 1.0 - exp(-14.0 * delta))
+		_girl.global_position = route.sample_baked(distance)
+		anim.speed_scale = maxf(0.45, pace / GIRL_RUN_CLIP_SPEED)
+	footsteps.stride = walk_stride
+	anim.speed_scale = 1.0
+	anim.play(&"Idle", 0.25)
+
+
+func _girl_route(marks: Array[StringName]) -> Curve3D:
+	var route := Curve3D.new()
+	route.bake_interval = 0.05
+	var previous := _girl.global_position
+	route.add_point(previous)
+	# Round close to the marks so Lily still fits through each doorway.
+	for i in range(marks.size() - 1):
+		var corner := _stage.mark(marks[i]).global_position
+		var next := _stage.mark(marks[i + 1]).global_position
+		var radius := minf(0.22, minf(previous.distance_to(corner), corner.distance_to(next)) * 0.25)
+		var incoming := (corner - previous).normalized() * radius
+		var outgoing := (next - corner).normalized() * radius
+		route.add_point(corner - incoming, Vector3.ZERO, incoming * (2.0 / 3.0))
+		route.add_point(corner + outgoing, -outgoing * (2.0 / 3.0))
+		previous = corner
+	route.add_point(_stage.mark(marks.back()).global_position)
+	return route
 
 
 func _in_hall() -> bool:
@@ -278,50 +407,80 @@ func _in_hall() -> bool:
 	return absf(p.x) < 1.5 and p.z < 5.9 and p.z > -6.0 and p.y < 2.0
 
 
-## She fades beside the frame as he comes in. shortcut: gone in one frame, no fade yet.
+func _in_portrait_room() -> bool:
+	var p := _player.global_position
+	return p.x < -1.7 and p.z > 0.0 and p.z < 6.0 and p.y < 2.0
+
+
 func _room_empty() -> void:
 	beat = Beat.EMPTY
-	_girl.visible = false
-	_flower.visible = false
 	_hud.set_objective("")
+	_player.frame_subject(_girl, 0.78)
+	await _stage.wait(0.55)
+	var fade := create_tween().set_parallel()
+	for mesh: GeometryInstance3D in _girl.find_children("*", "GeometryInstance3D", true, false):
+		fade.tween_property(mesh, "transparency", 1.0, 0.7)
+	await fade.finished
+	_girl.visible = false
+	_player.clear_focus()
 	for text: String in GONE:
 		await _stage.line(text)
 	_hud.set_objective("Look at your parents in the portrait.")
+	_portrait.use.prompt = "Touch your parents' faces"
 
 
-## The two of them chatting with each other: they take turns, one talks while the other listens.
-func _gossip() -> void:
-	_chat_id += 1
-	var id := _chat_id
-	var talker := _eleanor
-	while id == _chat_id and is_inside_tree():
-		var listener := _arthur if talker == _eleanor else _eleanor
-		_speak(talker)
-		_listen(listener)
-		await _stage.wait(randf_range(3.0, 6.5))
-		talker = listener
+## Before the garden it only gives a line; at the end it pulls him into the third visit, as in intro.gd.
+func _on_portrait() -> void:
+	if beat < Beat.TALKING:
+		_stage.say(GRANDPA_FIRST)
+	if beat != Beat.EMPTY or _portrait.use.prompt != "Touch your parents' faces":
+		return
+	_portrait.use.enabled = false
+	_hud.set_objective("")
+	_lock(true)
+	_hud.set_cutscene(true)
+	var from := _camera.global_transform
+	var to := _portrait.focus_point.global_transform
+	var pull := create_tween()
+	pull.tween_method(func(k: float) -> void: _camera.global_transform = from.interpolate_with(to, k),
+		0.0, 1.0, PULL_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	_hud.set_fade_colour(Color(1.0, 0.97, 0.9))
+	_hud.fade_to_black(PULL_TIME + 0.4)
+	await _stage.wait(PULL_TIME + 0.8)
+	for n in get_tree().get_nodes_in_group(&"ambience"):
+		if n.has_method("stop"):
+			n.stop()
+	Era.current = Era.Period.THEN
+	get_tree().change_scene_to_file(PAST_SCENE)
 
 
-func _speak(who: Node3D) -> void:
+func _pose_family_member(who: Node3D, side: String, idle: StringName, speed: float, phase: float) -> FamilyPose:
+	var pose := FamilyPose.new()
+	pose.actor = who
+	pose.arm_side = side
+	who.find_child("GeneralSkeleton", true, false).add_child(pose)
 	var anim: AnimationPlayer = who.get_node("AnimationPlayer")
-	anim.play(&"Talking", 0.5, randf_range(0.9, 1.1))
-	anim.seek(randf() * anim.current_animation_length)  # don't start every turn on the same gesture
+	anim.play(idle, 0.0, speed)
+	anim.seek(phase, true)
+	return pose
 
 
-func _listen(who: Node3D) -> void:
-	var anim: AnimationPlayer = who.get_node("AnimationPlayer")
-	anim.play(&"Idle", 0.6, randf_range(0.85, 1.0))
-	anim.seek(randf() * anim.current_animation_length)
-
-
-## Lines one after the other; whichever grandparent has the line gestures, the other listens.
-func _lines(lines: Array) -> void:
-	for text: String in lines:
-		if text.begins_with("Grandma:") or text.begins_with("Grandpa:"):
-			var talker := _eleanor if text.begins_with("Grandma:") else _arthur
-			_speak(talker)
-			_listen(_arthur if talker == _eleanor else _eleanor)
+## Hold on Lily through her entrance and the brief interjection about her.
+func _lines(lines: Array, cues: Dictionary) -> void:
+	for i in lines.size():
+		var text: String = lines[i]
+		var talker: FamilyPose
+		if text.begins_with("Grandma:"):
+			talker = _eleanor_pose
+		elif text.begins_with("Grandpa:"):
+			talker = _arthur_pose
+		if talker and not _girl.visible:
+			_player.frame_subject(talker.actor, 1.03 if talker == _eleanor_pose else 1.42)
+		if talker and cues.has(i):
+			talker.gesture(cues[i])
 		await _stage.line(text)
+		if talker and cues.has(i):
+			talker.settle()
 
 
 func _lock(on: bool) -> void:

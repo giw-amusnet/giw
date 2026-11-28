@@ -2,11 +2,17 @@
 
 [ext_resource type="PackedScene" path="res://assets/models/characters/grandmother/grandmother.glb" id="1_model"]
 [ext_resource type="AnimationLibrary" uid="uid://bj7u75ejjgeyn" path="res://assets/animations/mixamo/mixamo.glb" id="2_anims"]
+[ext_resource type="Script" path="res://scripts/sit_pose.gd" id="3_seated"]
 
 [node name="Grandmother" type="Node3D"]
 
 [node name="Model" type="Node3D" parent="." instance=ExtResource("1_model")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="SitPose" type="SkeletonModifier3D" parent="Model/Grandmother_rig_export/GeneralSkeleton"]
+script = ExtResource("3_seated")
+influence = 0.0
+clothing_clearance = 0.108
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 root_node = NodePath("../Model")

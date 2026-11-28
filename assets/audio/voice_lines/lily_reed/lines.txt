@@ -22,70 +22,70 @@ S05_007  s05_007_over_here.mp3  [exported]
   Over here.
 
 S09_013  s09_013_mom_ask_dad_if_hes_coming.mp3  [exported]
-  Honey · Story_Script.md line 1244 · spoken · audible through the phone
+  Honey · Story_Script.md line 1211 · spoken · audible through the phone
   Mom! Ask Dad if he's coming!
 
 S10_021  s10_021_i_picked_the_pink_one.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1448 · spoken · echo
+  You Didn't Tell Us · Earlier script draft · spoken · echo
   I picked the pink one.
 
 S10_024  s10_024_dad_come_on_i_want_to_show.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1462 · spoken · echo
+  You Didn't Tell Us · Story_Script.md line 1421 · spoken · echo
   Dad, come on. I want to show you something.
 
 S10_027  s10_027_dad_look.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1482 · spoken · echo
+  You Didn't Tell Us · Story_Script.md line 1441 · spoken · echo
   Dad, look.
 
 S10_030  s10_030_dad_in_here.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1506 · fallback · echo, from the portrait-room doorway
+  You Didn't Tell Us · Story_Script.md line 1465 · fallback · echo, from the portrait-room doorway
   Dad? In here.
 
 S17_002  s17_002_daddy.mp3  [exported]
-  The Girl at the Door · Story_Script.md line 2223 · spoken
+  The Girl at the Door · Story_Script.md line 2182 · spoken
   Daddy!
 
 S17_004  s17_004_you_went_without_me.mp3  [exported]
-  The Girl at the Door · Story_Script.md line 2235 · spoken
+  The Girl at the Door · Story_Script.md line 2194 · spoken
   You went without me.
 
 S17_006  s17_006_no_i_was_with_mom_we_couldnt.mp3  [exported]
-  The Girl at the Door · Story_Script.md line 2243 · spoken
+  The Girl at the Door · Story_Script.md line 2202 · spoken
   No. I was with Mom. We couldn't find my shoes.
 
 S17_012  s17_012_can_i_see_the_wooden_bird.mp3  [exported]
-  The Girl at the Door · Story_Script.md line 2273 · spoken
+  The Girl at the Door · Story_Script.md line 2232 · spoken
   Can I see the wooden bird?
 
 S18_011  s18_011_the_pink_one.mp3  [exported]
-  The Life in the Notebooks · Story_Script.md line 2462 · spoken
+  The Life in the Notebooks · Earlier script draft · spoken
   The pink one.
 
 S19_001  s19_001_daddy_come_and_look.mp3  [exported]
-  This Way · Story_Script.md line 2496 · spoken
+  This Way · Story_Script.md line 2441 · spoken
   Daddy, come and look.
 
 S19_003  s19_003_why_are_you_on_your_own.mp3  [exported]
-  This Way · Story_Script.md line 2512 · spoken · real child, beside him
+  This Way · Story_Script.md line 2457 · spoken · real child, beside him
   Why are you on your own?
 
 S19_005  s19_005_this_way.mp3  [exported]
-  This Way · Story_Script.md line 2522 · spoken
+  This Way · Story_Script.md line 2467 · spoken
   This way.
   Recording also used for S01_004.
 
 S19_006  s19_006_did_he_see_me.mp3  [exported]
-  This Way · Story_Script.md line 2532 · spoken
+  This Way · Story_Script.md line 2477 · spoken
   Did he see me?
 
 S19_008  s19_008_good.mp3  [exported]
-  This Way · Story_Script.md line 2540 · spoken
+  This Way · Story_Script.md line 2485 · spoken
   Good.
 
 S19_011  s19_011_youre_coming_arent_you.mp3  [exported]
-  This Way · Story_Script.md line 2558 · spoken
+  This Way · Story_Script.md line 2503 · spoken
   You're coming, aren't you?
 
 S19_013  s19_013_come_on_daddy.mp3  [exported]
-  This Way · Story_Script.md line 2575 · fallback
+  This Way · Story_Script.md line 2520 · fallback
   Come on, Daddy.
