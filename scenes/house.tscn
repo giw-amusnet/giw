@@ -67,6 +67,8 @@
 [ext_resource type="PackedScene" path="res://scenes/exterior.tscn" id="90_exterior"]
 [ext_resource type="PackedScene" path="res://scenes/props/senna_portrait.tscn" id="91_portrait"]
 [ext_resource type="Texture2D" path="res://assets/textures/crack/crack.png" id="93_crack"]
+[ext_resource type="Script" path="res://scripts/era_environment.gd" id="94_eraenv"]
+[ext_resource type="Environment" path="res://scenes/then/night_environment.tres" id="95_night"]
 [ext_resource type="PackedScene" path="res://scenes/decay/ground_floor_decay.tscn" id="92_decay"]
 [ext_resource type="AudioStream" uid="uid://c4tp85f806mr" path="res://assets/audio/chimney_wind/chimney_wind.ogg" id="93_chimney"]
 [ext_resource type="AudioStream" path="res://assets/audio/house_creaks/house_creaks.tres" id="94_creaks"]
@@ -705,8 +707,10 @@ size = Vector3(0.6, 0.45, 0.01)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1126590012]
 environment = SubResource("Environment_kpnqy")
+script = ExtResource("94_eraenv")
+then_environment = ExtResource("95_night")
 
-[node name="MorningSun" type="DirectionalLight3D" parent="." unique_id=68436234]
+[node name="MorningSun" type="DirectionalLight3D" parent="." unique_id=68436234 groups=["era_now"]]
 transform = Transform3D(0.5873, -0.2149, 0.7804, 0, 0.9641, 0.2655, -0.8094, -0.1559, 0.5662, 0, 10, 0)
 light_color = Color(1, 0.88, 0.74, 1)
 light_energy = 0.8
@@ -1248,7 +1252,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -0.2)
 size = Vector3(0.9, 0.01, 10.6)
 material = SubResource("StandardMaterial3D_gvsfs")
 
-[node name="CSGBox3D4" type="CSGBox3D" parent="Hallway/Furniture" unique_id=1345596863]
+[node name="CSGBox3D4" type="CSGBox3D" parent="Hallway/Furniture" unique_id=1345596863 groups=["era_now"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.77, 4.7)
 size = Vector3(0.22, 0.02, 0.3)
 material = SubResource("StandardMaterial3D_bnrfy")
@@ -1263,7 +1267,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -3)
 size = Vector3(0.01, 0.4, 0.01)
 material = SubResource("StandardMaterial3D_3rl6s")
 
-[node name="CSGBox3D7" type="CSGBox3D" parent="Hallway/Furniture" unique_id=1958518301]
+[node name="CSGBox3D7" type="CSGBox3D" parent="Hallway/Furniture" unique_id=1958518301 groups=["era_now"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.398, 1.6, 1.6)
 size = Vector3(0.005, 0.6, 0.5)
 material = SubResource("StandardMaterial3D_2vbfl")
@@ -1277,7 +1281,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0, 4.7)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3805546, 1.4901161e-08)
 shape = SubResource("BoxShape3D_vyuko")
 
-[node name="vintage_suitcase" parent="Hallway" unique_id=612378274 instance=ExtResource("29_5i6um")]
+[node name="vintage_suitcase" parent="Hallway" unique_id=612378274 groups=["era_now"] instance=ExtResource("29_5i6um")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.26, 0, 4.4)
 
 [node name="Collision" type="StaticBody3D" parent="Hallway/vintage_suitcase" unique_id=747298900]
@@ -1714,7 +1718,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0.005, 2.3)
 size = Vector3(2.8, 0.01, 2.2)
 material = SubResource("StandardMaterial3D_gvsfs")
 
-[node name="CoveredSofa" type="CSGCombiner3D" parent="LivingRoom/Furniture" unique_id=1295182813]
+[node name="CoveredSofa" type="CSGCombiner3D" parent="LivingRoom/Furniture" unique_id=1295182813 groups=["era_now"]]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.45, 0, 4.4)
 use_collision = true
 
@@ -2724,7 +2728,7 @@ transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.984
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015172124, 0.63188547, -0.03222707)
 shape = SubResource("BoxShape3D_4y0m2")
 
-[node name="cardboard_box_01" parent="Study" unique_id=1715935319 instance=ExtResource("47_2vbfl")]
+[node name="cardboard_box_01" parent="Study" unique_id=1715935319 groups=["era_now"] instance=ExtResource("47_2vbfl")]
 transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.9961947, -2.3, 0.01, -0.75)
 
 [node name="Collision" type="StaticBody3D" parent="Study/cardboard_box_01" unique_id=1712566191]
@@ -2733,7 +2737,7 @@ transform = Transform3D(0.9961947, 0, 0.08715574, 0, 1, 0, -0.08715574, 0, 0.996
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0010061413, 0.16414385, 0.032851517)
 shape = SubResource("BoxShape3D_ve58r")
 
-[node name="cardboard_box_02" parent="Study" unique_id=1559116502 instance=ExtResource("47_2vbfl")]
+[node name="cardboard_box_02" parent="Study" unique_id=1559116502 groups=["era_now"] instance=ExtResource("47_2vbfl")]
 transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.95105654, -2.35, 0.35, -0.8)
 
 [node name="Collision" type="StaticBody3D" parent="Study/cardboard_box_02" unique_id=1557317118]
@@ -2742,7 +2746,7 @@ transform = Transform3D(0.95105654, 0, 0.309017, 0, 1, 0, -0.309017, 0, 0.951056
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0010061413, 0.16414385, 0.032851517)
 shape = SubResource("BoxShape3D_gd5lw")
 
-[node name="cardboard_box_03" parent="Study" unique_id=425953900 instance=ExtResource("47_2vbfl")]
+[node name="cardboard_box_03" parent="Study" unique_id=425953900 groups=["era_now"] instance=ExtResource("47_2vbfl")]
 transform = Transform3D(0.90630776, 0, -0.42261827, 0, 1, 0, 0.42261827, 0, 0.90630776, -2.9, 0.01, -0.6)
 
 [node name="Collision" type="StaticBody3D" parent="Study/cardboard_box_03" unique_id=1982950625]
@@ -2845,7 +2849,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 3.9,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015172124, 0.63188547, -0.03222707)
 shape = SubResource("BoxShape3D_gchl2")
 
-[node name="painted_wooden_chair_03" parent="Kitchen" unique_id=1167354364 instance=ExtResource("46_3rl6s")]
+[node name="painted_wooden_chair_03" parent="Kitchen" unique_id=1167354364 groups=["era_now"] instance=ExtResource("46_3rl6s")]
 transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, 5.6, 0.36, 4.7)
 
 [node name="Collision" type="StaticBody3D" parent="Kitchen/painted_wooden_chair_03" unique_id=753838825]
@@ -2984,7 +2988,7 @@ material = SubResource("StandardMaterial3D_h0h8x")
 [node name="Furniture" type="CSGCombiner3D" parent="Bedroom" unique_id=1612382967]
 use_collision = true
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Bedroom/Furniture" unique_id=724839919]
+[node name="CSGBox3D" type="CSGBox3D" parent="Bedroom/Furniture" unique_id=724839919 groups=["era_now"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.9, -0.14)
 size = Vector3(0.8, 1, 0.03)
 material = SubResource("StandardMaterial3D_j1mwl")

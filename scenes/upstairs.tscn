@@ -1356,7 +1356,7 @@ mesh = SubResource("BoxMesh_4anfc")
 [node name="Furniture" type="CSGCombiner3D" parent="SewingRoom" unique_id=1173237738]
 use_collision = true
 
-[node name="Covered" type="CSGCombiner3D" parent="SewingRoom/Furniture" unique_id=376371078]
+[node name="Covered" type="CSGCombiner3D" parent="SewingRoom/Furniture" unique_id=376371078 groups=["era_now"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 3, -2)
 use_collision = true
 
@@ -1370,7 +1370,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 size = Vector3(0.72, 0.06, 1.32)
 material = SubResource("StandardMaterial3D_g7eol")
 
-[node name="Covered2" type="CSGCombiner3D" parent="SewingRoom/Furniture" unique_id=1870891097]
+[node name="Covered2" type="CSGCombiner3D" parent="SewingRoom/Furniture" unique_id=1870891097 groups=["era_now"]]
 transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -5.4, 3, -1)
 use_collision = true
 
@@ -1384,7 +1384,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 size = Vector3(1.02, 0.06, 0.97)
 material = SubResource("StandardMaterial3D_g7eol")
 
-[node name="Covered3" type="CSGCombiner3D" parent="SewingRoom/Furniture" unique_id=1902271304]
+[node name="Covered3" type="CSGCombiner3D" parent="SewingRoom/Furniture" unique_id=1902271304 groups=["era_now"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 3, -4.9)
 use_collision = true
 
@@ -1616,7 +1616,7 @@ mesh = SubResource("BoxMesh_vokni")
 [node name="Furniture" type="CSGCombiner3D" parent="BoxRoom" unique_id=1164674446]
 use_collision = true
 
-[node name="Covered" type="CSGCombiner3D" parent="BoxRoom/Furniture" unique_id=626755749]
+[node name="Covered" type="CSGCombiner3D" parent="BoxRoom/Furniture" unique_id=626755749 groups=["era_now"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 3, 1)
 use_collision = true
 
@@ -1630,7 +1630,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 size = Vector3(1.92, 0.06, 0.92)
 material = SubResource("StandardMaterial3D_g7eol")
 
-[node name="Covered2" type="CSGCombiner3D" parent="BoxRoom/Furniture" unique_id=414228062]
+[node name="Covered2" type="CSGCombiner3D" parent="BoxRoom/Furniture" unique_id=414228062 groups=["era_now"]]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 5.6, 3, 0.9)
 use_collision = true
 
@@ -1669,7 +1669,7 @@ transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.939
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0010061413, 0.16414385, 0.032851517)
 shape = SubResource("BoxShape3D_ve5rp")
 
-[node name="cardboard_box_03" parent="BoxRoom" unique_id=605278680 instance=ExtResource("54_4u6xi")]
+[node name="cardboard_box_03" parent="BoxRoom" unique_id=605278680 groups=["era_now"] instance=ExtResource("54_4u6xi")]
 transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.9848077, 5.85, 3, 5.45)
 
 [node name="Collision" type="StaticBody3D" parent="BoxRoom/cardboard_box_03" unique_id=551786823]
@@ -1678,7 +1678,7 @@ transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.984
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0010061413, 0.16414385, 0.032851517)
 shape = SubResource("BoxShape3D_qa8jp")
 
-[node name="cardboard_box_04" parent="BoxRoom" unique_id=1328814247 instance=ExtResource("54_4u6xi")]
+[node name="cardboard_box_04" parent="BoxRoom" unique_id=1328814247 groups=["era_now"] instance=ExtResource("54_4u6xi")]
 transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.9961947, 6.4, 3.68, 5.4)
 
 [node name="Collision" type="StaticBody3D" parent="BoxRoom/cardboard_box_04" unique_id=272790015]
@@ -1687,7 +1687,7 @@ transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.996
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0010061413, 0.16414385, 0.032851517)
 shape = SubResource("BoxShape3D_3wk7r")
 
-[node name="cardboard_box_05" parent="BoxRoom" unique_id=1301206727 instance=ExtResource("54_4u6xi")]
+[node name="cardboard_box_05" parent="BoxRoom" unique_id=1301206727 groups=["era_now"] instance=ExtResource("54_4u6xi")]
 transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 2.3, 3, 5.4)
 
 [node name="Collision" type="StaticBody3D" parent="BoxRoom/cardboard_box_05" unique_id=768921954]
@@ -1696,7 +1696,7 @@ transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.7660
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0010061413, 0.16414385, 0.032851517)
 shape = SubResource("BoxShape3D_24042")
 
-[node name="cardboard_box_06" parent="BoxRoom" unique_id=1761179065 instance=ExtResource("54_4u6xi")]
+[node name="cardboard_box_06" parent="BoxRoom" unique_id=1761179065 groups=["era_now"] instance=ExtResource("54_4u6xi")]
 transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, 2.3, 3.34, 5.45)
 
 [node name="Collision" type="StaticBody3D" parent="BoxRoom/cardboard_box_06" unique_id=1666515256]
