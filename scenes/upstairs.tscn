@@ -54,6 +54,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/dust_motes.tscn" id="61_wfas8"]
 [ext_resource type="PackedScene" path="res://scenes/props/dust_decal.tscn" id="62_w2fde"]
 [ext_resource type="PackedScene" path="res://scenes/then/upstairs_then.tscn" id="90_then"]
+[ext_resource type="Shader" path="res://shaders/dust_sheet.gdshader" id="99_sheet"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_32sev"]
 albedo_color = Color(0.7, 0.62, 0.55, 1)
@@ -541,6 +542,10 @@ roughness = 0.4
 
 [sub_resource type="BoxMesh" id="BoxMesh_enjqj"]
 size = Vector3(0.65, 0.65, 0.01)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sheet"]
+shader = ExtResource("99_sheet")
+shader_parameter/cloth = ExtResource("32_a8147")
 
 [node name="Upstairs" type="Node3D" unique_id=1186774086]
 
@@ -1364,12 +1369,12 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="SewingRoom/Furniture/Covered" unique_id=1544372108]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
 size = Vector3(0.6, 2.1, 1.2)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="SewingRoom/Furniture/Covered" unique_id=56850306]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 size = Vector3(0.72, 0.06, 1.32)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="Covered2" type="CSGCombiner3D" parent="SewingRoom/Furniture" unique_id=1870891097 groups=["era_now"]]
 transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, -5.4, 3, -1)
@@ -1378,12 +1383,12 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="SewingRoom/Furniture/Covered2" unique_id=12108271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
 size = Vector3(0.9, 0.95, 0.85)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="SewingRoom/Furniture/Covered2" unique_id=1569233061]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 size = Vector3(1.02, 0.06, 0.97)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="Covered3" type="CSGCombiner3D" parent="SewingRoom/Furniture" unique_id=1902271304 groups=["era_now"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 3, -4.9)
@@ -1392,12 +1397,12 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="SewingRoom/Furniture/Covered3" unique_id=404936008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375, 0)
 size = Vector3(1, 0.75, 0.8)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="SewingRoom/Furniture/Covered3" unique_id=1670460606]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 size = Vector3(1.12, 0.06, 0.92)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="DressForm" type="CSGCombiner3D" parent="SewingRoom/Furniture" unique_id=1945070780]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, -1.2)
@@ -1624,12 +1629,12 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="BoxRoom/Furniture/Covered" unique_id=2003735593]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
 size = Vector3(1.8, 0.8, 0.8)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="BoxRoom/Furniture/Covered" unique_id=699979637]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 size = Vector3(1.92, 0.06, 0.92)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="Covered2" type="CSGCombiner3D" parent="BoxRoom/Furniture" unique_id=414228062 groups=["era_now"]]
 transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 5.6, 3, 0.9)
@@ -1638,12 +1643,12 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="BoxRoom/Furniture/Covered2" unique_id=254805557]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 size = Vector3(0.6, 1.6, 0.6)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="BoxRoom/Furniture/Covered2" unique_id=1191032620]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 size = Vector3(0.72, 0.06, 0.72)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="BoxRoom/Furniture" unique_id=256691376]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 3.3, 3.13, 2.6)

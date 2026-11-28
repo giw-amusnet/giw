@@ -26,9 +26,10 @@ shader_parameter/strength = 0.75
 [node name="Main" type="Node3D" unique_id=1455821912]
 
 [node name="House" parent="." unique_id=761862905 instance=ExtResource("1_house")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00013828278, 0.0045744777, -0.0005404949)
 
 [node name="Player" parent="." unique_id=1752233437 instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 10.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.1, 18.3)
 
 [node name="Vignette" type="CanvasLayer" parent="." unique_id=457956288]
 
@@ -53,4 +54,4 @@ stream = ExtResource("5_tick")
 stream = ExtResource("6_swell")
 volume_db = -3.0
 
-[node name="Return" parent="." instance=ExtResource("7_return")]
+[node name="Return" parent="." unique_id=1281776194 instance=ExtResource("7_return")]

@@ -5,22 +5,31 @@
 [ext_resource type="AudioStream" path="res://assets/audio/glass_break/glass_break.ogg" id="3_glass_break"]
 [ext_resource type="PackedScene" path="res://scenes/props/house_keys.tscn" id="4_house_keys"]
 [ext_resource type="PackedScene" path="res://scenes/props/dust_decal.tscn" id="5_dust_decal"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
-albedo_color = Color(0.42, 0.41, 0.39, 1)
-roughness = 0.95
-
-[sub_resource type="SphereMesh" id="SphereMesh_2"]
-radius = 0.1
-height = 0.2
-radial_segments = 10
-rings = 5
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
-size = Vector3(0.5, 0.45, 0.5)
+[ext_resource type="Script" path="res://scripts/thought.gd" id="6_thought"]
+[ext_resource type="PackedScene" path="res://assets/models/binder_notebook/binder_notebook.gltf" id="7_binder"]
+[ext_resource type="Texture2D" path="res://assets/textures/cotton_jersey/cotton_jersey_diff.jpg" id="8_cotton"]
+[ext_resource type="Texture2D" path="res://assets/textures/cotton_jersey/cotton_jersey_nor.jpg" id="9_cotton_nor"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4"]
 size = Vector3(0.3, 1.3, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blanket"]
+albedo_color = Color(0.5, 0.27, 0.22, 1)
+albedo_texture = ExtResource("8_cotton")
+normal_enabled = true
+normal_texture = ExtResource("9_cotton_nor")
+roughness = 0.97
+uv1_scale = Vector3(4, 4, 4)
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_books"]
+size = Vector3(0.45, 0.25, 0.45)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_blanket"]
+size = Vector3(0.5, 0.25, 0.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_case"]
+size = Vector3(0.3, 0.62, 0.75)
 
 [node name="Return" type="Node3D"]
 script = ExtResource("1_return_2008")
@@ -30,20 +39,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, -0.1, 7.4)
 
 [node name="InsideSpot" type="Marker3D" parent="."]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6.2, 0.05, 2.75)
-
-[node name="LooseStone" type="Area3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, -0.1, 9.6)
-script = ExtResource("2_interactable")
-max_distance = 2.5
-
-[node name="Mesh" type="MeshInstance3D" parent="LooseStone"]
-transform = Transform3D(1.25, 0, 0.2, 0, 0.7, 0, -0.2, 0, 0.95, 0, 0.02, 0)
-mesh = SubResource("SphereMesh_2")
-material_override = SubResource("StandardMaterial3D_1")
-
-[node name="Shape" type="CollisionShape3D" parent="LooseStone"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-shape = SubResource("BoxShape3D_3")
 
 [node name="SideWindow" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.35, 1.5, 3)
@@ -63,3 +58,57 @@ transform = Transform3D(0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, 0.906308, 
 [node name="Dust" parent="Keys" instance=ExtResource("5_dust_decal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 size = Vector3(0.3, 0.12, 0.3)
+
+[node name="LeftBehind" type="Node3D" parent="."]
+
+[node name="Schoolbooks" type="Node3D" parent="LeftBehind"]
+transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, -3.3, 3.025, 0.42)
+
+[node name="binder_notebook" parent="LeftBehind/Schoolbooks" instance=ExtResource("7_binder")]
+transform = Transform3D(0.990268, 0, 0.139173, 0, 1, 0, -0.139173, 0, 0.990268, 0, 0, 0)
+
+[node name="binder_notebook2" parent="LeftBehind/Schoolbooks" instance=ExtResource("7_binder")]
+transform = Transform3D(0.978148, 0, -0.207912, 0, 1, 0, 0.207912, 0, 0.978148, 0.02, 0.032, 0.01)
+
+[node name="Dust" parent="LeftBehind/Schoolbooks" instance=ExtResource("5_dust_decal")]
+transform = Transform3D(0.45, 0, 0, 0, 1, 0, 0, 0, 0.45, 0, 0.05, 0)
+
+[node name="Look" type="Area3D" parent="LeftBehind/Schoolbooks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+script = ExtResource("6_thought")
+lines = PackedStringArray("Leda's schoolbooks.", "She went to Ordel without them.")
+
+[node name="Shape" type="CollisionShape3D" parent="LeftBehind/Schoolbooks/Look"]
+shape = SubResource("BoxShape3D_books")
+
+[node name="Blanket" type="Node3D" parent="LeftBehind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 3.538, -5.5)
+
+[node name="Fold1" type="CSGBox3D" parent="LeftBehind/Blanket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.035, 0)
+size = Vector3(0.44, 0.07, 0.32)
+material = SubResource("StandardMaterial3D_blanket")
+
+[node name="Fold2" type="CSGBox3D" parent="LeftBehind/Blanket"]
+transform = Transform3D(0.997564, 0, 0.069756, 0, 1, 0, -0.069756, 0, 0.997564, 0.01, 0.1, 0.01)
+size = Vector3(0.42, 0.06, 0.3)
+material = SubResource("StandardMaterial3D_blanket")
+
+[node name="Dust" parent="LeftBehind/Blanket" instance=ExtResource("5_dust_decal")]
+transform = Transform3D(0.5, 0, 0, 0, 1, 0, 0, 0, 0.4, 0, 0.12, 0)
+
+[node name="Look" type="Area3D" parent="LeftBehind/Blanket"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+script = ExtResource("6_thought")
+lines = PackedStringArray("The spare blanket.", "Still folded on the table, where she couldn't reach it in time.")
+
+[node name="Shape" type="CollisionShape3D" parent="LeftBehind/Blanket/Look"]
+shape = SubResource("BoxShape3D_blanket")
+
+[node name="Application" type="Area3D" parent="LeftBehind"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.72, 3.29, 1.54)
+script = ExtResource("6_thought")
+lines = PackedStringArray("The suitcase from the memory.", "Leda's application is still inside, waiting for a stamp.")
+
+[node name="Shape" type="CollisionShape3D" parent="LeftBehind/Application"]
+shape = SubResource("BoxShape3D_case")

@@ -74,6 +74,7 @@
 [ext_resource type="AudioStream" uid="uid://c4tp85f806mr" path="res://assets/audio/chimney_wind/chimney_wind.ogg" id="93_chimney"]
 [ext_resource type="AudioStream" path="res://assets/audio/house_creaks/house_creaks.tres" id="94_creaks"]
 [ext_resource type="Script" path="res://scripts/random_sound.gd" id="95_rsnd"]
+[ext_resource type="Shader" path="res://shaders/dust_sheet.gdshader" id="99_sheet"]
 [sub_resource type="Shader" id="Shader_predawn"]
 code = "shader_type sky;
 // Foggy early morning: pale overcast grey, a little brighter and warmer low in the east (+x).
@@ -703,6 +704,10 @@ roughness = 0.4
 [sub_resource type="BoxMesh" id="BoxMesh_kn2yo"]
 size = Vector3(0.6, 0.45, 0.01)
 
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sheet"]
+shader = ExtResource("99_sheet")
+shader_parameter/cloth = ExtResource("35_xj6aa")
 
 [node name="House" type="Node3D" unique_id=1511442462]
 
@@ -1726,22 +1731,22 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="LivingRoom/Furniture/CoveredSofa" unique_id=1695978227]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 size = Vector3(2, 0.5, 0.85)
-material = SubResource("StandardMaterial3D_j1mwl")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="LivingRoom/Furniture/CoveredSofa" unique_id=274334658]
 transform = Transform3D(1, 0, 0, 0, 0.9945219, 0.104528464, 0, -0.104528464, 0.9945219, 0, 0.65, -0.32)
 size = Vector3(2, 0.5, 0.25)
-material = SubResource("StandardMaterial3D_j1mwl")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="LivingRoom/Furniture/CoveredSofa" unique_id=1963725105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0.4, 0.02)
 size = Vector3(0.2, 0.35, 0.85)
-material = SubResource("StandardMaterial3D_j1mwl")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="LivingRoom/Furniture/CoveredSofa" unique_id=1274162499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.4, 0.02)
 size = Vector3(0.2, 0.35, 0.85)
-material = SubResource("StandardMaterial3D_j1mwl")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="mantel_clock_01" parent="LivingRoom" unique_id=756132882 instance=ExtResource("38_6l06o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.18, 0.5)
@@ -2992,7 +2997,7 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="Bedroom/Furniture" unique_id=724839919 groups=["era_now"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 1.9, -0.14)
 size = Vector3(0.8, 1, 0.03)
-material = SubResource("StandardMaterial3D_j1mwl")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="GothicBed_01" parent="Bedroom" unique_id=1905972582 instance=ExtResource("52_i1c2d")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 5.84, 0, -4.3)
