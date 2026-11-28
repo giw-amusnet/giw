@@ -8,3 +8,5 @@ All third-party assets here are CC0 (public domain, no attribution required). Cr
 - `textures/cobweb`, `textures/dust`: made for this project (procedurally generated).
 - `models/old_wooden_door` — "Old Wooden Door" from [Polyscann](https://polyscann.com/asset/old-wooden-door-923b78), CC0, 1K glTF. Used for the front door.
 - `models/six_panel_door` — "6 Panel Door Slab" by DataBrace on [OpenGameArt](https://opengameart.org/node/124036), CC0. Used for the room doors (material line removed from the .obj; painted with `concrete_wall_003`).
+- `models/player` — the player character, made with MakeHuman / [MPFB](https://extensions.blender.org/add-ons/mpfb/) using the CC0 MakeHuman system assets (skin, hair, eyes, `male_casualsuit05`, `shoes01`). Output is CC0.
+- `animations/ual` — Universal Animation Library [Standard] by [Quaternius](https://quaternius.com/packs/universalanimationlibrary.html), CC0 (licence in that folder).

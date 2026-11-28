@@ -29,7 +29,7 @@ A first-person 3D story game about **the butterfly effect**.
 2. Clone the repo. Git LFS downloads the models and textures automatically. If the assets come down as tiny text files, run `git lfs pull`.
 3. Open `project.godot` in Godot and press Play (F5). `scenes/main.tscn` is the starting scene.
 
-Controls: WASD / arrows to walk, mouse to look, **E** to use what you're looking at (doors), Esc frees the mouse (click to recapture).
+Controls: WASD / arrows to walk, mouse to look, **E** to use what you're looking at (doors), Esc frees the mouse (click to recapture). **V** switches between first and third person (debug builds only, for testing).
 
 ## Project layout
 
@@ -43,10 +43,10 @@ scenes/
   house.tscn          ground floor, stairs, lighting/environment; instances the two scenes below
   upstairs.tscn       second floor (own scene so people can work on floors in parallel)
   basement.tscn       basement + cellar stairs
-  player.tscn         first-person player (capsule, camera, interaction ray, on-screen prompt)
+  player.tscn         the player: first-person camera, third-person spring-arm camera, Body (character model), prompt
   props/              reusable pieces: front_door, room_door, cobweb, dust_motes, dust_decal
 scripts/
-  player.gd           walking, mouse look (slow walk speed on purpose), E to interact
+  player.gd           walking, mouse look, E to interact, first/third person (set_view_mode)
   door.gd             hinged door (used by both door scenes): open/close/locked, per-door tint
   flicker_light.gd    attach to any light to make it waver like a dying bulb or fire
   no_shadow.gd        attach to a lamp/lantern model so it doesn't block the light inside it
@@ -123,6 +123,25 @@ If you move or resize a staircase, move its `Ramp` with it, and keep the matchin
 - **Changes only show in-game.** Open angle and tint are applied when the game runs, so the editor always shows doors shut and untinted.
 - **To add a room door:** drag `room_door.tscn` into a doorway, centred in the wall. A standard doorway is a 1.0 × 2.1 m subtraction box, and the door's frame covers its edges. Rotate it so it lies in the wall: 0° for walls running east–west, ±90° for walls running north–south.
 - **Making something usable with E:** give a node an `interact()` function, plus an optional `prompt()` that returns the hint text, and give it or a child a collision shape. The player's ray (2 m from the camera) finds it automatically and shows "[E] …". Pictures can use the same mechanism later.
+
+### The player: first and third person
+
+The game is first person in the house and **third person inside the memories** (the pictures). One `Player` scene handles both views:
+
+- **Switching:** call `player.set_view_mode(player.View.THIRD_PERSON)` when entering a memory, and `View.FIRST_PERSON` when coming back. The direction the player faces carries over between views. In debug builds, V toggles it for testing.
+- **Third-person camera:** sits over the right shoulder on a `SpringArm3D`, so it pulls in instead of going through walls. Mouse look orbits it, and WASD moves relative to the camera.
+- **`Body`:** where the character model lives. It's only visible in third person and turns smoothly towards the walking direction (its front is −Z).
+- **The character, "the heir":** a man around 30 in an olive jacket over a striped shirt, jeans and worn brown shoes, with short messy brown hair. He was built with MakeHuman (the MPFB plugin in Blender), so he's CC0.
+  - **In-game model:** `assets/models/player/heir.glb` (1.80 m tall, 52-bone skeleton with Mixamo names, so Mixamo animations fit directly).
+  - **Editable source:** `assets/models/player/source/heir.blend`, with textures packed in. Godot ignores this folder.
+  - **To change him:** open the `.blend`, edit the `Heir` character (MPFB panel), then re-export. The export steps are: make an export copy, bake modifiers and remove helpers, apply shape keys, then export a GLB with skinning, `+Y up`, and no animations, to `heir.glb`. In `player.tscn` the model is turned 180° inside `Body`, because MakeHuman characters face +Z.
+- **Animations:** from Quaternius's **Universal Animation Library** (CC0, 43 clips) in `assets/animations/ual/`, imported as an *animation library*.
+  - **How the clips fit him:** both skeletons are retargeted to Godot's humanoid profile using the bone maps in `assets/animations/bone_maps/`. That gives them the same bone names, so the clips play on the heir.
+  - **His import has "fix silhouette" on (threshold 2°).** It straightens his A-pose rest pose to the T-pose the clips were made for. Without it his arms and legs come out wrong. Keep it on if you re-export him.
+  - **`Body/AnimationTree`** blends Idle and Walk by speed, and plays Interact once when E is pressed in third person.
+  - **Walking speed in third person** is `third_person_speed` (1.2 m/s). The Walk clip naturally travels 0.97 m/s, so the tree speeds it up to match and his feet don't slide.
+  - **Other useful clips in the library:** `Walk_Formal`, `Idle_Talking`, `Sitting_Enter` / `Sitting_Idle` / `Sitting_Exit`, `PickUp_Table`, `Crouch_*`. Add them to the tree as needed.
+- **Interaction in third person:** uses the third-person camera's own ray, so E works in both views.
 
 ## Visual rules (keep the mood consistent)
 
