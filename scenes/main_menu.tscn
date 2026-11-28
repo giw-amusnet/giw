@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
-[ext_resource type="PackedScene" path="res://scenes/house.tscn" id="2_house"]
+[ext_resource type="PackedScene" path="res://scenes/house_dark.tscn" id="2_house"]
+[ext_resource type="Script" path="res://scripts/story_house.gd" id="7_story_house"]
 [ext_resource type="AudioStream" path="res://assets/audio/menu_theme/menu_theme.wav" id="3_music"]
 [ext_resource type="AudioStream" path="res://assets/audio/wind_loop/wind_loop.ogg" id="4_wind"]
 [ext_resource type="Theme" path="res://scenes/menu_theme.tres" id="5_theme"]
@@ -109,6 +110,8 @@ script = ExtResource("1_menu")
 menu_environment = SubResource("Environment_menu")
 
 [node name="House" parent="." instance=ExtResource("2_house")]
+script = ExtResource("7_story_house")
+stage = 0
 
 [node name="Moon" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.6, -0.3222, 0.7323, 0, 0.9153, 0.4027, -0.8, -0.2416, 0.5492, 0, 12, 0)

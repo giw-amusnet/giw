@@ -136,15 +136,15 @@ func _run() -> void:
 	await create_timer(1.2).timeout
 	check(front.get("_open") > 0.9 and door.prompt == "Close", "second press opens it; prompt: Close")
 
-	# a step inside: the letter on the hall table, and the girl comes in behind him
+	# a step inside: the letter on the hall table; the girl is already in the living room, by the portrait
 	player.global_position = Vector3(0.0, 0.0, 4.9)
 	await frames(4)
 	check(player.input_locked, "a moment inside")
 	check(main.get_node("Search/HallTable/Letter").visible, "he puts the letter on the hall table")
 	check(subtitle() == "\"I should have come sooner.\"", "I should have come sooner. (%s)" % subtitle())
-	check(await until(func() -> bool: return girl.visible, 12.0), "the girl comes in through the open door")
-	check(girl.global_position.z > 6.0, "from behind him")
-	check(main.get_node("Girl/Flower").visible, "a flower at her side")
+	check(await until(func() -> bool: return girl.visible, 12.0), "the girl appears")
+	check(girl.global_position.distance_to(main.get_node("Marks/GirlCabinet").global_position) < 0.2, "already in the living room, by the fireplace (not appearing in front of him)")
+	check(await until(func() -> bool: return main.get_node("Girl/Flower").visible, 5.0), "a flower at her side")
 	check(await until(func() -> bool: return subtitle().begins_with("\"Hello? Are you here"), 20.0), "Hello? Are you here with someone?")
 	check(await until(func() -> bool: return subtitle() == "Girl: This way.", 10.0), "Girl: This way.")
 	check(await until(func() -> bool: return not player.input_locked, 15.0), "control back")

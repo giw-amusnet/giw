@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dbt4cfbxidim3"]
 
-[ext_resource type="PackedScene" path="res://scenes/house.tscn" id="1_r"]
+[ext_resource type="PackedScene" path="res://scenes/house_dark.tscn" id="1_r"]
+[ext_resource type="Script" path="res://scripts/story_house.gd" id="story_house"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_r"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_r"]
 [ext_resource type="Script" path="res://scripts/intro.gd" id="4_r"]
@@ -110,6 +111,7 @@ size = Vector3(1.8, 2, 0.3)
 [node name="Main" type="Node3D"]
 
 [node name="House" parent="." instance=ExtResource("1_r")]
+script = ExtResource("story_house")
 
 [node name="Player" parent="." instance=ExtResource("2_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.1, 18.3)

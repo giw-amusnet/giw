@@ -10,6 +10,7 @@ extends Node
 ## Once the past has changed (Story.grandma_saved), reunion.gd runs the present instead.
 
 const PAST_SCENE := "res://scenes/past_may_2001.tscn"
+const ARRIVAL := preload("res://scripts/arrival.gd")
 const SOONER := "\"I should have come sooner.\""
 const ASK := "\"Hello? Are you here with someone?\""
 const THIS_WAY := "Girl: This way."
@@ -81,8 +82,20 @@ func _ready() -> void:
 	_portrait.use.interacted.connect(_on_portrait)
 	_hud.watch(_interactor)
 	_hud.fade_from_black(fade_in_time)
+	if Story.arriving:
+		_arrive.call_deferred()  # once the scene has finished starting up
 	await _stage.wait(1.2)
 	_hud.caption("Bellwash", 3.0)
+
+
+## Straight after the drive from Brinport: the car pulls up, the screen goes dark, and he is at the gate (arrival.gd).
+func _arrive() -> void:
+	Story.arriving = false
+	_lock(true)
+	var arrival := ARRIVAL.new()
+	add_child(arrival)
+	await arrival.play(_player, _stage, $"../House/Exterior/Now/Car", _hud)
+	_lock(false)
 
 
 func _process(delta: float) -> void:
@@ -132,33 +145,39 @@ func _on_front_door() -> void:
 		_door.prompt = "Open"
 		return
 	_front.interact()
+	if not _girl.visible and beat < Beat.INSIDE:
+		_girl_waits()  # out of sight from the porch
 	await _stage.wait(0.05)
 	_door.prompt = "Close" if _door.prompt == "Open" else "Open"
 
 
-## A step inside: he puts the letter down. Small footsteps behind him: she comes in through the open door, past
-## him, and stops in the living-room doorway.
+## She is already in the house when he opens the door: in the living room, by the fireplace, looking up at the
+## photograph, out of sight from the porch.
+func _girl_waits() -> void:
+	_stage.stand(_girl, &"GirlCabinet")
+	_stage.face(_girl, _portrait.global_position, 0.01)
+	_girl_flower.carry(_girl)
+	_girl.visible = true
+
+
+## A step inside: he puts the letter down. His eyes go through the living-room doorway: a little girl is standing
+## by the fireplace. She turns and looks at him, says where to go, and looks back up at the photograph.
 func _inside() -> void:
 	beat = Beat.INSIDE
 	_lock(true)
 	_letter.visible = true
 	_paper.play()
 	await _stage.line(SOONER)
-	await _stage.wait(1.4)
-	_girl.visible = true
-	_girl_flower.carry(_girl)
-	_stage.stand(_girl, &"GirlPorch")
+	if not _girl.visible:
+		_girl_waits()
 	await _stage.wait(0.6)
-	_watching = true
-	await _stage.walk(_girl, [&"Door", &"Hall", &"HallTurn", &"LivingDoor"], girl_speed)
-	await _stage.face(_girl, _camera.global_position, 0.5).finished
-	var wave := _stage.reach(_girl, "Left", $"../Marks/GirlBeckon", $"../Marks/GirlBeckonElbow", 0.4)
+	_watching = true  # his view drifts to her
+	await _stage.wait(1.6)
+	await _stage.face(_girl, _camera.global_position, 0.8).finished
 	await _stage.line(ASK)
 	await _stage.ghost_line(THIS_WAY)
-	_stage.release(wave, 0.4)
-	await _stage.walk(_girl, [&"GirlInside", &"GirlCabinet"], girl_speed * 0.8)
 	_watching = false
-	_stage.face(_girl, _portrait.global_position, 0.6)
+	_stage.face(_girl, _portrait.global_position, 0.8)
 	beat = Beat.FOLLOW
 	_lock(false)
 

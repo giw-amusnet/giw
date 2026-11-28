@@ -65,7 +65,7 @@ func _run() -> void:
 	check((music.stream as AudioStreamWAV).loop_mode == AudioStreamWAV.LOOP_FORWARD, "menu music loops")
 	check(menu.get_node("Wind").playing, "wind plays under it")
 	check(not menu.get_node("House/Exterior/Now/Car").visible, "Daniel's car isn't at the house yet")
-	check(menu.find_children("Gate", "", true, false).size() == 1, "one gate")
+	check(menu.find_children("Gate", "", true, false).filter(func(g: Node) -> bool: return g.is_visible_in_tree()).size() == 1, "one gate in sight (the dark house hides the old fence)")
 	check(menu.get_node_or_null("House/Exterior/Fence/Gate") != null, "the fence and its gate are there in 2026")
 	check(menu.get_node("House/WorldEnvironment").environment == menu.menu_environment, "night over the house")
 	check(menu.get_node("UI/Menu/Title").text == "GIW", "title from the project name")
@@ -155,7 +155,8 @@ func _run() -> void:
 	check(not paused and Engine.time_scale == 1.0, "not paused and normal speed in the menu")
 	check(not pause.visible, "the pause menu is hidden in the menu")
 	check(root.get_node("Era").current == 0 and is_instance_valid(current_scene.get_node_or_null("House/Exterior/Now")), "the menu is in 2026 after leaving the past")
-	check(current_scene.get_node_or_null("House/Exterior/Then") == null, "no 2001 dressing in the menu")
+	var then_dressing := current_scene.get_node_or_null("House/Exterior/Then")
+	check(then_dressing == null or then_dressing.is_queued_for_deletion(), "no 2001 dressing in the menu (gone, or going at the end of this frame)")
 	await wait(1.0)
 	check(current_scene.get_node("Music").playing, "the menu music plays again")
 

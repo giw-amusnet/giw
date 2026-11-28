@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/car_saloon/car_saloon.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/saloon.gd" id="2_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/car_engine/car_engine.ogg" id="3_engine"]
+
+[node name="Car" type="Node3D"]
+script = ExtResource("2_script")
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+
+[node name="HeadlightL" type="SpotLight3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.1, 0.72, -0.55)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 0.0
+light_volumetric_fog_energy = 1.5
+shadow_enabled = true
+spot_range = 28.0
+spot_angle = 26.0
+
+[node name="HeadlightR" type="SpotLight3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.1, 0.72, 0.55)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 0.0
+light_volumetric_fog_energy = 1.5
+spot_range = 28.0
+spot_angle = 26.0
+
+[node name="TailLights" type="SpotLight3D" parent="."]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2.25, 0.7, 0)
+light_color = Color(1, 0.12, 0.08, 1)
+light_energy = 0.0
+spot_range = 3.0
+spot_angle = 70.0
+
+[node name="Engine" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.6, 0)
+stream = ExtResource("3_engine")
+unit_size = 6.0
+bus = &"Master"

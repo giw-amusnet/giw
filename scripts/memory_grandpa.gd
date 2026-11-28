@@ -314,6 +314,7 @@ func _on_portrait() -> void:
 			create_tween().tween_property(n, "volume_db", -60.0, 1.2)
 	await _stage.wait(1.6)
 	_hud.set_focus(0.0)
+	Story.grandpa_saved = true
 	Era.current = Era.Period.NOW
 	get_tree().change_scene_to_file(PRESENT_SCENE)
 

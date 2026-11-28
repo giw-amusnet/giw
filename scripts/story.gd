@@ -10,6 +10,11 @@ var visited_past := false
 var grandma_saved := false
 ## The reunion with Grandma in her garden has played (the hug, the bench).
 var reunited := false
+## 9 June 2001: he helped Grandpa mend the bird and pass the clamp, and Henry is asked round. In 2026 Grandpa is alive
+## and the house has been looked after (StoryHouse.Stage.GRANDPA).
+var grandpa_saved := false
+## Set by the drive from Brinport (brinport_street.gd): the house opens with the car pulling up (arrival.gd).
+var arriving := false
 ## Set by the past just before it sends him back: the present starts at the portrait instead of the gate.
 var back_from_past := false
 
@@ -20,4 +25,6 @@ func reset() -> void:
 	visited_past = false
 	grandma_saved = false
 	reunited = false
+	grandpa_saved = false
+	arriving = false
 	back_from_past = false

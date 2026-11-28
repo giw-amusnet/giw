@@ -39,7 +39,7 @@
 [ext_resource type="PackedScene" path="res://scenes/then/exterior_then.tscn" id="95_then"]
 [ext_resource type="Material" path="res://assets/materials/snow_white_door_paint.tres" id="96_door_paint"]
 [ext_resource type="Shader" path="res://shaders/window_dust.gdshader" id="91_dust"]
-[ext_resource type="PackedScene" path="res://scenes/props/car.tscn" id="93_car"]
+[ext_resource type="PackedScene" path="res://scenes/props/saloon.tscn" id="93_car"]
 
 [ext_resource type="PackedScene" path="res://scenes/props/yard_fence.tscn" id="96_fence"]
 [ext_resource type="PackedScene" path="res://scenes/props/shed.tscn" id="97_shed"]
