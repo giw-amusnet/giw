@@ -65,7 +65,8 @@
 [ext_resource type="PackedScene" path="res://scenes/basement.tscn" id="68_j8m1h"]
 
 [ext_resource type="PackedScene" path="res://scenes/exterior.tscn" id="90_exterior"]
-[ext_resource type="PackedScene" path="res://scenes/props/grandma_photo.tscn" id="91_grandma"]
+[ext_resource type="PackedScene" path="res://scenes/props/senna_portrait.tscn" id="91_portrait"]
+[ext_resource type="Texture2D" path="res://assets/textures/crack/crack.png" id="93_crack"]
 [ext_resource type="PackedScene" path="res://scenes/decay/ground_floor_decay.tscn" id="92_decay"]
 [ext_resource type="AudioStream" uid="uid://c4tp85f806mr" path="res://assets/audio/chimney_wind/chimney_wind.ogg" id="93_chimney"]
 [ext_resource type="AudioStream" path="res://assets/audio/house_creaks/house_creaks.tres" id="94_creaks"]
@@ -1002,12 +1003,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.92, 1.5, 6)
 size = Vector3(0.06, 1.2, 0.12)
 material = SubResource("StandardMaterial3D_pmn8u")
 
-[node name="CSGBox3D11" type="CSGBox3D" parent="Structure/WindowFrames" unique_id=787298649]
+[node name="CSGBox3D11" type="CSGBox3D" parent="Structure/WindowFrames" unique_id=787298649 groups=["era_then"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.5, 6)
 size = Vector3(0.04, 1.2, 0.12)
 material = SubResource("StandardMaterial3D_pmn8u")
 
-[node name="CSGBox3D12" type="CSGBox3D" parent="Structure/WindowFrames" unique_id=784748559]
+[node name="CSGBox3D12" type="CSGBox3D" parent="Structure/WindowFrames" unique_id=784748559 groups=["era_then"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.5, 6)
 size = Vector3(1.4, 0.04, 0.12)
 material = SubResource("StandardMaterial3D_pmn8u")
@@ -1779,17 +1780,13 @@ shape = SubResource("BoxShape3D_3s7pv")
 
 [node name="Pictures" type="Node3D" parent="LivingRoom" unique_id=921215693]
 
-[node name="MantelPicture" type="Node3D" parent="LivingRoom/Pictures" unique_id=1247518390 groups=["memory_pictures"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 2.1, 0.53)
+[node name="MantelPicture" parent="LivingRoom/Pictures" unique_id=1247518390 instance=ExtResource("91_portrait")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.95, 0.53)
 
-[node name="Frame" type="MeshInstance3D" parent="LivingRoom/Pictures/MantelPicture" unique_id=1772940976]
-material_override = SubResource("StandardMaterial3D_d4rkr")
-mesh = SubResource("BoxMesh_qwyev")
-
-[node name="Photo" type="MeshInstance3D" parent="LivingRoom/Pictures/MantelPicture" unique_id=703440290]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.017)
-material_override = SubResource("StandardMaterial3D_vky7o")
-mesh = SubResource("BoxMesh_oeqww")
+[node name="MantelCrack" type="Decal" parent="LivingRoom"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -3.93, 1.72, 0.5)
+size = Vector3(0.55, 0.04, 1.1)
+texture_albedo = ExtResource("93_crack")
 
 [node name="LivingPicture" type="Node3D" parent="LivingRoom/Pictures" unique_id=772597535 groups=["memory_pictures"]]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -1.64, 1.6, 4.9)
@@ -2779,9 +2776,6 @@ mesh = SubResource("BoxMesh_scpwn")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.017)
 material_override = SubResource("StandardMaterial3D_wk2u8")
 mesh = SubResource("BoxMesh_b5uvy")
-
-[node name="GrandmaPhoto" parent="Study/Pictures" instance=ExtResource("91_grandma")]
-transform = Transform3D(-0.9925462, 0, -0.12186934, 0, 1, 0, 0.12186934, 0, -0.9925462, -4.1, 0.949, -5.47)
 
 [node name="Kitchen" type="Node3D" parent="." unique_id=1650687677]
 
