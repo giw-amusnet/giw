@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/cobweb/cobweb.png" id="1_gobtp"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6fm7k"]
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("1_gobtp")
+
+[sub_resource type="QuadMesh" id="QuadMesh_kj20m"]
+size = Vector2(1, 0.5)
+center_offset = Vector3(0, -0.25, 0)
+
+[node name="Cobweb" type="MeshInstance3D" unique_id=184573868]
+material_override = SubResource("StandardMaterial3D_6fm7k")
+cast_shadow = 0
+mesh = SubResource("QuadMesh_kj20m")

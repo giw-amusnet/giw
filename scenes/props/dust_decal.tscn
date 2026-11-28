@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/dust/dust.png" id="1_3evim"]
+
+[node name="DustDecal" type="Decal" unique_id=1826742818]
+size = Vector3(1, 0.2, 1)
+texture_albedo = ExtResource("1_3evim")
+upper_fade = 0.1
+lower_fade = 0.1
