@@ -34,7 +34,7 @@ All third-party assets here are CC0 (public domain, no attribution required). Cr
   - `audio/car_engine`: 870858 "Car Engine, Old, Start & Drive Off" (CHallSmith)
   - `audio/glass_break`: 371786 "G8_breaking window" (Iamgiorgio)
   - `audio/keys`: 267711 "Picking Up Keys" (WeeJee_vdH)
-- `audio/envelope_slide`, `audio/landing_steps`, `audio/chair_scrape`, `audio/paper_rustle`, `audio/rain_window_loop`, `audio/fridge_hum_loop`, `audio/wipe_glass_loop`, `audio/drive_to_bellwash` (the prologue): made for this project (synthesized placeholders, like the clock and the pull-in).
+- `audio/envelope_slide`, `audio/landing_steps`, `audio/chair_scrape`, `audio/paper_rustle`, `audio/rain_window_loop`, `audio/fridge_hum_loop`, `audio/wipe_glass_loop`, `audio/drive_to_bellwash` (the prologue), `audio/phone_ring` (the call from Honey): made for this project (synthesized placeholders, like the clock and the pull-in).
 - `audio/menu_theme` (the main-menu music): composed and synthesized for this project (felt piano, string pad, D drone, reverb).
 - The view from Orin's window (`shaders/rainy_street.gdshader`), the window grime (and its broken panes) and the letter paper are drawn by shaders (no image files).
 - `scenes/props/car.tscn` (Orin's car): made for this project from CSG shapes.
