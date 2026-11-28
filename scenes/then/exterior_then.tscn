@@ -408,7 +408,7 @@ droop = 0.13
 material = SubResource("StandardMaterial3D_2")
 
 [node name="BareTree11" type="Node3D" parent="Trees"]
-transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 9, -0.15, 23.5)
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 9, -0.15, 25.6)
 script = ExtResource("3_bare_tree")
 tree_seed = 610
 height = 8.8

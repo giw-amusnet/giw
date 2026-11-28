@@ -7,10 +7,10 @@ var _failed := false
 
 func _init() -> void:
 	var p := Packing.new()
-	_check(p.time_left == 30.0 and not p.expired, "starts with 30 seconds")
+	_check(p.time_left == 60.0 and not p.expired, "starts with 60 seconds")
 	_check(p.take(&"schoolbooks"), "an item can be taken")
 	_check(not p.take(&"schoolbooks"), "an item is taken once")
-	p.tick(29.0)
+	p.tick(59.0)
 	_check(not p.expired and p.take(&"application"), "still open at 1 second left")
 	p.tick(1.5)
 	_check(p.expired and p.time_left == 0.0, "expires at zero")

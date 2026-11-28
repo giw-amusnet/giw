@@ -1,0 +1,249 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/letter.gd" id="1_letter"]
+[ext_resource type="Shader" path="res://shaders/paper.gdshader" id="2_paper"]
+[ext_resource type="Script" path="res://scripts/hud/key_prompt.gd" id="3_prompt"]
+[ext_resource type="AudioStream" path="res://assets/audio/paper_rustle/paper_rustle.wav" id="4_rustle"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_letter"]
+shader = ExtResource("2_paper")
+shader_parameter/tint = Color(0.95, 0.94, 0.9, 1)
+shader_parameter/age = 0.05
+shader_parameter/seed = 3.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_deed"]
+shader = ExtResource("2_paper")
+shader_parameter/tint = Color(0.9, 0.86, 0.76, 1)
+shader_parameter/age = 0.85
+shader_parameter/seed = 8.0
+
+[sub_resource type="SystemFont" id="SystemFont_serif"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif", "Serif")
+
+[sub_resource type="SystemFont" id="SystemFont_serif_b"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif", "Serif")
+font_weight = 700
+
+[sub_resource type="SystemFont" id="SystemFont_serif_i"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "Liberation Serif", "DejaVu Serif", "Serif")
+font_italic = true
+
+[sub_resource type="SystemFont" id="SystemFont_mono"]
+font_names = PackedStringArray("Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", "Monospace")
+
+[sub_resource type="SystemFont" id="SystemFont_mono_b"]
+font_names = PackedStringArray("Courier New", "Courier", "Liberation Mono", "DejaVu Sans Mono", "Monospace")
+font_weight = 700
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stamp"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.55, 0.16, 0.12, 0.75)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[node name="Letter" type="CanvasLayer"]
+layer = 3
+script = ExtResource("1_letter")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.72)
+
+[node name="Pages" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -490.0
+offset_right = 380.0
+offset_bottom = 490.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LetterPage" type="Control" parent="Pages"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Paper" type="ColorRect" parent="Pages/LetterPage"]
+material = SubResource("ShaderMaterial_letter")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Text" type="RichTextLabel" parent="Pages/LetterPage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = 64.0
+offset_right = -72.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.13, 0.12, 0.11, 1)
+theme_override_fonts/normal_font = SubResource("SystemFont_serif")
+theme_override_fonts/bold_font = SubResource("SystemFont_serif_b")
+theme_override_fonts/italics_font = SubResource("SystemFont_serif_i")
+theme_override_font_sizes/normal_font_size = 21
+theme_override_font_sizes/bold_font_size = 24
+theme_override_font_sizes/italics_font_size = 21
+bbcode_enabled = true
+text = "[center][b]TOWN OF BELLWASH[/b]
+[font_size=17]Civil Registry  ·  4 Quay Street  ·  Bellwash, Rovess[/font_size][/center]
+
+[right]Bellwash, 19 November 2008[/right]
+Mr Orin Rook
+Flat 7, 22 Cable Street
+Brinport
+
+Dear Mr Rook,
+
+In the course of reviewing estates left unsettled in the civil registers, this office has matched a number of entries to your name. On that basis the estate attached to the property described in the enclosed deed has been reopened, and you are recorded as its sole heir.
+
+The property is a house on Millrace Lane, Bellwash. It has stood empty for many years. We regret that no keys to it could be found among the estate papers.
+
+You may take possession at any time. Should you wish to see the registers for yourself, they are kept at this office.
+
+Yours faithfully,
+
+[i]H. Vell[/i]
+Clerk of the Civil Registry
+
+[font_size=17]Enclosed: deed of property no. 114/7[/font_size]"
+scroll_active = false
+
+[node name="DeedPage" type="Control" parent="Pages"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Paper" type="ColorRect" parent="Pages/DeedPage"]
+material = SubResource("ShaderMaterial_deed")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Text" type="RichTextLabel" parent="Pages/DeedPage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = 80.0
+offset_right = -64.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.17, 0.15, 0.13, 0.92)
+theme_override_fonts/normal_font = SubResource("SystemFont_mono")
+theme_override_fonts/bold_font = SubResource("SystemFont_mono_b")
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 24
+bbcode_enabled = true
+text = "[center][b]DEED OF PROPERTY[/b]
+No. 114/7[/center]
+
+
+MUNICIPALITY ..... Bellwash
+DISTRICT ......... Rovess
+LANE ............. Millrace Lane
+PLOT ............. 114/7
+
+DWELLING ......... One house of two storeys,
+                   with cellar and garden
+
+REGISTERED ....... 3 March 1951
+
+HOLDERS .......... A. Rook
+                   L. Rook
+
+
+
+[font_size=16]Entered in the land register of the
+Municipality of Bellwash. Any transfer of
+this property is to be recorded below.[/font_size]"
+scroll_active = false
+
+[node name="Stamp" type="Label" parent="Pages/DeedPage"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -380.0
+offset_top = -250.0
+offset_right = -110.0
+offset_bottom = -150.0
+grow_horizontal = 0
+grow_vertical = 0
+rotation = -0.12
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.55, 0.16, 0.12, 0.78)
+theme_override_fonts/font = SubResource("SystemFont_mono_b")
+theme_override_font_sizes/font_size = 19
+theme_override_styles/normal = SubResource("StyleBoxFlat_stamp")
+text = "ESTATE REOPENED
+17 NOV 2008
+HEIR: ORIN ROOK"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Prompt" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 418.0
+offset_top = 360.0
+offset_right = 482.0
+offset_bottom = 424.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_prompt")
+
+[node name="Rustle" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_rustle")
+volume_db = -4.0

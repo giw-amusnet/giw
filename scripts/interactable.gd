@@ -14,14 +14,17 @@ signal progress_changed(value: float)
 enum Mode { PRESS, HOLD }
 
 @export var mode: Mode = Mode.PRESS
+## Shown under the key prompt, e.g. "Go to Bellwash". Empty: just the key.
+@export var prompt := ""
 ## Seconds of holding to complete.
 @export var hold_time := 3.0
 ## How many times faster progress drains than it fills.
 @export var drain_speed := 2.0
-## Off: no prompt, can't be used.
+## Off: no prompt, can't be used, and the Interactor looks straight through it (to what's behind).
 @export var enabled := true:
 	set(value):
 		enabled = value
+		collision_layer = 2 if enabled else 0
 		if not enabled:
 			holding = false
 ## Furthest the player's eye can be to use it, in metres.
@@ -39,7 +42,7 @@ var progress := 0.0:
 
 
 func _ready() -> void:
-	collision_layer = 2
+	collision_layer = 2 if enabled else 0
 	collision_mask = 0
 	monitoring = false
 

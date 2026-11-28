@@ -1,13 +1,15 @@
 extends Node
-## The opening. Outside the locked house on a foggy morning: try the front door, find Senna's portrait above
-## the mantel through the boarded living-room window, hold E to focus on it, and get pulled into her memory.
+## Bellwash, outside the locked house on a foggy morning (after the drive from the apartment, see prologue.gd).
+## Try the front door, go to the boarded living-room window, wipe the grime off the glass between the boards
+## (hold E), see Senna's portrait above the mantel, hold E to focus on it, and get pulled into her memory.
 ## Once the memory has been played (Story.memory_done), return_2008.gd runs the present instead.
-## Finds the door and the photo by group: "intro_door" (an Interactable) and "intro_photo" (the photo,
-## with an Interactable child and a FocusPoint marker where the camera ends up).
+## Finds things by group: "intro_door" (an Interactable), "intro_window" (the grime, window_dust.gd) and
+## "intro_photo" (the photo, with an Interactable child and a FocusPoint marker where the camera ends up).
 
 const MEMORY_SCENE := "res://scenes/memory_1977.tscn"
 const DOOR_LINES: PackedStringArray = ["It's locked...", "Maybe I can see inside through one of the windows."]
 const DOOR_AGAIN_LINES: PackedStringArray = ["Still locked."]
+const WIPED_LINES: PackedStringArray = ["There's a portrait above the fireplace..."]
 
 ## Field of view when the focus is complete.
 @export var focus_fov := 35.0
@@ -25,6 +27,7 @@ const DOOR_AGAIN_LINES: PackedStringArray = ["Still locked."]
 @onready var _swell: AudioStreamPlayer = $Swell
 
 var _door: Interactable
+var _window: WindowDust
 var _photo: Interactable
 var _focus_point: Node3D
 var _base_fov: float
@@ -33,18 +36,24 @@ var _door_tried := false
 
 func _ready() -> void:
 	if Story.memory_done:
+		(get_tree().get_first_node_in_group(&"intro_window") as WindowDust).show_wiped()  # he wiped it before
 		return
 	_door = get_tree().get_first_node_in_group(&"intro_door") as Interactable
 	var photo_root := get_tree().get_first_node_in_group(&"intro_photo")
 	_photo = photo_root.find_child("Interactable", true, false) as Interactable
 	_focus_point = photo_root.find_child("FocusPoint", true, false) as Node3D
-	_photo.enabled = false  # only after the door has been tried
+	_window = get_tree().get_first_node_in_group(&"intro_window") as WindowDust
+	_window.use.enabled = false  # the window can be wiped once the door has been tried
+	_window.wiped.connect(_on_window_wiped)
+	_photo.enabled = false  # and the photo used once the window is wiped
 	_base_fov = _camera.fov
 	_door.interacted.connect(_on_door_tried)
 	_photo.progress_changed.connect(_on_focus_progress)
 	_photo.interacted.connect(_on_photo_focused)
 	_hud.watch(_interactor)
 	_hud.fade_from_black(fade_in_time)
+	await get_tree().create_timer(1.2).timeout
+	_hud.caption("Bellwash", 3.0)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -57,7 +66,13 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_door_tried() -> void:
 	_door.get_node("LockedSound").play()
 	_hud.say(DOOR_AGAIN_LINES if _door_tried else DOOR_LINES)
+	if not _door_tried:
+		_window.use.enabled = true
 	_door_tried = true
+
+
+func _on_window_wiped() -> void:
+	_hud.say(WIPED_LINES)
 	_photo.enabled = true
 
 

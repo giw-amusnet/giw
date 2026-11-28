@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/cobweb.tscn" id="27_k6cwq"]
 [ext_resource type="PackedScene" path="res://scenes/props/dust_motes.tscn" id="29_iimqd"]
 [ext_resource type="PackedScene" path="res://scenes/props/dust_decal.tscn" id="30_byyqs"]
+[ext_resource type="Shader" path="res://shaders/dust_sheet.gdshader" id="99_sheet"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uvnnk"]
 albedo_color = Color(0.6, 0.6, 0.58, 1)
@@ -395,6 +396,10 @@ size = Vector2(0.18, 0.24)
 [sub_resource type="BoxMesh" id="BoxMesh_k8jfl"]
 size = Vector3(0.015, 0.05, 0.02)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sheet"]
+shader = ExtResource("99_sheet")
+shader_parameter/cloth = ExtResource("7_n3vph")
+
 [node name="Basement" type="Node3D" unique_id=1214693869]
 
 [node name="Structure" type="Node3D" parent="." unique_id=425266688]
@@ -747,12 +752,12 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="Storage/Furniture/Covered" unique_id=1532805567]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
 size = Vector3(1.4, 0.9, 0.7)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="Storage/Furniture/Covered" unique_id=1974878750]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 size = Vector3(1.52, 0.06, 0.82)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="Covered2" type="CSGCombiner3D" parent="Storage/Furniture" unique_id=1056659003]
 transform = Transform3D(0.9848077, 0, -0.17364818, 0, 1, 0, 0.17364818, 0, 0.9848077, 4.6, -2.6, 3.6)
@@ -761,12 +766,12 @@ use_collision = true
 [node name="CSGBox3D" type="CSGBox3D" parent="Storage/Furniture/Covered2" unique_id=933097047]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 size = Vector3(0.7, 1.7, 0.5)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="Storage/Furniture/Covered2" unique_id=820517616]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 size = Vector3(0.82, 0.06, 0.62)
-material = SubResource("StandardMaterial3D_g7eol")
+material = SubResource("ShaderMaterial_sheet")
 
 [node name="worn_metal_rack" parent="Storage" unique_id=334417224 instance=ExtResource("10_yqbbm")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -2.6, -4.05)
