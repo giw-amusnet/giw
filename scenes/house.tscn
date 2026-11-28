@@ -1,6 +1,5 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="1_d7po0"]
 [ext_resource type="Texture2D" path="res://assets/textures/old_wooden_floor_01/old_wooden_floor_01_diff.jpg" id="1_g6dbt"]
 [ext_resource type="Texture2D" path="res://assets/textures/old_wooden_floor_01/old_wooden_floor_01_nor.jpg" id="2_d2wsp"]
 [ext_resource type="Texture2D" path="res://assets/textures/old_wooden_floor_01/old_wooden_floor_01_rough.jpg" id="3_j00kf"]
@@ -43,7 +42,7 @@
 [ext_resource type="PackedScene" path="res://assets/models/ClassicNightstand_01/ClassicNightstand_01.gltf" id="41_cscai"]
 [ext_resource type="PackedScene" path="res://assets/models/vintage_oil_lamp/vintage_oil_lamp.gltf" id="42_p3pxi"]
 [ext_resource type="PackedScene" path="res://assets/models/WoodenTable_01/WoodenTable_01.gltf" id="43_gvsfs"]
-[ext_resource type="Script" path="res://scripts/no_shadow.gd" id="43_l6yao"]
+[ext_resource type="Script" path="res://scripts/lamp.gd" id="43_l6yao"]
 [ext_resource type="PackedScene" path="res://assets/models/ClassicConsole_01/ClassicConsole_01.gltf" id="44_3him6"]
 [ext_resource type="PackedScene" path="res://assets/models/round_spectacles/round_spectacles.gltf" id="45_bnrfy"]
 [ext_resource type="PackedScene" path="res://assets/models/painted_wooden_chair_02/painted_wooden_chair_02.gltf" id="46_3rl6s"]
@@ -63,24 +62,51 @@
 [ext_resource type="PackedScene" path="res://scenes/upstairs.tscn" id="67_dlt11"]
 [ext_resource type="PackedScene" path="res://scenes/basement.tscn" id="68_j8m1h"]
 
+[ext_resource type="PackedScene" path="res://scenes/exterior.tscn" id="90_exterior"]
+[ext_resource type="PackedScene" path="res://scenes/props/grandma_photo.tscn" id="91_grandma"]
+[ext_resource type="PackedScene" path="res://scenes/decay/ground_floor_decay.tscn" id="92_decay"]
+[sub_resource type="Shader" id="Shader_predawn"]
+code = "shader_type sky;
+// Foggy early morning: pale overcast grey, a little brighter and warmer low in the east (+x).
+uniform vec3 zenith : source_color = vec3(0.42, 0.45, 0.5);
+uniform vec3 horizon : source_color = vec3(0.62, 0.64, 0.66);
+uniform vec3 dawn : source_color = vec3(0.38, 0.28, 0.17);
+uniform vec3 ground : source_color = vec3(0.3, 0.31, 0.32);
+uniform vec3 dawn_direction = vec3(1.0, 0.0, 0.2);
+
+void sky() {
+	float up = EYEDIR.y;
+	vec3 c = mix(horizon, zenith, smoothstep(0.0, 0.7, up));
+	float toward = max(dot(normalize(vec3(EYEDIR.x, 0.0, EYEDIR.z) + 1e-5), normalize(dawn_direction)), 0.0);
+	c += dawn * exp(-max(up, 0.0) * 5.0) * toward * toward;
+	COLOR = mix(c, ground, smoothstep(0.0, -0.15, up));
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_predawn"]
+shader = SubResource("Shader_predawn")
+
+[sub_resource type="Sky" id="Sky_predawn"]
+sky_material = SubResource("ShaderMaterial_predawn")
+
 [sub_resource type="Environment" id="Environment_kpnqy"]
-background_mode = 1
-background_color = Color(0.012, 0.016, 0.03, 1)
-ambient_light_source = 2
-ambient_light_color = Color(0.3, 0.35, 0.45, 1)
-ambient_light_energy = 0.2
+background_mode = 2
+sky = SubResource("Sky_predawn")
+ambient_light_source = 3
+ambient_light_energy = 0.8
 tonemap_mode = 4
-tonemap_exposure = 4.0
+tonemap_exposure = 1.0
 ssao_enabled = true
-ssao_intensity = 2.5
+ssao_intensity = 2.0
 glow_enabled = true
-glow_intensity = 0.6
+glow_intensity = 0.3
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.02
-volumetric_fog_albedo = Color(0.7, 0.72, 0.8, 1)
+volumetric_fog_density = 0.025
+volumetric_fog_albedo = Color(0.9, 0.91, 0.93, 1)
+volumetric_fog_ambient_inject = 0.7
 adjustment_enabled = true
-adjustment_contrast = 1.1
-adjustment_saturation = 0.65
+adjustment_contrast = 1.05
+adjustment_saturation = 0.7
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ysfsj"]
 albedo_color = Color(0.7, 0.62, 0.55, 1)
@@ -254,10 +280,7 @@ size = Vector3(1.6081829, 0.5679051, 0.23917551)
 size = Vector3(0.6256247, 2.1905918, 0.42661655)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_05f6o"]
-albedo_color = Color(1, 0.8, 0.55, 1)
-emission_enabled = true
-emission = Color(1, 0.8, 0.55, 1)
-emission_energy_multiplier = 3.0
+albedo_color = Color(0.3, 0.28, 0.25, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i1c2d"]
 albedo_color = Color(0.3, 0.28, 0.25, 1)
@@ -425,10 +448,7 @@ uv1_triplanar = true
 albedo_color = Color(0.03, 0.03, 0.03, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jqr5"]
-albedo_color = Color(1, 0.3, 0.05, 1)
-emission_enabled = true
-emission = Color(1, 0.3, 0.05, 1)
-emission_energy_multiplier = 2.5
+albedo_color = Color(0.07, 0.07, 0.07, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j1mwl"]
 albedo_color = Color(0.95, 0.93, 0.88, 1)
@@ -676,23 +696,6 @@ roughness = 0.4
 [sub_resource type="BoxMesh" id="BoxMesh_kn2yo"]
 size = Vector3(0.6, 0.45, 0.01)
 
-[sub_resource type="Gradient" id="Gradient_b6jr7"]
-colors = PackedColorArray(0.78, 0.78, 0.78, 1, 1, 1, 1, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_ci314"]
-frequency = 0.05
-fractal_octaves = 4
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qddbs"]
-noise = SubResource("FastNoiseLite_ci314")
-color_ramp = SubResource("Gradient_b6jr7")
-seamless = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g24u3"]
-albedo_color = Color(0.05, 0.06, 0.05, 1)
-albedo_texture = SubResource("NoiseTexture2D_qddbs")
-uv1_triplanar = true
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6fm7k"]
 transparency = 1
 cull_mode = 2
@@ -732,10 +735,12 @@ size = Vector2(0.012, 0.012)
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1126590012]
 environment = SubResource("Environment_kpnqy")
 
-[node name="Moonlight" type="DirectionalLight3D" parent="." unique_id=68436234]
-transform = Transform3D(0.70710677, -0.35897908, 0.6092077, 0, 0.86154974, 0.5076731, -0.70710677, -0.35897908, 0.6092077, 0, 10, 0)
-light_color = Color(0.55, 0.65, 0.95, 1)
-light_energy = 0.9
+[node name="MorningSun" type="DirectionalLight3D" parent="." unique_id=68436234]
+transform = Transform3D(0.5873, -0.2149, 0.7804, 0, 0.9641, 0.2655, -0.8094, -0.1559, 0.5662, 0, 10, 0)
+light_color = Color(1, 0.88, 0.74, 1)
+light_energy = 0.8
+light_angular_distance = 4.0
+light_volumetric_fog_energy = 0.8
 shadow_enabled = true
 
 [node name="Structure" type="Node3D" parent="." unique_id=185475812]
@@ -1207,7 +1212,7 @@ material_override = SubResource("StandardMaterial3D_xj6aa")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_2603x")
 
-[node name="Glass5" type="MeshInstance3D" parent="Structure/WindowGlass" unique_id=1055488190]
+[node name="Glass5" type="MeshInstance3D" parent="Structure/WindowGlass" unique_id=1055488190 groups=["era_then"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 1.5, -1.3)
 material_override = SubResource("StandardMaterial3D_xj6aa")
 cast_shadow = 0
@@ -1219,7 +1224,7 @@ material_override = SubResource("StandardMaterial3D_xj6aa")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_cscai")
 
-[node name="Glass7" type="MeshInstance3D" parent="Structure/WindowGlass" unique_id=1763460466]
+[node name="Glass7" type="MeshInstance3D" parent="Structure/WindowGlass" unique_id=1763460466 groups=["era_then"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.5, 6)
 material_override = SubResource("StandardMaterial3D_xj6aa")
 cast_shadow = 0
@@ -1300,16 +1305,6 @@ cast_shadow = 0
 size = Vector3(0.08, 0.1, 0.08)
 material = SubResource("StandardMaterial3D_05f6o")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Hallway" unique_id=25134333]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 2)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 1.2
-light_volumetric_fog_energy = 0.6
-shadow_enabled = true
-omni_range = 6.0
-script = ExtResource("1_d7po0")
-strength = 0.7
-
 [node name="DimBulb" type="CSGCombiner3D" parent="Hallway" unique_id=1769848897]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.35, -3)
 cast_shadow = 0
@@ -1317,15 +1312,6 @@ cast_shadow = 0
 [node name="CSGBox3D" type="CSGBox3D" parent="Hallway/DimBulb" unique_id=1981646225]
 size = Vector3(0.08, 0.1, 0.08)
 material = SubResource("StandardMaterial3D_i1c2d")
-
-[node name="OmniLight3D2" type="OmniLight3D" parent="Hallway" unique_id=278008674]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, -3)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 0.5
-light_volumetric_fog_energy = 0.6
-shadow_enabled = true
-script = ExtResource("1_d7po0")
-strength = 0.9
 
 [node name="Pictures" type="Node3D" parent="Hallway" unique_id=656205342]
 
@@ -1754,15 +1740,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0.4, 0.02)
 size = Vector3(0.2, 0.35, 0.85)
 material = SubResource("StandardMaterial3D_j1mwl")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="LivingRoom" unique_id=102794412]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 0.35, 0.75)
-light_color = Color(1, 0.4, 0.12, 1)
-light_energy = 1.6
-light_volumetric_fog_energy = 0.6
-shadow_enabled = true
-script = ExtResource("1_d7po0")
-strength = 0.6
-
 [node name="mantel_clock_01" parent="LivingRoom" unique_id=756132882 instance=ExtResource("38_6l06o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.18, 0.5)
 
@@ -1793,15 +1770,6 @@ shape = SubResource("BoxShape3D_u8l67")
 [node name="vintage_oil_lamp" parent="LivingRoom" unique_id=1064586344 instance=ExtResource("42_p3pxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0.7, 2.6)
 script = ExtResource("43_l6yao")
-
-[node name="OmniLight3D2" type="OmniLight3D" parent="LivingRoom" unique_id=313851480]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 1.0799999, 2.6)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 0.9
-light_volumetric_fog_energy = 0.6
-shadow_enabled = true
-script = ExtResource("1_d7po0")
-strength = 0.15
 
 [node name="WoodenTable_01" parent="LivingRoom" unique_id=1975343000 instance=ExtResource("43_gvsfs")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.5, 0, 4.4)
@@ -2753,15 +2721,6 @@ transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.939
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 0.95, -5.6)
 script = ExtResource("43_l6yao")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Study" unique_id=344876430]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.7, 1.3299999, -5.6)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 1.2
-light_volumetric_fog_energy = 0.6
-shadow_enabled = true
-script = ExtResource("1_d7po0")
-strength = 0.35
-
 [node name="painted_wooden_chair_02" parent="Study" unique_id=248131238 instance=ExtResource("46_3rl6s")]
 transform = Transform3D(-0.9848077, 0, 0.1736483, 0, 1, 0, -0.1736483, 0, -0.9848077, -4.3, 0, -4.7)
 
@@ -2823,6 +2782,9 @@ mesh = SubResource("BoxMesh_scpwn")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.017)
 material_override = SubResource("StandardMaterial3D_wk2u8")
 mesh = SubResource("BoxMesh_b5uvy")
+
+[node name="GrandmaPhoto" parent="Study/Pictures" instance=ExtResource("91_grandma")]
+transform = Transform3D(-0.9925462, 0, -0.12186934, 0, 1, 0, 0.12186934, 0, -0.9925462, -4.1, 0.949, -5.47)
 
 [node name="Kitchen" type="Node3D" parent="." unique_id=1650687677]
 
@@ -2903,15 +2865,6 @@ shape = SubResource("BoxShape3D_k83gw")
 
 [node name="wooden_candlestick" parent="Kitchen" unique_id=764616624 instance=ExtResource("39_2603x")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.96, 2.8)
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Kitchen" unique_id=1112912737]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.25, 2.8)
-light_color = Color(1, 0.55, 0.25, 1)
-light_energy = 1.2
-light_volumetric_fog_energy = 0.6
-shadow_enabled = true
-script = ExtResource("1_d7po0")
-strength = 0.5
 
 [node name="Pictures" type="Node3D" parent="Kitchen" unique_id=1731957440]
 
@@ -3067,15 +3020,6 @@ shape = SubResource("BoxShape3D_iy7sw")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.65, 0.7, -3.1)
 script = ExtResource("43_l6yao")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Bedroom" unique_id=2087270952]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.65, 1.0799999, -3.1)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 0.8
-light_volumetric_fog_energy = 0.6
-shadow_enabled = true
-script = ExtResource("1_d7po0")
-strength = 0.15
-
 [node name="GothicCabinet_01" parent="Bedroom" unique_id=987220374 instance=ExtResource("53_d4rkr")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.07, 0, -4.6)
 
@@ -3129,192 +3073,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.017)
 material_override = SubResource("StandardMaterial3D_f44bj")
 mesh = SubResource("BoxMesh_kn2yo")
 
-[node name="Exterior" type="Node3D" parent="." unique_id=585690490]
+[node name="Exterior" parent="." instance=ExtResource("90_exterior")]
 
-[node name="Ground" type="CSGCombiner3D" parent="Exterior" unique_id=1198120198]
-
-[node name="CSGBox3D" type="CSGBox3D" parent="Exterior/Ground" unique_id=343007146]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
-size = Vector3(80, 0.2, 80)
-material = SubResource("StandardMaterial3D_g24u3")
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="Exterior/Ground" unique_id=1746518936]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
-operation = 2
-size = Vector3(14.4, 1, 12.4)
-material = SubResource("StandardMaterial3D_h0h8x")
-
-[node name="DeadTrees" type="CSGCombiner3D" parent="Exterior" unique_id=550188346]
-
-[node name="Tree" type="CSGCombiner3D" parent="Exterior/DeadTrees" unique_id=913788200]
-transform = Transform3D(0.96293914, 0, 0.26971868, 0, 1, 0, -0.26971868, 0, 0.96293914, 12, 0, 8)
-use_collision = true
-
-[node name="CSGBox3D" type="CSGBox3D" parent="Exterior/DeadTrees/Tree" unique_id=1107751064]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6557965, 0)
-size = Vector3(0.35, 5.311593, 0.35)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="Exterior/DeadTrees/Tree" unique_id=1824403929]
-transform = Transform3D(1, 0, 0, 0, 0.76419044, -0.6449907, 0, 0.6449907, 0.76419044, 0, 4.7503357, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="Exterior/DeadTrees/Tree" unique_id=558891231]
-transform = Transform3D(-0.50000006, 0.4990995, 0.70774263, 0, 0.8172308, -0.57631046, -0.8660254, -0.28815526, -0.40861547, 0, 2.7541993, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="Exterior/DeadTrees/Tree" unique_id=929863912]
-transform = Transform3D(-0.4999999, -0.5410979, -0.6761754, 0, 0.7807801, -0.624806, 0.86602545, -0.31240293, -0.39038998, 0, 2.8407576, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="Tree2" type="CSGCombiner3D" parent="Exterior/DeadTrees" unique_id=1423765887]
-transform = Transform3D(0.7370164, 0, -0.6758749, 0, 1, 0, 0.6758749, 0, 0.7370164, -11, 0, 6)
-use_collision = true
-
-[node name="CSGBox3D" type="CSGBox3D" parent="Exterior/DeadTrees/Tree2" unique_id=87803896]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6121993, 0)
-size = Vector3(0.35, 7.2243986, 0.35)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="Exterior/DeadTrees/Tree2" unique_id=1713475318]
-transform = Transform3D(1, 0, 0, 0, 0.55300015, -0.83318114, 0, 0.83318114, 0.55300015, 0, 5.935004, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="Exterior/DeadTrees/Tree2" unique_id=1501034605]
-transform = Transform3D(-0.50000006, 0.5236943, 0.68974215, 0, 0.79644567, -0.6047101, -0.8660254, -0.30235508, -0.3982229, 0, 5.383637, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="Exterior/DeadTrees/Tree2" unique_id=1966258024]
-transform = Transform3D(-0.4999999, -0.67595637, -0.5413714, 0, 0.62512183, -0.7805272, 0.86602545, -0.39026353, -0.31256086, 0, 4.8348985, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="Tree3" type="CSGCombiner3D" parent="Exterior/DeadTrees" unique_id=370410926]
-transform = Transform3D(-0.96043694, 0, -0.27849764, 0, 1, 0, 0.27849764, 0, -0.96043694, 9, 0, -12)
-use_collision = true
-
-[node name="CSGBox3D" type="CSGBox3D" parent="Exterior/DeadTrees/Tree3" unique_id=528725744]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7094834, 0)
-size = Vector3(0.35, 7.418967, 0.35)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="Exterior/DeadTrees/Tree3" unique_id=1747691596]
-transform = Transform3D(1, 0, 0, 0, 0.66793334, -0.7442211, 0, 0.7442211, 0.66793334, 0, 3.7795022, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="Exterior/DeadTrees/Tree3" unique_id=1883475420]
-transform = Transform3D(-0.50000006, 0.5281418, 0.68634266, 0, 0.7925202, -0.60984564, -0.8660254, -0.30492285, -0.39626017, 0, 6.1225653, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="Exterior/DeadTrees/Tree3" unique_id=213656197]
-transform = Transform3D(-0.4999999, -0.64930886, -0.5730603, 0, 0.661713, -0.74975723, 0.86602545, -0.37487856, -0.33085644, 0, 5.884668, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="Tree4" type="CSGCombiner3D" parent="Exterior/DeadTrees" unique_id=1743897291]
-transform = Transform3D(-0.99066484, 0, -0.13632, 0, 1, 0, 0.13632, 0, -0.99066484, -8, 0, -13)
-use_collision = true
-
-[node name="CSGBox3D" type="CSGBox3D" parent="Exterior/DeadTrees/Tree4" unique_id=168324953]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.125619, 0)
-size = Vector3(0.35, 6.251238, 0.35)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="Exterior/DeadTrees/Tree4" unique_id=1883444656]
-transform = Transform3D(1, 0, 0, 0, 0.6642291, -0.7475291, 0, 0.7475291, 0.6642291, 0, 4.7843876, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="Exterior/DeadTrees/Tree4" unique_id=475815789]
-transform = Transform3D(-0.50000006, 0.5819598, 0.64134455, 0, 0.7405609, -0.67198926, -0.8660254, -0.33599466, -0.37028047, 0, 3.7835524, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="Exterior/DeadTrees/Tree4" unique_id=732885801]
-transform = Transform3D(-0.4999999, -0.49956563, -0.7074138, 0, 0.816851, -0.5768487, 0.86602545, -0.28842428, -0.40842545, 0, 4.2882204, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="Tree5" type="CSGCombiner3D" parent="Exterior/DeadTrees" unique_id=344678062]
-transform = Transform3D(0.82904166, 0, -0.5591868, 0, 1, 0, 0.5591868, 0, 0.82904166, 14, 0, -3)
-use_collision = true
-
-[node name="CSGBox3D" type="CSGBox3D" parent="Exterior/DeadTrees/Tree5" unique_id=304574084]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4050045, 0)
-size = Vector3(0.35, 6.810009, 0.35)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="Exterior/DeadTrees/Tree5" unique_id=1053222682]
-transform = Transform3D(1, 0, 0, 0, 0.5989784, -0.8007652, 0, 0.8007652, 0.5989784, 0, 4.046018, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="Exterior/DeadTrees/Tree5" unique_id=938003592]
-transform = Transform3D(-0.50000006, 0.52810997, 0.6863671, 0, 0.7925485, -0.60980886, -0.8660254, -0.30490446, -0.3962743, 0, 5.6702023, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="Exterior/DeadTrees/Tree5" unique_id=1347358147]
-transform = Transform3D(-0.4999999, -0.61615837, -0.608563, 0, 0.702708, -0.71147835, 0.86602545, -0.35573912, -0.35135394, 0, 4.2927737, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="Tree6" type="CSGCombiner3D" parent="Exterior/DeadTrees" unique_id=933931560]
-transform = Transform3D(0.36035064, 0, -0.9328169, 0, 1, 0, 0.9328169, 0, 0.36035064, 3, 0, 14)
-use_collision = true
-
-[node name="CSGBox3D" type="CSGBox3D" parent="Exterior/DeadTrees/Tree6" unique_id=2144073035]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6884935, 0)
-size = Vector3(0.35, 5.376987, 0.35)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="Exterior/DeadTrees/Tree6" unique_id=1734409572]
-transform = Transform3D(1, 0, 0, 0, 0.73573357, -0.67727107, 0, 0.67727107, 0.73573357, 0, 2.876294, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="Exterior/DeadTrees/Tree6" unique_id=789776197]
-transform = Transform3D(-0.50000006, 0.6392335, 0.58427775, 0, 0.67466587, -0.7381233, -0.8660254, -0.36906168, -0.33733296, 0, 4.1454806, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="Exterior/DeadTrees/Tree6" unique_id=2143005855]
-transform = Transform3D(-0.4999999, -0.664404, -0.5554884, 0, 0.64142275, -0.7671876, 0.86602545, -0.38359374, -0.3207113, 0, 4.3694043, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="Tree7" type="CSGCombiner3D" parent="Exterior/DeadTrees" unique_id=760882043]
-transform = Transform3D(0.25097412, 0, -0.9679938, 0, 1, 0, 0.9679938, 0, 0.25097412, -5, 0, 12)
-use_collision = true
-
-[node name="CSGBox3D" type="CSGBox3D" parent="Exterior/DeadTrees/Tree7" unique_id=1161762873]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8830247, 0)
-size = Vector3(0.35, 7.7660494, 0.35)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="Exterior/DeadTrees/Tree7" unique_id=1137117260]
-transform = Transform3D(1, 0, 0, 0, 0.6508046, -0.7592453, 0, 0.7592453, 0.6508046, 0, 4.854091, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="Exterior/DeadTrees/Tree7" unique_id=327851137]
-transform = Transform3D(-0.50000006, 0.7090581, 0.49722892, 0, 0.5741505, -0.8187498, -0.8660254, -0.40937495, -0.28707528, 0, 6.014925, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="CSGBox3D4" type="CSGBox3D" parent="Exterior/DeadTrees/Tree7" unique_id=2107138249]
-transform = Transform3D(-0.4999999, -0.664279, -0.5556379, 0, 0.64159536, -0.7670433, 0.86602545, -0.3835216, -0.32079762, 0, 4.922238, 0.6)
-size = Vector3(0.12, 2.2, 0.12)
-material = SubResource("StandardMaterial3D_3rl6s")
-
-[node name="Neglect" type="Node3D" parent="." unique_id=1774538553]
+[node name="Neglect" type="Node3D" parent="." unique_id=1774538553 groups=["era_now"]]
 
 [node name="Cobwebs" type="Node3D" parent="Neglect" unique_id=274537837]
 
@@ -3461,6 +3222,8 @@ size = Vector3(2, 0.3, 2)
 [node name="DustDecal11" parent="Neglect/Dust" unique_id=1671747024 instance=ExtResource("59_l6yao")]
 transform = Transform3D(0.96189713, 0, 0.2734116, 0, 1, 0, -0.2734116, 0, 0.96189713, 6.2, 0.05, 5.3)
 size = Vector3(2, 0.3, 2)
+
+[node name="Decay" parent="Neglect" instance=ExtResource("92_decay")]
 
 [node name="Upstairs" parent="." unique_id=1186774086 instance=ExtResource("67_dlt11")]
 
