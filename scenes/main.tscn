@@ -1,11 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dbt4cfbxidim3"]
 
 [ext_resource type="PackedScene" path="res://scenes/house.tscn" id="1_house"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="3_hud"]
-[ext_resource type="Script" path="res://scripts/intro.gd" id="4_intro"]
-[ext_resource type="AudioStream" path="res://assets/audio/clock_tick_loop/clock_tick_loop.wav" id="5_tick"]
-[ext_resource type="AudioStream" path="res://assets/audio/pull_swell/pull_swell.wav" id="6_swell"]
+[ext_resource type="Script" uid="uid://dol8qm2xrvjdm" path="res://scripts/intro.gd" id="4_intro"]
+[ext_resource type="AudioStream" uid="uid://b6ggglsmco5s6" path="res://assets/audio/clock_tick_loop/clock_tick_loop.wav" id="5_tick"]
+[ext_resource type="AudioStream" uid="uid://ct7ikt1fmobb3" path="res://assets/audio/pull_swell/pull_swell.wav" id="6_swell"]
 
 [sub_resource type="Shader" id="Shader_vignette"]
 code = "shader_type canvas_item;
@@ -20,17 +20,18 @@ void fragment() {
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
 shader = SubResource("Shader_vignette")
+shader_parameter/strength = 0.75
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=1455821912]
 
-[node name="House" parent="." instance=ExtResource("1_house")]
+[node name="House" parent="." unique_id=761862905 instance=ExtResource("1_house")]
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 10.8)
+[node name="Player" parent="." unique_id=1752233437 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 5.1719217)
 
-[node name="Vignette" type="CanvasLayer" parent="."]
+[node name="Vignette" type="CanvasLayer" parent="." unique_id=457956288]
 
-[node name="ColorRect" type="ColorRect" parent="Vignette"]
+[node name="ColorRect" type="ColorRect" parent="Vignette" unique_id=510349187]
 material = SubResource("ShaderMaterial_vignette")
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,14 +40,14 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="HUD" parent="." instance=ExtResource("3_hud")]
+[node name="HUD" parent="." unique_id=1367481966 instance=ExtResource("3_hud")]
 
-[node name="Intro" type="Node" parent="."]
+[node name="Intro" type="Node" parent="." unique_id=1700681182]
 script = ExtResource("4_intro")
 
-[node name="Tick" type="AudioStreamPlayer" parent="Intro"]
+[node name="Tick" type="AudioStreamPlayer" parent="Intro" unique_id=1784985715]
 stream = ExtResource("5_tick")
 
-[node name="Swell" type="AudioStreamPlayer" parent="Intro"]
+[node name="Swell" type="AudioStreamPlayer" parent="Intro" unique_id=592724739]
 stream = ExtResource("6_swell")
 volume_db = -3.0
