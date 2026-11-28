@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/family_portrait.gd" id="1_portrait"]
+[ext_resource type="Shader" path="res://shaders/portrait.gdshader" id="2_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/family_portrait/family_portrait.jpg" id="3_photo"]
+[ext_resource type="Texture2D" path="res://assets/textures/family_portrait/family_portrait_mask.png" id="4_mask"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="5_interactable"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_frame"]
+albedo_color = Color(0.17, 0.11, 0.07, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+size = Vector3(1.28, 1.0, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_slip"]
+albedo_color = Color(0.46, 0.38, 0.24, 1)
+metallic = 0.6
+roughness = 0.55
+
+[sub_resource type="BoxMesh" id="BoxMesh_slip"]
+size = Vector3(1.15, 0.875, 0.056)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_photo"]
+render_priority = 0
+shader = ExtResource("2_shader")
+shader_parameter/photo = ExtResource("3_photo")
+shader_parameter/mask = ExtResource("4_mask")
+shader_parameter/vibrance = 1.35
+
+[sub_resource type="QuadMesh" id="QuadMesh_photo"]
+size = Vector2(1.1, 0.825)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_touch"]
+size = Vector3(1.4, 1.1, 0.4)
+
+[node name="FamilyPortrait" type="Node3D" groups=["family_portrait", "memory_pictures"]]
+script = ExtResource("1_portrait")
+
+[node name="Frame" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_frame")
+mesh = SubResource("BoxMesh_frame")
+
+[node name="Slip" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_slip")
+mesh = SubResource("BoxMesh_slip")
+
+[node name="Photo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.03)
+material_override = SubResource("ShaderMaterial_photo")
+mesh = SubResource("QuadMesh_photo")
+
+[node name="FocusPoint" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9)
+
+[node name="Interactable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.2)
+script = ExtResource("5_interactable")
+mode = 1
+prompt = "Touch the portrait"
+hold_time = 5.0
+enabled = false
+max_distance = 3.0
+
+[node name="Shape" type="CollisionShape3D" parent="Interactable"]
+shape = SubResource("BoxShape3D_touch")

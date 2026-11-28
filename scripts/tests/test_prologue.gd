@@ -75,7 +75,7 @@ func _run() -> void:
 	var start_z := envelope.global_position.z
 	Engine.time_scale = 4.0
 	await create_timer(1.6 * 4.0).timeout   # 1.6 s real
-	check((hud.get_node("Caption") as Label).text.contains("24 November 2008"), "date caption")
+	check((hud.get_node("Caption") as Label).text.contains("24 November 2026"), "date caption")
 	await create_timer(13.7 - 6.4 + 0.2).timeout
 	Engine.time_scale = 1.0
 	for i in 40:
@@ -168,6 +168,9 @@ func _run() -> void:
 	await create_timer(0.7).timeout
 	check(not letter.is_open and not player.input_locked, "letter put away, control back")
 	await create_timer(0.3).timeout
+	check(subtitle().begins_with("The big one for the front"), "his keys were in the envelope (%s)" % subtitle())
+	check((pro.get_node("HouseKey") as AudioStreamPlayer).playing, "the key jingles")
+	await create_timer(4.4).timeout
 	check(subtitle().contains("drive out there"), "drive hint (%s)" % subtitle())
 	await create_timer(4.4).timeout
 	check(subtitle().contains("look around"), "look-around hint (%s)" % subtitle())

@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.6, 0.62, 0.61, 1)
+metallic = 0.75
+roughness = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2"]
+top_radius = 0.085
+bottom_radius = 0.095
+height = 0.22
+radial_segments = 24
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+top_radius = 0.011
+bottom_radius = 0.016
+height = 0.34
+radial_segments = 10
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4"]
+top_radius = 0.028
+bottom_radius = 0.017
+height = 0.035
+radial_segments = 14
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_5"]
+inner_radius = 0.075
+outer_radius = 0.087
+rings = 24
+ring_segments = 6
+
+[node name="WateringCan" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+mesh = SubResource("CylinderMesh_2")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Spout" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.64279, 0.76604, 0, -0.76604, 0.64279, 0, 0.14927, -0.21023)
+mesh = SubResource("CylinderMesh_3")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Rose" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.64279, 0.76604, 0, -0.76604, 0.64279, 0, 0.26176, -0.34429)
+mesh = SubResource("CylinderMesh_4")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Handle" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0.215, 0.03)
+mesh = SubResource("TorusMesh_5")
+material_override = SubResource("StandardMaterial3D_1")

@@ -7,9 +7,6 @@
 [ext_resource type="PackedScene" path="res://assets/models/potted_plant_04/potted_plant_04.gltf" id="5_potted_plant"]
 [ext_resource type="PackedScene" path="res://assets/models/small_wooden_table_01/small_wooden_table_01.gltf" id="6_small_wooden"]
 [ext_resource type="PackedScene" path="res://assets/models/alarm_clock_01/alarm_clock_01.gltf" id="7_alarm_clock_"]
-[ext_resource type="Shader" path="res://shaders/flame.gdshader" id="8_flame"]
-[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="9_flicker_ligh"]
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
 albedo_color = Color(0.55, 0.42, 0.62, 1)
 albedo_texture = ExtResource("1_floral_jacqu")
@@ -68,75 +65,17 @@ roughness = 0.95
 uv1_scale = Vector3(3, 3, 3)
 uv1_triplanar = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
-shading_mode = 0
-albedo_color = Color(1, 0.72, 0.4, 1)
-emission_enabled = true
-emission = Color(1, 0.72, 0.4, 1)
-emission_energy_multiplier = 3
-
-[sub_resource type="SphereMesh" id="SphereMesh_9"]
-radius = 0.07
-height = 0.14
-radial_segments = 12
-rings = 6
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_10"]
 size = Vector3(0.92, 0.53, 0.44)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_11"]
-shader = ExtResource("8_flame")
-
-[sub_resource type="QuadMesh" id="QuadMesh_12"]
-size = Vector2(0.05, 0.09)
-
-[sub_resource type="QuadMesh" id="QuadMesh_13"]
-size = Vector2(0.05, 0.09)
-
-[sub_resource type="SphereMesh" id="SphereMesh_14"]
-radius = 0.05
-height = 0.1
-radial_segments = 12
-rings = 6
-
-[sub_resource type="QuadMesh" id="QuadMesh_15"]
-size = Vector2(0.035, 0.07)
 
 [node name="UpstairsThen" type="Node3D" groups=["era_then"]]
 
 [node name="Landing" type="Node3D" parent="."]
 
-[node name="BulbGlow" type="MeshInstance3D" parent="Landing"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4, -3.8)
-mesh = SubResource("SphereMesh_9")
-material_override = SubResource("StandardMaterial3D_8")
-cast_shadow = 0
-
-[node name="BulbLight" type="OmniLight3D" parent="Landing"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, -3.8)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 1.2
-omni_range = 6
-shadow_enabled = true
-
-[node name="LanternLight" type="OmniLight3D" parent="Landing"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.85, 1.9)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 0.9
-omni_range = 4.5
-shadow_enabled = true
-
 [node name="potted_plant_04" parent="Landing" instance=ExtResource("5_potted_plant")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.13, 3.53, 1.6)
 
 [node name="ChildsRoom" type="Node3D" parent="."]
-
-[node name="NightLight" type="OmniLight3D" parent="ChildsRoom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.45, 4.05, 4.4)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 1.4
-omni_range = 6
-shadow_enabled = true
 
 [node name="Desk" parent="ChildsRoom" instance=ExtResource("6_small_wooden")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 3, 0.42)
@@ -166,27 +105,6 @@ size = Vector3(0.03, 0.03, 2.4)
 material = SubResource("StandardMaterial3D_2")
 
 [node name="SewingRoom" type="Node3D" parent="."]
-
-[node name="LampLight" type="OmniLight3D" parent="SewingRoom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 4.1, -5.35)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 1.5
-omni_range = 6
-shadow_enabled = true
-
-[node name="LampFlame" type="MeshInstance3D" parent="SewingRoom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 3.975, -5.5)
-mesh = SubResource("QuadMesh_12")
-material_override = SubResource("ShaderMaterial_11")
-cast_shadow = 0
-instance_shader_parameters/phase = 1
-
-[node name="LampFlameb" type="MeshInstance3D" parent="SewingRoom"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -2.3, 3.975, -5.5)
-mesh = SubResource("QuadMesh_13")
-material_override = SubResource("ShaderMaterial_11")
-cast_shadow = 0
-instance_shader_parameters/phase = 1
 
 [node name="Rug" type="CSGBox3D" parent="SewingRoom"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 3.022, -3.2)
@@ -224,32 +142,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 5.5, 3)
 size = Vector3(0.008, 0.4, 0.008)
 material = SubResource("StandardMaterial3D_2")
 
-[node name="BulbGlow" type="MeshInstance3D" parent="BoxRoom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 5.28, 3)
-mesh = SubResource("SphereMesh_14")
-material_override = SubResource("StandardMaterial3D_8")
-cast_shadow = 0
-
-[node name="BulbLight" type="OmniLight3D" parent="BoxRoom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 5.1, 3)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 1.5
-omni_range = 6
-shadow_enabled = true
-
 [node name="Bathroom" type="Node3D" parent="."]
-
-[node name="CandleLight" type="OmniLight3D" parent="Bathroom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6, 4.15, -5)
-light_color = Color(1, 0.62, 0.32, 1)
-light_energy = 0.8
-omni_range = 4.5
-script = ExtResource("9_flicker_ligh")
-strength = 0.1
-
-[node name="CandleFlame" type="MeshInstance3D" parent="Bathroom"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.72, 4.005, -5.06)
-mesh = SubResource("QuadMesh_15")
-material_override = SubResource("ShaderMaterial_11")
-cast_shadow = 0
-instance_shader_parameters/phase = 2

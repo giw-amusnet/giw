@@ -38,12 +38,11 @@
 [ext_resource type="AudioStream" path="res://assets/audio/hinge_squeak/hinge_squeak.tres" id="91_hinge"]
 [ext_resource type="PackedScene" path="res://scenes/then/exterior_then.tscn" id="95_then"]
 [ext_resource type="Material" path="res://assets/materials/snow_white_door_paint.tres" id="96_door_paint"]
-[ext_resource type="Script" path="res://scripts/window_dust.gd" id="90_dust"]
 [ext_resource type="Shader" path="res://shaders/window_dust.gdshader" id="91_dust"]
-[ext_resource type="AudioStream" path="res://assets/audio/wipe_glass_loop/wipe_glass_loop.wav" id="92_wipe"]
 [ext_resource type="PackedScene" path="res://scenes/props/car.tscn" id="93_car"]
 
 [ext_resource type="PackedScene" path="res://scenes/props/yard_fence.tscn" id="96_fence"]
+[ext_resource type="PackedScene" path="res://scenes/props/shed.tscn" id="97_shed"]
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lerav"]
 albedo_color = Color(0.55, 0.55, 0.53, 1)
 albedo_texture = ExtResource("1_t33y1")
@@ -224,9 +223,6 @@ size = Vector2(1.38, 1.18)
 render_priority = 1
 shader = ExtResource("91_dust")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_dust"]
-size = Vector3(1.38, 1.18, 0.05)
-
 [sub_resource type="QuadMesh" id="QuadMesh_grime1"]
 size = Vector2(1.38, 1.18)
 
@@ -249,19 +245,6 @@ roughness = 0.9
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_signboard"]
 albedo_color = Color(0.72, 0.7, 0.64, 1)
 roughness = 0.85
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stone"]
-albedo_color = Color(0.42, 0.41, 0.39, 1)
-roughness = 0.95
-
-[sub_resource type="SphereMesh" id="SphereMesh_stone"]
-radius = 0.1
-height = 0.2
-radial_segments = 10
-rings = 5
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_stone"]
-size = Vector3(0.5, 0.45, 0.5)
 
 [node name="Exterior" type="Node3D" unique_id=34847853]
 
@@ -1013,7 +996,7 @@ droop = 0.19064721
 material = SubResource("StandardMaterial3D_5keij")
 
 [node name="BareTree8" type="Node3D" parent="Now/Trees" unique_id=1240000744]
-transform = Transform3D(-0.9896564, 0, 0.14345822, 0, 1, 0, -0.14345822, 0, -0.9896564, 11, -0.15, 1.5)
+transform = Transform3D(-0.9896564, 0, 0.14345822, 0, 1, 0, -0.14345822, 0, -0.9896564, 13.8, -0.15, 1.9)
 script = ExtResource("21_y6hv1")
 tree_seed = 44675
 height = 6.9963384
@@ -1804,45 +1787,11 @@ stream = ExtResource("37_68nrq")
 volume_db = -9.0
 autoplay = true
 
-[node name="LivingWindowDust" type="MeshInstance3D" parent="Now" groups=["intro_window"]]
+[node name="LivingWindowDust" type="MeshInstance3D" parent="Now"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.5, 6.012)
 cast_shadow = 0
 mesh = SubResource("QuadMesh_dust")
 surface_material_override/0 = SubResource("ShaderMaterial_dust")
-script = ExtResource("90_dust")
-
-[node name="Interactable" type="Area3D" parent="Now/LivingWindowDust"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
-script = ExtResource("19_mns0o")
-mode = 1
-prompt = "Wipe the dust"
-hold_time = 2.2
-enabled = false
-max_distance = 2.4
-
-[node name="Shape" type="CollisionShape3D" parent="Now/LivingWindowDust/Interactable"]
-shape = SubResource("BoxShape3D_dust")
-
-[node name="WipeSound" type="AudioStreamPlayer3D" parent="Now/LivingWindowDust"]
-stream = ExtResource("92_wipe")
-volume_db = -4.0
-unit_size = 2.0
-
-[node name="LooseStone" type="Area3D" parent="Now"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, -0.1, 9.6)
-script = ExtResource("19_mns0o")
-prompt = "Pick up the stone"
-enabled = false
-max_distance = 2.5
-
-[node name="Mesh" type="MeshInstance3D" parent="Now/LooseStone"]
-transform = Transform3D(1.25, 0, 0.2, 0, 0.7, 0, -0.2, 0, 0.95, 0, 0.02, 0)
-mesh = SubResource("SphereMesh_stone")
-material_override = SubResource("StandardMaterial3D_stone")
-
-[node name="Shape" type="CollisionShape3D" parent="Now/LooseStone"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-shape = SubResource("BoxShape3D_stone")
 
 [node name="WindowGrime" type="Node3D" parent="Now"]
 
@@ -1940,6 +1889,9 @@ mesh = SubResource("QuadMesh_grime1")
 surface_material_override/0 = SubResource("ShaderMaterial_dust")
 
 [node name="Fence" parent="." instance=ExtResource("96_fence")]
+
+[node name="Shed" parent="." instance=ExtResource("97_shed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.15, -2.2)
 
 [node name="Lane" type="Node3D" parent="."]
 

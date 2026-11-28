@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.25, 0.17, 0.11, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0.15, 0.13, 0.12, 1)
+metallic = 0.7
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3"]
+top_radius = 0.006
+bottom_radius = 0.008
+height = 0.07
+radial_segments = 8
+rings = 1
+
+[sub_resource type="SphereMesh" id="SphereMesh_4"]
+radius = 0.011
+height = 0.022
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxMesh" id="BoxMesh_5"]
+size = Vector3(0.9, 0.1, 0.025)
+
+[node name="CoatHooks" type="Node3D"]
+
+[node name="Board" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_5")
+material_override = SubResource("StandardMaterial3D_1")
+
+[node name="Hook1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, -0.86603, 0, 0.86603, 0.5, -0.34, 0, 0.045)
+mesh = SubResource("CylinderMesh_3")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Knob1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.018, 0.075)
+mesh = SubResource("SphereMesh_4")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Hook2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, -0.86603, 0, 0.86603, 0.5, -0.17, 0, 0.045)
+mesh = SubResource("CylinderMesh_3")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Knob2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.018, 0.075)
+mesh = SubResource("SphereMesh_4")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Hook3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, -0.86603, 0, 0.86603, 0.5, 0, 0, 0.045)
+mesh = SubResource("CylinderMesh_3")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Knob3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 0.075)
+mesh = SubResource("SphereMesh_4")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Hook4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, -0.86603, 0, 0.86603, 0.5, 0.17, 0, 0.045)
+mesh = SubResource("CylinderMesh_3")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Knob4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.018, 0.075)
+mesh = SubResource("SphereMesh_4")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Hook5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, -0.86603, 0, 0.86603, 0.5, 0.34, 0, 0.045)
+mesh = SubResource("CylinderMesh_3")
+material_override = SubResource("StandardMaterial3D_2")
+
+[node name="Knob5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 0.018, 0.075)
+mesh = SubResource("SphereMesh_4")
+material_override = SubResource("StandardMaterial3D_2")

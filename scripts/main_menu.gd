@@ -1,7 +1,7 @@
 extends Node3D
 ## The main menu (scenes/main_menu.tscn): the house in Bellwash at night, empty and cold, seen from the lane
 ## by a camera that drifts slowly along it, with the menu music and the wind. Play pushes in towards the house
-## while everything fades to black, then starts the game in Orin's flat (the prologue). Quit closes the game.
+## while everything fades to black, then starts the game in Daniel's flat (the prologue). Quit closes the game.
 
 const FIRST_SCENE := "res://scenes/apartment.tscn"
 
@@ -38,7 +38,7 @@ func _ready() -> void:
 	var env := $House/WorldEnvironment as WorldEnvironment
 	env.environment = menu_environment
 	$House/MorningSun.visible = false
-	$House/Exterior/Now/Car.visible = false  # Orin hasn't come yet
+	$House/Exterior/Now/Car.visible = false  # Daniel hasn't come yet
 	_home = _camera.global_transform
 	_target = $LookAt.global_position
 	_t = drift_period * 0.25  # start mid-sway, already moving

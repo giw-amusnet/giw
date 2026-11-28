@@ -1,16 +1,18 @@
 extends Node
-## Brinport, 24 November 2008: the opening in Orin's apartment (scenes/apartment.tscn).
-## A short cutscene with black bars: Orin sits at the kitchen table, someone comes up the stairs outside
+## Brinport, 24 November 2026: the opening in Daniel's apartment (scenes/apartment.tscn).
+## A short cutscene with black bars: Daniel sits at the kitchen table, someone comes up the stairs outside
 ## and pushes an envelope under the front door, he turns round and gets up, and the player takes over.
-## Picking the envelope up opens the letter and the deed (scenes/letter.tscn). Before that the front door
-## only opens onto an empty landing; once the letter is read it becomes "Hold E: Go to Bellwash". Without
-## the car keys from the table Orin stops ("I'm forgetting something..."); with them it fades out and
+## Picking the envelope up opens the estate office's letter about Grandpa's house and its deed (scenes/letter.tscn); his keys are in the envelope
+## too. Before that the front door only opens onto an empty landing; once the letter is read it becomes
+## "Hold E: Go to Bellwash". Without
+## the car keys from the table Daniel stops ("I'm forgetting something..."); with them it fades out and
 ## travels to the house (scenes/main.tscn) with the drive heard over black (Transition).
 
 const NEXT_SCENE := "res://scenes/main.tscn"
 const START_LINES: PackedStringArray = ["Post? Nobody writes to me."]
 const LANDING_LINES: PackedStringArray = ["No one's there."]
 const AFTER_LETTER_LINES: PackedStringArray = [
+	"The big one for the front. I still remember that.",
 	"Bellwash... I should probably drive out there.",
 	"Though I could take a last look around first.",
 ]
@@ -27,7 +29,7 @@ const NO_KEYS_AGAIN_LINES: PackedStringArray = ["The car keys. I left them on th
 @export var door_use: Interactable
 ## The car keys on the table (needed to leave). Its "Pick" Interactable picks them up, "Jingle" plays.
 @export var car_keys: Node3D
-## The chair Orin sits on at the start.
+## The chair Daniel sits on at the start.
 @export var chair: Node3D
 ## Heard over black on the way to Bellwash.
 @export var journey: AudioStream
@@ -47,6 +49,7 @@ const NO_KEYS_AGAIN_LINES: PackedStringArray = ["The car keys. I left them on th
 @onready var _letter: CanvasLayer = $"../Letter"
 @onready var _landing: AudioStreamPlayer3D = $LandingSteps
 @onready var _chair_scrape: AudioStreamPlayer3D = $ChairScrape
+@onready var _house_key: AudioStreamPlayer = $HouseKey
 
 var _pickup: Interactable
 var _slide: AudioStreamPlayer3D
@@ -83,7 +86,7 @@ static func look_angles(eye: Vector3, target: Vector3) -> Vector2:
 func _opening() -> void:
 	_lock(true)
 	_hud.set_letterbox(true, 0.0)
-	var stand_at := _player.global_position  # where the Player sits in the scene is where Orin gets up to
+	var stand_at := _player.global_position  # where the Player sits in the scene is where Daniel gets up to
 	var stand_eye := _camera.position.y
 	var base_fov := _camera.fov
 	_player.global_position = Vector3(chair.global_position.x, stand_at.y, chair.global_position.z)
@@ -93,7 +96,7 @@ func _opening() -> void:
 	_hud.fade_from_black(3.5)
 
 	await _wait(1.5)
-	_hud.caption("24 November 2008  ·  Brinport", 3.5)
+	_hud.caption("24 November 2026  ·  Brinport", 3.5)
 	await _wait(5.5)
 	_landing.play()  # someone comes up the stairs outside
 	await _wait(0.4)
@@ -148,6 +151,7 @@ func _on_letter_closed() -> void:
 	door_use.prompt = "Go to Bellwash"
 	door_use.enabled = true
 	await _wait(0.5)
+	_house_key.play()  # the house key slides out of the envelope
 	_hud.say(AFTER_LETTER_LINES)
 
 
@@ -160,7 +164,7 @@ func _on_keys() -> void:
 
 
 ## The front door: before the letter, a look out onto the empty landing; after it, the way to Bellwash
-## (once Orin has his car keys).
+## (once Daniel has his car keys).
 func _on_door() -> void:
 	if _read:
 		if _has_keys:

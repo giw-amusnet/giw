@@ -140,6 +140,11 @@ func fade_to_black(seconds: float) -> void:
 	_fade_tween.tween_property(_fade, "color:a", 1.0, seconds)
 
 
+## The colour fades go to and come from (black unless changed; white for the portrait's daylight).
+func set_fade_colour(c: Color) -> void:
+	_fade.color = Color(c, _fade.color.a)
+
+
 ## Seconds left, as a small number at the top of the screen.
 func show_timer(seconds: float) -> void:
 	_timer.visible = true

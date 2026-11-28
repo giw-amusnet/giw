@@ -1,5 +1,5 @@
 extends WorldEnvironment
-## Uses `then_environment` in the past (a winter night in 1977) and the scene's own in the present.
+## Uses `then_environment` in the past (a spring day in May 2001) and the scene's own in the present (a foggy morning).
 
 @export var then_environment: Environment
 

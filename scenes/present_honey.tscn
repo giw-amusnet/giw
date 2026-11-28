@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/phone_ring/phone_ring.wav" id="5_ring"]
 [ext_resource type="PackedScene" path="res://scenes/characters/grandmother.tscn" id="6_grandma"]
 [ext_resource type="PackedScene" path="res://scenes/characters/ferryman.tscn" id="7_grandpa"]
-[ext_resource type="PackedScene" path="res://scenes/characters/daughter.tscn" id="8_girl"]
+[ext_resource type="PackedScene" path="res://scenes/characters/lily.tscn" id="8_girl"]
 [ext_resource type="Script" path="res://scripts/interactable.gd" id="9_interactable"]
 [ext_resource type="Script" path="res://scripts/walker_steps.gd" id="10_steps"]
 

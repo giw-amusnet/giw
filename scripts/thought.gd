@@ -1,6 +1,6 @@
 class_name Thought
 extends Interactable
-## Something that only gives Orin a thought when used: press E and its lines show as subtitles.
+## Something that only gives Daniel a thought when used: press E and its lines show as subtitles.
 ## Needs a HUD (scenes/hud.tscn, group "hud") in the scene.
 
 @export_multiline var lines: PackedStringArray = []
