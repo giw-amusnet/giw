@@ -1,6 +1,7 @@
 extends CharacterBody3D
 ## The player. First person in the house; third person inside memories (call set_view_mode).
-## Esc frees the mouse, click captures it again. V toggles the view in debug builds.
+## Esc opens the pause menu (the "Pause" autoload, pause_menu.gd); a click captures the mouse again if it got
+## loose. V toggles the view in debug builds.
 ## Interaction (E) is done by the Interactor under the active camera; in third person it moves to the third-person camera.
 
 enum View { FIRST_PERSON, THIRD_PERSON }
@@ -17,9 +18,6 @@ enum View { FIRST_PERSON, THIRD_PERSON }
 @export var body_scene: PackedScene
 
 const WALK_ANIM_SPEED := 1.4  # m/s the Mixamo "Walk" clip covers at normal speed (measured from planted-foot travel)
-const STEPS_WOOD := preload("res://assets/audio/footsteps/steps_wood.tres")
-const STEPS_GRASS := preload("res://assets/audio/footsteps/steps_grass.tres")
-const STEPS_CONCRETE := preload("res://assets/audio/footsteps/steps_concrete.tres")
 
 ## Metres walked between footstep sounds.
 @export var stride := 0.8
@@ -92,8 +90,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		_anim.set("parameters/interact/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)  # the Interactor does the using
 	elif event.is_action_pressed("toggle_view") and OS.is_debug_build():
 		set_view_mode(View.FIRST_PERSON if view == View.THIRD_PERSON else View.THIRD_PERSON)
-	elif event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -142,11 +138,6 @@ func _footsteps(delta: float) -> void:
 	_steps.play()
 
 
-# shortcut: surface is guessed from position (house footprint, porch, basement depth), not the floor itself; tag floors with metadata if surfaces get more varied (rugs, tiles).
+## The sound of the floor underfoot (StepSurface has the rule, shared with people walked by cutscenes).
 func _floor_sound() -> AudioStream:
-	var p := global_position
-	if p.y < -0.5:
-		return STEPS_CONCRETE  # basement
-	var in_house := absf(p.x) < 7.0 and absf(p.z) < 6.0
-	var on_porch := absf(p.x) < 1.7 and p.z > 6.0 and p.z < 8.1
-	return STEPS_WOOD if in_house or on_porch else STEPS_GRASS
+	return StepSurface.sound_at(self, global_position, [get_rid()])

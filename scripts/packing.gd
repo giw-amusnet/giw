@@ -1,10 +1,10 @@
 class_name Packing
 extends RefCounted
-## The packing rule in Senna's memory: 30 seconds to take things; what isn't taken stays behind.
+## The packing rule in Senna's memory: 60 seconds to take things; what isn't taken stays behind.
 
 signal ran_out
 
-var time_left := 30.0
+var time_left := 60.0
 var items: Array[StringName] = []
 var expired := false
 

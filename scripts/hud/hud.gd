@@ -1,16 +1,26 @@
 extends CanvasLayer
-## Everything drawn over the game: centre dot, interact prompt, subtitles, the focus effect and fades.
+## Everything drawn over the game: centre dot, interact prompt, subtitles, captions, cinematic bars,
+## the focus effect and fades. In group "hud".
+
+## Height of each cinematic bar (top and bottom), in pixels of the 1920x1080 base size.
+const BAR_HEIGHT := 118.0
 
 @onready var _dot: Control = $Dot
 @onready var _prompt: Control = $Prompt
 @onready var _subtitle: Label = $Subtitle
+@onready var _caption: Label = $Caption
+@onready var _bar_top: ColorRect = $BarTop
+@onready var _bar_bottom: ColorRect = $BarBottom
 @onready var _focus: ColorRect = $Focus
 @onready var _fade: ColorRect = $Fade
 @onready var _timer: Label = $Timer
+@onready var _objective: RichTextLabel = $Objective
 
 var _interactor: Interactor
 var _prompt_tween: Tween
 var _subtitle_tween: Tween
+var _caption_tween: Tween
+var _bar_tween: Tween
 var _fade_tween: Tween
 var _say_id := 0
 
@@ -19,6 +29,9 @@ func _ready() -> void:
 	_prompt.modulate.a = 0.0
 	_subtitle.modulate.a = 0.0
 	_timer.visible = false
+	_objective.visible = false
+	_caption.modulate.a = 0.0
+	set_letterbox(false, 0.0)
 	set_focus(0.0)
 
 
@@ -30,13 +43,17 @@ func watch(interactor: Interactor) -> void:
 
 func _process(_delta: float) -> void:
 	if _interactor and is_instance_valid(_interactor.target):
-		_prompt.progress = _interactor.target.progress
+		var t := _interactor.target
+		_prompt.progress = t.progress
+		_prompt.hold = t.mode == Interactable.Mode.HOLD  # an Interactable can change mode while looked at
+		_prompt.label = t.prompt
 
 
 func _on_target_changed(target: Interactable) -> void:
 	if target:
 		_prompt.hold = target.mode == Interactable.Mode.HOLD
 		_prompt.progress = target.progress
+		_prompt.label = target.prompt
 	_tween_prompt(1.0 if target else 0.0)
 
 
@@ -56,6 +73,20 @@ func set_cutscene(on: bool) -> void:
 		_tween_subtitle(0.0, 0.3)
 
 
+## Black bars at the top and bottom of the screen, for cutscenes. Slides them in or out.
+func set_letterbox(on: bool, seconds := 0.8) -> void:
+	var h := BAR_HEIGHT if on else 0.0
+	if _bar_tween:
+		_bar_tween.kill()
+	if seconds <= 0.0:
+		_bar_top.offset_bottom = h
+		_bar_bottom.offset_top = -h
+		return
+	_bar_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_bar_tween.tween_property(_bar_top, "offset_bottom", h, seconds)
+	_bar_tween.tween_property(_bar_bottom, "offset_top", -h, seconds)
+
+
 ## Shows the lines one after the other at the bottom of the screen. A new call replaces what's showing.
 func say(lines: PackedStringArray, seconds_per_line := 2.8) -> void:
 	_say_id += 1
@@ -63,7 +94,7 @@ func say(lines: PackedStringArray, seconds_per_line := 2.8) -> void:
 	for line in lines:
 		_subtitle.text = line
 		_tween_subtitle(1.0, 0.35)
-		await get_tree().create_timer(seconds_per_line).timeout
+		await get_tree().create_timer(seconds_per_line + line.length() * 0.02, false).timeout
 		if id != _say_id:
 			return
 		_tween_subtitle(0.0, 0.5)
@@ -77,6 +108,17 @@ func _tween_subtitle(alpha: float, seconds: float) -> void:
 		_subtitle_tween.kill()
 	_subtitle_tween = create_tween()
 	_subtitle_tween.tween_property(_subtitle, "modulate:a", alpha, seconds)
+
+
+## A place/date title low on the screen (in the bottom bar when it's showing), e.g. "Bellwash".
+func caption(text: String, seconds := 4.0) -> void:
+	_caption.text = text
+	if _caption_tween:
+		_caption_tween.kill()
+	_caption_tween = create_tween()
+	_caption_tween.tween_property(_caption, "modulate:a", 1.0, 1.5)
+	_caption_tween.tween_interval(seconds)
+	_caption_tween.tween_property(_caption, "modulate:a", 0.0, 1.5)
 
 
 ## Strength of the focus effect (sepia, dark blurred edges), 0..1.
@@ -101,17 +143,38 @@ func fade_to_black(seconds: float) -> void:
 ## Seconds left, as a small number at the top of the screen.
 func show_timer(seconds: float) -> void:
 	_timer.visible = true
-	_timer.text = str(ceili(seconds))
+	var left := ceili(seconds)
+	_timer.text = "%d:%02d" % [left / 60, left % 60]
 
 
 func hide_timer() -> void:
 	_timer.visible = false
 
 
-## Shows the key prompt without anything being looked at (a timed press in a cutscene).
-func show_prompt(on: bool) -> void:
+## Shows the key prompt without anything being looked at (a timed press in a cutscene, something near
+## enough to take). `label` goes under the key.
+func show_prompt(on: bool, label := "") -> void:
 	_prompt.hold = false
+	_prompt.progress = 0.0
+	_prompt.bar = -1.0
+	if on:
+		_prompt.label = label
 	_tween_prompt(1.0 if on else 0.0)
+
+
+## The bar under the prompt for a quick press: how much of the time is left, 0..1. Below 0 hides it.
+func set_prompt_bar(left: float) -> void:
+	_prompt.bar = left
+
+
+## A short list in the top-left corner: a title, then one line per entry; entries in `done` are struck through.
+## An empty title hides it.
+func set_objective(title: String, entries: PackedStringArray = [], done: PackedStringArray = []) -> void:
+	_objective.visible = title != ""
+	var t := "[b]%s[/b]" % title
+	for e in entries:
+		t += ("\n[color=#8d877c][s]%s[/s][/color]" % e) if e in done else ("\n%s" % e)
+	_objective.text = t
 
 
 ## Cut straight to black.

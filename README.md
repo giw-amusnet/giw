@@ -17,4 +17,4 @@ Open `project.godot` in Godot 4.7, or:
 /path/to/Godot.app/Contents/MacOS/Godot --path .
 ```
 
-Controls: WASD / arrows to walk, mouse to look, Esc frees the mouse (click to recapture).
+Controls: WASD / arrows to walk, mouse to look, E to use, Esc to pause.

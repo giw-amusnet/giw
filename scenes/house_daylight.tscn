@@ -205,9 +205,6 @@ visible = false
 visible = false
 use_collision = false
 
-[node name="DoorPanel" parent="House/Exterior" index="6"]
-visible = false
-
 [node name="Trees" parent="House/Exterior/Now" index="0" unique_id=137414358]
 visible = false
 
@@ -221,6 +218,12 @@ visible = false
 visible = false
 
 [node name="NoMistIndoors" parent="House/Exterior/Now" index="7" unique_id=632876538]
+visible = false
+
+[node name="LivingWindowDust" parent="House/Exterior/Now" index="9"]
+visible = false
+
+[node name="WindowGrime" parent="House/Exterior/Now" index="11"]
 visible = false
 
 [node name="Cobwebs" parent="House/Neglect" parent_id_path=PackedInt32Array(1891620782, 1774538553) index="0" unique_id=274537837]

@@ -18,13 +18,11 @@
 [ext_resource type="PackedScene" path="res://scenes/props/house_keys.tscn" id="16_house_keys"]
 [ext_resource type="AudioStream" path="res://assets/audio/keys/keys.ogg" id="17_keys"]
 [ext_resource type="AudioStream" path="res://assets/audio/door_locked/door_locked.ogg" id="18_door_locked"]
+[ext_resource type="AudioStream" path="res://assets/audio/paper_rustle/paper_rustle.wav" id="40_pick"]
+[ext_resource type="Script" path="res://scripts/walker_steps.gd" id="41_steps"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(0.8, 0.6, 0.6)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
-albedo_color = Color(0.9, 0.86, 0.74, 1)
-roughness = 0.9
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3"]
 size = Vector3(0.7, 0.8, 0.9)
@@ -83,6 +81,24 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -0.6, 0, 3)
 
 [node name="Leda" parent="." instance=ExtResource("9_leda_venn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 5.3)
+
+[node name="Steps" type="AudioStreamPlayer3D" parent="Player"]
+script = ExtResource("41_steps")
+volume_db = -6.0
+unit_size = 3.0
+max_polyphony = 2
+
+[node name="Steps" type="AudioStreamPlayer3D" parent="Davor"]
+script = ExtResource("41_steps")
+volume_db = -6.0
+unit_size = 3.0
+max_polyphony = 2
+
+[node name="Steps" type="AudioStreamPlayer3D" parent="Leda"]
+script = ExtResource("41_steps")
+volume_db = -6.0
+unit_size = 3.0
+max_polyphony = 2
 
 [node name="Car" type="Node3D" parent="."]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.2, -0.15, 22.3)
@@ -242,10 +258,8 @@ max_distance = 2.2
 [node name="Shape" type="CollisionShape3D" parent="Pickups/Application/Interactable"]
 shape = SubResource("BoxShape3D_3")
 
-[node name="Paper" type="CSGBox3D" parent="Pickups/Application"]
-transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, 0, 0.003, 0)
-size = Vector3(0.11, 0.006, 0.2)
-material = SubResource("StandardMaterial3D_2")
+[node name="Suitcase" parent="Pickups/Application" instance=ExtResource("15_vintage_suit")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.0001, -0.3604, 0.4595)
 
 [node name="Blanket" type="Node3D" parent="Pickups"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 3.535, -5.5)
@@ -350,6 +364,10 @@ shape = SubResource("BoxShape3D_9")
 
 [node name="Keys" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("17_keys")
+volume_db = -4.0
+
+[node name="Pick" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("40_pick")
 volume_db = -4.0
 
 [node name="Lock" type="AudioStreamPlayer" parent="Sounds"]
