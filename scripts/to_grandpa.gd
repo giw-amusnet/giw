@@ -27,7 +27,6 @@ func _on_portrait_child(node: Node) -> void:
 	(node as Thought).interacted.connect(func() -> void: node.set_deferred(&"enabled", false))
 	_portrait.use.mode = Interactable.Mode.PRESS
 	_portrait.use.prompt = "Touch Grandpa's photograph"
-	_portrait.use.max_distance = 2.8
 	_portrait.use.interacted.connect(_pull)
 	_portrait.use.enabled = true
 
