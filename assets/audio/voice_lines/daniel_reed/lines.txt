@@ -1,516 +1,644 @@
 Daniel Reed
 Search for words, a cue ID, or a filename.
 
+S00_001  s00_001_post_nobody_writes_to_me.mp3  [exported]
+  Brinport · Story_Script.md line 97 · spoken · adult inner voice
+  Post? Nobody writes to me.
+
+S00_002  s00_002_no_ones_there.mp3  [exported]
+  Brinport · Story_Script.md line 103 · conditional · adult inner voice
+  No one's there.
+
+S00_003  s00_003_bellwash_i_should_probably_drive_out_there.mp3  [exported]
+  Brinport · Story_Script.md line 111 · spoken · adult inner voice
+  Bellwash... I should probably drive out there.
+
+S00_004  s00_004_though_i_could_take_a_last_look.mp3  [exported]
+  Brinport · Story_Script.md line 115 · spoken · adult inner voice
+  Though I could take a last look around first.
+
+S00_005  s00_005_im_forgetting_something.mp3  [exported]
+  Brinport · Story_Script.md line 121 · conditional · adult inner voice
+  I'm forgetting something...
+
+S00_006  s00_006_the_car_keys_i_left_them_on.mp3  [exported]
+  Brinport · Story_Script.md line 127 · conditional · adult inner voice
+  The car keys. I left them on the table.
+
+S00_007  s00_007_rain_again_brinport_is_always_grey_in.mp3  [exported]
+  Brinport · Story_Script.md line 135 · optional · adult inner voice
+  Rain again. Brinport is always grey in November.
+
+S00_008  s00_008_or_thats_how_i_remember_it_all.mp3  [exported]
+  Brinport · Story_Script.md line 139 · optional · adult inner voice
+  Or that's how I remember it. All three of them.
+
+S00_009  s00_009_nothing_written_on_it.mp3  [exported]
+  Brinport · Story_Script.md line 145 · optional · adult inner voice
+  Nothing written on it.
+
+S00_010  s00_010_not_this_month_not_any_month_back.mp3  [exported]
+  Brinport · Story_Script.md line 149 · optional · adult inner voice
+  Not this month. Not any month back to February.
+
+S00_011  s00_011_the_first_thing_i_remember_is_this.mp3  [exported]
+  Brinport · Story_Script.md line 155 · optional · adult inner voice
+  The first thing I remember is this shirt, drying over that chair.
+
+S00_012  s00_012_a_wet_morning_in_february_nothing_before.mp3  [exported]
+  Brinport · Story_Script.md line 159 · optional · adult inner voice
+  A wet morning in February. Nothing before it.
+
+S00_013  s00_013_gone_cold.mp3  [exported]
+  Brinport · Story_Script.md line 165 · optional · adult inner voice
+  Gone cold.
+
+S00_014  s00_014_it_came_with_the_flat.mp3  [exported]
+  Brinport · Story_Script.md line 171 · optional · adult inner voice
+  It came with the flat.
+
+S00_015  s00_015_i_never_found_anything_to_put_in.mp3  [exported]
+  Brinport · Story_Script.md line 175 · optional · adult inner voice
+  I never found anything to put in it.
+
 S01_001  s01_001_the_big_one_for_the_front_i.mp3  [exported]
-  The Key · Story_Script.md line 115 · spoken · adult inner voice
+  The Key · Story_Script.md line 213 · spoken · adult inner voice
   The big one for the front. I still remember that.
 
 S01_002  s01_002_i_should_have_come_sooner.mp3  [exported]
-  The Key · Story_Script.md line 127 · spoken · adult spoken voice
+  The Key · Story_Script.md line 225 · spoken · adult spoken voice
   I should have come sooner.
 
 S01_003  s01_003_hello_are_you_here_with_someone.mp3  [exported]
-  The Key · Story_Script.md line 137 · spoken · adult spoken voice
+  The Key · Story_Script.md line 235 · spoken · adult spoken voice
   Hello? Are you here with someone?
 
 S01_005  s01_005_grandpas_coat_used_to_cover_three_of.mp3  [exported]
-  The Key · Story_Script.md line 150 · optional · inner
+  The Key · Story_Script.md line 248 · optional · inner
   Grandpa's coat used to cover three of these.
 
 S01_006  s01_006_someones_covered_his_chair.mp3  [exported]
-  The Key · Story_Script.md line 152 · optional · inner
+  The Key · Story_Script.md line 250 · optional · inner
   Someone's covered his chair.
 
 S01_007  s01_007_hello_is_anyone_out_there.mp3  [exported]
-  The Key · Story_Script.md line 154 · optional · spoken
+  The Key · Story_Script.md line 252 · optional · spoken
   Hello? Is anyone out there?
 
 S01_009  s01_009_ill_deal_with_the_papers_later.mp3  [exported]
-  The Key · Story_Script.md line 159 · repeat · inner
+  The Key · Story_Script.md line 257 · repeat · inner
   I'll deal with the papers later.
 
+S01_010  s01_010_packed_and_waiting_by_the_door_he.mp3  [exported]
+  The Key · Story_Script.md line 265 · optional · adult inner voice
+  Packed and waiting by the door. He never went anywhere.
+
+S01_011  s01_011_stopped_at_twenty_past_four.mp3  [exported]
+  The Key · Story_Script.md line 271 · optional · adult inner voice
+  Stopped at twenty past four.
+
+S01_012  s01_012_school_photos_dad_and_then_me_missing.mp3  [exported]
+  The Key · Story_Script.md line 277 · optional · adult inner voice
+  School photos. Dad, and then me, missing a tooth.
+
+S01_013  s01_013_two_cups_he_kept_setting_out_two.mp3  [exported]
+  The Key · Story_Script.md line 283 · optional · adult inner voice
+  Two cups. He kept setting out two.
+
+S01_014  s01_014_a_rocking_chair_turned_to_face_the.mp3  [exported]
+  The Key · Story_Script.md line 289 · optional · adult inner voice
+  A rocking chair, turned to face the bed.
+
+S01_015  s01_015_grandpas_reading_glasses_folded_on_a_letter.mp3  [exported]
+  The Key · Story_Script.md line 295 · optional · adult inner voice
+  Grandpa's reading glasses, folded on a letter he never finished.
+
+S01_016  s01_016_one_chair_pulled_up_to_a_cold.mp3  [exported]
+  The Key · Story_Script.md line 301 · optional · adult inner voice
+  One chair, pulled up to a cold fireplace.
+
+S01_017  s01_017_grandpas_workshop_the_tools_are_still_on.mp3  [exported]
+  The Key · Story_Script.md line 307 · optional · adult inner voice
+  Grandpa's workshop. The tools are still on their hooks.
+
+S01_018  s01_018_a_little_wooden_bird_half_carved.mp3  [exported]
+  The Key · Story_Script.md line 311 · optional · adult inner voice
+  A little wooden bird, half carved.
+
 S02_002  s02_002_do_you_know_these_people.mp3  [exported]
-  Five People · Story_Script.md line 182 · spoken · spoken
+  Five People · Story_Script.md line 334 · spoken · spoken
   Do you know these people?
 
 S02_003  s02_003_mom_always_said_i_moved_just_before.mp3  [exported]
-  Five People · Story_Script.md line 194 · spoken · inner
+  Five People · Story_Script.md line 346 · spoken · inner
   Mom always said I moved just before the shutter.
 
 S02_004  s02_004_she_was_right.mp3  [exported]
-  Five People · Story_Script.md line 200 · spoken · inner
+  Five People · Story_Script.md line 352 · spoken · inner
   She was right.
 
 S02_005  s02_005_grandma.mp3  [exported]
-  Five People · Story_Script.md line 210 · spoken · inner
+  Five People · Story_Script.md line 362 · spoken · inner
   Grandma?
 
 S02_006  s02_006_two_years_i_still_reach_for_the.mp3  [exported]
-  Five People · Story_Script.md line 217 · optional · inner
+  Five People · Story_Script.md line 369 · optional · inner
   Two years. I still reach for the phone sometimes.
 
 S02_007  s02_007_where_did_you_go.mp3  [exported]
-  Five People · Story_Script.md line 219 · optional · spoken
+  Five People · Story_Script.md line 371 · optional · spoken
   Where did you go?
 
 S02_008  s02_008_i_can_barely_see_grandma_through_the.mp3  [exported]
-  Five People · Story_Script.md line 223 · fallback · inner
+  Five People · Story_Script.md line 375 · fallback · inner
   I can barely see Grandma through the dust.
 
 S02_009  s02_009_all_five_of_us.mp3  [exported]
-  Five People · Story_Script.md line 224 · repeat · inner
+  Five People · Story_Script.md line 376 · repeat · inner
   All five of us.
 
+S02_010  s02_010_grandma_i_was_sixteen_at_her_funeral.mp3  [exported]
+  Five People · Story_Script.md line 384 · spoken · adult inner voice
+  Grandma. I was sixteen at her funeral.
+
+S02_011  s02_011_mom_and_dad_two_years_this_month.mp3  [exported]
+  Five People · Story_Script.md line 388 · spoken · adult inner voice
+  Mom and Dad. Two years this month.
+
+S02_012  s02_012_and_grandpa_on_his_own_in_here.mp3  [exported]
+  Five People · Story_Script.md line 392 · spoken · adult inner voice
+  And Grandpa, on his own in here all that time.
+
 S03_001  s03_001_these_are_my_hands_when_i_was.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 243 · spoken · adult inner voice
+  The Name on the Packet · Story_Script.md line 411 · spoken · adult inner voice
   These are my hands. When I was little.
 
 S03_002  s03_002_two_thousand_and_one_i_was_eight.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 251 · spoken · inner
+  The Name on the Packet · Story_Script.md line 419 · spoken · inner
   Two thousand and one. I was eight.
 
 S03_004  s03_004_child_grandma.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 267 · spoken · child spoken voice
+  The Name on the Packet · Story_Script.md line 435 · spoken · child spoken voice
   Grandma?
 
 S03_006  s03_006_her_voice_shes_been_gone_since_2009.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 275 · spoken · inner
+  The Name on the Packet · Story_Script.md line 443 · spoken · inner
   Her voice. She's been gone since 2009.
 
 S03_007  s03_007_child_are_you_all_right.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 279 · spoken · child spoken
+  The Name on the Packet · Story_Script.md line 447 · spoken · child spoken
   Are you all right?
 
 S03_009  s03_009_child_because_of_aunt_maggie.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 287 · spoken · child spoken
+  The Name on the Packet · Story_Script.md line 455 · spoken · child spoken
   Because of Aunt Maggie?
 
 S03_012  s03_012_child_did_she_send_you_these.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 307 · spoken · child spoken
+  The Name on the Packet · Story_Script.md line 475 · spoken · child spoken
   Did she send you these?
 
 S03_014  s03_014_child_did_she_grow_them_too.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 315 · spoken · child spoken
+  The Name on the Packet · Story_Script.md line 483 · spoken · child spoken
   Did she grow them too?
 
 S03_016  s03_016_the_same_flowers.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 339 · spoken · inner, at the cosmos spread
+  The Name on the Packet · Story_Script.md line 507 · spoken · inner, at the cosmos spread
   The same flowers.
 
 S03_018  s03_018_our_path_never_looked_that_tidy.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 346 · optional · inner
+  The Name on the Packet · Story_Script.md line 514 · optional · inner
   Our path never looked that tidy.
 
 S03_019  s03_019_grandmas_bench_is_still_under_the_window.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 348 · optional · inner
+  The Name on the Packet · Story_Script.md line 516 · optional · inner
   Grandma's bench is still under the window.
 
 S03_020  s03_020_cosmos_there_was_a_picture_of_them.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 351 · fallback · inner
+  The Name on the Packet · Story_Script.md line 519 · fallback · inner
   Cosmos. There was a picture of them in the magazine.
 
 S03_022  s03_022_im_not_ready_to_go.mp3  [exported]
-  The Name on the Packet · Story_Script.md line 353 · conditional · inner
+  The Name on the Packet · Story_Script.md line 521 · conditional · inner
   I'm not ready to go.
 
+S03_023  s03_023_12_may_2001_two_thousand_and_one.mp3  [exported]
+  The Name on the Packet · Story_Script.md line 529 · optional · adult inner voice
+  12 May 2001. Two thousand and one. I was eight.
+
 S04_001  s04_001_child_these_are_the_ones_arent_they.mp3  [exported]
-  One Pot · Story_Script.md line 372 · spoken · child spoken
+  One Pot · Story_Script.md line 548 · spoken · child spoken
   These are the ones, aren't they?
 
 S04_006  s04_006_child_does_it_go_by_the_door.mp3  [exported]
-  One Pot · Story_Script.md line 402 · spoken · child spoken
+  One Pot · Story_Script.md line 578 · spoken · child spoken
   Does it go by the door?
 
 S04_010  s04_010_the_photograph_i_need_to_look_at.mp3  [exported]
-  One Pot · Story_Script.md line 426 · spoken · inner
+  One Pot · Story_Script.md line 602 · spoken · inner
   The photograph. I need to look at it again.
 
 S05_001  s05_001_her_dress_is_green.mp3  [exported]
-  Green in the Glass · Story_Script.md line 462 · spoken · inner
+  Green in the Glass · Story_Script.md line 638 · spoken · inner
   Her dress is green.
 
 S05_002  s05_002_i_was_there.mp3  [exported]
-  Green in the Glass · Story_Script.md line 468 · spoken · inner
+  Green in the Glass · Story_Script.md line 644 · spoken · inner
   I was there.
 
 S05_003  s05_003_wait_where_did_you_get_that_flower.mp3  [exported]
-  Green in the Glass · Story_Script.md line 476 · spoken · spoken
+  Green in the Glass · Story_Script.md line 652 · spoken · spoken
   Wait. Where did you get that flower?
 
 S05_005  s05_005_there_used_to_be_nothing_here_but.mp3  [exported]
-  Green in the Glass · Story_Script.md line 489 · optional · inner
+  Green in the Glass · Story_Script.md line 665 · optional · inner
   There used to be nothing here but broken pots.
 
 S05_006  s05_006_still_shut.mp3  [exported]
-  Green in the Glass · Story_Script.md line 491 · optional · inner
+  Green in the Glass · Story_Script.md line 667 · optional · inner
   Still shut.
 
 S05_008  s05_008_only_grandma_has_changed.mp3  [exported]
-  Green in the Glass · Story_Script.md line 495 · repeat · inner
+  Green in the Glass · Story_Script.md line 671 · repeat · inner
   Only Grandma has changed.
 
+S05_009  s05_009_her_blouse_is_plum_id_forgotten_that.mp3  [exported]
+  Green in the Glass · Story_Script.md line 679 · spoken · adult inner voice
+  Her blouse is plum. I'd forgotten that.
+
+S05_010  s05_010_still_just_as_he_left_it.mp3  [exported]
+  Green in the Glass · Story_Script.md line 685 · optional · adult inner voice
+  Still just as he left it.
+
 S06_002  s06_002_grandma.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 518 · spoken · spoken
+  An Ordinary Visit · Story_Script.md line 708 · spoken · spoken
   Grandma?
 
 S06_005  s06_005_ive_missed_you.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 534 · spoken
+  An Ordinary Visit · Story_Script.md line 724 · spoken
   I've missed you.
 
 S06_007  s06_007_can_i_stay_a_while.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 548 · spoken
+  An Ordinary Visit · Story_Script.md line 738 · spoken
   Can I stay a while?
 
 S06_009  s06_009_you_kept_growing_them.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 562 · spoken
+  An Ordinary Visit · Story_Script.md line 752 · spoken
   You kept growing them.
 
 S06_011  s06_011_did_it_help.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 570 · spoken
+  An Ordinary Visit · Story_Script.md line 760 · spoken
   Did it help?
 
 S06_014  s06_014_i_remember_her_sending_the_seeds.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 584 · spoken
+  An Ordinary Visit · Story_Script.md line 774 · spoken
   I remember her sending the seeds.
 
 S06_017  s06_017_grandpa_used_to_ask_if_i_wanted.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 604 · spoken · inner
+  An Ordinary Visit · Story_Script.md line 794 · spoken · inner
   Grandpa used to ask if I wanted to help in the workshop. I always had somewhere else to be.
 
 S06_019  s06_019_the_photograph_wasnt_finished_changing.mp3  [exported]
-  An Ordinary Visit · Story_Script.md line 616 · fallback · inner
+  An Ordinary Visit · Story_Script.md line 806 · fallback · inner
   The photograph wasn't finished changing.
 
+S06_021  s06_021_grandpas_still_grey.mp3  [exported]
+  An Ordinary Visit · Story_Script.md line 815 · spoken · adult inner voice
+  Grandpa's still grey.
+
+S06_022  s06_022_the_photograph_isnt_finished_changing.mp3  [exported]
+  An Ordinary Visit · Story_Script.md line 819 · spoken · adult inner voice
+  The photograph isn't finished changing.
+
 S07_001  s07_001_she_kept_planting.mp3  [exported]
-  The Wooden Bird · Story_Script.md line 636 · spoken · adult inner voice
+  The Wooden Bird · Story_Script.md line 838 · spoken · adult inner voice
   She kept planting.
 
 S07_002  s07_002_child_grandpa.mp3  [exported]
-  The Wooden Bird · Story_Script.md line 642 · spoken · child spoken voice
+  The Wooden Bird · Story_Script.md line 844 · spoken · child spoken voice
   Grandpa?
 
 S07_004  s07_004_only_a_few_weeks_after_the_flowers.mp3  [exported]
-  The Wooden Bird · Story_Script.md line 656 · spoken · adult inner voice
+  The Wooden Bird · Story_Script.md line 858 · spoken · adult inner voice
   Only a few weeks after the flowers.
 
 S07_005  s07_005_he_made_this_for_me_i_remember.mp3  [exported]
-  The Wooden Bird · Story_Script.md line 666 · spoken · adult inner voice
+  The Wooden Bird · Story_Script.md line 868 · spoken · adult inner voice
   He made this for me. I remember the broken wing.
 
 S07_006  s07_006_child_did_you_make_this.mp3  [exported]
-  The Wooden Bird · Story_Script.md line 674 · spoken · child spoken voice
+  The Wooden Bird · Story_Script.md line 876 · spoken · child spoken voice
   Did you make this?
 
 S07_008  s07_008_child_can_you_fix_it.mp3  [exported]
-  The Wooden Bird · Story_Script.md line 682 · spoken · child spoken voice
+  The Wooden Bird · Story_Script.md line 884 · spoken · child spoken voice
   Can you fix it?
 
 S07_010  s07_010_child_could_you_show_me.mp3  [exported]
-  The Wooden Bird · Story_Script.md line 690 · spoken · child spoken voice
+  The Wooden Bird · Story_Script.md line 892 · spoken · child spoken voice
   Could you show me?
 
 S07_012  s07_012_child_yes.mp3  [exported]
-  The Wooden Bird · Story_Script.md line 700 · spoken · child spoken voice
+  The Wooden Bird · Story_Script.md line 902 · spoken · child spoken voice
   Yes.
 
 S07_014  s07_014_child_even_if_its_your_mess.mp3  [exported]
-  The Wooden Bird · Story_Script.md line 708 · spoken · child spoken voice
+  The Wooden Bird · Story_Script.md line 910 · spoken · child spoken voice
   Even if it's your mess?
 
 S07_018  s07_018_child_we_fixed_it.mp3  [exported]
-  The Wooden Bird · Story_Script.md line 736 · spoken · child spoken voice
+  The Wooden Bird · Story_Script.md line 938 · spoken · child spoken voice
   We fixed it.
 
 S07_020  s07_020_i_remember_this_bench_i_dont_remember.mp3  [exported]
-  The Wooden Bird · Story_Script.md line 744 · spoken · adult inner voice
+  The Wooden Bird · Story_Script.md line 946 · spoken · adult inner voice
   I remember this bench. I don't remember standing beside him.
 
 S07_027  s07_027_theres_something_i_can_do_with_him.mp3  [exported]
-  The Wooden Bird · Story_Script.md line 786 · conditional · adult inner voice
+  The Wooden Bird · Story_Script.md line 988 · conditional · adult inner voice
   There's something I can do with him first.
 
 S08_020  s08_020_child_she_can_paint_the_wings.mp3  [exported]
-  Someone to Hold the Other End · Story_Script.md line 899 · spoken · child spoken voice
+  Someone to Hold the Other End · Story_Script.md line 1101 · spoken · child spoken voice
   She can paint the wings.
 
 S08_026  s08_026_child_can_we_make_something_else.mp3  [exported]
-  Someone to Hold the Other End · Story_Script.md line 925 · spoken · child spoken voice
+  Someone to Hold the Other End · Story_Script.md line 1127 · spoken · child spoken voice
   Can we make something else?
 
 S08_028  s08_028_tomorrow_he_had_something_planned_for_tomorrow.mp3  [exported]
-  Someone to Hold the Other End · Story_Script.md line 941 · spoken · adult inner voice
+  Someone to Hold the Other End · Story_Script.md line 1143 · spoken · adult inner voice
   Tomorrow. He had something planned for tomorrow.
 
 S08_031  s08_031_theyre_still_waiting_for_me_at_the.mp3  [exported]
-  Someone to Hold the Other End · Story_Script.md line 963 · conditional · adult inner voice
+  Someone to Hold the Other End · Story_Script.md line 1165 · conditional · adult inner voice
   They're still waiting for me at the bench.
 
 S09_001  s09_001_grandpa_too.mp3  [exported]
-  Honey · Story_Script.md line 982 · spoken · adult inner voice
+  Honey · Story_Script.md line 1184 · spoken · adult inner voice
   Grandpa, too.
 
 S09_002  s09_002_i_dont_remember_a_wedding.mp3  [exported]
-  Honey · Story_Script.md line 990 · spoken · adult inner voice
+  Honey · Story_Script.md line 1192 · spoken · adult inner voice
   I don't remember a wedding.
 
 S09_003  s09_003_hello.mp3  [exported]
-  Honey · Story_Script.md line 1002 · spoken · adult spoken voice
+  Honey · Story_Script.md line 1204 · spoken · adult spoken voice
   Hello?
 
 S09_005  s09_005_im_sorrywho_is_this.mp3  [exported]
-  Honey · Story_Script.md line 1010 · spoken · adult spoken voice
+  Honey · Story_Script.md line 1212 · spoken · adult spoken voice
   I'm sorry—who is this?
 
 S09_007  s09_007_audrey.mp3  [exported]
-  Honey · Story_Script.md line 1018 · spoken · adult spoken voice
+  Honey · Story_Script.md line 1220 · spoken · adult spoken voice
   Audrey.
 
 S09_009  s09_009_i_am_i_found_some_old_things.mp3  [exported]
-  Honey · Story_Script.md line 1026 · spoken · adult spoken voice
+  Honey · Story_Script.md line 1228 · spoken · adult spoken voice
   I am. I found some old things. I'm a bit lost in my head.
 
 S09_011  s09_011_lilys_there_with_you.mp3  [exported]
-  Honey · Story_Script.md line 1034 · spoken · adult spoken voice
+  Honey · Story_Script.md line 1236 · spoken · adult spoken voice
   Lily's there with you?
 
 S09_015  s09_015_i_can_hear_her.mp3  [exported]
-  Honey · Story_Script.md line 1050 · spoken · adult spoken voice
+  Honey · Story_Script.md line 1252 · spoken · adult spoken voice
   I can hear her.
 
 S09_017  s09_017_tell_her_id_like_that.mp3  [exported]
-  Honey · Story_Script.md line 1058 · spoken · adult spoken voice
+  Honey · Story_Script.md line 1260 · spoken · adult spoken voice
   Tell her I'd like that.
 
 S09_019  s09_019_yes_please.mp3  [exported]
-  Honey · Story_Script.md line 1066 · spoken · adult spoken voice
+  Honey · Story_Script.md line 1268 · spoken · adult spoken voice
   Yes. Please.
 
 S09_021  s09_021_i_will.mp3  [exported]
-  Honey · Story_Script.md line 1074 · spoken · adult spoken voice
+  Honey · Story_Script.md line 1276 · spoken · adult spoken voice
   I will.
 
 S09_022  s09_022_a_wife_a_daughter_lives_i_havent.mp3  [exported]
-  Honey · Story_Script.md line 1080 · spoken · adult inner voice
+  Honey · Story_Script.md line 1282 · spoken · adult inner voice
   A wife. A daughter. Lives I haven't lived.
 
 S09_023  s09_023_he_was_expecting_a_visit_this_is.mp3  [exported]
-  Honey · Story_Script.md line 1111 · spoken · adult inner voice, after closing
+  Honey · Story_Script.md line 1313 · spoken · adult inner voice, after closing
   He was expecting a visit. This is still their house.
 
 S09_024  s09_024_the_same_dent_in_the_beak_the.mp3  [exported]
-  Honey · Story_Script.md line 1117 · spoken · adult inner voice
+  Honey · Story_Script.md line 1319 · spoken · adult inner voice
   The same dent in the beak. The wing we repaired.
 
 S10_001  s10_001_grandpa.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1156 · spoken · adult spoken voice
+  You Didn't Tell Us · Story_Script.md line 1358 · spoken · adult spoken voice
   Grandpa.
 
 S10_003  s10_003_i_thought.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1164 · spoken · adult spoken voice
+  You Didn't Tell Us · Story_Script.md line 1366 · spoken · adult spoken voice
   I thought…
 
 S10_005  s10_005_can_i_hug_you.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1172 · spoken · adult spoken voice
+  You Didn't Tell Us · Story_Script.md line 1374 · spoken · adult spoken voice
   Can I hug you?
 
 S10_008  s10_008_you_too.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1186 · spoken · adult spoken voice
+  You Didn't Tell Us · Story_Script.md line 1388 · spoken · adult spoken voice
   You too.
 
 S10_011  s10_011_you_fixed_the_house.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1200 · spoken · adult spoken voice
+  You Didn't Tell Us · Story_Script.md line 1402 · spoken · adult spoken voice
   You fixed the house.
 
 S10_013  s10_013_henry_mercer.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1208 · spoken · adult spoken voice
+  You Didn't Tell Us · Story_Script.md line 1410 · spoken · adult spoken voice
   Henry Mercer?
 
 S10_015  s10_015_audrey_is_henrys_granddaughter.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1216 · spoken · adult spoken voice
+  You Didn't Tell Us · Story_Script.md line 1418 · spoken · adult spoken voice
   Audrey is Henry's granddaughter.
 
 S10_018  s10_018_id_like_to_see_them.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1228 · spoken · adult spoken voice
+  You Didn't Tell Us · Story_Script.md line 1430 · spoken · adult spoken voice
   I'd like to see them.
 
 S10_023  s10_023_lily.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1256 · spoken · adult spoken voice
+  You Didn't Tell Us · Story_Script.md line 1458 · spoken · adult spoken voice
   Lily?
 
 S10_025  s10_025_audrey_said_she_was_at_home_i.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1264 · spoken · adult inner voice
+  You Didn't Tell Us · Story_Script.md line 1466 · spoken · adult inner voice
   Audrey said she was at home. I heard her.
 
 S10_026  s10_026_lilywait.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1270 · spoken · adult spoken voice
+  You Didn't Tell Us · Story_Script.md line 1472 · spoken · adult spoken voice
   Lily—wait.
 
 S10_028  s10_028_lily.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1286 · spoken · adult spoken voice
+  You Didn't Tell Us · Story_Script.md line 1488 · spoken · adult spoken voice
   Lily?
 
 S10_029  s10_029_mom_dad.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1292 · spoken · adult inner voice
+  You Didn't Tell Us · Story_Script.md line 1494 · spoken · adult inner voice
   Mom. Dad.
 
 S10_032  s10_032_i_heard_grandpa_outside_i_need_to.mp3  [exported]
-  You Didn't Tell Us · Story_Script.md line 1316 · conditional · adult inner voice
+  You Didn't Tell Us · Story_Script.md line 1518 · conditional · adult inner voice
   I heard Grandpa outside. I need to see him.
 
 S11_008  s11_008_i_used_to_count_the_quiet_seconds.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1365 · spoken · adult inner voice
+  Upstairs Voices · Story_Script.md line 1567 · spoken · adult inner voice
   I used to count the quiet seconds. Wait to see if it was over.
 
 S11_009  s11_009_they_were_arguing_when_they_left_the.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1371 · spoken · inner
+  Upstairs Voices · Story_Script.md line 1573 · spoken · inner
   They were arguing when they left the day of the crash. Seventeenth of November. Two years ago.
 
 S11_010  s11_010_i_cant_know_what_changes_that_but.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1377 · spoken · inner
+  Upstairs Voices · Story_Script.md line 1579 · spoken · inner
   I can't know what changes that. But I can do something here.
 
 S11_011  s11_011_child_grandma_can_i_have_one_of_these.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1389 · spoken · child spoken voice
+  Upstairs Voices · Story_Script.md line 1591 · spoken · child spoken voice
   Grandma, can I have one of these?
 
 S11_013  s11_013_child_mom.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1397 · spoken · child
+  Upstairs Voices · Story_Script.md line 1599 · spoken · child
   Mom.
 
 S11_016  s11_016_child_they_have.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1415 · spoken · child
+  Upstairs Voices · Story_Script.md line 1617 · spoken · child
   They have.
 
 S11_017  s11_017_i_wouldnt_have_had_this_to_give.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1419 · spoken · inner
+  Upstairs Voices · Story_Script.md line 1621 · spoken · inner
   I wouldn't have had this to give her.
 
 S11_018  s11_018_august_the_gardens_had_a_summer.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1424 · optional · inner
+  Upstairs Voices · Story_Script.md line 1626 · optional · inner
   August. The garden's had a summer.
 
 S11_019  s11_019_ill_give_them_a_minute.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1427 · optional · inner
+  Upstairs Voices · Story_Script.md line 1629 · optional · inner
   I'll give them a minute.
 
 S11_020  s11_020_grandma_might_let_me_take_one_of.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1430 · fallback · inner
+  Upstairs Voices · Story_Script.md line 1632 · fallback · inner
   Grandma might let me take one of her flowers.
 
 S12_001  s12_001_something_to_make_her_smile.mp3  [exported]
-  Mrs. Wife · Story_Script.md line 1452 · spoken · inner
+  Mrs. Wife · Story_Script.md line 1654 · spoken · inner
   Something to make her smile.
 
 S12_002  s12_002_thats_probably_enough_pretending_to_be_dad.mp3  [exported]
-  Mrs. Wife · Story_Script.md line 1464 · spoken · inner
+  Mrs. Wife · Story_Script.md line 1666 · spoken · inner
   That's probably enough pretending to be Dad.
 
 S12_003  s12_003_shell_know_it_was_me.mp3  [exported]
-  Mrs. Wife · Story_Script.md line 1476 · spoken · inner
+  Mrs. Wife · Story_Script.md line 1678 · spoken · inner
   She'll know it was me.
 
 S12_004  s12_004_maybe_thats_all_right.mp3  [exported]
-  Mrs. Wife · Story_Script.md line 1482 · spoken · inner
+  Mrs. Wife · Story_Script.md line 1684 · spoken · inner
   Maybe that's all right.
 
 S12_006  s12_006_definitely_my_handwriting.mp3  [exported]
-  Mrs. Wife · Story_Script.md line 1505 · optional · inner
+  Mrs. Wife · Story_Script.md line 1707 · optional · inner
   Definitely my handwriting.
 
 S12_007  s12_007_i_used_about_three_pages_of_this.mp3  [exported]
-  Mrs. Wife · Story_Script.md line 1507 · optional · inner
+  Mrs. Wife · Story_Script.md line 1709 · optional · inner
   I used about three pages of this. Mostly drawings.
 
 S12_008  s12_008_she_keeps_her_book_beside_the_bed.mp3  [exported]
-  Mrs. Wife · Story_Script.md line 1510 · fallback · inner
+  Mrs. Wife · Story_Script.md line 1712 · fallback · inner
   She keeps her book beside the bed. She'll see it there.
 
 S12_009  s12_009_i_want_to_see_her_in_the.mp3  [exported]
-  Mrs. Wife · Story_Script.md line 1511 · conditional · inner
+  Mrs. Wife · Story_Script.md line 1713 · conditional · inner
   I want to see her in the morning.
 
 S13_001  s13_001_no_shouting.mp3  [exported]
-  The Cake · Story_Script.md line 1531 · spoken · inner
+  The Cake · Story_Script.md line 1733 · spoken · inner
   No shouting.
 
 S13_003  s13_003_child_mom_can_we_make_a_cake.mp3  [exported]
-  The Cake · Story_Script.md line 1543 · spoken · child
+  The Cake · Story_Script.md line 1745 · spoken · child
   Mom, can we make a cake?
 
 S13_005  s13_005_child_together_for_when_dad_gets_home.mp3  [exported]
-  The Cake · Story_Script.md line 1551 · spoken · child
+  The Cake · Story_Script.md line 1753 · spoken · child
   Together. For when Dad gets home.
 
 S13_009  s13_009_child_maybe.mp3  [exported]
-  The Cake · Story_Script.md line 1577 · spoken · child
+  The Cake · Story_Script.md line 1779 · spoken · child
   Maybe.
 
 S13_011  s13_011_child_i_thought_you_might_like_it.mp3  [exported]
-  The Cake · Story_Script.md line 1587 · spoken · child
+  The Cake · Story_Script.md line 1789 · spoken · child
   I thought you might like it.
 
 S13_013  s13_013_child_are_you_still_angry_with_dad.mp3  [exported]
-  The Cake · Story_Script.md line 1601 · spoken · child
+  The Cake · Story_Script.md line 1803 · spoken · child
   Are you still angry with Dad?
 
 S13_015  s13_015_child_i_just_wanted_you_to_stop.mp3  [exported]
-  The Cake · Story_Script.md line 1611 · spoken · child
+  The Cake · Story_Script.md line 1813 · spoken · child
   I just wanted you to stop.
 
 S13_017  s13_017_child_can_we_still_have_cake.mp3  [exported]
-  The Cake · Story_Script.md line 1623 · spoken · child
+  The Cake · Story_Script.md line 1825 · spoken · child
   Can we still have cake?
 
 S13_020  s13_020_child_thats_the_design.mp3  [exported]
-  The Cake · Story_Script.md line 1643 · spoken · child
+  The Cake · Story_Script.md line 1845 · spoken · child
   That's the design.
 
 S13_022  s13_022_she_kept_it.mp3  [exported]
-  The Cake · Story_Script.md line 1661 · optional · inner
+  The Cake · Story_Script.md line 1863 · optional · inner
   She kept it.
 
 S14_002  s14_002_child_dad_mom_made_you_a_cake.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1690 · spoken · child, excited
+  A Chair at the Table · Story_Script.md line 1892 · spoken · child, excited
   Dad! Mom made you a cake!
 
 S14_006  s14_006_child_i_did_the_design.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1708 · spoken · child
+  A Chair at the Table · Story_Script.md line 1910 · spoken · child
   I did the design.
 
 S14_016  s14_016_child_can_we_all_sit_here.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1760 · spoken · child
+  A Chair at the Table · Story_Script.md line 1962 · spoken · child
   Can we all sit here?
 
 S14_018  s14_018_dads_coat_still_smells_the_same.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1774 · spoken · adult inner voice
+  A Chair at the Table · Story_Script.md line 1976 · spoken · adult inner voice
   Dad's coat still smells the same.
 
 S14_019  s14_019_id_forgotten_that.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1780 · spoken · inner
+  A Chair at the Table · Story_Script.md line 1982 · spoken · inner
   I'd forgotten that.
 
 S14_021  s14_021_child_the_big_one.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1792 · spoken · child
+  A Chair at the Table · Story_Script.md line 1994 · spoken · child
   The big one.
 
 S14_023  s14_023_i_want_to_remember_this_one.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1803 · optional · inner
+  A Chair at the Table · Story_Script.md line 2005 · optional · inner
   I want to remember this one.
 
 S14_024  s14_024_theres_paper_upstairs_and_something_i_want.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1807 · fallback · inner
+  A Chair at the Table · Story_Script.md line 2009 · fallback · inner
   There's paper upstairs. And something I want that boy to know.
 
 S15_001  s15_001_i_spent_years_thinking_computers_were_for.mp3  [exported]
-  To the Boy I Used to Be · Story_Script.md line 1829 · spoken · inner
+  To the Boy I Used to Be · Story_Script.md line 2031 · spoken · inner
   I spent years thinking computers were for people cleverer than me.
 
 S15_002  s15_002_maybe_we_can_start_a_little_earlier.mp3  [exported]
-  To the Boy I Used to Be · Story_Script.md line 1835 · spoken · inner
+  To the Boy I Used to Be · Story_Script.md line 2037 · spoken · inner
   Maybe we can start a little earlier.
 
 S15_003  s15_003_to_the_boy_i_used_to_be.mp3  [exported]
-  To the Boy I Used to Be · Story_Script.md line 1859 · optional_voiceover · adult inner voice
+  To the Boy I Used to Be · Story_Script.md line 2061 · optional_voiceover · adult inner voice
   To the boy I used to be,
 
   Please keep a diary.
@@ -535,89 +663,89 @@ S15_003  s15_003_to_the_boy_i_used_to_be.mp3  [exported]
   You, a little older.
 
 S15_004  s15_004_i_hope_you_write_back.mp3  [exported]
-  To the Boy I Used to Be · Story_Script.md line 1892 · spoken · inner
+  To the Boy I Used to Be · Story_Script.md line 2094 · spoken · inner
   I hope you write back.
 
 S15_005  s15_005_i_was_always_making_things_i_just.mp3  [exported]
-  To the Boy I Used to Be · Story_Script.md line 1905 · optional · inner
+  To the Boy I Used to Be · Story_Script.md line 2107 · optional · inner
   I was always making things. I just didn't know what to call it.
 
 S15_006  s15_006_if_i_want_him_to_find_this.mp3  [exported]
-  To the Boy I Used to Be · Story_Script.md line 1908 · fallback · inner
+  To the Boy I Used to Be · Story_Script.md line 2110 · fallback · inner
   If I want him to find this, it needs to stay here.
 
 S15_007  s15_007_one_more_thing_for_me.mp3  [exported]
-  To the Boy I Used to Be · Story_Script.md line 1909 · conditional · inner
+  To the Boy I Used to Be · Story_Script.md line 2111 · conditional · inner
   One more thing. For me.
 
 S16_004  s16_004_mom.mp3  [exported]
-  Downstairs · Story_Script.md line 1945 · spoken · spoken, almost a whisper
+  Downstairs · Story_Script.md line 2147 · spoken · spoken, almost a whisper
   Mom?
 
 S16_008  s16_008_just_give_me_a_second.mp3  [exported]
-  Downstairs · Story_Script.md line 1973 · spoken
+  Downstairs · Story_Script.md line 2175 · spoken
   Just give me a second.
 
 S16_011  s16_011_thank_you.mp3  [exported]
-  Downstairs · Story_Script.md line 1989 · spoken
+  Downstairs · Story_Script.md line 2191 · spoken
   Thank you.
 
 S16_012  s16_012_i_dont_remember_that_day_i_want.mp3  [exported]
-  Downstairs · Story_Script.md line 1994 · optional · inner
+  Downstairs · Story_Script.md line 2196 · optional · inner
   I don't remember that day. I want to hear about it.
 
 S17_003  s17_003_there_you_are.mp3  [exported]
-  The Girl at the Door · Story_Script.md line 2029 · spoken
+  The Girl at the Door · Story_Script.md line 2231 · spoken
   There you are.
 
 S17_005  s17_005_have_you_been_here_today_before_now.mp3  [exported]
-  The Girl at the Door · Story_Script.md line 2037 · spoken
+  The Girl at the Door · Story_Script.md line 2239 · spoken
   Have you been here today? Before now?
 
 S17_008  s17_008_same_ribbon_same_voice.mp3  [exported]
-  The Girl at the Door · Story_Script.md line 2051 · spoken · inner
+  The Girl at the Door · Story_Script.md line 2253 · spoken · inner
   Same ribbon. Same voice.
 
 S17_010  s17_010_i_think_so_theres_a_lot_i.mp3  [exported]
-  The Girl at the Door · Story_Script.md line 2061 · spoken
+  The Girl at the Door · Story_Script.md line 2263 · spoken
   I think so. There's a lot I want to catch up on.
 
 S18_002  s18_002_i_kept_all_of_these.mp3  [exported]
-  The Life in the Notebooks · Story_Script.md line 2108 · spoken
+  The Life in the Notebooks · Story_Script.md line 2310 · spoken
   I kept all of these?
 
 S18_005  s18_005_he_did_he_wrote_it_down.mp3  [exported]
-  The Life in the Notebooks · Story_Script.md line 2126 · spoken · inner
+  The Life in the Notebooks · Story_Script.md line 2328 · spoken · inner
   He did. He wrote it down.
 
 S18_006  s18_006_the_seventeenth.mp3  [exported]
-  The Life in the Notebooks · Story_Script.md line 2218 · spoken · inner
+  The Life in the Notebooks · Story_Script.md line 2420 · spoken · inner
   The seventeenth.
 
 S18_007  s18_007_theres_a_next_day.mp3  [exported]
-  The Life in the Notebooks · Story_Script.md line 2236 · spoken · inner
+  The Life in the Notebooks · Story_Script.md line 2438 · spoken · inner
   There's a next day.
 
 S18_009  s18_009_more_than_i_thought.mp3  [exported]
-  The Life in the Notebooks · Story_Script.md line 2250 · spoken
+  The Life in the Notebooks · Story_Script.md line 2452 · spoken
   More than I thought.
 
 S18_013  s18_013_i_started_with_a_house_of_course.mp3  [exported]
-  The Life in the Notebooks · Story_Script.md line 2273 · optional · inner
+  The Life in the Notebooks · Story_Script.md line 2475 · optional · inner
   I started with a house. Of course I did.
 
 S19_002  s01_002_i_should_have_come_sooner.mp3  [exported]
-  This Way · Story_Script.md line 2306 · replay · original arrival audio
+  This Way · Story_Script.md line 2508 · replay · original arrival audio
   I should have come sooner.
 
 S19_004  s19_004_i_didnt_know_you_were_here_yet.mp3  [exported]
-  This Way · Story_Script.md line 2314 · spoken
+  This Way · Story_Script.md line 2516 · spoken
   I didn't know you were here yet.
 
 S19_007  s19_007_he_did.mp3  [exported]
-  This Way · Story_Script.md line 2334 · spoken
+  This Way · Story_Script.md line 2536 · spoken
   He did.
 
 S19_012  s19_012_yes_im_coming.mp3  [exported]
-  This Way · Story_Script.md line 2362 · spoken
+  This Way · Story_Script.md line 2564 · spoken
   Yes. I'm coming.

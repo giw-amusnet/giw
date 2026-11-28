@@ -2,77 +2,77 @@ Thomas Reed
 Search for words, a cue ID, or a filename.
 
 S11_002  s11_002_the_job_wasnt_finished.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1339 · spoken
+  Upstairs Voices · Story_Script.md line 1541 · spoken
   The job wasn't finished.
 
 S11_004  s11_004_and_tell_you_what_that_i_was.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1347 · spoken
+  Upstairs Voices · Story_Script.md line 1549 · spoken
   And tell you what? That I was late again?
 
 S11_006  s11_006_claire_im_tired.mp3  [exported]
-  Upstairs Voices · Story_Script.md line 1355 · spoken
+  Upstairs Voices · Story_Script.md line 1557 · spoken
   Claire, I'm tired.
 
 S14_001  s14_001_hello.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1682 · spoken · from the doorway
+  A Chair at the Table · Story_Script.md line 1884 · spoken · from the doorway
   Hello?
 
 S14_003  s14_003_did_she_now.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1696 · spoken
+  A Chair at the Table · Story_Script.md line 1898 · spoken
   Did she now?
 
 S14_005  s14_005_important_help.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1704 · spoken · to Daniel
+  A Chair at the Table · Story_Script.md line 1906 · spoken · to Daniel
   Important help?
 
 S14_007  s14_007_i_can_see_that.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1714 · spoken
+  A Chair at the Table · Story_Script.md line 1916 · spoken
   I can see that.
 
 S14_008  s14_008_i_was_unfair_to_you_last_night.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1722 · spoken · to Claire
+  A Chair at the Table · Story_Script.md line 1924 · spoken · to Claire
   I was unfair to you last night.
 
 S14_009  s14_009_you_asked_for_a_phone_call_i.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1728 · spoken
+  A Chair at the Table · Story_Script.md line 1930 · spoken
   You asked for a phone call. I acted like you'd given me another job.
 
 S14_011  s14_011_ill_call_even_if_all_i_can.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1736 · spoken
+  A Chair at the Table · Story_Script.md line 1938 · spoken
   I'll call. Even if all I can say is that I'm late.
 
 S14_013  s14_013_after_dinner_just_us_i_wont_find.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1744 · spoken
+  A Chair at the Table · Story_Script.md line 1946 · spoken
   After dinner? Just us. I won't find something urgent to do in the shed.
 
 S14_015  s14_015_im_sorry_we_upset_you_danny.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1756 · spoken
+  A Chair at the Table · Story_Script.md line 1958 · spoken
   I'm sorry we upset you, Danny.
 
 S14_017  s14_017_yes_we_can.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1764 · spoken
+  A Chair at the Table · Story_Script.md line 1966 · spoken
   Yes. We can.
 
 S14_022  s14_022_excellent_design_decision.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1796 · spoken
+  A Chair at the Table · Story_Script.md line 1998 · spoken
   Excellent design decision.
 
 S14_025  s14_025_leave_me_a_bit_of_that_corner.mp3  [exported]
-  A Chair at the Table · Story_Script.md line 1808 · repeat
+  A Chair at the Table · Story_Script.md line 2010 · repeat
   Leave me a bit of that corner, will you?
 
 S16_002  s16_002_beside_the_plates.mp3  [exported]
-  Downstairs · Story_Script.md line 1937 · spoken · offscreen
+  Downstairs · Story_Script.md line 2139 · spoken · offscreen
   Beside the plates.
 
 S16_006  s16_006_everything_all_right.mp3  [exported]
-  Downstairs · Story_Script.md line 1961 · spoken
+  Downstairs · Story_Script.md line 2163 · spoken
   Everything all right?
 
 S16_009  s16_009_take_your_time.mp3  [exported]
-  Downstairs · Story_Script.md line 1977 · spoken
+  Downstairs · Story_Script.md line 2179 · spoken
   Take your time.
 
 S16_014  s16_014_well_be_here.mp3  [exported]
-  Downstairs · Story_Script.md line 1998 · repeat
+  Downstairs · Story_Script.md line 2200 · repeat
   We'll be here.

@@ -41,16 +41,18 @@ func has_voice(text: String) -> bool:
 
 ## Starts the clip for a line, on the audio bus `bus`; returns its length in seconds, 0 if there is none.
 func speak(text: String, bus := &"Master") -> float:
-	var takes := _takes(text)
-	if takes.is_empty():
+	var clip := _take_clip(text)
+	if not clip:
 		push_warning("No voice line for: " + text)
 		return 0.0
-	_voice.stream = load(takes[0])
+	_voice.stream = clip
 	_voice.bus = bus
-	if takes.size() > 1:
-		takes.pop_front()  # the next time it's said, the next take; the last one repeats
 	_voice.play()
-	return _voice.stream.get_length()
+	return clip.get_length()
+
+
+func thoughts(lines: PackedStringArray, seconds_per_line := 2.8) -> void:
+	await hud.say(lines, seconds_per_line, false, _take_clip)
 
 
 ## One line: spoken, shown, and waited for. "" is a beat of silence.
@@ -91,6 +93,16 @@ func _hold(seconds: float) -> void:
 ## A line in passing (a thought, a hint): spoken and shown, not waited for.
 func say(text: String) -> void:
 	hud.say([text], maxf(2.8, speak(text) + TAIL))
+
+
+func _take_clip(text: String) -> AudioStream:
+	var takes := _takes(text)
+	if takes.is_empty():
+		return null
+	var clip := load(takes[0]) as AudioStream
+	if takes.size() > 1:
+		takes.pop_front()  # the next time it's said, the next take; the last one repeats
+	return clip
 
 
 func _takes(text: String) -> Array:

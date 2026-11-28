@@ -4,7 +4,7 @@
 **Format:** 3D narrative adventure, first person.  
 **Draft date:** 28 November 2026.  
 **Companion story document:** `No_Beginning_Story_Outline.md`.  
-**Scope of this script:** Nineteen linear scenes, including every required interaction, exact spoken line, inner monologue, readable story prop, objective, transition, and a small set of optional reactions.
+**Scope of this script:** Twenty linear scenes, including every required interaction, exact spoken line, inner monologue, readable story prop, objective, transition, and a small set of optional reactions.
 
 ## Reading and performance conventions
 
@@ -48,6 +48,7 @@ The same house layout persists throughout: central entrance hall; portrait room 
 
 | Scene | Time / world state | Main player action |
 | --- | --- | --- |
+| S00 — Brinport | 24 November 2026, original present | Read the letter, find the car keys, and drive to Bellwash. |
 | S01 — The Key | Original present, 2026 | Read the notice, unlock the house, follow the girl. |
 | S02 — Five People | Original present | Examine and touch the portrait. |
 | S03 — The Name on the Packet | 12 May 2001 | Hear Eleanor, discover Maggie's flowers, open the magazine. |
@@ -75,6 +76,103 @@ The original notice concerns Arthur's estate. Eleanor alone returns after the fi
 Daniel keeps his original memories and the memories of the visits. He does not automatically remember the revised decades. The child continues his life after each visit and eventually reads the letter left in his drawer.
 
 The guide is an echo of the living Lily projected from the ending through the portrait. Others can see her. The real Lily remains at home during Audrey's phone call. At the ending, the real child stays beside Daniel while her reflected counterpart goes into the earlier house. That staging supplies the answer; the dialogue does not need a lecture about time travel.
+
+---
+
+## S00 — Brinport
+
+**Where:** Daniel's rented flat in Brinport.
+**When/world state:** 24 November 2026, before he drives to Bellwash.
+**Present characters:** Daniel, 33.
+**Objective:** Read the inheritance letter, find the car keys, and leave for Bellwash.
+
+### Playable beats
+
+[An envelope slides under the door while Daniel sits at his kitchen table. He can look around the flat before leaving.]
+
+**The envelope arrives.**
+
+**DANIEL — adult inner voice:**
+
+Post? Nobody writes to me.
+
+**The front door before reading the letter.**
+
+**DANIEL — adult inner voice:**
+
+No one's there.
+
+**After reading the letter.**
+
+[Daniel first thinks about the front-door key, using the recorded line from S01_001.]
+
+**DANIEL — adult inner voice:**
+
+Bellwash... I should probably drive out there.
+
+**DANIEL — adult inner voice:**
+
+Though I could take a last look around first.
+
+**The first attempt to leave without the car keys.**
+
+**DANIEL — adult inner voice:**
+
+I'm forgetting something...
+
+**Another attempt to leave without the car keys.**
+
+**DANIEL — adult inner voice:**
+
+The car keys. I left them on the table.
+
+### Optional inspections
+
+**The flat's window.**
+
+**DANIEL — adult inner voice:**
+
+Rain again. Brinport is always grey in November.
+
+**DANIEL — adult inner voice:**
+
+Or that's how I remember it. All three of them.
+
+**The flat's calendar.**
+
+**DANIEL — adult inner voice:**
+
+Nothing written on it.
+
+**DANIEL — adult inner voice:**
+
+Not this month. Not any month back to February.
+
+**The shirt over the chair.**
+
+**DANIEL — adult inner voice:**
+
+The first thing I remember is this shirt, drying over that chair.
+
+**DANIEL — adult inner voice:**
+
+A wet morning in February. Nothing before it.
+
+**The cup.**
+
+**DANIEL — adult inner voice:**
+
+Gone cold.
+
+**The empty frame.**
+
+**DANIEL — adult inner voice:**
+
+It came with the flat.
+
+**DANIEL — adult inner voice:**
+
+I never found anything to put in it.
 
 ---
 
@@ -158,6 +256,60 @@ This way.
 **Fallback hint, from the portrait room:** **GIRL:** In here.  
 **Completed repeat, at the letter:** **DANIEL — inner:** I'll deal with the papers later.
 
+### Additional gameplay subtitles
+
+**The packed suitcases.**
+
+**DANIEL — adult inner voice:**
+
+Packed and waiting by the door. He never went anywhere.
+
+**The grandfather clock.**
+
+**DANIEL — adult inner voice:**
+
+Stopped at twenty past four.
+
+**The hall photos.**
+
+**DANIEL — adult inner voice:**
+
+School photos. Dad, and then me, missing a tooth.
+
+**The tea set.**
+
+**DANIEL — adult inner voice:**
+
+Two cups. He kept setting out two.
+
+**The rocking chair.**
+
+**DANIEL — adult inner voice:**
+
+A rocking chair, turned to face the bed.
+
+**The reading glasses.**
+
+**DANIEL — adult inner voice:**
+
+Grandpa's reading glasses, folded on a letter he never finished.
+
+**The armchair.**
+
+**DANIEL — adult inner voice:**
+
+One chair, pulled up to a cold fireplace.
+
+**The workbench in the shed.**
+
+**DANIEL — adult inner voice:**
+
+Grandpa's workshop. The tools are still on their hooks.
+
+**DANIEL — adult inner voice:**
+
+A little wooden bird, half carved.
+
 ## S02 — Five People
 
 **Where:** Portrait room, west front; framed family photograph on the north wall.  
@@ -222,6 +374,22 @@ Grandma?
 **Exit gate:** Daniel touches the glass after examining the family photograph.  
 **Fallback hint:** **DANIEL — inner:** I can barely see Grandma through the dust.  
 **Completed repeat, before the touch:** **DANIEL — inner:** All five of us.
+
+### Additional gameplay subtitles
+
+**Wiping dust from the portrait.**
+
+**DANIEL — adult inner voice:**
+
+Grandma. I was sixteen at her funeral.
+
+**DANIEL — adult inner voice:**
+
+Mom and Dad. Two years this month.
+
+**DANIEL — adult inner voice:**
+
+And Grandpa, on his own in here all that time.
 
 ## S03 — The Name on the Packet
 
@@ -351,6 +519,14 @@ The same flowers.
 **Fallback hint:** **DANIEL — inner:** Cosmos. There was a picture of them in the magazine.  
 **Completed repeat, at the packet:** **ELEANOR:** There's room for it in the tin. Don't lose it.  
 **Early portrait touch throughout this visit:** **DANIEL — inner:** I'm not ready to go. [The glass stays solid; no transition.]
+
+### Additional gameplay subtitles
+
+**The kitchen calendar.**
+
+**DANIEL — adult inner voice:**
+
+12 May 2001. Two thousand and one. I was eight.
 
 ## S04 — One Pot
 
@@ -494,6 +670,20 @@ Come and see.
 **Fallback hint, before the girl leaves sight:** **GIRL:** Over here.  
 **Completed repeat, at the photograph:** **DANIEL — inner:** Only Grandma has changed.
 
+### Additional gameplay subtitles
+
+**Eleanor's portrait fills with colour.**
+
+**DANIEL — adult inner voice:**
+
+Her blouse is plum. I'd forgotten that.
+
+**The workshop after Eleanor's memory.**
+
+**DANIEL — adult inner voice:**
+
+Still just as he left it.
+
 ## S06 — An Ordinary Visit
 
 **Where:** West garden beds and Eleanor's chair; then the portrait room.  
@@ -615,6 +805,18 @@ Grandpa used to ask if I wanted to help in the workshop. I always had somewhere 
 **Exit gate:** Daniel has hugged Eleanor, sat through their conversation, and touched Arthur's figure in the portrait.  
 **Fallback hint after the garden conversation:** **DANIEL — inner:** The photograph wasn't finished changing.  
 **Completed repeat, at Eleanor:** **ELEANOR:** Take your time, love.
+
+### Additional gameplay subtitles
+
+**The portrait after visiting Eleanor.**
+
+**DANIEL — adult inner voice:**
+
+Grandpa's still grey.
+
+**DANIEL — adult inner voice:**
+
+The photograph isn't finished changing.
 
 ## S07 — The Wooden Bird
 

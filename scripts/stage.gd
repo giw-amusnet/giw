@@ -27,6 +27,11 @@ func wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds, false).timeout
 
 
+## Shows a sequence of Daniel's thoughts. A VoicedStage can also play their recordings.
+func thoughts(lines: PackedStringArray, seconds_per_line := 2.8) -> void:
+	await hud.say(lines, seconds_per_line)
+
+
 ## Shows one line of dialogue as a subtitle and waits until it has been up long enough to read, plus its fades.
 func line(text: String) -> void:
 	var read := READ_BASE + text.length() * READ_PER_CHAR

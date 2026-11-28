@@ -46,6 +46,7 @@ const NO_KEYS_AGAIN_LINES: PackedStringArray = ["The car keys. I left them on th
 @onready var _camera: Camera3D = $"../Player/Camera3D"
 @onready var _interactor: Interactor = $"../Player/Camera3D/Interactor"
 @onready var _hud: CanvasLayer = $"../HUD"
+@onready var _stage: VoicedStage = $"../Stage"
 @onready var _letter: CanvasLayer = $"../Letter"
 @onready var _landing: AudioStreamPlayer3D = $LandingSteps
 @onready var _chair_scrape: AudioStreamPlayer3D = $ChairScrape
@@ -125,7 +126,7 @@ func _opening() -> void:
 	_lock(false)
 	_pickup.enabled = true
 	await _wait(0.5)
-	_hud.say(START_LINES)
+	_stage.thoughts(START_LINES)
 
 
 func _slide_envelope() -> void:
@@ -152,7 +153,7 @@ func _on_letter_closed() -> void:
 	door_use.enabled = true
 	await _wait(0.5)
 	_house_key.play()  # the house key slides out of the envelope
-	_hud.say(AFTER_LETTER_LINES)
+	_stage.thoughts(AFTER_LETTER_LINES)
 
 
 func _on_keys() -> void:
@@ -170,7 +171,7 @@ func _on_door() -> void:
 		if _has_keys:
 			_leave()
 		else:
-			_hud.say(NO_KEYS_AGAIN_LINES if _tried_without_keys > 0 else NO_KEYS_LINES)
+			_stage.thoughts(NO_KEYS_AGAIN_LINES if _tried_without_keys > 0 else NO_KEYS_LINES)
 			_tried_without_keys += 1
 			door_use.progress = 0.0
 			door_use.enabled = true  # a completed hold switches itself off
@@ -178,7 +179,7 @@ func _on_door() -> void:
 	door_use.enabled = false
 	front_door.interact()  # opens a little (open_degrees on the door); it creaks and shuts with its own sounds
 	await _wait(1.0)
-	_hud.say(LANDING_LINES)
+	_stage.thoughts(LANDING_LINES)
 	await _wait(1.8)
 	front_door.interact()  # pull it shut again
 	await _wait(1.1)

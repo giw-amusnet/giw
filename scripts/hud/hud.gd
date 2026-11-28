@@ -25,9 +25,11 @@ var _caption_tween: Tween
 var _bar_tween: Tween
 var _fade_tween: Tween
 var _say_id := 0
+var _thought_voice := AudioStreamPlayer.new()
 
 
 func _ready() -> void:
+	add_child(_thought_voice)
 	_prompt.modulate.a = 0.0
 	_subtitle.modulate.a = 0.0
 	_timer.visible = false
@@ -72,6 +74,7 @@ func set_cutscene(on: bool) -> void:
 	if on:
 		_tween_prompt(0.0)
 		_say_id += 1
+		_thought_voice.stop()
 		_tween_subtitle(0.0, 0.3)
 
 
@@ -91,21 +94,31 @@ func set_letterbox(on: bool, seconds := 0.8) -> void:
 
 ## Shows the lines one after the other at the bottom of the screen. A new call replaces what's showing.
 ## `ghost`: the guide girl's words, paler, each leaving a fading echo of itself.
-func say(lines: PackedStringArray, seconds_per_line := 2.8, ghost := false) -> void:
+## `thought_clip` can supply a recording for each subtitle in a sequence of thoughts.
+func say(lines: PackedStringArray, seconds_per_line := 2.8, ghost := false, thought_clip := Callable()) -> void:
 	_say_id += 1
 	var id := _say_id
+	_thought_voice.stop()
 	_subtitle.self_modulate = GHOST_TINT if ghost else Color.WHITE
 	for line in lines:
 		_subtitle.text = line
 		_tween_subtitle(1.0, 0.35)
+		var duration := seconds_per_line + line.length() * 0.02
+		if thought_clip.is_valid() and not line.is_empty():
+			var clip: AudioStream = thought_clip.call(line)
+			if clip:
+				_thought_voice.stream = clip
+				_thought_voice.play()
+				duration = maxf(duration, clip.get_length() + 0.3)
 		if ghost:
 			_echo(line, 0.35, 0.4)
 			_echo(line, 0.75, 0.22)
-		await get_tree().create_timer(seconds_per_line + line.length() * 0.02, false).timeout
+		await get_tree().create_timer(duration, false).timeout
 		if id != _say_id:
 			return
 		_tween_subtitle(0.0, 0.5)
-		await _subtitle_tween.finished
+		# Another subtitle can kill the tween. Keep the wait cancellable in that case too.
+		await get_tree().create_timer(0.5, false).timeout
 		if id != _say_id:
 			return
 
