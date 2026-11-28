@@ -205,13 +205,20 @@ theme_override_constants/separation = 10
 
 [node name="Play" type="Button" parent="UI/Menu/Buttons"]
 layout_mode = 2
-focus_neighbor_bottom = NodePath("../Quit")
+focus_neighbor_bottom = NodePath("../Graphics")
 text = "Play"
+alignment = 0
+
+[node name="Graphics" type="Button" parent="UI/Menu/Buttons"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Play")
+focus_neighbor_bottom = NodePath("../Quit")
+text = "Graphics: Medium"
 alignment = 0
 
 [node name="Quit" type="Button" parent="UI/Menu/Buttons"]
 layout_mode = 2
-focus_neighbor_top = NodePath("../Play")
+focus_neighbor_top = NodePath("../Graphics")
 text = "Quit"
 alignment = 0
 

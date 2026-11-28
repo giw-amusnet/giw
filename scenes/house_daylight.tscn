@@ -285,9 +285,6 @@ visible = false
 [node name="Cobwebs" parent="House/Upstairs/Neglect" index="0"]
 visible = false
 
-[node name="Cobwebs" parent="House/Basement/Neglect" index="0"]
-visible = false
-
 [node name="wooden_stool_01" parent="House/Neglect/Decay/LivingRoom" index="2"]
 transform = Transform3D(0.9781476, 0, -0.20791169, 0, 1, 0, 0.20791169, 0, 0.9781476, -5.9, 0, 2.05)
 

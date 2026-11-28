@@ -10,6 +10,7 @@ extends Node3D
 const BLOOM_LINES: PackedStringArray = ["Her blouse is plum. I'd forgotten that.", "I was there."]
 const FLOWER := "\"Wait. Where did you get that flower?\""
 const COME := "Girl: Come and see."
+const WHISPER_COME := preload("res://assets/audio/lily_whisper/come_and_see.wav")
 const THERE_YOU_ARE := ["Grandma: There you are, Danny.", "\"Grandma?\"", "Grandma: Have you been here long?"]
 const IN_THE_HUG := ["Grandma: What's all this?", "\"I've missed you.\"", "Grandma: You were here on Sunday."]
 const STAY := ["\"Can I stay a while?\"", "Grandma: Of course you can."]
@@ -104,7 +105,7 @@ func _ready() -> void:
 	await _stage.wait(1.2)
 	await _stage.line(FLOWER)
 	_stage.face(_girl, _camera.global_position, 0.4)
-	await _stage.line(COME)
+	await _stage.ghost_line(COME, WHISPER_COME)
 	_girl.set_meta(&"hand", _stage.reach(_girl, "Left", $"../Player/Camera3D/HandHold", $"../Player/Camera3D/HandElbow", 0.8))
 	_take.prompt = "Take her hand"
 	_take.enabled = true

@@ -2,7 +2,7 @@ extends SceneTree
 ## The main menu and the pause menu, played through: the menu over the house (music, the car gone, Play in
 ## focus, Esc does nothing there), Play fading into the flat with Story reset, then Esc in the flat: the game
 ## stops (the cutscene's tweens and timers wait), shows Brinport and the date, Resume carries on from where it
-## stopped, and Exit goes back to the menu, which is always the house in 2026 (one fence, one gate). Prints PASS/FAIL lines and exits with the number of failures (~40 s).
+## stopped, Graphics steps through Low / Medium / High (both menus), and Exit goes back to the menu, which is always the house in 2026 (one fence, one gate). Prints PASS/FAIL lines and exits with the number of failures (~40 s).
 ## Run: godot --headless --path . -s res://scripts/tests/test_menus.gd
 
 const MENU := "res://scenes/main_menu.tscn"
@@ -50,6 +50,9 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var pause: CanvasLayer = root.get_node("Pause")
+	var graphics := root.get_node("Graphics")
+	graphics.persist = false  # don't change the player's saved setting
+	var quality_before: int = graphics.quality
 	check(ProjectSettings.get_setting("application/run/main_scene") == MENU, "the game starts in the main menu")
 
 	# --- the main menu ---
@@ -68,6 +71,28 @@ func _run() -> void:
 	check(menu.get_node("UI/Menu/Title").text == "GIW", "title from the project name")
 	var play: Button = menu.get_node("UI/Menu/Buttons/Play")
 	check(play.has_focus(), "Play has focus (Enter starts)")
+	var gfx: Button = menu.get_node("UI/Menu/Buttons/Graphics")
+	check(gfx.text == "Graphics: " + ["Low", "Medium", "High"][graphics.quality], "the Graphics button says the quality")
+	graphics.quality = 2
+	gfx.pressed.emit()
+	check(graphics.quality == 0 and gfx.text == "Graphics: Low", "Graphics steps High -> Low (wrapping round)")
+	await wait(0.2)
+	var night: Environment = menu.menu_environment
+	check(not night.volumetric_fog_enabled and not night.ssao_enabled and night.fog_enabled, "Low: no volumetric fog or SSAO, plain fog instead")
+	check(root.scaling_3d_scale < 1.0, "Low: the 3D view is rendered smaller and scaled up")
+	gfx.pressed.emit()
+	await wait(0.2)
+	check(graphics.quality == 1 and night.volumetric_fog_enabled and night.ssao_enabled and not night.fog_enabled, "Medium: the effects are back as made")
+	check(root.scaling_3d_scale == 1.0, "Medium: full resolution")
+	var sun_reach := []
+	for l: DirectionalLight3D in menu.find_children("*", "DirectionalLight3D", true, false):
+		sun_reach.append(l.directional_shadow_max_distance)
+	check(sun_reach.all(func(d: float) -> bool: return d <= 30.0), "Medium: the sun's shadows reach 30 m at most")
+	gfx.pressed.emit()
+	await wait(0.2)
+	check(graphics.quality == 2 and gfx.text == "Graphics: High", "then High")
+	graphics.quality = quality_before
+	gfx.text = graphics.label()
 	var cam: Camera3D = menu.get_node("Camera")
 	var p0 := cam.global_position
 	await wait(1.0)
@@ -101,6 +126,7 @@ func _run() -> void:
 	check(pause.get_node("Card/Text/Date").text == "24 November 2026", "and when: 24 November 2026")
 	check(not pause.get_node("Card/Text/Note").visible, "no note under the date in the present")
 	check((pause.get_node("Card/Buttons/Resume") as Button).has_focus(), "Resume has focus")
+	check((pause.get_node("Card/Buttons/Graphics") as Button).text == graphics.label(), "the pause menu has the Graphics button too")
 	var a0 := fade.color.a
 	await wait(4.0)
 	check(is_equal_approx(fade.color.a, a0), "the fade-in stops while paused")

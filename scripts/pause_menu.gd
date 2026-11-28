@@ -1,7 +1,8 @@
 extends CanvasLayer
 ## Autoload "Pause" (scenes/pause_menu.tscn). Esc in the game stops everything (the tree is paused: sound,
 ## cutscenes, the packing timer) and shows, over a blurred still of the game, where and when the player is,
-## with Resume and Exit. Resume (or Esc again) carries on; Exit fades to black and goes back to the main menu.
+## with Resume, Graphics and Exit. Resume (or Esc again) carries on; Graphics steps through the quality levels (the
+## Graphics autoload; the change shows behind the menu); Exit fades to black and goes back to the main menu.
 ## It only opens in a scene with a Player, and not while Transition is moving between places.
 
 const MENU_SCENE := "res://scenes/main_menu.tscn"
@@ -25,6 +26,7 @@ var _leaving := false
 @onready var _note: Label = $Card/Text/Note
 @onready var _resume: Button = $Card/Buttons/Resume
 @onready var _exit: Button = $Card/Buttons/Exit
+@onready var _graphics: Button = $Card/Buttons/Graphics
 @onready var _black: ColorRect = $Black
 
 
@@ -34,6 +36,7 @@ func _ready() -> void:
 	_black.visible = false
 	_resume.pressed.connect(close)
 	_exit.pressed.connect(_on_exit)
+	_graphics.pressed.connect(_on_graphics)
 
 
 func _input(event: InputEvent) -> void:
@@ -65,6 +68,7 @@ func open() -> void:
 	_date.text = place[1]
 	_note.text = place[2]
 	_note.visible = place[2] != ""
+	_graphics.text = Graphics.label()
 	visible = true
 	_fade(1.0, 0.25)
 	_resume.grab_focus()
@@ -91,11 +95,17 @@ func _fade(to: float, seconds: float) -> Tween:
 	return _tween
 
 
+func _on_graphics() -> void:
+	Graphics.cycle()
+	_graphics.text = Graphics.label()
+
+
 func _on_exit() -> void:
 	if _leaving:
 		return
 	_leaving = true
 	_resume.disabled = true
+	_graphics.disabled = true
 	_exit.disabled = true
 	_black.color.a = 0.0
 	_black.visible = true
@@ -110,5 +120,6 @@ func _on_exit() -> void:
 	visible = false
 	_black.visible = false
 	_resume.disabled = false
+	_graphics.disabled = false
 	_exit.disabled = false
 	_leaving = false

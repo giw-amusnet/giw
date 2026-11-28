@@ -129,13 +129,20 @@ theme_override_constants/separation = 10
 
 [node name="Resume" type="Button" parent="Card/Buttons"]
 layout_mode = 2
-focus_neighbor_bottom = NodePath("../Exit")
+focus_neighbor_bottom = NodePath("../Graphics")
 text = "Resume"
+alignment = 0
+
+[node name="Graphics" type="Button" parent="Card/Buttons"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Resume")
+focus_neighbor_bottom = NodePath("../Exit")
+text = "Graphics: Medium"
 alignment = 0
 
 [node name="Exit" type="Button" parent="Card/Buttons"]
 layout_mode = 2
-focus_neighbor_top = NodePath("../Resume")
+focus_neighbor_top = NodePath("../Graphics")
 text = "Exit"
 alignment = 0
 
