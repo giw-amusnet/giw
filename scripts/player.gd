@@ -1,6 +1,7 @@
 extends CharacterBody3D
 ## The player. First person in the house; third person inside memories (call set_view_mode).
-## Esc frees the mouse, click captures it again. V toggles the view in debug builds.
+## Esc opens the pause menu (the "Pause" autoload, pause_menu.gd); a click captures the mouse again if it got
+## loose. V toggles the view in debug builds.
 ## Interaction (E) is done by the Interactor under the active camera; in third person it moves to the third-person camera.
 
 enum View { FIRST_PERSON, THIRD_PERSON }
@@ -89,8 +90,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		_anim.set("parameters/interact/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)  # the Interactor does the using
 	elif event.is_action_pressed("toggle_view") and OS.is_debug_build():
 		set_view_mode(View.FIRST_PERSON if view == View.THIRD_PERSON else View.THIRD_PERSON)
-	elif event.is_action_pressed("ui_cancel"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event is InputEventMouseButton and event.pressed:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 

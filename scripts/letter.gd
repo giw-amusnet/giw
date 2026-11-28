@@ -42,7 +42,7 @@ func _show_page(i: int) -> void:
 	_page = i
 	_slide(_pages[i], true)
 	_rustle.play()
-	await get_tree().create_timer(read_time).timeout
+	await get_tree().create_timer(read_time, false).timeout
 	if _page != i or not is_open:
 		return
 	_prompt.label = "Next" if i < _pages.size() - 1 else "Put away"

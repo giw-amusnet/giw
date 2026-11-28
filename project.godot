@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="giw"
-run/main_scene="res://scenes/apartment.tscn"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 Era="*res://scripts/era.gd"
 Story="*res://scripts/story.gd"
 Transition="*res://scripts/transition.gd"
+Pause="*res://scenes/pause_menu.tscn"
 
 [display]
 

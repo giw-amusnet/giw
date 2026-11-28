@@ -1,0 +1,235 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://scenes/house.tscn" id="2_house"]
+[ext_resource type="AudioStream" path="res://assets/audio/menu_theme/menu_theme.wav" id="3_music"]
+[ext_resource type="AudioStream" path="res://assets/audio/wind_loop/wind_loop.ogg" id="4_wind"]
+[ext_resource type="Theme" path="res://scenes/menu_theme.tres" id="5_theme"]
+[ext_resource type="Script" path="res://scripts/menu_marker.gd" id="6_marker"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_menu"]
+sky_top_color = Color(0.006, 0.009, 0.02, 1)
+sky_horizon_color = Color(0.05, 0.062, 0.085, 1)
+sky_curve = 0.12
+ground_bottom_color = Color(0.006, 0.007, 0.01, 1)
+ground_horizon_color = Color(0.05, 0.062, 0.085, 1)
+sun_angle_max = 2.0
+sun_curve = 0.2
+
+[sub_resource type="Sky" id="Sky_menu"]
+sky_material = SubResource("ProceduralSkyMaterial_menu")
+
+[sub_resource type="Environment" id="Environment_menu"]
+background_mode = 2
+sky = SubResource("Sky_menu")
+ambient_light_source = 2
+ambient_light_color = Color(0.36, 0.43, 0.56, 1)
+ambient_light_energy = 0.32
+tonemap_mode = 4
+tonemap_exposure = 1.15
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.05
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.022
+volumetric_fog_albedo = Color(0.5, 0.56, 0.68, 1)
+volumetric_fog_emission = Color(0.008, 0.01, 0.016, 1)
+volumetric_fog_ambient_inject = 0.6
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 0.6
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_snow"]
+emission_shape = 3
+emission_box_extents = Vector3(10, 0.5, 9)
+direction = Vector3(0.3, -1, 0)
+spread = 20.0
+initial_velocity_min = 0.25
+initial_velocity_max = 0.5
+gravity = Vector3(0.15, -0.25, 0)
+scale_min = 0.6
+scale_max = 1.4
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 3.0
+turbulence_noise_speed_random = 0.3
+turbulence_influence_min = 0.04
+
+[sub_resource type="Gradient" id="Gradient_flake"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.55, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_flake"]
+gradient = SubResource("Gradient_flake")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flake"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.82, 0.87, 0.95, 0.45)
+albedo_texture = SubResource("GradientTexture2D_flake")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_flake"]
+material = SubResource("StandardMaterial3D_flake")
+size = Vector2(0.03, 0.03)
+
+[sub_resource type="Shader" id="Shader_vignette"]
+code = "shader_type canvas_item;
+
+uniform float strength = 0.5;
+
+void fragment() {
+	float d = distance(UV, vec2(0.5));
+	COLOR = vec4(0.0, 0.0, 0.0, smoothstep(0.25, 0.9, d) * strength);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vignette"]
+shader = SubResource("Shader_vignette")
+shader_parameter/strength = 0.85
+
+[sub_resource type="SystemFont" id="SystemFont_serif"]
+font_names = PackedStringArray("Georgia", "Garamond", "Times New Roman", "Serif")
+
+[sub_resource type="FontVariation" id="FontVariation_title"]
+base_font = SubResource("SystemFont_serif")
+spacing_glyph = 34
+
+[node name="MainMenu" type="Node3D"]
+script = ExtResource("1_menu")
+menu_environment = SubResource("Environment_menu")
+
+[node name="House" parent="." instance=ExtResource("2_house")]
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.6, -0.3222, 0.7323, 0, 0.9153, 0.4027, -0.8, -0.2416, 0.5492, 0, 12, 0)
+light_color = Color(0.62, 0.72, 0.95, 1)
+light_energy = 1.2
+light_angular_distance = 1.0
+light_volumetric_fog_energy = 1.0
+shadow_enabled = true
+
+[node name="Snow" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 7, 16)
+amount = 380
+lifetime = 22.0
+preprocess = 22.0
+visibility_aabb = AABB(-14, -9, -12, 28, 12, 24)
+process_material = SubResource("ParticleProcessMaterial_snow")
+draw_pass_1 = SubResource("QuadMesh_flake")
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 1.5, 24.5)
+fov = 50.0
+
+[node name="LookAt" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 3, 4)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_music")
+volume_db = -4.0
+
+[node name="Wind" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_wind")
+volume_db = -17.0
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Vignette" type="ColorRect" parent="UI"]
+material = SubResource("ShaderMaterial_vignette")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Menu" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("5_theme")
+
+[node name="Title" type="Label" parent="UI/Menu"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 150.0
+offset_top = -560.0
+offset_right = 1100.0
+offset_bottom = -400.0
+grow_vertical = 0
+theme_override_fonts/font = SubResource("FontVariation_title")
+theme_override_font_sizes/font_size = 128
+text = "GIW"
+vertical_alignment = 2
+
+[node name="Rule" type="ColorRect" parent="UI/Menu"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 156.0
+offset_top = -384.0
+offset_right = 396.0
+offset_bottom = -383.0
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.84, 0.86, 0.9, 0.35)
+
+[node name="Buttons" type="VBoxContainer" parent="UI/Menu"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 156.0
+offset_top = -350.0
+offset_right = 556.0
+offset_bottom = -210.0
+grow_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Play" type="Button" parent="UI/Menu/Buttons"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Quit")
+text = "Play"
+alignment = 0
+
+[node name="Quit" type="Button" parent="UI/Menu/Buttons"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Play")
+text = "Quit"
+alignment = 0
+
+[node name="Marker" type="ColorRect" parent="UI/Menu" node_paths=PackedStringArray("buttons")]
+layout_mode = 0
+offset_left = 126.0
+offset_right = 144.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.96, 0.97, 1, 0.8)
+script = ExtResource("6_marker")
+buttons = NodePath("../Buttons")
+
+[node name="Black" type="ColorRect" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

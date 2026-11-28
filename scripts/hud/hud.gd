@@ -94,7 +94,7 @@ func say(lines: PackedStringArray, seconds_per_line := 2.8) -> void:
 	for line in lines:
 		_subtitle.text = line
 		_tween_subtitle(1.0, 0.35)
-		await get_tree().create_timer(seconds_per_line + line.length() * 0.02).timeout
+		await get_tree().create_timer(seconds_per_line + line.length() * 0.02, false).timeout
 		if id != _say_id:
 			return
 		_tween_subtitle(0.0, 0.5)

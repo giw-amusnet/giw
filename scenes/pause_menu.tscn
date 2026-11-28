@@ -1,0 +1,158 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1_pause"]
+[ext_resource type="Theme" path="res://scenes/menu_theme.tres" id="2_theme"]
+[ext_resource type="Script" path="res://scripts/menu_marker.gd" id="3_marker"]
+
+[sub_resource type="Shader" id="Shader_blur"]
+code = "shader_type canvas_item;
+// The game behind the pause menu: blurred, drained of colour and darkened, by `amount` (0: untouched).
+
+uniform sampler2D screen : hint_screen_texture, filter_linear_mipmap;
+uniform float amount : hint_range(0.0, 1.0) = 0.0;
+
+void fragment() {
+	vec3 c = textureLod(screen, SCREEN_UV, 3.5 * amount).rgb;
+	float grey = dot(c, vec3(0.299, 0.587, 0.114));
+	c = mix(c, vec3(grey) * vec3(0.9, 0.95, 1.05), 0.65 * amount);
+	float edge = smoothstep(0.2, 0.95, distance(UV, vec2(0.5)));
+	c *= mix(1.0, 0.42 - 0.2 * edge, amount);
+	COLOR = vec4(c, 1.0);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blur"]
+shader = SubResource("Shader_blur")
+shader_parameter/amount = 0.0
+
+[sub_resource type="SystemFont" id="SystemFont_serif"]
+font_names = PackedStringArray("Georgia", "Garamond", "Times New Roman", "Serif")
+
+[sub_resource type="FontVariation" id="FontVariation_small"]
+base_font = SubResource("SystemFont_serif")
+spacing_glyph = 9
+
+[sub_resource type="FontVariation" id="FontVariation_place"]
+base_font = SubResource("SystemFont_serif")
+spacing_glyph = 14
+
+[sub_resource type="SystemFont" id="SystemFont_italic"]
+font_names = PackedStringArray("Georgia", "Garamond", "Times New Roman", "Serif")
+font_italic = true
+
+[node name="Pause" type="CanvasLayer"]
+layer = 90
+script = ExtResource("1_pause")
+
+[node name="Blur" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_blur")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_theme")
+
+[node name="Text" type="VBoxContainer" parent="Card"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 156.0
+offset_top = -560.0
+offset_right = 1156.0
+offset_bottom = -400.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 2
+
+[node name="Paused" type="Label" parent="Card/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.73, 0.78, 0.6)
+theme_override_fonts/font = SubResource("FontVariation_small")
+theme_override_font_sizes/font_size = 18
+text = "PAUSED"
+
+[node name="Place" type="Label" parent="Card/Text"]
+layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_place")
+theme_override_font_sizes/font_size = 76
+text = "Bellwash"
+
+[node name="Date" type="Label" parent="Card/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.8, 0.85, 0.85)
+theme_override_font_sizes/font_size = 28
+text = "24 November 2008"
+
+[node name="Note" type="Label" parent="Card/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.73, 0.78, 0.7)
+theme_override_fonts/font = SubResource("SystemFont_italic")
+theme_override_font_sizes/font_size = 24
+text = "Senna's memory"
+
+[node name="Rule" type="ColorRect" parent="Card"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 156.0
+offset_top = -384.0
+offset_right = 396.0
+offset_bottom = -383.0
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.84, 0.86, 0.9, 0.35)
+
+[node name="Buttons" type="VBoxContainer" parent="Card"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 156.0
+offset_top = -350.0
+offset_right = 556.0
+offset_bottom = -210.0
+grow_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Resume" type="Button" parent="Card/Buttons"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../Exit")
+text = "Resume"
+alignment = 0
+
+[node name="Exit" type="Button" parent="Card/Buttons"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../Resume")
+text = "Exit"
+alignment = 0
+
+[node name="Marker" type="ColorRect" parent="Card" node_paths=PackedStringArray("buttons")]
+layout_mode = 0
+offset_left = 126.0
+offset_right = 144.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.96, 0.97, 1, 0.8)
+script = ExtResource("3_marker")
+buttons = NodePath("../Buttons")
+
+[node name="Black" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)

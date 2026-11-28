@@ -33,9 +33,6 @@
 [ext_resource type="PackedScene" path="res://assets/models/nettle_plant/nettle_plant.gltf" id="31_wyc0f"]
 [ext_resource type="PackedScene" path="res://assets/models/shrub_04/shrub_04.gltf" id="32_8gvyd"]
 [ext_resource type="PackedScene" path="res://assets/models/weed_plant_02/weed_plant_02.gltf" id="33_a0f7b"]
-[ext_resource type="Texture2D" path="res://assets/textures/wood_peeling_paint_weathered/wood_peeling_paint_weathered_diff.jpg" id="34_dgrd8"]
-[ext_resource type="Texture2D" path="res://assets/textures/wood_peeling_paint_weathered/wood_peeling_paint_weathered_nor.jpg" id="35_ad8dc"]
-[ext_resource type="Texture2D" path="res://assets/textures/wood_peeling_paint_weathered/wood_peeling_paint_weathered_rough.jpg" id="36_pesvf"]
 [ext_resource type="AudioStream" uid="uid://o8mqr04nigji" path="res://assets/audio/wind_loop/wind_loop.ogg" id="37_68nrq"]
 [ext_resource type="Script" path="res://scripts/random_sound.gd" id="90_rsnd"]
 [ext_resource type="AudioStream" path="res://assets/audio/hinge_squeak/hinge_squeak.tres" id="91_hinge"]
@@ -45,6 +42,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/wipe_glass_loop/wipe_glass_loop.wav" id="92_wipe"]
 [ext_resource type="PackedScene" path="res://scenes/props/car.tscn" id="93_car"]
 
+[ext_resource type="PackedScene" path="res://scenes/props/yard_fence.tscn" id="96_fence"]
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lerav"]
 albedo_color = Color(0.55, 0.55, 0.53, 1)
 albedo_texture = ExtResource("1_t33y1")
@@ -148,50 +146,6 @@ size = Vector3(1.5216976, 0.52209216, 1.3925331)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oy5bv"]
 size = Vector3(1.4255505, 0.57266754, 1.5903144)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iotq5"]
-albedo_color = Color(0.55, 0.55, 0.53, 1)
-albedo_texture = ExtResource("34_dgrd8")
-roughness_texture = ExtResource("36_pesvf")
-normal_enabled = true
-normal_texture = ExtResource("35_ad8dc")
-uv1_triplanar = true
-
-[sub_resource type="BoxMesh" id="BoxMesh_fyyro"]
-
-[sub_resource type="MultiMesh" id="MultiMesh_g7s1j"]
-transform_format = 1
-instance_count = 60
-mesh = SubResource("BoxMesh_fyyro")
-
-[sub_resource type="MultiMesh" id="MultiMesh_ipw0l"]
-transform_format = 1
-instance_count = 83
-mesh = SubResource("BoxMesh_fyyro")
-
-[sub_resource type="BoxMesh" id="BoxMesh_7xsnx"]
-size = Vector3(0.09, 1, 0.025)
-
-[sub_resource type="BoxMesh" id="BoxMesh_iq2kh"]
-size = Vector3(0.09, 1, 0.025)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ehiku"]
-size = Vector3(0.09, 1, 0.025)
-
-[sub_resource type="BoxMesh" id="BoxMesh_edcyc"]
-size = Vector3(0.09, 1, 0.025)
-
-[sub_resource type="BoxMesh" id="BoxMesh_eg8tv"]
-size = Vector3(0.09, 1, 0.025)
-
-[sub_resource type="BoxMesh" id="BoxMesh_bqw14"]
-size = Vector3(0.09, 1, 0.025)
-
-[sub_resource type="BoxMesh" id="BoxMesh_u1u6y"]
-size = Vector3(1, 0.08, 0.03)
-
-[sub_resource type="BoxMesh" id="BoxMesh_20m76"]
-size = Vector3(1, 0.08, 0.03)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8i2jx"]
 albedo_color = Color(0.5, 0.45, 0.4, 1)
@@ -1769,60 +1723,14 @@ transform = Transform3D(-1.769793, 0, -0.16772279, 0, 1.7777228, 0, 0.16772279, 
 [node name="weed_plant_09" type="Node3D" parent="Now/Weeds" unique_id=1954680862 instance=ExtResource("33_a0f7b")]
 transform = Transform3D(1.0317241, 0, 1.1616554, 0, 1.5536724, 0, -1.1616554, 0, 1.0317241, 7.929672, -0.15, 5.670325)
 
-[node name="Fence" type="Node3D" parent="Now" unique_id=466045965]
-
-[node name="Posts" type="MultiMeshInstance3D" parent="Now/Fence" unique_id=1054380867]
-material_override = SubResource("StandardMaterial3D_iotq5")
-cast_shadow = 0
-multimesh = SubResource("MultiMesh_g7s1j")
-
-[node name="Rails" type="MultiMeshInstance3D" parent="Now/Fence" unique_id=568612720]
-material_override = SubResource("StandardMaterial3D_iotq5")
-cast_shadow = 0
-multimesh = SubResource("MultiMesh_ipw0l")
-
-[node name="Gate" type="Node3D" parent="Now/Fence" unique_id=526968236]
-transform = Transform3D(0.34202015, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, 0.34202015, -1.2, -0.15, 19)
-
-[node name="Picket" type="MeshInstance3D" parent="Now/Fence/Gate" unique_id=1745046059]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.55, 0)
-material_override = SubResource("StandardMaterial3D_iotq5")
-mesh = SubResource("BoxMesh_7xsnx")
-
-[node name="Picket2" type="MeshInstance3D" parent="Now/Fence/Gate" unique_id=529122134]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29, 0.55, 0)
-material_override = SubResource("StandardMaterial3D_iotq5")
-mesh = SubResource("BoxMesh_iq2kh")
-
-[node name="Picket3" type="MeshInstance3D" parent="Now/Fence/Gate" unique_id=1524715840]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0.55, 0)
-material_override = SubResource("StandardMaterial3D_iotq5")
-mesh = SubResource("BoxMesh_ehiku")
-
-[node name="Picket4" type="MeshInstance3D" parent="Now/Fence/Gate" unique_id=1413928760]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, 0.55, 0)
-material_override = SubResource("StandardMaterial3D_iotq5")
-mesh = SubResource("BoxMesh_edcyc")
-
-[node name="Picket5" type="MeshInstance3D" parent="Now/Fence/Gate" unique_id=643609780]
-transform = Transform3D(0.99026805, -0.1391731, 0, 0.1391731, 0.99026805, 0, 0, 0, 1, 0.8, 0.43, 0)
-material_override = SubResource("StandardMaterial3D_iotq5")
-mesh = SubResource("BoxMesh_eg8tv")
-
-[node name="Picket6" type="MeshInstance3D" parent="Now/Fence/Gate" unique_id=1154667973]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.97, 0.55, 0)
-material_override = SubResource("StandardMaterial3D_iotq5")
-mesh = SubResource("BoxMesh_bqw14")
-
-[node name="Brace" type="MeshInstance3D" parent="Now/Fence/Gate" unique_id=1986821915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.3, -0.02)
-material_override = SubResource("StandardMaterial3D_iotq5")
-mesh = SubResource("BoxMesh_u1u6y")
-
-[node name="Brace2" type="MeshInstance3D" parent="Now/Fence/Gate" unique_id=746901340]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.85, -0.02)
-material_override = SubResource("StandardMaterial3D_iotq5")
-mesh = SubResource("BoxMesh_20m76")
+[node name="GateHinge" type="AudioStreamPlayer3D" parent="Now" groups=["ambience"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.45, 19)
+stream = ExtResource("91_hinge")
+volume_db = -10.0
+unit_size = 4.0
+script = ExtResource("90_rsnd")
+min_gap = 12.0
+max_gap = 35.0
 
 [node name="WindowDamage" type="Node3D" parent="Now" unique_id=399781477]
 
@@ -1895,14 +1803,6 @@ stream = ExtResource("37_68nrq")
 volume_db = -9.0
 autoplay = true
 
-[node name="GateHinge" type="AudioStreamPlayer3D" parent="Now/Fence/Gate" groups=["ambience"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
-stream = ExtResource("91_hinge")
-volume_db = -10.0
-unit_size = 4.0
-script = ExtResource("90_rsnd")
-min_gap = 12.0
-max_gap = 35.0
 [node name="LivingWindowDust" type="MeshInstance3D" parent="Now" groups=["intro_window"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.5, 6.012)
 cast_shadow = 0
@@ -2037,6 +1937,8 @@ cast_shadow = 0
 instance_shader_parameters/broken = 2.9
 mesh = SubResource("QuadMesh_grime1")
 surface_material_override/0 = SubResource("ShaderMaterial_dust")
+
+[node name="Fence" parent="." instance=ExtResource("96_fence")]
 
 [node name="Lane" type="Node3D" parent="."]
 

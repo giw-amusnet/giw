@@ -14,6 +14,7 @@ A first-person 3D story game about **the butterfly effect**.
 
 ### Playable opening
 
+- **The main menu (built):** the house in Bellwash at night, from the lane, in fog and light snow, with a slow piano theme and the wind. *Play* pushes in towards the house as everything fades to black, then the prologue starts. *Quit* closes the game. In the game, **Esc** pauses: over a blurred still it says where and when you are (*Bellwash, 3 February 1977, Senna's memory*), with *Resume* and *Exit* (back to the main menu).
 - **The prologue (built):** Orin's rented flat in **Brinport**. A short cutscene with black bars: he's at the kitchen table, someone pushes an envelope under the front door, he turns round, the bars go and you have control. Picking up the envelope opens the letter and the deed full screen (each page can only be turned or put away after a few seconds). A thought then says to drive out there, but to look around first. A few things in the flat give a thought on E (the cup, the shirt over the chair, the calendar, the empty frame, the window). The front door first just opens onto an empty landing; after the letter it becomes *Hold E: Go to Bellwash*. He won't go without the car keys from the kitchen table ("I'm forgetting something...", then "The car keys. I left them on the table."). With them, the screen goes black, and you hear the door shut, the stairs, the car, the drive and steps on wet grass.
 - **The opening at the house (built):** you arrive by the gate; Orin's car is parked on the lane behind you. Trying the front door, you find it locked, with a hint to look through the windows. Every window is grimy, the broken ones too. The boarded living-room window beside the door has a strip of glass between the boards: hold E to wipe it, and there's a portrait of a woman (Senna, the man's grandmother) above the mantel. Holding E on it pulls you into it: half a second of black, then her memory.
 - **Senna's memory (built):** 3 February 1977, the evening the family leaves. A short scene in the living room, then a minute as Senna to gather three things upstairs (a checklist stays on screen; the things glow and are taken by walking up to them). When she goes downstairs, or the minute runs out, the family leaves. At the front door the moment slows down: a few seconds, shown by a bar, to take the keys from the hall table and lock up. See "Senna's memory" below.
@@ -39,19 +40,20 @@ See the [apartment prologue spec](superpowers/specs/2026-11-28-apartment-prologu
 | Senna's memory: the 1977 house, the tableau, a minute of packing with a checklist, the departure with Davor and Leda, the slowed-down key moment | Davor and Senna don't visibly hand anything over |
 | Back in 2008 with the door as she left it: unlocked with the keys on the hall table, or in through the side window with a stone | Nothing happens yet once you're inside in the present |
 | The outside: yard, path, porch, roof, chimney, fence, bare trees, mist, grimy windows, the lane with Orin's car; the player can't leave the yard | The basement has no 1977 dressing (the memory doesn't go there) |
-| Now/then era switch (`Era` autoload + `era_now`/`era_then` groups); `Story` autoload for what a memory decided; scene changes over black (`Transition` autoload) | Most sound effects are recorded CC0; the clock tick, the pull-in and the prologue's own sounds (envelope, chair, rain, fridge, wiping, the drive) are synthesized; no music |
+| Now/then era switch (`Era` autoload + `era_now`/`era_then` groups); `Story` autoload for what a memory decided; scene changes over black (`Transition` autoload) | Most sound effects are recorded CC0; the clock tick, the pull-in and the prologue's own sounds (envelope, chair, rain, fridge, wiping, the drive) are synthesized; the only music is the menu theme (synthesized too) |
 | Footsteps that follow the floor (wood, grass, concrete) | |
-| Interaction system (`Interactable` + the player's `Interactor`), minimal prompt, subtitles; room doors open and close with E | No menus or saving; the attic hatch doesn't open |
+| Interaction system (`Interactable` + the player's `Interactor`), minimal prompt, subtitles; room doors open and close with E | No saving (Exit to the menu starts over) and no settings; the attic hatch doesn't open |
+| Main menu over the house at night, with music; pause menu on Esc | |
 
 ## Getting started
 
 1. Install **Godot 4.7.2** (standard build, not .NET) and **Git LFS**: `brew install git-lfs && git lfs install`.
 2. Clone the repo. Git LFS downloads the models and textures automatically. If the assets come down as tiny text files, run `git lfs pull`.
-3. Open `project.godot` in Godot and press Play (F5). The game starts in `scenes/apartment.tscn` (the prologue). To start at the house, open `scenes/main.tscn` and press F6 (Run Current Scene). To skip the apartment cutscene while testing, tick **Skip Cutscene** on the `Prologue` node.
+3. Open `project.godot` in Godot and press Play (F5). The game starts at the main menu (`scenes/main_menu.tscn`); *Play* goes to the prologue in `scenes/apartment.tscn`. To start in the flat straight away, open `scenes/apartment.tscn` and press F6 (Run Current Scene). To start at the house, open `scenes/main.tscn` and press F6 (Run Current Scene). To skip the apartment cutscene while testing, tick **Skip Cutscene** on the `Prologue` node.
 
-4. **Tests:** `scripts/tests/` has play-throughs that print PASS/FAIL and exit with the number of failures: `test_prologue.gd` (the flat and the drive), `test_intro.gd` (the opening at the house, and 2008 after the memory), `test_memory.gd` (Senna's memory and the 2008 side; add `-- hit` or `-- miss` for the key moment) and `test_packing.gd` (the packing rule). Run one with `godot --headless --path . -s res://scripts/tests/test_intro.gd`. They play in real time, one to two minutes each. Run them before you push.
+4. **Tests:** `scripts/tests/` has play-throughs that print PASS/FAIL and exit with the number of failures: `test_prologue.gd` (the flat and the drive), `test_intro.gd` (the opening at the house, and 2008 after the memory), `test_memory.gd` (Senna's memory and the 2008 side; add `-- hit` or `-- miss` for the key moment), `test_menus.gd` (the main menu, Play, and pausing in the flat) and `test_packing.gd` (the packing rule). Run one with `godot --headless --path . -s res://scripts/tests/test_intro.gd`. They play in real time, one to two minutes each. Run them before you push.
 
-Controls: WASD / arrows to walk, mouse to look, **E** to use (press for doors and things to look at; hold to wipe the window, focus on a photo or leave the flat), Esc frees the mouse (click to recapture). **V** switches between first and third person and **F9** jumps straight into Senna's memory (debug builds only, for testing).
+Controls: WASD / arrows to walk, mouse to look, **E** to use (press for doors and things to look at; hold to wipe the window, focus on a photo or leave the flat), **Esc** pauses (Resume, or Exit to the main menu). **V** switches between first and third person and **F9** jumps straight into Senna's memory (debug builds only, for testing).
 
 ## Project layout
 
@@ -63,10 +65,13 @@ assets/
   models/car_saloon/  the family's 1970s saloon, modelled for this project (source/car_saloon.blend)
   animations/         Mixamo motion-capture clips (mixamo/), old Quaternius UAL pack (ual/), humanoid bone maps for retargeting
   textures/<id>/      CC0 textures (Poly Haven, ambientCG) + our cobweb, dust, wall crack and Senna's portrait
-  audio/<id>/         sound effects (CC0 from Freesound, footsteps from Kenney; the clock, the pull-in and the prologue's sounds synthesized). A .tres AudioStreamRandomizer in a folder mixes its takes
+  audio/<id>/         sound effects (CC0 from Freesound, footsteps from Kenney; the clock, the pull-in and the prologue's sounds synthesized). A .tres AudioStreamRandomizer in a folder mixes its takes. menu_theme/ is the menu music (synthesized, loops)
   CREDITS.md          where every third-party asset came from
 scenes/
-  apartment.tscn      where the game starts: Orin's flat in Brinport + player + HUD + Letter + Prologue (runs it)
+  main_menu.tscn      where the game starts: the house at night (house.tscn, its own night, moon and snow), a drifting camera, music, Play / Quit
+  pause_menu.tscn     autoload "Pause": the pause menu (blur, where and when, Resume / Exit)
+  menu_theme.tres     the look of both menus' buttons and text
+  apartment.tscn      the prologue: Orin's flat in Brinport + player + HUD + Letter + Prologue (runs it)
   letter.tscn         the letter and the deed, read full screen (the text is in the two pages' RichTextLabels)
   main.tscn           the house in Bellwash: house + player + vignette + HUD + Intro (runs the opening)
   house.tscn          ground floor, stairs, lighting/environment; instances the scenes below
@@ -80,14 +85,17 @@ scenes/
   return_2008.tscn    the present after the memory: spawn point, side window, keys on the hall table, what Senna left upstairs (the loose stone is in exterior.tscn)
   characters/         one scene per story character (senna_venn, bram_venn, neris_venn…): model + AnimationPlayer, to drop into a scene
   player.tscn         the player: first-person camera + Interactor, third-person spring-arm camera, Body (heir model + animation)
-  props/              reusable pieces: front_door, room_door, cobweb, dust_motes, dust_decal, senna_portrait, house_keys, car (Orin's hatchback, CSG)
+  props/              reusable pieces: front_door, room_door, cobweb, dust_motes, dust_decal, senna_portrait, house_keys, car (Orin's hatchback, CSG), yard_fence (rail fence + gate)
 scripts/
   era.gd              autoload "Era": now/then; frees nodes of the other era as they load
   transition.gd       autoload "Transition": travel(scene, sound) frees this scene, plays the journey over black, loads the next
   interactable.gd     put on an Area3D to make something usable (press or hold); Prompt = text under the key
   thought.gd          an Interactable that only gives Orin a thought (its lines show as subtitles)
   interactor.gd       the player's look-check: finds the Interactable at the centre of the screen
-  story.gd            autoload "Story": what a memory decided (memory_done, door_locked, items)
+  story.gd            autoload "Story": what a memory decided (memory_done, door_locked, items); reset() for a new game
+  main_menu.gd        the main menu: the camera drift, fading in, Play (push in, fade out, Story.reset(), the flat), Quit
+  pause_menu.gd       autoload "Pause": Esc pauses the tree in any scene with a Player; where and when per scene (PLACES); Exit
+  menu_marker.gd      the line beside the focused menu item; hovering an item focuses it
   prologue.gd         the apartment: cutscene → envelope → letter → door → drive to Bellwash
   letter.gd           shows the letter pages one by one, with a delay before each can be turned or put away
   intro.gd            the opening at the house: door → wipe the boarded window → portrait → focus → pull → memory
@@ -179,9 +187,10 @@ The study desk displays the shared chapter keepsakes once both related family en
   - `Shell`: outer wall cladding, roof, chimney and porch, which exist in both eras. The cladding's window and door holes are subtraction boxes, and must match the windows in the floor scenes.
   - `Ground`: the yard and the path, with a hole cut where the house stands, so it doesn't poke into the basement.
   - `Boundary`: invisible walls along the fence line.
+  - `Fence`: the rail fence and the gate, standing open (an instance of `props/yard_fence.tscn`), in both eras.
   - `FrontDoor`: the door's Interactable and its locked sound.
-  - `Now`: the present only (dead trees, weeds, broken fence, boarded and broken windows, fallen slates, ground mist, wind).
-  - `Then`: 1977 only: an instance of `then/exterior_then.tscn` (moon, porch light, intact fence with the gate open, bare trees).
+  - `Now`: the present only (dead trees, weeds, the gate's creak, boarded and broken windows, fallen slates, ground mist, wind).
+  - `Then`: 1977 only: an instance of `then/exterior_then.tscn` (moon, porch light, bare trees).
 - **Neglect** (present only, group `era_now`): `Cobwebs`, `DustMotes`, `Dust` (decals), `Decay` (the instance of `decay/ground_floor_decay.tscn`) and `Sounds` (wind moaning down the cold fireplace's chimney, random floor and ceiling creaks). Looping or ambient sounds go in the `ambience` group so the intro silences them when it pulls you into a photo.
 - **Doors:** the front door and the four ground-floor room doors (`upstairs.tscn` has its own `Doors` node for the four upstairs rooms).
 - **Then:** an instance of `then/ground_floor_then.tscn` (1977 only; `upstairs.tscn` has its own).
@@ -342,6 +351,7 @@ The player's `Interactor` (a ray from the camera) finds it. Walls and window fra
 - **Dust sheets:** the covered furniture in the present (`Covered*` boxes, the living-room sofa, the bedroom sheet) uses `shaders/dust_sheet.gdshader`: cotton with folds down the sides, stains and dust on top, in world space, so any box can wear it.
 - **Window grime:** `Exterior/Now/WindowGrime` has one quad per pane, just outside the glass (the window_dust shader, no Interactable). A pane with no glass left gets one too, with `instance_shader_parameters/broken` set to a seed: that knocks a jagged hole through it. Only `Exterior/Now/LivingWindowDust`, on the boarded living-room window, can be wiped. A new window needs its own quad. Seen from inside, the grime glows a little with the daylight. `return_2008.gd` frees the side window's grime with its glass.
 - **Footsteps:** `player.gd` plays one every stride. People a cutscene walks (Davor, Leda, and Senna while she's not under control) get a `WalkerSteps` node (`scripts/walker_steps.gd`) that does the same from how far they move. Both ask `StepSurface` (`scripts/step_surface.gd`) which sound the floor makes. To give a floor its own sound, select its collider (a CSG with Use Collision, a StaticBody3D, or a parent of either) and add the metadata `surface` = `wood`, `stone` (concrete, gravel) or `grass` (Inspector → Add Metadata). Untagged floors fall back to a guess from where the player stands: wood in the house and on the porch, concrete in the basement, grass outside. The flat's floor is `wood`, its landing `stone`, the porch `wood` and the lane `stone`.
+- **Waiting in a cutscene:** use `get_tree().create_timer(seconds, false)`. The `false` makes the timer stop while the game is paused (Esc); without it the cutscene runs on behind the pause menu. Tweens made with `create_tween()` on a node already stop. A new scene the player walks around in needs a line in `PLACES` in `scripts/pause_menu.gd` for the pause menu's place and date.
 - **Moving to another place:** fade the HUD to black, then call `Transition.travel("res://scenes/next.tscn", journey_sound)`. It frees the current scene first (two places are never loaded at once), plays the sound, loads the next scene meanwhile and switches when both are done. The next scene fades itself in.
 
 ### The bare trees
@@ -370,7 +380,7 @@ The player's `Interactor` (a ray from the camera) finds it. Walls and window fra
 - Reuse the hold-to-focus `Interactable` from `scenes/props/senna_portrait.tscn` for the four family memories. Build the three local time shifts and their room unlocks.
 - Build the study keepsakes, the two versions of The Last Light, and Latch’s landing portrait.
 - Senna's memory, polish: a visible hand-over in the departure, a use for `Story.items` in 2008, 1977 dressing for the basement.
-- Sound: music; recorded versions of the clock, the pull-in and the prologue's synthesized sounds. Footsteps use the floor's `surface` metadata ("wood", "stone", "grass") when it has one, otherwise they guess from where the player stands (`_floor_sound` in `player.gd`).
+- Sound: music in the game itself (the menu has its theme); recorded versions of the clock, the pull-in and the prologue's synthesized sounds. Footsteps use the floor's `surface` metadata ("wood", "stone", "grass") when it has one, otherwise they guess from where the player stands (`_floor_sound` in `player.gd`).
 - Real photos for the pictures, including the darkroom prints and the turned frames in the box room.
 - Present-day mess for upstairs and the basement (only the ground floor has a `Decay` scene so far).
 - The attic: make the hatch open and build the attic.

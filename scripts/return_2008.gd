@@ -84,7 +84,7 @@ func _on_window() -> void:
 	$"../House/Structure/WindowGlass/Glass".queue_free()
 	$"../House/Exterior/Now/WindowGrime/Glass".queue_free()  # and the grime on it
 	_hud.fade_to_black(0.5)
-	await get_tree().create_timer(1.8).timeout
+	await get_tree().create_timer(1.8, false).timeout
 	_player.global_transform = $InsideSpot.global_transform  # he climbs through
 	_hud.fade_from_black(1.5)
 	_player.input_locked = false

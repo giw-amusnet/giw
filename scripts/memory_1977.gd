@@ -313,12 +313,18 @@ func _key_prompt() -> bool:
 	_key_hit = false
 	_key_open = true
 	_hud.show_prompt(true, "Take the keys and lock the door")
-	var start := Time.get_ticks_msec()  # real time: the slow motion doesn't stretch the window
+	# real time: the slow motion doesn't stretch the window (but the pause menu stops it)
+	var last := Time.get_ticks_msec()
+	var waited := 0.0
 	var left := 1.0
 	while left > 0.0 and not _key_hit:
 		_hud.set_prompt_bar(left)
 		await get_tree().process_frame
-		left = 1.0 - (Time.get_ticks_msec() - start) / (KEY_WINDOW * 1000.0)
+		var now := Time.get_ticks_msec()
+		if not get_tree().paused:
+			waited += (now - last) / 1000.0
+		last = now
+		left = 1.0 - waited / KEY_WINDOW
 	_key_open = false
 	Engine.time_scale = 1.0
 	_hud.show_prompt(false)
@@ -369,7 +375,7 @@ func _mark(mark: StringName) -> Node3D:
 
 
 func _wait(seconds: float) -> void:
-	await get_tree().create_timer(seconds).timeout
+	await get_tree().create_timer(seconds, false).timeout
 
 
 func _sound(player: Node) -> void:
