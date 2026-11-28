@@ -331,6 +331,12 @@ func _run() -> void:
 	check(await skip_until(func() -> bool: return main.beat == B.HUG, 90.0), "they talk at the table; Can we all sit here?")
 	var prompt: Control = main.get_node("HUD/Prompt")
 	check(await until(func() -> bool: return prompt.modulate.a > 0.9 and prompt.label == "Hold to hug Mom and Dad", 10.0), "prompt: hold to hug Mom and Dad")
+	var chair: Node3D = house.get_node("Kitchen/painted_wooden_chair_03")
+	check(chair.global_basis.y.normalized().is_equal_approx(Vector3.UP), "the kitchen chair stands upright during the hug")
+	for who: Node3D in [player, thomas, claire]:
+		var feet := Transform3D(Basis.IDENTITY, Vector3(who.global_position.x, 0.06, who.global_position.z))
+		check(absf(who.global_position.y) < 0.06 and not player.test_move(feet, Vector3.ZERO, null, 0.001, true),
+			"%s has clear floor for the hug" % who.name)
 	await hold(true)
 	await create_timer(0.6).timeout
 	check(sk.find_children("*", "TwoBoneIK3D", false, false).size() == 2, "holding E: he holds on to both")

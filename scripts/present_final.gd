@@ -95,6 +95,7 @@ const HINT_AFTER := 45.0
 const FOLLOW := 0.8
 
 enum Beat { ARRIVED, PHOTO, KITCHEN, PARENTS, DOOR, LILY, BOX, NOTEBOOKS, READING, FLOWER, JOIN, CONNECTION, HAND, DINNER, END }
+const KITCHEN_FLOOR := AABB(Vector3(1.8, -0.15, 0.2), Vector3(5.1, 1.15, 5.7))
 var beat := Beat.ARRIVED
 
 @onready var _player: CharacterBody3D = $"../Player"
@@ -150,6 +151,7 @@ func _ready() -> void:
 	_recent = _over_photo(photo, RECENT_PHOTO, 0.002)
 	_glass = _over_photo(photo, null, 0.004)
 	_front.locked = false
+	$"../House/Doors/KitchenDoor".open_degrees = 165.0
 	for door in ["LivingRoomDoor", "KitchenDoor"]:
 		$"../House/Doors".get_node(door).set_open(1.0)
 	(_bird.get_node("Wing") as Node3D).transform = (_bird.get_node("WingMended") as Node3D).transform
@@ -210,7 +212,7 @@ func _fade(over: MeshInstance3D, to: float, seconds: float) -> void:
 
 func _process(delta: float) -> void:
 	var p := _player.global_position
-	if beat == Beat.KITCHEN and p.x > 1.8 and p.z > 0.2 and p.y < 1.0:
+	if beat == Beat.KITCHEN and KITCHEN_FLOOR.has_point(p):
 		_parents()
 	if beat == Beat.JOIN and p.distance_to(_lily.global_position) < 1.4:
 		_connection()
@@ -263,25 +265,48 @@ func _on_portrait() -> void:
 	_hud.set_objective("Go to the kitchen")
 
 
+## Daniel can approach from either side. Join the first aisle his body can actually reach.
+func _route_to_parents() -> Array:
+	var from := _player.global_transform
+	from.origin.y += 0.05 # Clear the floor while checking horizontal clearance.
+	for path: Array in [
+		[&"DanielHug"],
+		[&"ChairAisle", &"DanielHug"],
+		[&"CounterAisle", &"DanielHug"],
+		[&"InsideTurn", &"ChairAisle", &"DanielHug"],
+		[&"TableEndAisle", &"InsideTurn", &"ChairAisle", &"DanielHug"],
+		[&"CounterEnd", &"CounterAisle", &"DanielHug"],
+	]:
+		var motion := _stage.mark(path[0]).global_position - _player.global_position
+		motion.y = 0.0
+		if not _player.test_move(from, motion):
+			return path
+	return []
+
+
 ## They are there. He goes to them and holds on (hold E); nothing interrupts it.
 func _parents() -> void:
+	var route := _route_to_parents()
+	if route.is_empty():
+		return
 	beat = Beat.PARENTS
 	_hud.set_objective("")
 	_lock(true)
 	_hud.set_cutscene(true)
+	$"../House/Doors/KitchenDoor".set_open(1.0)
 	_stage.face(_claire, _player.global_position, 0.8)
 	_stage.face(_thomas, _player.global_position, 0.8)
 	for text: String in THERE_YOU_ARE:
 		await _stage.line(text)
-	_stage.walk(_claire, [&"HugMom"], 0.9)
 	_stage.walk(_thomas, [&"HugDad"], 0.9)
-	await _stage.walk(_player, [&"DanielHug"], 1.2)
+	await _stage.walk(_claire, [&"CounterAisle", &"HugMom"], 0.9)
+	await _stage.walk(_player, route, 1.2)
 	_player.rotation.y = _stage.mark(&"DanielHug").global_rotation.y
 	for who: Node3D in [_claire, _thomas]:
 		_stage.face(who, _player.global_position, 0.4)
 	_player.set_view_mode(1)  # his body shows; the view is the one below
 	var mid := _player.global_position + Vector3(0, 1.3, 0)
-	_shot(mid + Vector3(1.75, 0.15, 0.0), mid, 50.0)
+	_shot(mid + Vector3(1.85, 0.21, -0.70), mid, 50.0)
 	_hud.set_letterbox(true, 1.0)
 	var arms := func() -> Array:
 		var made: Array[TwoBoneIK3D] = []

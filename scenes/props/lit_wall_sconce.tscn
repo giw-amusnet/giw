@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/sitting_room/wall_sconce.glb" id="sconce"]
+
+[sub_resource type="StandardMaterial3D" id="LitParchment"]
+albedo_color = Color(0.93, 0.8, 0.61, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(1, 0.78, 0.54, 1)
+emission_energy_multiplier = 0.65
+
+[node name="LitWallSconce" instance=ExtResource("sconce")]
+
+[node name="wall_sconce" parent="." index="0"]
+cast_shadow = 0
+surface_material_override/2 = SubResource("LitParchment")
+
+[node name="Lamplight" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.28, 0.18)
+light_color = Color(1, 0.81, 0.62, 1)
+light_energy = 1.9
+light_size = 0.11
+light_specular = 0.45
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 3.6
+omni_attenuation = 1.35

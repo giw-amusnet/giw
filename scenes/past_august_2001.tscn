@@ -38,6 +38,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/knife_cut/knife_cut.wav" id="41_r"]
 [ext_resource type="AudioStream" path="res://assets/audio/pull_swell/pull_swell.wav" id="42_r"]
 [ext_resource type="PackedScene" path="res://assets/models/painted_wooden_stool/painted_wooden_stool.gltf" id="43_stool"]
+[ext_resource type="PackedScene" path="res://scenes/props/lit_wall_sconce.tscn" id="sconce"]
 
 [sub_resource type="StandardMaterial3D" id="M_wood"]
 albedo_color = Color(0.55, 0.4, 0.26, 1)
@@ -201,6 +202,9 @@ size = Vector3(0.5, 0.4, 0.5)
 [sub_resource type="BoxShape3D" id="B_calendar"]
 size = Vector3(0.14, 0.34, 0.28)
 
+[sub_resource type="BoxShape3D" id="DeskShape"]
+size = Vector3(0.92, 0.53, 0.44)
+
 [node name="PastAugust2001" instance=ExtResource("7_r")]
 script = ExtResource("6_r")
 childhood_memory = true
@@ -326,6 +330,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.98, 0.98, 3.05)
 [node name="DannyAfternoon" type="Marker3D" parent="Marks"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.0, 0, 4.6)
 
+[node name="ClaireAfternoon" type="Marker3D" parent="Marks"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.9, 0, 1.5)
+
+[node name="CounterEnd" type="Marker3D" parent="Marks"]
+position = Vector3(4.6, 0, 1.25)
+
+[node name="NorthAisle" type="Marker3D" parent="Marks"]
+position = Vector3(3.2, 0, 1.25)
+
+[node name="NearDoor" type="Marker3D" parent="Marks"]
+position = Vector3(2.3, 0, 2.4)
+
 [node name="ThomasDoor" type="Marker3D" parent="Marks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.2)
 
@@ -334,6 +350,21 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2.0, 0, 3.1)
 
 [node name="HallDoor" type="Marker3D" parent="Marks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 3.0)
+
+[node name="HallCorner" type="Marker3D" parent="Marks"]
+position = Vector3(0.65, 0, 3.0)
+
+[node name="InsideTurn" type="Marker3D" parent="Marks"]
+position = Vector3(2.6, 0, 4.05)
+
+[node name="TableEndAisle" type="Marker3D" parent="Marks"]
+position = Vector3(2.30, 0, 3.50)
+
+[node name="ChairAisle" type="Marker3D" parent="Marks"]
+position = Vector3(3.1, 0, 4.6)
+
+[node name="PastChair" type="Marker3D" parent="Marks"]
+position = Vector3(4.6, 0, 4.96)
 
 [node name="ThomasTalk" type="Marker3D" parent="Marks"]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.1, 0, 4.5)
@@ -345,7 +376,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0, 5.4)
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.35, 0, 5.0)
 
 [node name="HugDad" type="Marker3D" parent="Marks"]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.37, 0, 4.58)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4.32, 0, 4.67)
 
 [node name="HugMom" type="Marker3D" parent="Marks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.37, 0, 5.42)
@@ -360,7 +391,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 1, 4.9)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.15, 0, 3.9)
 
 [node name="DannyTable" type="Marker3D" parent="Marks"]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.5, 0, 3.05)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 2.31, 0, 3.05)
 
 [node name="ThomasBeforeSeat" type="Marker3D" parent="Marks"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 4.6)
@@ -543,6 +574,10 @@ initial_velocity_max = 1.0
 
 [node name="Upstairs" type="Node3D" parent="."]
 
+[node name="LandingSconce" parent="Upstairs" instance=ExtResource("sconce")]
+position = Vector3(1.36, 4.48, 1.95)
+rotation_degrees = Vector3(0, -90, 0)
+
 [node name="TheirRoom" type="Node3D" parent="Upstairs"]
 
 [node name="Bed" parent="Upstairs/TheirRoom" instance=ExtResource("21_r")]
@@ -664,6 +699,17 @@ material = SubResource("M_lead")
 [node name="Desk" type="Node3D" parent="Upstairs"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 3, 0.42)
 
+[node name="Table" parent="Upstairs/Desk" instance=ExtResource("17_r")]
+
+[node name="Collision" type="StaticBody3D" parent="Upstairs/Desk/Table"]
+
+[node name="Shape" type="CollisionShape3D" parent="Upstairs/Desk/Table/Collision"]
+position = Vector3(0, 0.265, 0)
+shape = SubResource("DeskShape")
+
+[node name="WritingLight" parent="Upstairs/Desk" instance=ExtResource("sconce")]
+position = Vector3(-0.13, 1.38, -0.27)
+
 [node name="Write" type="Area3D" parent="Upstairs/Desk"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.68, 0.02)
 script = ExtResource("1_r")
@@ -699,7 +745,7 @@ one_shot = false
 shape = SubResource("B_write")
 
 [node name="Drawer" type="Area3D" parent="Upstairs/Desk"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.3)
+position = Vector3(0, 0.4, 0.3)
 script = ExtResource("1_r")
 prompt = "Leave the letter and notebook"
 max_distance = 3.0
@@ -723,7 +769,7 @@ size = Vector3(0.21, 0.002, 0.28)
 material = SubResource("M_paper")
 
 [node name="Drawings" type="Node3D" parent="Upstairs"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 4.15, 0.07)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 4.15, 0.12)
 
 [node name="Sheet1" type="CSGBox3D" parent="Upstairs/Drawings"]
 transform = Transform3D(1.000, -0.060, 0, 0.060, 1.000, 0, 0, 0, 1, -0.3, 0.05, 0)
@@ -791,6 +837,10 @@ one_shot = false
 shape = SubResource("B_listen")
 
 [node name="Kitchen" type="Node3D" parent="."]
+
+[node name="KitchenSconce" parent="Kitchen" instance=ExtResource("sconce")]
+position = Vector3(5.56, 1.68, 5.85)
+rotation_degrees = Vector3(0, 180, 0)
 
 [node name="TrayTable" parent="Kitchen" instance=ExtResource("17_r")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.75, 0, 5.45)

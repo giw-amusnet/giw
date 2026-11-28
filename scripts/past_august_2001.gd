@@ -244,11 +244,14 @@ func _ready() -> void:
 	_portrait.use.interacted.connect(_on_portrait)
 	$House/Doors/FrontDoor.locked = false
 	$House/Doors/FrontDoor.set_open(1.0)
+	$House/Doors/KitchenDoor.open_degrees = 165.0
 	for door in ["LivingRoomDoor", "KitchenDoor"]:
 		$House/Doors.get_node(door).set_open(1.0)
 	$House/Upstairs/Doors/ChildsRoomDoor.set_open(1.0)
 	_dress_their_room()
 	_put_out_flames()
+	# The family uses both chairs in August. Keep the hug and its approach clear of the fallen chair.
+	$House/Kitchen/painted_wooden_chair_03.transform = Transform3D(Basis.IDENTITY, Vector3(3.9, 0, 2.05))
 	$House/Kitchen/tea_set_01.queue_free()  # the table is clear for baking
 	$Calendar/Month.text = "AUGUST"
 	$Calendar/Day.text = "24"
@@ -963,7 +966,7 @@ func _afternoon() -> void:
 	_hud.fade_to_black(1.2)
 	await _stage.wait(1.6)
 	_hud.caption("Later that afternoon", 3.0)
-	_stage.stand(_claire, &"ClaireCounter")
+	_stage.stand(_claire, &"ClaireAfternoon")
 	_stage.stand(_player, &"DannyAfternoon")
 	_thomas.visible = true
 	_stage.stand(_thomas, &"ThomasDoor")
@@ -996,16 +999,17 @@ func _reach_dad() -> void:
 	arms.append_array(Hug.embrace(_stage, _thomas, _body, -toward, "Chest", "Chest", 0.9))
 	for text: String in DAD:
 		await _stage.line(text)
-	_stage.walk(_claire, [&"ClaireDoorway"], 0.9)
+	$House/Doors/KitchenDoor.set_open(1.0)
+	await _stage.walk(_claire, [&"CounterEnd", &"NorthAisle", &"NearDoor", &"ClaireDoorway"], 0.9)
 	await _stage.line(HELP[0])
 	for ik in arms:
 		_stage.release(ik, 0.7)
 	for text: String in HELP.slice(1):
 		await _stage.line(text)
 	# to the table: he hangs up his coat and, instead of going back out, pulls out a chair
-	_stage.walk(_claire, [&"ClaireTalk"], 0.9)
-	_stage.walk(_thomas, [&"HallDoor", &"ThomasTalk"], 0.9)
-	await _stage.walk(_player, [&"HallDoor", &"DannyTalk"], 1.2)
+	_stage.walk(_claire, [&"InsideTurn", &"ChairAisle", &"ClaireTalk"], 0.9)
+	_stage.walk(_player, [&"HallCorner", &"HallDoor", &"InsideTurn", &"ChairAisle", &"DannyTalk"], 1.2)
+	await _stage.walk(_thomas, [&"HallCorner", &"HallDoor", &"InsideTurn", &"ChairAisle", &"PastChair", &"ThomasTalk"], 0.9)
 	await _stage.wait(1.2)
 	$Sounds/Chair.play()
 	_stage.face(_thomas, _claire.global_position, 0.6)
@@ -1032,7 +1036,7 @@ func _family_hug() -> void:
 	for who in parents:
 		create_tween().tween_property(SitPose.on(who), "influence", 0.7, 0.9)  # down to his height
 	var mid := _player.global_position + Vector3(0, 0.85, 0)
-	_shot(mid + Vector3(1.7, 0.25, 0.0), mid, 48.0)
+	_shot(mid + Vector3(1.78, 0.32, -0.70), mid, 48.0)
 	_hud.set_letterbox(true, 1.0)
 	var arms := func() -> Array:
 		var made: Array[TwoBoneIK3D] = []
@@ -1056,8 +1060,8 @@ func _family_hug() -> void:
 ## They sit down; Mom cuts. He aims where her knife goes: his piece is as big as he makes it.
 func _piece() -> void:
 	beat = Beat.PIECE
-	_stage.walk(_claire, [&"ClaireCut"], 0.9)
-	_stage.walk(_player, [&"DannyTable"], 1.0)
+	_stage.walk(_claire, [&"ChairAisle", &"ClaireCut"], 0.9)
+	_stage.walk(_player, [&"ChairAisle", &"InsideTurn", &"TableEndAisle", &"DannyTable"], 1.0)
 	await _stage.walk(_thomas, [&"ThomasBeforeSeat"], 0.9)
 	await _stage.sit(_thomas, _stage.mark(&"ThomasSeat"), 1.2)
 	_stage.face(_claire, _cake.global_position, 0.4)

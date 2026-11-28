@@ -113,6 +113,10 @@ func _run() -> void:
 	var prompt: Control = main.get_node("HUD/Prompt")
 	check(await skip_until(func() -> bool: return prompt.modulate.a > 0.9 and prompt.label == "Hold to hug Mom and Dad", 40.0), "prompt: hold to hug Mom and Dad")
 	check(player.get("view") == 1 and main.get_node("ActivityCamera").current, "seen from beside them")
+	for who: Node3D in [player, main.get_node("Claire"), main.get_node("Thomas")]:
+		var feet := Transform3D(Basis.IDENTITY, Vector3(who.global_position.x, 0.06, who.global_position.z))
+		check(absf(who.global_position.y) < 0.06 and not player.test_move(feet, Vector3.ZERO, null, 0.001, true),
+			"%s has clear floor for the reunion hug" % who.name)
 	await hold(true)
 	var sk: Skeleton3D = player.find_child("GeneralSkeleton", true, false)
 	check(await until(func() -> bool: return sk.find_children("*", "TwoBoneIK3D", false, false).size() == 2, 3.0), "his arms round them")
