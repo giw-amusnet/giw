@@ -61,6 +61,19 @@ Open `scenes/house_daylight.tscn` and press **F6** to walk through the house in 
 
 The daylight yard is in `scenes/props/daylight_yard.tscn`. It uses a baked Terrain Tool heightfield, three baked Cosmo Tree Gen ash variants, and SimpleGrassTextured tufts with a wind material. The approach stays level and clear, with denser grass on the banks. Move or rotate tree instances under `Trees` in the yard scene.
 
+### House restoration maps
+
+Open a scene from `scenes/stages/` and press **F6** to walk through it from the gate. The four previews share the terrain, fence and workshop. Take the right fork on the front walk to reach the workshop’s double doors.
+
+| Scene | House and grounds |
+|---|---|
+| `01_arrival.tscn` | A neglected house in grey morning fog, with bare trees and a single oil lamp. |
+| `02_grandmother.tscn` | A planted garden and leafy trees in warm lunchtime light. |
+| `03_grandfather.tscn` | Repaired siding and roof, a working porch lantern and warm indoor lights. |
+| `04_parents.tscn` | A furnished interior with a tiled bathroom, paintings, food and flowers. |
+
+Use the **Restorations** flags on the preview root to combine the garden, exterior and interior changes independently.
+
 ## Project layout
 
 ```

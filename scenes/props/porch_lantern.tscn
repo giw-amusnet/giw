@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/Lantern_01/Lantern_01.gltf" id="1_lantern"]
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+transparency = 1
+albedo_color = Color(1, 0.81, 0.56, 0.62)
+roughness = 0.24
+emission_enabled = true
+emission = Color(1, 0.62, 0.27, 1)
+emission_energy_multiplier = 2.7
+
+[node name="PorchLantern" instance=ExtResource("1_lantern")]
+position = Vector3(1.03, 2.25, 6.78)
+scale = Vector3(1.35, 1.35, 1.35)
+
+[node name="Lantern_01" parent="." index="0"]
+layers = 2
+
+[node name="Lantern_01_glass" parent="." index="1"]
+layers = 2
+material_override = SubResource("Glass")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.096, 0)
+light_color = Color(1, 0.76, 0.53, 1)
+light_energy = 0.92
+light_size = 0.055
+light_specular = 0.22
+light_cull_mask = 1
+shadow_enabled = true
+shadow_bias = 0.035
+shadow_normal_bias = 0.35
+shadow_caster_mask = 1
+omni_range = 3.6
+omni_attenuation = 1.35

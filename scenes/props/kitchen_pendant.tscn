@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Socket"]
+albedo_color = Color(0.18, 0.125, 0.068, 1)
+metallic = 0.65
+roughness = 0.45
+
+[sub_resource type="CylinderMesh" id="PendantStem"]
+material = SubResource("Socket")
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.19
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="OpalGlass"]
+albedo_color = Color(0.92, 0.82, 0.66, 1)
+emission_enabled = true
+emission = Color(1, 0.79, 0.55, 1)
+emission_energy_multiplier = 1.25
+roughness = 0.42
+
+[sub_resource type="SphereMesh" id="PendantGlass"]
+material = SubResource("OpalGlass")
+radius = 0.17
+height = 0.20
+radial_segments = 32
+rings = 12
+
+[node name="KitchenPendant" type="Node3D"]
+position = Vector3(4.05, 2.56, 3.08)
+
+[node name="PendantStem" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.13, 0)
+mesh = SubResource("PendantStem")
+
+[node name="OpalPendant" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("PendantGlass")
+
+[node name="TableLight" type="OmniLight3D" parent="."]
+position = Vector3(0, -0.08, 0)
+light_color = Color(1, 0.80, 0.60, 1)
+light_energy = 2.0
+light_size = 0.18
+light_specular = 0.3
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 4.8

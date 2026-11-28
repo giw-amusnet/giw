@@ -8,6 +8,8 @@ uniform vec3 grime : source_color = vec3(0.4, 0.37, 0.32);
 uniform float density = 1.0;
 instance uniform float clean = 0.0;
 instance uniform float broken = 0.0;
+instance uniform bool garden_glass = false;
+instance uniform float indoor_grime_opacity : hint_range(0.0, 1.0) = 1.0;
 uniform float inside_glow = 0.7;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -56,7 +58,13 @@ void fragment() {
 	ALPHA = clamp(a, 0.0, 0.97);
 	if (!FRONT_FACING) {  // indoors: a milky glow, with the shapes outside just showing through
 		EMISSION = ALBEDO * inside_glow;
-		ALPHA *= 0.8;
+		ALPHA *= 0.8 * indoor_grime_opacity;
 	}
 	ROUGHNESS = 1.0;
+	if (garden_glass && FRONT_FACING && broken == 0.0) {
+		// The intact glass catches the evening sky through its remaining film of dirt.
+		ALPHA *= 0.46;
+		ROUGHNESS = 0.12 + 0.14 * n;
+		SPECULAR = 0.9;
+	}
 }

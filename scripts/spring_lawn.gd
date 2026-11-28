@@ -1,11 +1,19 @@
 extends Node
-## In the past the yard is a spring lawn: while this is loaded, the yard's withered grass (Exterior/Ground) is tinted
-## green. Lives in scenes/then/exterior_then.tscn, so it only exists in the past.
+## Give this visit a spring lawn using a local copy of the yard's ground material.
 
 @export var tint := Color(0.46, 0.66, 0.3)
 
 
 func _ready() -> void:
+	var terrain := get_node_or_null(^"../../../Yard/Terrain/Ground") as MeshInstance3D
+	if terrain:
+		var spring := terrain.material_override.duplicate() as ShaderMaterial
+		spring.set_shader_parameter(&"grass_tint", tint)
+		terrain.material_override = spring
+		var fields := terrain.get_node_or_null("../../OuterFields") as MeshInstance3D
+		if fields:
+			fields.material_override = spring
+		return
 	var ground := get_node_or_null(^"../../../Ground")
 	if ground == null:
 		return

@@ -1,0 +1,151 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/restored_garden.gd" id="1_layer"]
+[ext_resource type="PackedScene" path="res://scenes/props/restored_garden_trees.tscn" id="2_trees"]
+[ext_resource type="PackedScene" path="res://assets/models/daylight_yard/simple_grass/workshop_grass.scn" id="3_grass"]
+[ext_resource type="Sky" path="res://assets/materials/garden_evening_sky.tres" id="5_sky"]
+[ext_resource type="Shader" path="res://shaders/garden_window_glass.gdshader" id="6_glass"]
+[ext_resource type="Shader" path="res://shaders/evening_lens_glare.gdshader" id="6_glare"]
+[ext_resource type="PackedScene" path="res://assets/models/daylight_yard/broad_ash.scn" id="7_broad"]
+[ext_resource type="PackedScene" path="res://assets/models/daylight_yard/slender_ash.scn" id="8_slender"]
+[ext_resource type="PackedScene" path="res://assets/models/daylight_yard/copper_ash.scn" id="9_copper"]
+
+[sub_resource type="ShaderMaterial" id="FrontWindowGlass"]
+shader = ExtResource("6_glass")
+
+[sub_resource type="FastNoiseLite" id="HazeNoise"]
+frequency = 0.03
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="HazeTexture"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("HazeNoise")
+
+[sub_resource type="ShaderMaterial" id="Material_lens"]
+render_priority = 126
+shader = ExtResource("6_glare")
+shader_parameter/haze_noise = SubResource("HazeTexture")
+
+[sub_resource type="QuadMesh" id="Quad_lens"]
+material = SubResource("Material_lens")
+size = Vector2(2, 2)
+
+[sub_resource type="Environment" id="Environment_evening"]
+background_mode = 2
+sky = ExtResource("5_sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.66, 0.76, 0.87, 1)
+ambient_light_sky_contribution = 0.34
+ambient_light_energy = 0.59
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 1.12
+ssao_enabled = true
+ssao_radius = 0.58
+ssao_intensity = 2.3
+ssao_power = 1.5
+ssao_detail = 0.8
+ssao_light_affect = 0.28
+ssil_enabled = true
+ssil_radius = 2.8
+ssil_intensity = 0.85
+glow_enabled = true
+glow_intensity = 0.45
+glow_hdr_threshold = 1.2
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributes_garden"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 18.0
+dof_blur_far_transition = 20.0
+dof_blur_amount = 0.045
+
+[node name="RestoredGarden" type="Node3D"]
+script = ExtResource("1_layer")
+garden_environment = SubResource("Environment_evening")
+camera_attributes = SubResource("CameraAttributes_garden")
+front_window_glass = SubResource("FrontWindowGlass")
+
+[node name="Trees" parent="." instance=ExtResource("2_trees")]
+
+[node name="Grass" parent="." instance=ExtResource("3_grass")]
+
+[node name="EveningSun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-13.0, 46.0, 0)
+light_color = Color(1, 0.79, 0.55, 1)
+light_energy = 4.0
+light_angular_distance = 0.85
+shadow_enabled = true
+shadow_bias = 0.025
+shadow_normal_bias = 0.53
+shadow_blur = 1.1
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 65.0
+
+[node name="LensGlare" type="MeshInstance3D" parent="EveningSun"]
+layers = 262144
+cast_shadow = 0
+gi_mode = 0
+ignore_occlusion_culling = true
+custom_aabb = AABB(-1000, -1000, -1000, 2000, 2000, 2000)
+mesh = SubResource("Quad_lens")
+
+[node name="WindowReflections" type="ReflectionProbe" parent="."]
+position = Vector3(0, 5.8, 14)
+size = Vector3(30, 15, 31)
+origin_offset = Vector3(-2.7, -2.3, -6.9)
+max_distance = 45.0
+box_projection = true
+cull_mask = 1
+reflection_mask = 524288
+ambient_mode = 0
+
+[node name="RoadsideTrees" type="Node3D" parent="."]
+
+[node name="EastAsh" parent="RoadsideTrees" instance=ExtResource("7_broad")]
+position = Vector3(46, 1.718, 15)
+rotation_degrees = Vector3(0, 24, 0)
+scale = Vector3(0.55, 0.55, 0.55)
+
+[node name="EastSlender" parent="RoadsideTrees" instance=ExtResource("8_slender")]
+position = Vector3(53, 3.165, 32)
+rotation_degrees = Vector3(0, -71, 0)
+scale = Vector3(0.48, 0.48, 0.48)
+
+[node name="EastCrown" parent="RoadsideTrees" instance=ExtResource("9_copper")]
+position = Vector3(57, 3.295, 19)
+rotation_degrees = Vector3(0, -44, 0)
+scale = Vector3(0.57, 0.57, 0.57)
+
+[node name="EastBend" parent="RoadsideTrees" instance=ExtResource("8_slender")]
+position = Vector3(72, 8.884, 43)
+rotation_degrees = Vector3(0, 115, 0)
+scale = Vector3(0.64, 0.64, 0.64)
+
+[node name="EastField" parent="RoadsideTrees" instance=ExtResource("7_broad")]
+position = Vector3(67, 7.014, 16)
+rotation_degrees = Vector3(0, 71, 0)
+scale = Vector3(0.51, 0.51, 0.51)
+
+[node name="WestAsh" parent="RoadsideTrees" instance=ExtResource("7_broad")]
+position = Vector3(-43, 4.291, 29)
+rotation_degrees = Vector3(0, 115, 0)
+scale = Vector3(0.57, 0.57, 0.57)
+
+[node name="WestSlender" parent="RoadsideTrees" instance=ExtResource("8_slender")]
+position = Vector3(-50, 3.364, 16)
+rotation_degrees = Vector3(0, 45, 0)
+scale = Vector3(0.55, 0.55, 0.55)
+
+[node name="WestCrown" parent="RoadsideTrees" instance=ExtResource("9_copper")]
+position = Vector3(-63, 8.363, 24)
+rotation_degrees = Vector3(0, 87, 0)
+scale = Vector3(0.63, 0.63, 0.63)
+
+[node name="WestBend" parent="RoadsideTrees" instance=ExtResource("7_broad")]
+position = Vector3(-71, 9.277, 6)
+rotation_degrees = Vector3(0, 204, 0)
+scale = Vector3(0.5, 0.5, 0.5)
+
+[editable path="Trees"]

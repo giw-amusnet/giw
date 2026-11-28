@@ -1,0 +1,249 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/sitting_room.gd" id="room"]
+[ext_resource type="PackedScene" path="res://assets/models/sitting_room/chesterfield.glb" id="sofa"]
+[ext_resource type="PackedScene" path="res://assets/models/sitting_room/wingback.glb" id="chair"]
+[ext_resource type="PackedScene" path="res://assets/models/sitting_room/wall_sconce.glb" id="sconce"]
+[ext_resource type="PackedScene" path="res://assets/models/sitting_room/reading_lamp.glb" id="lamp"]
+[ext_resource type="PackedScene" path="res://assets/models/sitting_room/cushion.glb" id="cushion"]
+[ext_resource type="PackedScene" path="res://assets/models/sitting_room/wine_throw.glb" id="throw"]
+[ext_resource type="PackedScene" path="res://assets/models/sitting_room/open_book.glb" id="open_book"]
+[ext_resource type="PackedScene" path="res://assets/models/sitting_room/stacked_books.glb" id="books"]
+[ext_resource type="PackedScene" path="res://assets/models/sitting_room/kentia_palm.glb" id="palm"]
+[ext_resource type="PackedScene" path="res://assets/models/potted_plant_02/potted_plant_02.gltf" id="fern"]
+[ext_resource type="Texture2D" path="res://assets/textures/sitting_room/medallion_rug.jpg" id="rug"]
+[ext_resource type="Texture2D" path="res://assets/textures/sitting_room/rose_jacquard.jpg" id="jacquard"]
+
+[sub_resource type="BoxShape3D" id="SofaShape"]
+size = Vector3(2.29, 0.93, 0.92)
+
+[sub_resource type="BoxShape3D" id="WingbackShape"]
+size = Vector3(0.96, 1.17, 0.91)
+
+[sub_resource type="BoxShape3D" id="PotShape"]
+size = Vector3(0.45, 0.55, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="RugMaterial"]
+albedo_color = Color(0.87, 0.81, 0.76, 1)
+albedo_texture = ExtResource("rug")
+roughness = 0.96
+
+[sub_resource type="PlaneMesh" id="Rug"]
+size = Vector2(3.52, 2.91)
+
+[sub_resource type="StandardMaterial3D" id="Jacquard"]
+albedo_texture = ExtResource("jacquard")
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="OliveVelvet"]
+albedo_color = Color(0.28, 0.32, 0.21, 1)
+roughness = 0.91
+rim_enabled = true
+rim = 0.23
+
+[sub_resource type="StandardMaterial3D" id="Walnut"]
+albedo_color = Color(0.26, 0.145, 0.094, 1)
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="WalnutMolding"]
+albedo_color = Color(0.33, 0.191, 0.116, 1)
+roughness = 0.65
+
+[sub_resource type="BoxMesh" id="Wainscot"]
+size = Vector3(2.37, 0.73, 0.025)
+material = SubResource("Walnut")
+
+[sub_resource type="BoxMesh" id="TopRail"]
+size = Vector3(2.37, 0.058, 0.048)
+material = SubResource("WalnutMolding")
+
+[sub_resource type="BoxMesh" id="BaseRail"]
+size = Vector3(2.37, 0.10, 0.05)
+material = SubResource("WalnutMolding")
+
+[sub_resource type="BoxMesh" id="Stile"]
+size = Vector3(0.036, 0.62, 0.043)
+material = SubResource("WalnutMolding")
+
+[node name="SittingRoom" type="Node3D"]
+script = ExtResource("room")
+
+[node name="Chesterfield" type="Node3D" parent="."]
+position = Vector3(-2.115, 0.013, 4.65)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Leather" parent="Chesterfield" instance=ExtResource("sofa")]
+
+[node name="Collision" type="StaticBody3D" parent="Chesterfield"]
+
+[node name="Shape" type="CollisionShape3D" parent="Chesterfield/Collision"]
+position = Vector3(0, 0.465, 0)
+shape = SubResource("SofaShape")
+
+[node name="Wingback" type="Node3D" parent="."]
+position = Vector3(-3.59, 0.013, 2.03)
+rotation_degrees = Vector3(0, -57, 0)
+
+[node name="Leather" parent="Wingback" instance=ExtResource("chair")]
+
+[node name="Collision" type="StaticBody3D" parent="Wingback"]
+
+[node name="Shape" type="CollisionShape3D" parent="Wingback/Collision"]
+position = Vector3(0, 0.585, 0)
+shape = SubResource("WingbackShape")
+
+[node name="Rug" type="MeshInstance3D" parent="."]
+position = Vector3(-3.24, 0.017, 4.05)
+rotation_degrees = Vector3(0, -90, 0)
+material_override = SubResource("RugMaterial")
+cast_shadow = 0
+mesh = SubResource("Rug")
+
+[node name="LeftSconce" type="Node3D" parent="."]
+position = Vector3(-1.72, 1.55, 3.684)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Brass" parent="LeftSconce" instance=ExtResource("sconce")]
+
+[node name="RightSconce" type="Node3D" parent="."]
+position = Vector3(-1.72, 1.55, 5.618)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Brass" parent="RightSconce" instance=ExtResource("sconce")]
+
+[node name="RestoredDetails" type="Node3D" parent="."]
+
+[node name="Millwork" type="Node3D" parent="RestoredDetails"]
+position = Vector3(-1.62, 0, 4.69)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Panel" type="MeshInstance3D" parent="RestoredDetails/Millwork"]
+position = Vector3(0, 0.365, 0)
+mesh = SubResource("Wainscot")
+
+[node name="Top" type="MeshInstance3D" parent="RestoredDetails/Millwork"]
+position = Vector3(0, 0.735, 0.008)
+mesh = SubResource("TopRail")
+
+[node name="Base" type="MeshInstance3D" parent="RestoredDetails/Millwork"]
+position = Vector3(0, 0.055, 0.008)
+mesh = SubResource("BaseRail")
+
+[node name="Stile1" type="MeshInstance3D" parent="RestoredDetails/Millwork"]
+position = Vector3(-1.145, 0.39, 0.004)
+mesh = SubResource("Stile")
+
+[node name="Stile2" type="MeshInstance3D" parent="RestoredDetails/Millwork"]
+position = Vector3(-0.575, 0.39, 0.004)
+mesh = SubResource("Stile")
+
+[node name="Stile3" type="MeshInstance3D" parent="RestoredDetails/Millwork"]
+position = Vector3(0, 0.39, 0.004)
+mesh = SubResource("Stile")
+
+[node name="Stile4" type="MeshInstance3D" parent="RestoredDetails/Millwork"]
+position = Vector3(0.575, 0.39, 0.004)
+mesh = SubResource("Stile")
+
+[node name="Stile5" type="MeshInstance3D" parent="RestoredDetails/Millwork"]
+position = Vector3(1.145, 0.39, 0.004)
+mesh = SubResource("Stile")
+
+[node name="Textiles" type="Node3D" parent="Chesterfield"]
+
+[node name="FlowerCushion" parent="Chesterfield/Textiles" instance=ExtResource("cushion")]
+position = Vector3(-0.63, 0.68, -0.138)
+rotation_degrees = Vector3(-19, -13, 12)
+
+[node name="cushion" parent="Chesterfield/Textiles/FlowerCushion" index="0"]
+material_override = SubResource("Jacquard")
+
+[node name="VelvetCushion" parent="Chesterfield/Textiles" instance=ExtResource("cushion")]
+position = Vector3(-0.31, 0.654, -0.154)
+rotation_degrees = Vector3(-24, -11, -15)
+scale = Vector3(0.86, 0.85, 0.92)
+
+[node name="cushion" parent="Chesterfield/Textiles/VelvetCushion" index="0"]
+material_override = SubResource("OliveVelvet")
+
+[node name="WineThrow" parent="Chesterfield/Textiles" instance=ExtResource("throw")]
+position = Vector3(0.56, 0.033, 0)
+
+[node name="ChairCushion" parent="Wingback" instance=ExtResource("cushion")]
+position = Vector3(0.012, 0.675, -0.112)
+rotation_degrees = Vector3(-24, -1, -12)
+scale = Vector3(0.80, 0.76, 0.9)
+
+[node name="cushion" parent="Wingback/ChairCushion" index="0"]
+material_override = SubResource("Jacquard")
+
+[node name="PaperboundVolumes" parent="RestoredDetails" instance=ExtResource("books")]
+position = Vector3(-3.475, 0.549, 4.004)
+rotation_degrees = Vector3(0, -78, 0)
+
+[node name="OpenNovel" parent="RestoredDetails" instance=ExtResource("open_book")]
+position = Vector3(-3.64, 0.549, 4.365)
+rotation_degrees = Vector3(0, -98, 0)
+
+[node name="TallGreenery" parent="RestoredDetails" instance=ExtResource("palm")]
+position = Vector3(-2.37, 0, 1.54)
+rotation_degrees = Vector3(0, 42, 0)
+scale = Vector3(1.07, 1.14, 1.07)
+
+[node name="Collision" type="StaticBody3D" parent="RestoredDetails/TallGreenery"]
+
+[node name="Pot" type="CollisionShape3D" parent="RestoredDetails/TallGreenery/Collision"]
+position = Vector3(0, 0.19, 0)
+scale = Vector3(1, 0.69, 1)
+shape = SubResource("PotShape")
+
+[node name="Fern" parent="RestoredDetails" instance=ExtResource("fern")]
+position = Vector3(-5.92, 0, 5.35)
+rotation_degrees = Vector3(0, 40, 0)
+scale = Vector3(0.85, 0.85, 0.85)
+
+[node name="Collision" type="StaticBody3D" parent="RestoredDetails/Fern"]
+
+[node name="Pot" type="CollisionShape3D" parent="RestoredDetails/Fern/Collision"]
+position = Vector3(0, 0.165, 0)
+scale = Vector3(1, 0.605, 1)
+shape = SubResource("PotShape")
+
+[node name="ReadingLamp" type="Node3D" parent="RestoredDetails"]
+position = Vector3(-2.96, 0.70, 5.61)
+
+[node name="Brass" parent="RestoredDetails/ReadingLamp" instance=ExtResource("lamp")]
+
+[node name="Lamplight" type="OmniLight3D" parent="RestoredDetails/ReadingLamp"]
+position = Vector3(-0.146, 0.434, -0.05)
+light_color = Color(1, 0.74, 0.48, 1)
+light_energy = 0.95
+light_size = 0.13
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 3.9
+omni_attenuation = 1.45
+
+[node name="LeftSconceGlow" type="OmniLight3D" parent="RestoredDetails"]
+position = Vector3(-2.01, 1.855, 3.684)
+light_color = Color(1, 0.72, 0.44, 1)
+light_energy = 0.65
+light_size = 0.16
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 2.38
+omni_attenuation = 1.35
+
+[node name="RightSconceGlow" type="OmniLight3D" parent="RestoredDetails"]
+position = Vector3(-2.01, 1.855, 5.618)
+light_color = Color(1, 0.72, 0.44, 1)
+light_energy = 0.65
+light_size = 0.16
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+omni_range = 2.38
+omni_attenuation = 1.35
+
+[editable path="Chesterfield/Textiles/FlowerCushion"]
+[editable path="Chesterfield/Textiles/VelvetCushion"]
+[editable path="Wingback/ChairCushion"]

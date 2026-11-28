@@ -8,9 +8,14 @@ uniform sampler2D path_normal : hint_normal, filter_linear_mipmap_anisotropic, r
 uniform sampler2D path_mask : filter_linear_mipmap, repeat_disable;
 uniform vec2 mask_origin;
 uniform vec2 mask_size;
+uniform sampler2D workshop_mask : filter_linear_mipmap, repeat_disable;
+uniform vec4 workshop_mask_rect;
+instance uniform bool workshop_path = false;
 
 uniform vec3 grass_tint : source_color = vec3(0.63, 0.72, 0.48);
 uniform vec3 path_tint : source_color = vec3(0.7, 0.6, 0.48);
+instance uniform bool evening_ridge = false;
+instance uniform bool use_field_colors = false;
 
 varying vec3 ground_position;
 varying vec3 projection_weights;
@@ -35,9 +40,23 @@ void fragment() {
 	vec2 path_uv = ground_position.xz * 0.5;
 	vec2 mask_uv = (ground_position.xz - mask_origin) / mask_size;
 	float dirt = texture(path_mask, mask_uv).r;
+	if (workshop_path) {
+		vec2 workshop_uv = (ground_position.xz - workshop_mask_rect.xy) / workshop_mask_rect.zw;
+		dirt = max(dirt, texture(workshop_mask, workshop_uv).r);
+	}
 
 	ALBEDO = mix(sample_grass(grass_albedo, grass_uv) * grass_tint, texture(path_albedo, path_uv).rgb * path_tint, dirt);
+	if (use_field_colors) {
+		ALBEDO *= COLOR.rgb;
+	}
 	NORMAL_MAP = mix(sample_grass(grass_normal, grass_uv), texture(path_normal, path_uv).rgb, dirt);
 	NORMAL_MAP_DEPTH = mix(0.65, 1.0, dirt);
 	ROUGHNESS = mix(sample_grass(grass_roughness, grass_uv).r, 0.95, dirt);
+	if (evening_ridge) {
+		// The outer hills share the ground mesh with the yard. Start past the fence and its lane.
+		float beyond_yard = smoothstep(22.0, 43.0, max(abs(ground_position.x), abs(ground_position.z)));
+		float distance_mix = 0.36 * beyond_yard * smoothstep(12.0, 35.0, length(VERTEX));
+		ALBEDO *= 1.0 - distance_mix;
+		EMISSION = vec3(0.25, 0.28, 0.35) * distance_mix;
+	}
 }

@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/stages/01_arrival.tscn" id="1_map"]
+
+[node name="Grandfather" instance=ExtResource("1_map")]
+restorations = 3
