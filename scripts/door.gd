@@ -12,6 +12,8 @@ extends Node3D
 @export var tint := Color.WHITE
 ## The paint's grime texture only belongs to the present: in the past it is dropped, so the paint looks fresh.
 @export var paint_ages := false
+## Reveal the imported worn timber and hardware on the neglected entrance.
+@export var weathered_wood := false
 @export var swing_time := 0.9
 ## The node that swings; its origin must sit on the hinge line.
 @export var leaf: Node3D
@@ -31,6 +33,9 @@ var _tween: Tween
 
 func _ready() -> void:
 	set_open(start_open)
+	if weathered_wood and Era.is_now():
+		(leaf as MeshInstance3D).material_override = null
+		(leaf.get_parent() as MeshInstance3D).material_override = null
 	if use_interactable:
 		_own_interactable.enabled = false
 		use_interactable.interacted.connect(interact)

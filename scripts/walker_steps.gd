@@ -11,6 +11,10 @@ var _walked := 0.0
 
 
 func _ready() -> void:
+	if bus == &"Master":
+		bus = &"Footsteps"
+	unit_size = 3.0
+	max_db = -2.0
 	_last = (get_parent() as Node3D).global_position
 
 

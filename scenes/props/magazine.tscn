@@ -62,7 +62,7 @@ material_override = SubResource("StandardMaterial3D_4")
 
 [node name="Title" type="Label3D" parent="Model"]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.0068, -0.105)
-pixel_size = 0.0004
+pixel_size = 0.00027
 modulate = Color(0.95, 0.92, 0.82, 1)
 outline_size = 0
 font_size = 72
@@ -70,7 +70,7 @@ text = "THE HOME GARDEN"
 
 [node name="Issue" type="Label3D" parent="Model"]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.0068, 0.123)
-pixel_size = 0.0003
+pixel_size = 0.00019
 modulate = Color(0.95, 0.92, 0.82, 1)
 outline_size = 0
 font_size = 48

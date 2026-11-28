@@ -23,7 +23,7 @@ func frames(n: int) -> void:
 func aim(player: Node3D, eye_target: Vector3) -> void:
 	# turn the body (yaw) and camera (pitch) so the eye looks at eye_target
 	var cam: Camera3D = player.get_node("Camera3D")
-	var eye := player.global_position + Vector3(0, 1.6, 0)
+	var eye := cam.global_position
 	var d := (eye_target - eye).normalized()
 	player.rotation.y = atan2(-d.x, -d.z)
 	cam.rotation.x = asin(d.y)
@@ -78,6 +78,18 @@ func _run() -> void:
 	change_scene_to_file("res://scenes/main.tscn")
 	check(await wait_scene("Main"), "main scene loaded")
 	var main := current_scene
+	var entrance: Node3D = main.get_node("House/Doors/FrontDoor")
+	var timber := (entrance.leaf as MeshInstance3D).get_active_material(0) as StandardMaterial3D
+	check(timber.albedo_texture != null and timber.normal_enabled, "the neglected entrance shows its weathered timber")
+	var fence: Node3D = main.get_node("House/Exterior/Fence")
+	var west: Node3D = fence.get_node("FrontWPost8")
+	var east: Node3D = fence.get_node("FrontEPost1")
+	var gravel: CSGBox3D = main.get_node("House/Exterior/Ground/CSGBox3D6")
+	var gap := (west.global_position + east.global_position) / 2.0
+	var path_center := gravel.global_position + gravel.global_basis.z * ((gap.z - gravel.global_position.z) / gravel.global_basis.z.z)
+	check(absf(path_center.x - gap.x) < 0.03, "the gravel path meets the centre of the open gate")
+	var ray := PhysicsRayQueryParameters3D.create(gap + Vector3(0, 0.4, -0.9), gap + Vector3(0, 0.4, 1.5), 1)
+	check(fence.get_world_3d().direct_space_state.intersect_ray(ray).is_empty(), "the gateway is clear through to the driveway")
 	check(get_nodes_in_group("era_then").is_empty(), "no past-only nodes left in the present (%d)" % get_nodes_in_group("era_then").size())
 	check(main.find_children("*", "OmniLight3D", true, false).is_empty(), "no light sources in the house")
 	check(main.get_node_or_null("Reunion") == null, "the changed present isn't there yet (no Grandma, no garden)")
@@ -144,9 +156,13 @@ func _run() -> void:
 	check(subtitle() == "\"I should have come sooner.\"", "I should have come sooner. (%s)" % subtitle())
 	check(await until(func() -> bool: return girl.visible, 12.0), "the girl comes in through the open door")
 	check(girl.global_position.z > 6.0, "from behind him")
-	check(main.get_node("Girl/Flower").visible, "a flower at her side")
+	check(not girl.has_node("Flower"), "the guide arrives empty-handed")
+	var guide: Ghost = girl.get_node("Ghost")
+	check(not guide._materials.is_empty() and guide._materials.all(func(m: BaseMaterial3D) -> bool:
+		return m.albedo_color.a <= 0.46), "the room shows through Lily's clothes and skin at the opening")
 	check(await until(func() -> bool: return subtitle().begins_with("\"Hello? Are you here"), 20.0), "Hello? Are you here with someone?")
 	check(await until(func() -> bool: return subtitle() == "Girl: This way.", 10.0), "Girl: This way.")
+	check(main.get_node("Stage").voice.bus == &"Ghost" and girl.get_node("Steps").bus == &"Ghost", "the early guide's voice and footsteps echo")
 	check(await until(func() -> bool: return not player.input_locked, 15.0), "control back")
 	check(girl.global_position.distance_to(Vector3(-3.05, 0, 2.05)) < 0.2, "she's waiting in the living room, by the portrait")
 

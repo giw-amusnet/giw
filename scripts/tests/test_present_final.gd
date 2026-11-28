@@ -1,12 +1,13 @@
 extends SceneTree
 ## The last present, played through (Story_Script.md, S16 to S19): the portrait fills with colour and becomes the
 ## recent photograph, his parents in the kitchen and holding on to them, Audrey and the real Lily at the door,
-## Grandpa's box and the nine diary pages, the flower for Lily, the glass showing the house of the opening and her
-## echo going in to him, her hand, dinner, the title, the menu. Also checks every line has its voice clip.
+## Grandpa's box and the nine diary pages, the glass showing the house of the opening and Lily's echo going in
+## to him, her hand, dinner, the pullback through the front door, FIN, and the menu. Also checks each voice clip.
 ## Prints PASS/FAIL lines and exits with the number of failures (~2 minutes).
 ## Run: godot --headless --path . -s res://scripts/tests/test_present_final.gd
 
 var fails := 0
+const ChildHugClearance = preload("res://scripts/tests/child_hug_clearance.gd")
 
 
 func check(cond: bool, what: String) -> void:
@@ -18,6 +19,29 @@ func check(cond: bool, what: String) -> void:
 func frames(n: int) -> void:
 	for i in n:
 		await physics_frame
+
+
+## Capture the two skins in their own modifier callbacks. Sampling through the
+## approach and release catches a hand sweeping through a sleeve between poses.
+func watch_lilys_arms(player: Node3D, lily: Node3D, result: Dictionary) -> void:
+	var child_mesh := lily.find_child("tripo_0aff3e68_d936_4910_917d_241727854735", true, false) as MeshInstance3D
+	var jacket := player.find_child("Heir_male_casualsuit05_export", true, false) as MeshInstance3D
+	var clearance := ChildHugClearance.new([child_mesh], [jacket])
+	var dad := clearance.adult_skins[0].rig
+	while not dad.has_node("HugKneel"):
+		await process_frame
+	while dad.has_node("HugKneel"):
+		await clearance.capture(self)
+		var overlaps := clearance.sample(5)
+		for pair: String in overlaps:
+			var limb := pair.get_slice(":", 1)
+			if "Arm" in limb or "Forearm" in limb or "Hand" in limb:
+				if overlaps[pair] > result.depth:
+					result.depth = overlaps[pair]
+					result.parts = pair
+		result.frames += 1
+		await create_timer(0.06).timeout
+	result.done = true
 
 
 func subtitle() -> String:
@@ -116,7 +140,15 @@ func _run() -> void:
 	await hold(true)
 	var sk: Skeleton3D = player.find_child("GeneralSkeleton", true, false)
 	check(await until(func() -> bool: return sk.find_children("*", "TwoBoneIK3D", false, false).size() == 2, 3.0), "his arms round them")
+	await hold(false)
+	check(await until(func() -> bool: return prompt.modulate.a > 0.9 and sk.get_children().all(func(n: Node) -> bool: return not (n is HandGrip)), 5.0),
+		"a short hold releases his hands and offers the hug again")
+	await hold(true)
 	check(await until(func() -> bool: return subtitle() == beat.HOLDING[2][1], 40.0), "You're shaking. / Just give me a second. / Take your time.")
+	for who: Node3D in [player, main.get_node("Claire"), main.get_node("Thomas")]:
+		var family_sk := who.find_child("GeneralSkeleton", true, false) as Skeleton3D
+		check(family_sk.get_children().filter(func(n: Node) -> bool: return n is HandGrip and n.influence > 0.98).size() == 2,
+			"%s joins the three-way embrace with two shaped palms" % who.name)
 	await hold(false)
 	check(await skip_until(func() -> bool: return beat.beat == B.LILY, 60.0), "a key in the door: Audrey, and Lily running to him")
 	check(player.get("view") == 0, "back in first person")
@@ -124,9 +156,49 @@ func _run() -> void:
 	check(lily.global_position.distance_to(player.global_position) < 1.2, "she has run to him")
 
 	# S17
+	Engine.time_scale = 1.0
+	var clearance := {"depth": 0.0, "parts": "", "frames": 0, "done": false}
+	watch_lilys_arms(player, lily, clearance)
 	main.get_node("Lily/Hug").press()
 	check(await until(func() -> bool: return subtitle() == beat.SHOES[3], 60.0), "No. I was with Mom. We couldn't find my shoes.")
+	await sk.skeleton_updated
+	var cradle := Hug.bone_at(sk, "RightHand")
+	var support := Hug.bone_at(sk, "LeftHand")
+	var dad_chest := Hug.bone_at(sk, "UpperChest")
+	var dad_head := Hug.bone_at(sk, "Head")
+	var knee := Hug.bone_at(sk, "RightLowerLeg")
+	check(knee.y - player.global_position.y < 0.10, "Daniel kneels with his knee against the floor")
+	check(Hug.bone_at(sk, "RightLowerArm").y < Hug.bone_at(sk, "RightUpperArm").y - 0.08, "his elbow relaxes below his shoulder while cradling her head")
+	var lily_sk := lily.find_child("GeneralSkeleton", true, false) as Skeleton3D
+	await lily_sk.skeleton_updated
+	var head := Hug.bone_at(lily_sk, "Head")
+	check(cradle.distance_to(head) < 0.18 and support.distance_to(Hug.bone_at(lily_sk, "Chest")) < 0.20,
+		"Daniel cups the back of Lily's head and supports her back with his other hand")
+	check(dad_chest.distance_to(head) < 0.27, "Lily rests against his chest")
+	var child_mesh := lily.find_child("tripo_0aff3e68_d936_4910_917d_241727854735", true, false)
+	var jacket := player.find_child("Heir_male_casualsuit05_export", true, false)
+	var hands := player.find_child("Heir_export", true, false)
+	var contact := ChildHugClearance.new([child_mesh, hands], [jacket])
+	await contact.capture(self)
+	var daughter := contact.child_skins[0]
+	var father := contact.child_skins[1]
+	check(ChildHugClearance.palm_rests_on(daughter, "LeftHand", contact.adult_skins[0], ["RightUpperArm", "Torso"])
+		and ChildHugClearance.palm_rests_on(daughter, "RightHand", contact.adult_skins[0], ["LeftUpperArm", "Torso"]),
+		"Lily rests both palms and fingers on Daniel's jacket")
+	check(ChildHugClearance.palm_rests_on(father, "RightHand", daughter, ["Head"]) and ChildHugClearance.palm_rests_on(father, "LeftHand", daughter, ["Torso"]),
+		"Daniel's palms and fingers make contact with her hair and cardigan")
+	var hug_cam := main.get_node("ActivityCamera") as Camera3D
+	check(hug_cam.global_position.distance_to(head) > 1.25 and hug_cam.is_position_in_frustum(head), "the hug stays framed from outside the pair")
+	var bar_height := (main.get_node("HUD/BarTop") as Control).size.y
+	var picture := root.get_visible_rect().grow_individual(0.0, -bar_height, 0.0, -bar_height)
+	var contacts := [head, dad_head, Hug.bone_at(lily_sk, "LeftHand"), Hug.bone_at(lily_sk, "RightHand")]
+	check(contacts.all(func(p: Vector3) -> bool: return picture.has_point(hug_cam.unproject_position(p))),
+		"both heads and Lily's hands fit between the cinematic bars")
 	check(await skip_until(func() -> bool: return beat.beat == B.BOX and not player.input_locked, 60.0), "Grandpa has a box for him")
+	check(clearance.done and clearance.frames > 20 and clearance.depth < 0.005,
+		"Lily's arms clear Daniel's jacket across %d samples of the approach, hold and release (deepest %.1f mm %s)" % [clearance.frames, clearance.depth * 1000.0, clearance.parts])
+	Engine.time_scale = 3.0
+	check(not sk.has_node("HugKneel") and sk.get_children().all(func(n: Node) -> bool: return not (n is HandGrip)), "he releases Lily before standing and regains control")
 	check(main.get_node("Arthur").visible and (main.get_node("Arthur") as Node3D).global_position.x < -2.0, "Grandpa is by his chair in the living room")
 	check(await until(func() -> bool: return (main.get_node("Bird") as Node3D).global_position.distance_to(lily.global_position) < 1.3, 30.0), "Lily has the wooden bird")
 
@@ -149,8 +221,8 @@ func _run() -> void:
 		await frames(6)
 	check(seventeenth, "17 November 2024: the seventeenth")
 	check(await until(func() -> bool: return not reader.is_open, 5.0), "and a next day; the notebook closed")
-	check(await skip_until(func() -> bool: return beat.beat == B.JOIN, 90.0), "Grandma's flower for Lily; Daddy, come and look")
-	check(beat._flower.global_position.distance_to(lily.global_position) < 1.3, "Lily holds the pink cosmos")
+	check(await skip_until(func() -> bool: return beat.beat == B.JOIN, 90.0), "Lily leaves the bird on the table and calls Daniel to the portrait")
+	check(not lily.has_node("Flower") and not beat._echo.has_node("HeldFlower"), "Lily and her reflection have empty hands")
 
 	# S19
 	player.global_position = lily.global_position + Vector3(-0.5, 0.0, 0.9)
@@ -167,7 +239,15 @@ func _run() -> void:
 	main.get_node("Lily/Hand").press()
 	check(await skip_until(func() -> bool: return player.global_position.x > 1.0, 60.0), "he takes her hand and goes with her")
 	check(await until(func() -> bool: return beat.beat == B.END, 30.0), "to the table")
-	check(await until(func() -> bool: return (beat.get_node("Title/Name") as Label).modulate.a > 0.9, 20.0), "NO BEGINNING")
+	var dolly: Camera3D = main.get_node("ActivityCamera")
+	var entrance := main.get_node("House/Doors/FrontDoor")
+	check(dolly.current and entrance._open > 0.99, "the camera leaves dinner through the open house")
+	check(await until(func() -> bool: return dolly.global_position.z > 5.8, 16.0)
+		and absf(dolly.global_position.x) < 0.35 and dolly.global_position.y < 2.0, "the camera passes through the doorway at eye level")
+	var fin: Label = beat.get_node("Title/Name")
+	check(await until(func() -> bool: return fin.modulate.a > 0.9, 20.0) and fin.text == "FIN"
+		and dolly.global_position.z > 20.0 and dolly.is_position_in_frustum(Vector3(0, 4, 3)),
+		"FIN appears over the darkening wide shot of the house")
 	var menu := false
 	for i in 3000:
 		if current_scene != null and current_scene.name == "MainMenu":

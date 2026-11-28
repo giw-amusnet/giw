@@ -15,6 +15,7 @@ size = Vector3(0.92, 0.1, 2.06)
 script = ExtResource("1_yepiq")
 leaf = NodePath("Model/Old_Wooden_Door_02/Old_Wooden_Door")
 hinge_axis = Vector3(0, 0, 1)
+weathered_wood = true
 
 [node name="Model" type="Node3D" parent="." unique_id=412342882 instance=ExtResource("2_8dmq6")]
 

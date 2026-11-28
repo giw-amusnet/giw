@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/held_flower.gd" id="1_r"]
+[ext_resource type="Script" path="res://scripts/flower.gd" id="2_r"]
+
+[node name="HeldFlower" type="BoneAttachment3D"]
+script = ExtResource("1_r")
+
+[node name="Flower" type="Node3D" parent="."]
+script = ExtResource("2_r")
+color = Color(0.93, 0.5, 0.7, 1)
+kind = 1
+transform = Transform3D(-0.511752, -0.332768, -0.299625, 0.447783, -0.380306, -0.342429, 0.000000, -0.455009, 0.505338, 0.008511, 0.108727, 0.061280)

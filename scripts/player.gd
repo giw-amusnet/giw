@@ -6,6 +6,8 @@ extends CharacterBody3D
 
 enum View { FIRST_PERSON, THIRD_PERSON }
 
+const WALK_TRANSITION_TIME := 0.14
+
 @export var speed := 2.0  # slow on purpose: this is a walk through memories, not a shooter
 @export var mouse_sensitivity := 0.002
 @export var view := View.FIRST_PERSON:
@@ -16,18 +18,19 @@ enum View { FIRST_PERSON, THIRD_PERSON }
 @export var third_person_speed := 1.2
 ## Character model for third person. Empty: the heir. The past sets Danny, Daniel at eight (Ansel's model).
 @export var body_scene: PackedScene
+## Standing eye level. Zero fits the camera to the current rig.
+@export var eye_height := 0.0
 
-## m/s the "Walk" clip covers at normal speed on this body (measured from planted-foot travel): 1.4 for an adult;
-## a child's shorter legs cover less, so the clip is sped up more to keep the feet from sliding.
-@export var walk_clip_speed := 1.4
+## Walking speed of the imported stride in m/s. Zero measures it from the character's rig.
+@export var walk_clip_speed := 0.0
 
 ## Metres walked between footstep sounds.
 @export var stride := 0.8
 
 ## On during cutscenes: no walking or looking.
 var input_locked := false
-## 0..1 idle-to-walk blend while input_locked, for cutscenes that move the player themselves.
-var cutscene_walk := 0.0
+## Speed in m/s while a scene walks the player to a mark.
+var cutscene_walk_speed := 0.0
 
 @onready var camera: Camera3D = $Camera3D
 @onready var _tp_camera: Camera3D = $CameraPivot/SpringArm3D/ThirdPersonCamera
@@ -38,6 +41,13 @@ var cutscene_walk := 0.0
 @onready var _spring: SpringArm3D = $CameraPivot/SpringArm3D
 @onready var _steps: AudioStreamPlayer = $Footsteps
 var _walked := 0.0  # metres since the last footstep
+var _walk_blend := 0.0
+var _subject: Node3D
+var _subject_height := 0.0
+var _shot_offset := Vector3.ZERO
+var _manual_look := false
+var _shoulder_home := Vector3.ZERO
+var _arm_length := 0.0
 
 
 func _ready() -> void:
@@ -52,9 +62,24 @@ func _ready() -> void:
 		model.name = "Heir"  # the AnimationPlayer and AnimationTree are rooted at ../Heir
 		_body.add_child(model)
 		model.find_child("GeneralSkeleton", true, false).add_child(PostureFix.new())  # as on the heir
-		# first person sees from this body's eyes: a child's are much lower than the heir's
-		if adult_head > 0.0:
-			camera.position.y *= _head_height(model) / adult_head
+		if eye_height <= 0.0 and adult_head > 0.0:
+			eye_height = camera.position.y * _head_height(model) / adult_head
+	if eye_height <= 0.0:
+		eye_height = camera.position.y
+	if walk_clip_speed <= 0.0:
+		walk_clip_speed = Stage.walk_clip_speed(_body)
+	camera.position.y = eye_height
+	_pivot.position.y = eye_height
+	_shoulder_home = _pivot.position
+	var stature := eye_height / 1.665
+	_spring.position.x *= stature
+	_arm_length = 2.2 * sqrt(stature)
+	_spring.spring_length = _arm_length
+	var collider: CollisionShape3D = $CollisionShape3D
+	var capsule := collider.shape as CapsuleShape3D
+	capsule.radius = 0.3 * stature
+	capsule.height = 1.75 * stature
+	collider.position.y = capsule.height / 2.0
 	set_view_mode(view)
 
 
@@ -76,6 +101,8 @@ func set_view_mode(v: View) -> void:
 	if third:
 		_pivot.rotation = Vector3(clampf(camera.rotation.x, -1.2, 0.6), 0.0, 0.0)
 		_body.rotation.y = 0.0
+		_walk_blend = 0.0
+		_anim.set("parameters/locomotion/blend_position", _walk_blend)
 	else:
 		rotate_y(_pivot.rotation.y)
 		camera.rotation.x = _pivot.rotation.x
@@ -91,18 +118,21 @@ func set_view_mode(v: View) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if input_locked:
-		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if input_locked and not is_instance_valid(_subject):
+			return
 		var r: Vector2 = event.relative * mouse_sensitivity
+		if r.is_zero_approx():
+			return
+		_manual_look = true
 		if view == View.THIRD_PERSON:
 			_pivot.rotation.y -= r.x
 			_pivot.rotation.x = clampf(_pivot.rotation.x - r.y, -1.2, 0.6)
 		else:
 			rotate_y(-r.x)
 			camera.rotation.x = clampf(camera.rotation.x - r.y, -1.4, 1.4)
-	elif event.is_action_pressed("interact") and view == View.THIRD_PERSON and _interactor.target:
-		_anim.set("parameters/interact/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)  # the Interactor does the using
+	elif input_locked:
+		return
 	elif event.is_action_pressed("toggle_view") and OS.is_debug_build():
 		set_view_mode(View.FIRST_PERSON if view == View.THIRD_PERSON else View.THIRD_PERSON)
 	elif event is InputEventMouseButton and event.pressed:
@@ -110,31 +140,96 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	if not input_locked and not input.is_zero_approx() and not _shot_offset.is_zero_approx():
+		clear_focus()
+	_update_camera(delta)
 	if input_locked:
 		if view == View.THIRD_PERSON:
-			_anim.set("parameters/locomotion/blend_position", cutscene_walk)  # 0: stand still
+			_update_locomotion(cutscene_walk_speed, delta, cutscene_walk_speed > 0.0)
+			velocity.x = 0.0
+			velocity.z = 0.0
 		return
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	var input := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	# first person walks where the player faces; third person walks relative to the camera
 	var yaw := _pivot.global_rotation.y if view == View.THIRD_PERSON else global_rotation.y
 	var dir := Vector3(input.x, 0.0, input.y).rotated(Vector3.UP, yaw)
 	var move_speed := third_person_speed if view == View.THIRD_PERSON else speed
-	velocity.x = dir.x * move_speed
-	velocity.z = dir.z * move_speed
+	var horizontal := Vector2(dir.x, dir.z) * move_speed
+	if view == View.THIRD_PERSON:
+		horizontal = Vector2(velocity.x, velocity.z).move_toward(horizontal, move_speed * delta / WALK_TRANSITION_TIME)
+	velocity.x = horizontal.x
+	velocity.z = horizontal.y
 	move_and_slide()
 	_footsteps(delta)
 	if view == View.THIRD_PERSON:
 		if dir.length() > 0.1:
 			var target_yaw := atan2(-dir.x, -dir.z)  # body's front is -Z
 			_body.global_rotation.y = lerp_angle(_body.global_rotation.y, target_yaw, 1.0 - exp(-turn_speed * delta))
-		# idle <-> walk by actual ground speed; walk clip sped up to match so feet don't slide
 		var ground_speed := Vector2(get_real_velocity().x, get_real_velocity().z).length()
-		var blend := clampf(ground_speed / third_person_speed, 0.0, 1.0)
-		_anim.set("parameters/locomotion/blend_position", blend)
-		_anim.set("parameters/walk_speed/scale", lerpf(1.0, third_person_speed / walk_clip_speed, blend))
+		_update_locomotion(ground_speed, delta)
 		_interactor.reach_offset = _spring.get_hit_length()  # the camera is this far behind the player
+
+
+## Guide the view to a speaker or prop. A third-person shot offset places the boom relative to the
+## subject, so a moving actor can be followed. Mouse input always lets the player reframe the shot.
+func frame_subject(subject: Node3D, height: float, shot_offset := Vector3.ZERO) -> void:
+	if _subject != subject or _shot_offset != shot_offset:
+		_manual_look = false
+	_subject = subject
+	_subject_height = height
+	_shot_offset = shot_offset
+
+
+func clear_focus() -> void:
+	_subject = null
+	_shot_offset = Vector3.ZERO
+	_manual_look = false
+
+
+func is_framing(subject: Node3D) -> bool:
+	return _subject == subject and not _manual_look
+
+
+func _update_camera(delta: float) -> void:
+	var blend := 1.0 - exp(-5.0 * delta)
+	var third := view == View.THIRD_PERSON
+	var tracking := is_instance_valid(_subject)
+	var dolly := third and tracking and not _shot_offset.is_zero_approx()
+	var aim := Vector3.ZERO
+	if tracking:
+		aim = _subject.global_position + Vector3.UP * _subject_height
+	if third:
+		var centre := to_local(aim) if dolly else _shoulder_home
+		_pivot.position = _pivot.position.lerp(centre, blend)
+		_spring.spring_length = lerpf(_spring.spring_length, _shot_offset.length() if dolly else _arm_length, blend)
+	if tracking and not _manual_look:
+		var active_camera := _tp_camera if third else camera
+		var direction := aim - active_camera.global_position
+		if dolly:
+			direction = -_shot_offset
+		if direction.length_squared() > 0.0001:
+			var yaw := atan2(-direction.x, -direction.z)
+			var pitch := atan2(direction.y, Vector2(direction.x, direction.z).length())
+			var swivel := _pivot if third else self
+			swivel.global_rotation.y = lerp_angle(swivel.global_rotation.y, yaw, blend)
+			var tilt: Node3D = _pivot if third else camera
+			tilt.rotation.x = lerpf(tilt.rotation.x, clampf(pitch, -1.2, 1.25), blend)
+	if third:
+		# Tilt the lens freely while keeping the walking boom near shoulder height.
+		var boom_pitch := _pivot.rotation.x if dolly else clampf(_pivot.rotation.x * 0.15, -0.09, 0.08)
+		_spring.rotation.x = lerpf(_spring.rotation.x, boom_pitch - _pivot.rotation.x, blend) if dolly else boom_pitch - _pivot.rotation.x
+		_tp_camera.rotation.x = -_spring.rotation.x
+
+
+func _update_locomotion(ground_speed: float, delta: float, full_stride := false) -> void:
+	var target := 1.0 if full_stride else clampf(ground_speed / maxf(third_person_speed, 0.01), 0.0, 1.0)
+	var transition_time := 0.15 if target > _walk_blend else 0.22
+	_walk_blend = move_toward(_walk_blend, target, delta / transition_time)
+	_anim.set("parameters/locomotion/blend_position", _walk_blend)
+	# Let the trailing step finish during the blend back to idle.
+	_anim.set("parameters/locomotion/walk/pace/scale", maxf(ground_speed / walk_clip_speed, 0.45))
 
 
 func _footsteps(delta: float) -> void:
