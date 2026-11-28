@@ -179,6 +179,6 @@ func _run() -> void:
 	check(era.current == 0, "the present")
 	portrait = get_first_node_in_group("family_portrait") as FamilyPortrait
 	check(await until(func() -> bool: return portrait.colour_of(FamilyPortrait.Part.ARTHUR) > 0.99, 15.0), "Grandpa's part of the portrait fills with colour")
-	check(current_scene.get_node_or_null("House/Exterior/Now/WindowDamage") == null, "the house is mended: no boarded or broken windows")
+	check(current_scene.get("restorations") == 3, "the house as Grandpa mended it (origin's stage map)")
 	print("\n%d failure(s)" % fails)
 	quit(fails)
