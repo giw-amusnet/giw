@@ -40,6 +40,7 @@
 [ext_resource type="Script" path="res://scripts/random_sound.gd" id="90_rsnd"]
 [ext_resource type="AudioStream" path="res://assets/audio/hinge_squeak/hinge_squeak.tres" id="91_hinge"]
 [ext_resource type="PackedScene" path="res://scenes/then/exterior_then.tscn" id="95_then"]
+[ext_resource type="Material" path="res://assets/materials/snow_white_door_paint.tres" id="96_door_paint"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lerav"]
 albedo_color = Color(0.55, 0.55, 0.53, 1)
@@ -719,17 +720,17 @@ material = SubResource("StandardMaterial3D_adblu")
 [node name="CSGBox3D85" type="CSGBox3D" parent="Shell/Cladding" unique_id=1970437839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.17, 6.18)
 size = Vector3(1.42, 0.14, 0.04)
-material = SubResource("StandardMaterial3D_adblu")
+material = ExtResource("96_door_paint")
 
 [node name="CSGBox3D86" type="CSGBox3D" parent="Shell/Cladding" unique_id=2039644859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, 1.05, 6.18)
 size = Vector3(0.14, 2.2, 0.04)
-material = SubResource("StandardMaterial3D_adblu")
+material = ExtResource("96_door_paint")
 
 [node name="CSGBox3D87" type="CSGBox3D" parent="Shell/Cladding" unique_id=1188456857]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, 1.05, 6.18)
 size = Vector3(0.14, 2.2, 0.04)
-material = SubResource("StandardMaterial3D_adblu")
+material = ExtResource("96_door_paint")
 
 [node name="CSGBox3D88" type="CSGBox3D" parent="Shell/Cladding" unique_id=1606564537]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.13, 2.875, -6.13)
@@ -964,7 +965,7 @@ mesh = SubResource("BoxMesh_6tcik")
 
 [node name="DoorPanel" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03, 5.958)
-material_override = SubResource("StandardMaterial3D_lerav")
+material_override = ExtResource("96_door_paint")
 mesh = SubResource("BoxMesh_doorpanel")
 
 [node name="Now" type="Node3D" parent="." unique_id=1794078417 groups=["era_now"]]

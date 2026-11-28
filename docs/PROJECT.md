@@ -43,6 +43,10 @@ See the [opening prototype spec](superpowers/specs/2026-11-28-intro-design.md) a
 2. Clone the repo. Git LFS downloads the models and textures automatically. If the assets come down as tiny text files, run `git lfs pull`.
 3. Open `project.godot` in Godot and press Play (F5). `scenes/main.tscn` is the starting scene.
 
+Open `scenes/house_daylight.tscn` and press **F6** to walk through the house in warm daylight. Press **E** at the front door to open it. Tune the yard sunlight on `House/MorningSun` and the interior lighting under `WindowLight`. The living-room window casts shadows onto the floor and furniture, and a small volume inside the room catches the light in the air.
+
+The daylight yard is in `scenes/props/daylight_yard.tscn`. It uses a baked Terrain Tool heightfield, three baked Cosmo Tree Gen ash variants, and SimpleGrassTextured tufts with a wind material. The approach stays level and clear, with denser grass on the banks. Move or rotate tree instances under `Trees` in the yard scene.
+
 Controls: WASD / arrows to walk, mouse to look, **E** to use (press for doors, hold to focus on a photo), Esc frees the mouse (click to recapture). **V** switches between first and third person and **F9** jumps straight into Senna's memory (debug builds only, for testing).
 
 ## Project layout
@@ -281,7 +285,7 @@ The same house is used for the present (2008) and for the past (1977 so far). Th
 - To switch era: set `Era.current`, then change scene (the intro does this when it pulls you into the portrait, and the memory sets it back).
 - **The 1977 look** lives in `scenes/then/`, one scene per floor, instanced into the floor scene as `Then`, the same way `decay/` holds the present-day mess. Open those to edit lamps, fire, sofa, curtains, plants and so on. Furniture that only exists in the present (dust sheets, moving boxes, the knocked-over chair, the hallway suitcase) is tagged `era_now` in the floor scenes.
 - **Night instead of fog:** `scripts/era_environment.gd` on `WorldEnvironment` swaps in `then/night_environment.tres` in 1977 (dark blue sky, no fog, a dim warm ambient). `MorningSun` is `era_now`; the `Moon` is in `exterior_then.tscn`.
-- **Fresh paint:** room doors have `paint_ages` on, so in 1977 they drop the grime texture.
+- **Door paint:** the front door and room doors use the shared `assets/materials/snow_white_door_paint.tres` material.
 - **Downstairs 1977 furniture has no collision** (the sofa, the coffee table, the second chair): the memory only gives the player control upstairs. Add `StaticBody3D`s if a later memory lets the player walk there.
 
 ### Making something usable (press or hold E)

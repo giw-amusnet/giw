@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/models/daylight_yard/simple_grass/daylight_grass.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/models/daylight_yard/simple_grass/grassbushcc008.png" id="2_grass"]
+[ext_resource type="Texture2D" path="res://assets/models/daylight_yard/simple_grass/wind_pattern.png" id="3_wind"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/grass_texture = ExtResource("2_grass")
+shader_parameter/wind_pattern = ExtResource("3_wind")

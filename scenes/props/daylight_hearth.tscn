@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/flame.gdshader" id="1_flame"]
+[ext_resource type="Script" path="res://scripts/flicker_light.gd" id="2_flicker"]
+[ext_resource type="Texture2D" path="res://assets/textures/pine_bark/pine_bark_diff.jpg" id="3_bark"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_log"]
+albedo_color = Color(0.58, 0.47, 0.39, 1)
+albedo_texture = ExtResource("3_bark")
+roughness = 0.94
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_log"]
+material = SubResource("StandardMaterial3D_log")
+top_radius = 0.04
+bottom_radius = 0.06
+height = 0.48
+radial_segments = 10
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_flame"]
+shader = ExtResource("1_flame")
+
+[sub_resource type="QuadMesh" id="QuadMesh_flame"]
+size = Vector2(0.23, 0.42)
+material = SubResource("ShaderMaterial_flame")
+
+[node name="Hearth" type="Node3D"]
+
+[node name="LogLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.08, 0.142, 0.02)
+rotation_degrees = Vector3(0, 10, 86)
+mesh = SubResource("CylinderMesh_log")
+
+[node name="LogRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.055, 0.195, -0.015)
+rotation_degrees = Vector3(0, -24, 77)
+mesh = SubResource("CylinderMesh_log")
+
+[node name="FlameLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.16, 0.29, 0.06)
+mesh = SubResource("QuadMesh_flame")
+cast_shadow = 0
+
+[node name="FlameCenter" type="MeshInstance3D" parent="."]
+position = Vector3(0.005, 0.35, 0.05)
+rotation_degrees = Vector3(0, 29, 0)
+mesh = SubResource("QuadMesh_flame")
+cast_shadow = 0
+instance_shader_parameters/phase = 2.1
+
+[node name="FlameRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.15, 0.28, 0.08)
+rotation_degrees = Vector3(0, -23, 0)
+mesh = SubResource("QuadMesh_flame")
+cast_shadow = 0
+instance_shader_parameters/phase = 4.3
+
+[node name="FireLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.32, 0.33)
+light_color = Color(1, 0.56, 0.24, 1)
+light_energy = 1.65
+light_specular = 0.24
+light_size = 0.24
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+shadow_normal_bias = 0.6
+omni_range = 3.45
+omni_attenuation = 1.05
+script = ExtResource("2_flicker")
+strength = 0.15
+speed = 3.0

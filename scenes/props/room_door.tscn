@@ -1,31 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/door.gd" id="1_460au"]
-[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_003/concrete_wall_003_diff.jpg" id="2_w4t57"]
-[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_003/concrete_wall_003_nor.jpg" id="3_u2r3m"]
-[ext_resource type="Texture2D" path="res://assets/textures/concrete_wall_003/concrete_wall_003_rough.jpg" id="4_nwv06"]
+[ext_resource type="Material" path="res://assets/materials/snow_white_door_paint.tres" id="2_paint"]
 [ext_resource type="ArrayMesh" path="res://assets/models/six_panel_door/six_panel_door.obj" id="5_513mb"]
 [ext_resource type="Script" path="res://scripts/interactable.gd" id="9_interactable"]
 [ext_resource type="AudioStream" path="res://assets/audio/door_creak/door_creak.tres" id="10_creak"]
 [ext_resource type="AudioStream" uid="uid://cvqljo77yushe" path="res://assets/audio/door_shut/door_shut.ogg" id="11_shut"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2s2so"]
-albedo_color = Color(0.82, 0.8, 0.74, 1)
-albedo_texture = ExtResource("2_w4t57")
-roughness_texture = ExtResource("4_nwv06")
-normal_enabled = true
-normal_texture = ExtResource("3_u2r3m")
-uv1_scale = Vector3(0.8, 0.8, 0.8)
-uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_me2iy"]
-albedo_color = Color(0.92, 0.9, 0.84, 1)
-albedo_texture = ExtResource("2_w4t57")
-roughness_texture = ExtResource("4_nwv06")
-normal_enabled = true
-normal_texture = ExtResource("3_u2r3m")
-uv1_scale = Vector3(0.8, 0.8, 0.8)
-uv1_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ovqnr"]
 albedo_color = Color(0.5, 0.38, 0.2, 1)
@@ -45,7 +25,6 @@ size = Vector3(0.92, 2.05, 0.085)
 
 [node name="RoomDoor" type="Node3D" unique_id=1282530739 node_paths=PackedStringArray("leaf")]
 script = ExtResource("1_460au")
-paint_ages = true
 leaf = NodePath("Hinge")
 hinge_axis = Vector3(0, -1, 0)
 
@@ -54,54 +33,54 @@ hinge_axis = Vector3(0, -1, 0)
 [node name="@CSGBox3D@2" type="CSGBox3D" parent="Frame" unique_id=1116081833]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 1.04, 0)
 size = Vector3(0.04, 2.08, 0.22)
-material = SubResource("StandardMaterial3D_2s2so")
+material = ExtResource("2_paint")
 
 [node name="@CSGBox3D@3" type="CSGBox3D" parent="Frame" unique_id=231266240]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5352, 1.085, -0.12)
 size = Vector3(0.07, 2.17, 0.02)
-material = SubResource("StandardMaterial3D_2s2so")
+material = ExtResource("2_paint")
 
 [node name="@CSGBox3D@4" type="CSGBox3D" parent="Frame" unique_id=1597393685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5352, 1.085, 0.12)
 size = Vector3(0.07, 2.17, 0.02)
-material = SubResource("StandardMaterial3D_2s2so")
+material = ExtResource("2_paint")
 
 [node name="@CSGBox3D@5" type="CSGBox3D" parent="Frame" unique_id=679457561]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 1.04, 0)
 size = Vector3(0.04, 2.08, 0.22)
-material = SubResource("StandardMaterial3D_2s2so")
+material = ExtResource("2_paint")
 
 [node name="@CSGBox3D@6" type="CSGBox3D" parent="Frame" unique_id=1086593002]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5352, 1.085, -0.12)
 size = Vector3(0.07, 2.17, 0.02)
-material = SubResource("StandardMaterial3D_2s2so")
+material = ExtResource("2_paint")
 
 [node name="@CSGBox3D@7" type="CSGBox3D" parent="Frame" unique_id=1814784671]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5352, 1.085, 0.12)
 size = Vector3(0.07, 2.17, 0.02)
-material = SubResource("StandardMaterial3D_2s2so")
+material = ExtResource("2_paint")
 
 [node name="@CSGBox3D@8" type="CSGBox3D" parent="Frame" unique_id=1390490980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08, 0)
 size = Vector3(1, 0.04, 0.22)
-material = SubResource("StandardMaterial3D_2s2so")
+material = ExtResource("2_paint")
 
 [node name="@CSGBox3D@9" type="CSGBox3D" parent="Frame" unique_id=253264673]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.135, -0.12)
 size = Vector3(1.14, 0.07, 0.02)
-material = SubResource("StandardMaterial3D_2s2so")
+material = ExtResource("2_paint")
 
 [node name="@CSGBox3D@10" type="CSGBox3D" parent="Frame" unique_id=592803219]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.135, 0.12)
 size = Vector3(1.14, 0.07, 0.02)
-material = SubResource("StandardMaterial3D_2s2so")
+material = ExtResource("2_paint")
 
 [node name="Hinge" type="Node3D" parent="." unique_id=298567807]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0, 0)
 
 [node name="Leaf" type="MeshInstance3D" parent="Hinge" unique_id=447221419]
 transform = Transform3D(1.1811024, 0, 0, 0, 0.99901575, 0, 0, 0, 1.2, 0.45, 0.01, 0)
-material_override = SubResource("StandardMaterial3D_me2iy")
+material_override = ExtResource("2_paint")
 mesh = ExtResource("5_513mb")
 
 [node name="Fittings" type="CSGCombiner3D" parent="Hinge" unique_id=2104726249]
