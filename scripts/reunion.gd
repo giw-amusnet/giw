@@ -23,7 +23,7 @@ const ON_THE_BENCH := [
 	"Grandma: Always too many.",
 ]
 const FINISHED := "Grandma: I'll be in when I've finished here."
-const GRANDPA: PackedStringArray = ["Grandpa used to ask if I wanted to help in the workshop. I always had somewhere else to be."]
+const GRANDPA := "Grandpa used to ask if I wanted to help in the workshop. I always had somewhere else to be."
 const PORTRAIT_AFTER: PackedStringArray = ["Grandpa's still grey.", "The photograph isn't finished changing."]
 const LATER: PackedStringArray = ["Grandma: Take your time, love."]
 ## How far behind the girl Daniel walks while she leads him by the hand.
@@ -37,7 +37,7 @@ const SEATED_EYE := 1.12
 @onready var _camera: Camera3D = $"../Player/Camera3D"
 @onready var _interactor: Interactor = $"../Player/Camera3D/Interactor"
 @onready var _hud: CanvasLayer = $"../HUD"
-@onready var _stage: Stage = $"../Stage"
+@onready var _stage: VoicedStage = $"../Stage"
 @onready var _girl: Node3D = $"../Girl"
 @onready var _take: Interactable = $"../Girl/Talk"
 @onready var _flower: Node3D = $"../Girl/Flower"
@@ -120,7 +120,7 @@ func _process(_delta: float) -> void:
 		Beat.DONE:
 			if not _grandpa_said and _player.global_position.x < -1.75 and _player.global_position.z < 5.5 and _player.global_position.y < 1.0:
 				_grandpa_said = true
-				_hud.say(GRANDPA, 3.6)
+				_stage.say(GRANDPA)
 
 
 func _physics_process(delta: float) -> void:

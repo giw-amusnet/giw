@@ -111,6 +111,13 @@ func _run() -> void:
 	var player: CharacterBody3D = main.get_node("Player")
 	var interactor: Interactor = main.get_node("Player/Camera3D/Interactor")
 	var intro: Node = main.get_node("Intro")
+	var stage: VoicedStage = main.get_node("Stage")
+	var silent: Array[String] = []
+	# the three REGRET lines have no recording yet (issue #44)
+	for text: String in [intro.SOONER, intro.ASK, intro.THIS_WAY, intro.THERE, intro.KNOW, intro.SHUTTER, intro.RIGHT, intro.HINT]:
+		if not stage.has_voice(text):
+			silent.append(text)
+	check(silent.is_empty(), "every line of S01 and S02 has its voice clip %s" % [silent])
 	var door := get_first_node_in_group("intro_door") as Interactable
 	var front: Node3D = main.get_node("House/Doors/FrontDoor")
 	var portrait := get_first_node_in_group("family_portrait") as FamilyPortrait

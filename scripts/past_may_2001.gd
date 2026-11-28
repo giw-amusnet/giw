@@ -10,8 +10,8 @@ extends Node3D
 ## dressing is missing.
 
 const PRESENT_SCENE := "res://scenes/main.tscn"
-const ARRIVE: PackedStringArray = ["Grandma?"]
-const HANDS: PackedStringArray = ["These are my hands. When I was little."]
+const ARRIVE := "Grandma?"
+const HANDS := "These are my hands. When I was little."
 const CALLING := "Grandma: I nearly phoned you this morning, Maggie."
 const TALK := [
 	"\"Grandma?\"",
@@ -29,8 +29,8 @@ const PACKET := [
 	"\"Did she grow them too?\"",
 	"Grandma: All along her path. You could hardly get to the door.",
 ]
-const SAME: PackedStringArray = ["The same flowers."]
-const PAGE_LINES := {0: ["Our path never looked that tidy."], 1: ["Grandma's bench is still under the window."]}
+const SAME := "The same flowers."
+const PAGE_LINES := {0: "Our path never looked that tidy.", 1: "Grandma's bench is still under the window."}
 const SHOW := ["\"These are the ones, aren't they?\"", "Grandma: Yes. That's them."]
 const ONE_POT := "Grandma: One pot. I could manage one."
 const HOLD_IT := "Grandma: Would you hold this steady, Danny?"
@@ -38,11 +38,11 @@ const LET_GO := "Grandma: There. That's enough. You can let go."
 const BY_THE_DOOR := ["\"Does it go by the door?\"", "Grandma: For now. I'll see it when I make the tea."]
 const WISH := "Grandma: I wish I could tell her."
 const THANKS := "Grandma: Thank you for holding that."
-const LOOK_AGAIN: PackedStringArray = ["The photograph. I need to look at it again."]
-const NOT_READY: PackedStringArray = ["I'm not ready to go."]
-const LATER: PackedStringArray = ["Grandma: I'm going to sit out here a little longer."]
-const HINT_MAGAZINE: PackedStringArray = ["Cosmos. There was a picture of them in the magazine."]
-const HINT_HOLD: PackedStringArray = ["Grandma: Just hold the sides for me."]
+const LOOK_AGAIN := "The photograph. I need to look at it again."
+const NOT_READY := "I'm not ready to go."
+const LATER := "Grandma: I'm going to sit out here a little longer."
+const HINT_MAGAZINE := "Cosmos. There was a picture of them in the magazine."
+const HINT_HOLD := "Grandma: Just hold the sides for me."
 const HINT_AFTER := 45.0
 
 enum Beat { ARRIVED, TALKED, PACKET_SEEN, KEPT, SHOWN, HOLDING, PLANTED, THANKED, LEAVING }
@@ -52,7 +52,7 @@ var beat := Beat.ARRIVED
 @onready var _body: Node3D = $Player/Body/Heir
 @onready var _interactor: Interactor = $Player.find_child("Interactor", true, false)
 @onready var _hud: CanvasLayer = $HUD
-@onready var _stage: Stage = $Stage
+@onready var _stage: VoicedStage = $Stage
 @onready var _eleanor: Node3D = $Eleanor
 @onready var _talk: Interactable = $Eleanor/Talk
 @onready var _tin: Node3D = $Garden/SeedTin
@@ -98,7 +98,7 @@ func _ready() -> void:
 	_magazine.get_node("Take").prompt = "Open the magazine"
 	_magazine.get_node("Take").one_shot = false
 	_magazine.get_node("Take").interacted.connect(_on_magazine)
-	_reader.inspected.connect(func(page: int) -> void: _hud.say(PAGE_LINES[page]))
+	_reader.inspected.connect(func(page: int) -> void: _stage.say(PAGE_LINES[page]))
 	_reader.kept.connect(_on_kept)
 	_reader.closed.connect(func() -> void: if beat != Beat.KEPT: _lock(false))
 	_place.enabled = false
@@ -118,11 +118,11 @@ func _ready() -> void:
 	_hud.fade_from_black(2.4)
 	await _stage.wait(1.2)
 	_hud.set_fade_colour(Color.BLACK)
-	_hud.say(ARRIVE, 2.0)
+	_stage.say(ARRIVE)
 	await _stage.wait(2.6)
 	_hud.caption("12 May 2001", 3.0)
 	await _stage.wait(1.0)
-	_hud.say(HANDS)
+	_stage.say(HANDS)
 	await _stage.wait(6.0)
 	_call_maggie()
 
@@ -132,13 +132,13 @@ func _process(delta: float) -> void:
 		_call_maggie()
 	if beat == Beat.THANKED and not _look_again_said and _player.global_position.z < 6.0:
 		_look_again_said = true
-		_hud.say(LOOK_AGAIN)
+		_stage.say(LOOK_AGAIN)
 	# a nudge if he's stuck
 	if beat in [Beat.PACKET_SEEN, Beat.HOLDING] and not _player.input_locked and not _reader.is_open:
 		_idle += delta
 		if _idle > HINT_AFTER and not _hinted:
 			_hinted = true
-			_hud.say(HINT_MAGAZINE if beat == Beat.PACKET_SEEN else HINT_HOLD)
+			_stage.say(HINT_MAGAZINE if beat == Beat.PACKET_SEEN else HINT_HOLD)
 			if beat == Beat.PACKET_SEEN:
 				Highlight.set_on(_magazine, 0.45)
 
@@ -148,7 +148,7 @@ func _call_maggie() -> void:
 	if _called:
 		return
 	_called = true
-	_hud.say([CALLING], 3.4)
+	_stage.say(CALLING)
 	await _stage.wait(4.0)
 	_photo.drop()
 	_photo.global_transform = $Marks/PhotoOnTable.global_transform
@@ -158,7 +158,7 @@ func _call_maggie() -> void:
 func _on_talk() -> void:
 	if beat != Beat.ARRIVED:
 		if beat == Beat.THANKED:
-			_hud.say(LATER)
+			_stage.say(LATER)
 		return
 	_talk.enabled = false
 	_lock(true)
@@ -216,7 +216,7 @@ func _on_kept() -> void:
 	$Sounds/Paper.play()
 	_lock(false)
 	await _stage.wait(0.3)
-	_hud.say(SAME)
+	_stage.say(SAME)
 	_place.enabled = true
 
 
@@ -313,7 +313,7 @@ func _tuck_packet() -> void:
 
 func _on_portrait() -> void:
 	if beat != Beat.THANKED:
-		_hud.say(NOT_READY)
+		_stage.say(NOT_READY)
 		return
 	beat = Beat.LEAVING
 	_portrait.use.enabled = false

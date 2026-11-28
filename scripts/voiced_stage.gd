@@ -35,6 +35,7 @@ var _left := 0.0
 
 
 func _ready() -> void:
+	add_to_group(&"voiced_stage")  # Thought speaks through it
 	add_child(voice)
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
 	for cue: Dictionary in manifest.cues:

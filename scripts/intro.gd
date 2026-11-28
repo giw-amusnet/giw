@@ -17,7 +17,7 @@ const THERE := "Girl: There."
 const KNOW := "\"Do you know these people?\""
 const SHUTTER := "Mom always said I moved just before the shutter."
 const RIGHT := "She was right."
-const HINT: PackedStringArray = ["I can barely see Grandma through the dust."]
+const HINT := "I can barely see Grandma through the dust."
 ## Shown one after the other while E is held on the portrait, at these points of the wipe.
 const REGRET := [
 	[0.04, "Grandma. I was sixteen at her funeral."],
@@ -42,7 +42,7 @@ const HINT_AFTER := 45.0
 @onready var _camera: Camera3D = $"../Player/Camera3D"
 @onready var _interactor: Interactor = $"../Player/Camera3D/Interactor"
 @onready var _hud: CanvasLayer = $"../HUD"
-@onready var _stage: Stage = $"../Stage"
+@onready var _stage: VoicedStage = $"../Stage"
 @onready var _girl: Node3D = $"../Girl"
 @onready var _girl_flower: Node3D = $"../Girl/Flower"
 @onready var _front: Node3D = $"../House/Doors/FrontDoor"
@@ -97,7 +97,7 @@ func _process(delta: float) -> void:
 			_idle = 0.0 if _portrait.use.progress > 0.0 else _idle + delta
 			if _idle > HINT_AFTER and not _hinted:
 				_hinted = true
-				_hud.say(HINT)
+				_stage.say(HINT)
 
 
 func _physics_process(_delta: float) -> void:

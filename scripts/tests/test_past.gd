@@ -78,6 +78,13 @@ func _run() -> void:
 	var player: CharacterBody3D = past.get_node("Player")
 	var eleanor: Node3D = past.get_node("Eleanor")
 	var portrait := get_first_node_in_group("family_portrait") as FamilyPortrait
+	var silent: Array[String] = []
+	var lines: Array = [past.ARRIVE, past.HANDS, past.CALLING, past.STAY, past.SAME, past.ONE_POT, past.HOLD_IT, past.LET_GO,
+		past.WISH, past.THANKS, past.LOOK_AGAIN, past.NOT_READY, past.LATER, past.HINT_MAGAZINE, past.HINT_HOLD]
+	for text: String in lines + past.TALK + past.PACKET + past.PAGE_LINES.values() + past.SHOW + past.BY_THE_DOOR:
+		if not (past.get_node("Stage") as VoicedStage).has_voice(text):
+			silent.append(text)
+	check(silent.is_empty(), "every line of S03 and S04 has its voice clip %s" % [silent])
 	check(player.get("view") == 1 and past.find_child("Ansel_paperhat_export", true, false).visible == false, "Danny, in third person")
 	check(SitPose.on(eleanor).influence > 0.99, "Grandma sits on her bench")
 	var hair := eleanor.find_child("Grandmother_short03_export", true, false) as MeshInstance3D
@@ -152,6 +159,13 @@ func _run() -> void:
 	check(era.current == 0 and story.grandma_saved, "the present has changed: Grandma lived")
 	var reunion := main.get_node_or_null("Reunion")
 	check(reunion != null and reunion.get_node_or_null("Garden/FrontGarden") != null, "Grandma and her garden are in the present")
+	silent.clear()
+	# "Her blouse is plum." and the two PORTRAIT_AFTER lines have no recording yet (issue #44)
+	lines = [reunion.BLOOM_LINES[1], reunion.FLOWER, reunion.COME, reunion.FINISHED, reunion.GRANDPA, reunion.LATER[0]]
+	for text: String in lines + reunion.THERE_YOU_ARE + reunion.IN_THE_HUG + reunion.STAY + reunion.ON_THE_BENCH:
+		if not (main.get_node("Stage") as VoicedStage).has_voice(text):
+			silent.append(text)
+	check(silent.is_empty(), "every line of S05 and S06 has its voice clip %s" % [silent])
 	check(main.get_node_or_null("House/Exterior/Now") != null, "the house is still worn")
 	player = main.get_node("Player")
 	check(player.global_position.distance_to(Vector3(-4.1, 0, 3.2)) < 0.2 and player.input_locked, "back in front of the portrait")
