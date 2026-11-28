@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/garden_label.tscn" id="27_r"]
 [ext_resource type="PackedScene" path="res://assets/models/small_wooden_table_01/small_wooden_table_01.gltf" id="28_r"]
 [ext_resource type="Script" path="res://scripts/ghost.gd" id="ghost_r"]
+[ext_resource type="Script" path="res://scripts/to_grandpa.gd" id="29_grandpa"]
 
 [sub_resource type="Shader" id="Shader_1"]
 code = "shader_type canvas_item;
@@ -562,3 +563,6 @@ lines = PackedStringArray("Still just as he left it.")
 
 [node name="Shape" type="CollisionShape3D" parent="Reunion/Garden/Workshop"]
 shape = SubResource("BoxShape3D_22")
+
+[node name="SecondVisit" type="Node" parent="."]
+script = ExtResource("29_grandpa")

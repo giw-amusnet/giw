@@ -1,148 +1,304 @@
 extends Node
-## The present after the grandfather's memory (docs/story.md, end of "Second visit"): he steps out of the mended
-## house and finds his grandparents together in the yard. His phone rings ("Honey": Audrey, his wife), he talks
-## to his grandparents (Grandpa jokes about her grandfather Henry), the blonde girl appears and they greet her as
-## his daughter. She giggles, runs back inside, and is gone when he reaches the portrait room (the living room).
-## How she was there before anything changed stays unanswered on purpose.
-## shortcut: nothing loads this scene yet (the grandfather's memory isn't built); open it and press F6.
+## The present after the second visit (Story_Script.md, S09 "Honey" and S10 "You Didn't Tell Us"). Grandpa is alive
+## too: the house is looked after (FamilyHouse.mend), Grandma's garden is where reunion.gd left it, and the two of
+## them are out there, she on her bench, he beside Henry's old chair. Daniel comes back in front of the portrait and
+## Grandpa's part of it fills with colour; a ring he doesn't remember is on his hand; his phone rings ("Honey":
+## Audrey, his wife, with Lily at home). The estate notice on the hall table is now a note from Grandpa asking him
+## over; the mended bird is on the mantel. In the garden he speaks to Grandpa and learns Audrey is Henry Mercer's
+## granddaughter; then Lily comes out of the house with her cosmos, runs back in, waits at the portrait-room doorway
+## and is gone when he gets there. memory_grandpa.tscn loads it when Danny touches the portrait.
+## Not staged yet: the hug (a beat of silence instead), her fading (she's gone in a frame), and the touch that
+## opens the third visit (S11 isn't built).
+## Lines: "Name: ..." is spoken, Daniel's own words are in quotes, the rest is his inner voice; "" is a beat of
+## silence. The Stage is a VoicedStage, so each line plays its clip.
 
-const CALL: PackedStringArray = [
-	"\"Hello? ...Who is this?\"",
-	"Honey: Audrey... your wife? Are you trying to play a prank on me right now?",
-	"Audrey: Your daughter is upset because you didn't bring her with you to your grandparents' house.",
-	"Audrey: You'd better buy her a souvenir, unless you want to face her anger. She really becomes a handful when she gets angry.",
-	"Wife? Since when do I have a wife? Or a daughter, for that matter...",
-	"This must be another effect of the picture... But why? And more importantly, how?",
+const LETTER_SCENE := preload("res://scenes/letter.tscn")
+## Story_Script.md, S09.3, word for word.
+const LETTER := """[i]November 2026
+
+Danny,
+
+Come over on Saturday afternoon if you can. Bring Audrey and Lily. Your grandmother wants to show you the last of the cosmos before the frost gets them.
+
+Henry and I finally fixed the latch on the back door. You can stop lifting it with your knee.
+
+You still have your key. Let yourself in if we're in the garden.
+
+Love,
+Grandpa
+
+P.S. I found your wooden bird. The wing's still holding.[/i]"""
+const OPENING := ["Grandpa, too.", "I don't remember a wedding."]
+const CALL := [
+	"\"Hello?\"",
+	"Audrey: Hi. What time will you be home?",
+	"\"I'm sorry—who is this?\"",
+	"Audrey: Daniel? It's Audrey. Your wife. Can you hear me?",
+	"\"Audrey.\"",
+	"Audrey: Yes. Are you all right?",
+	"\"I am. I found some old things. I'm a bit lost in my head.\"",
+	"Audrey: Okay. Take a minute. Lily wants to show you her drawing.",
+	"\"Lily's there with you?\"",
+	"Audrey: Yes, here at home. She's been asking when Daddy's coming back.",
+	"Lily (on the phone): Mom! Ask Dad if he's coming!",
+	"Audrey: I'm asking him.",
+	"\"I can hear her.\"",
+	"Audrey: She wants you to see it before she adds anything else.",
+	"\"Tell her I'd like that.\"",
+	"Audrey: If you're going to be a while, we can come over later.",
+	"\"Yes. Please.\"",
+	"Audrey: All right. Keep your phone on.",
+	"\"I will.\"",
+	"",
+	"A wife. A daughter. Lives I haven't lived.",
 ]
-const TALK: PackedStringArray = [
-	"\"Grandma. Grandpa.\"",
-	"Grandpa: There he is! Your grandma told me you were here.",
-	"Grandpa: Did you get scolded by your wife again? Ha! She really is a handful, just like her grandfather Henry.",
-	"Grandfather Henry... the neighbour?",
-	"Grandpa found his tools again, and Henry shares the same passion. Maybe they grew close... and maybe our families did too.",
+const AFTER_LETTER := [
+	"He was expecting a visit. This is still their house.",
+	"Grandpa: Ellie, did you put the cups out?",
+	"Grandma: On the little table.",
 ]
-const GIRL: PackedStringArray = [
-	"Grandma: Oh! Why didn't you tell us you brought your daughter too?",
-	"Grandpa: Look at you! Come here, little one.",
-	"Daughter? This little girl? How is that possible?",
-	"She was here before I changed anything. How could she...",
-	"(She giggles.)",
+const BIRD := "The same dent in the beak. The wing we repaired."
+const TALK := [
+	"\"Grandpa.\"",
+	"Grandpa: Danny. There you are.",
+	"\"I thought…\"",
+	"Grandpa: What's the matter?",
+	"\"Can I hug you?\"",
+	"Grandpa: Course you can.",
+	"",
+	"Grandpa: Good to see you, lad.",
+	"\"You too.\"",
+	"Grandma: I told him you'd come today.",
+	"Grandpa: I had it in writing.",
+	"\"You fixed the house.\"",
+	"Grandpa: Henry and I did a bit each week. Fix a door, you notice a window. Kept us busy.",
+	"\"Henry Mercer?\"",
+	"Grandpa: Audrey's grandpa. Still claims that chair introduced the two of you.",
+	"\"Audrey is Henry's granddaughter.\"",
+	"Grandpa: That's right. They used to come over on Sundays.",
+	"Grandma: We've photographs somewhere. You children painted everything you could reach.",
+	"\"I'd like to see them.\"",
+	"Grandpa: We'll dig them out.",
 ]
-const GONE: PackedStringArray = ["She's not here.", "Gone again. Just like the first time."]
-## Reading time for a line: this much, plus READ_PER_CHAR seconds per character (as in memory_1977.gd).
-const READ_BASE := 1.6
-const READ_PER_CHAR := 0.055
-const WALK_CLIP_SPEED := 1.4  # m/s the Mixamo "Walk" clip covers at normal speed
+const LILY := [
+	"Grandpa: Lily! Come and show us that flower.",
+	"Lily: I picked the pink one.",
+	"Grandma: You didn't tell us Lily was with you.",
+	"\"Lily?\"",
+	"Lily: Dad, come on. I want to show you something.",
+	"Audrey said she was at home. I heard her.",
+]
+const WAIT := "\"Lily—wait.\""
+const IN_HERE := "Lily: Dad? In here."
+const LOOK := "Lily: Dad, look."
+const GONE := ["\"Lily?\"", "Mom. Dad."]
+const READY := "Grandpa: We'll be here when you're ready."
+const GRANDPA_FIRST := "I heard Grandpa outside. I need to see him."
+## The script's fallback hint is on-screen text, not a spoken line.
+const HINT_LETTER: PackedStringArray = ["The letter on the hall table has changed."]
+## Seconds without progress before a fallback hint (Story_Script.md, "Shared interaction rules").
+const HINT_AFTER := 45.0
 const GIRL_WALK := 1.0
 const GIRL_RUN := 2.4  # faster than the player (2.0), so she's out of sight before he catches up
 
-@onready var _player: CharacterBody3D = $"../Player"
-@onready var _hud: CanvasLayer = $"../HUD"
-@onready var _interactor: Interactor = $"../Player/Camera3D/Interactor"
-@onready var _front: Node3D = $"../House/Doors/FrontDoor"
-@onready var _grandma: Node3D = $"../Grandmother"
-@onready var _grandpa: Node3D = $"../Grandfather"
-@onready var _girl: Node3D = $"../Daughter"
-@onready var _talk: Interactable = $Talk
-@onready var _ring: AudioStreamPlayer = $Ring
+enum Beat { ARRIVED, RINGING, CALL, LETTER, GARDEN, TALKING, FOLLOW, EMPTY }
+var beat := Beat.ARRIVED
 
-var _ringing := false
-var _following := false
+@onready var _player: CharacterBody3D = $"../Player"
+@onready var _camera: Camera3D = $"../Player/Camera3D"
+@onready var _interactor: Interactor = $"../Player/Camera3D/Interactor"
+@onready var _hud: CanvasLayer = $"../HUD"
+@onready var _stage: VoicedStage = $"../Stage"
+@onready var _front: Node3D = $"../House/Doors/FrontDoor"
+@onready var _eleanor: Node3D = $"../Eleanor"
+@onready var _arthur: Node3D = $"../Arthur"
+@onready var _talk: Interactable = $"../Arthur/Talk"
+@onready var _girl: Node3D = $"../Girl"
+@onready var _flower: Node3D = $"../Girl/Flower"
+@onready var _read: Interactable = $"../Hall/Letter/Read"
+@onready var _bird: Node3D = $"../Bird"
+@onready var _ring: AudioStreamPlayer = $Ring
+@onready var _portrait: FamilyPortrait = get_tree().get_first_node_in_group(&"family_portrait")
+
+var _letter: CanvasLayer
+var _letter_read := false
 var _chat_id := 0  # bumped to end the grandparents' turn-taking loop
-var _skip := false  # debug: Space was pressed during a line
+var _idle := 0.0
+var _hinted := false
 
 
 func _ready() -> void:
-	for floor_neglect in ["../House/Neglect", "../House/Upstairs/Neglect", "../House/Basement/Neglect"]:
-		get_node(floor_neglect).queue_free()  # shortcut: the mended house is only "no dust or debris" until the grandfather beat restores it properly
+	FamilyHouse.mend($"../House", FamilyHouse.KEEP_IN_AUTUMN)
+	Cast.dress(_arthur)
+	_portrait.set_dust(0.0)
+	_portrait.set_colour(FamilyPortrait.Part.ELEANOR, 1.0)
+	_portrait.use.mode = Interactable.Mode.PRESS
+	_portrait.use.prompt = "Touch family portrait"
+	_portrait.use.one_shot = false
+	_portrait.use.max_distance = 2.8
+	_portrait.use.enabled = false
+	_portrait.use.interacted.connect(func() -> void: if beat < Beat.TALKING: _stage.say(GRANDPA_FIRST))
 	_front.locked = false
-	_front.set_open(1.0)  # he's just come out
-	$"../House/Doors/LivingRoomDoor".set_open(1.0)  # the girl's way to the portrait
+	_front.set_open(1.0)  # the grandparents left it open; Lily runs in and out through it
+	$"../House/Doors/LivingRoomDoor".set_open(1.0)  # her way to the portrait
+	# Grandpa's note where the estate notice lay; the one page of it, read with letter.tscn
+	_letter = LETTER_SCENE.instantiate()
+	_letter.get_node("Pages/DeedPage").free()
+	(_letter.get_node("Pages/LetterPage/Text") as RichTextLabel).text = LETTER
+	add_child(_letter)
+	_letter.closed.connect(_on_letter_closed)
+	_read.enabled = false
+	_read.interacted.connect(_on_read)
+	(_bird.get_node("Wing") as Node3D).transform = (_bird.get_node("WingMended") as Node3D).transform  # still holding
+	(_bird.get_node("Look") as Interactable).interacted.connect(func() -> void: _stage.say(BIRD))
 	_girl.visible = false
+	_flower.carry(_girl)
+	_stage.stand(_eleanor, &"EleanorSeat")
+	SitPose.on(_eleanor).influence = 1.0
+	_stage.stand(_arthur, &"ArthurSpot")
 	_gossip()
 	_talk.enabled = false
 	_talk.interacted.connect(_on_talk)
-	_ring.finished.connect(func() -> void: if _ringing: _ring.play())
+	_ring.finished.connect(func() -> void: if beat == Beat.RINGING: _ring.play())
 	_hud.watch(_interactor)
+	_stage.stand(_player, &"PortraitSpot")
+	_camera.rotation.x = 0.22
+	_lock(true)
 	_hud.fade_from_black(2.5)
-	await _wait(2.0)
-	await _lines(["Grandma and Grandpa... together.", "Whatever I change in there changes out here. Maybe I can change the rest too."])
-	await _wait(2.0)
-	_ringing = true
-	_interactor.locked = true  # nothing else is targeted while the phone rings, so the prompt stays up
+	await _stage.wait(1.6)
+	await _portrait.bloom(FamilyPortrait.Part.ARTHUR, 4.5).finished
+	await _stage.wait(0.4)
+	for text: String in OPENING:  # the second as he lowers his hand: a wedding ring catches the light
+		await _stage.line(text)
+	beat = Beat.RINGING
 	_ring.play()
-	_hud.show_prompt(true, "Answer: Honey")
+	_hud.show_prompt(true, "Answer: Honey")  # the script's phone display "Honey" and prompt "Answer", in one
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# debug builds: Space skips the line on screen
-	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_SPACE:
-		_skip = true
-	if _ringing and event.is_action_pressed("interact"):
+	if beat == Beat.RINGING and event.is_action_pressed("interact"):
 		get_viewport().set_input_as_handled()
 		_answer()
 
 
-func _physics_process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var p := _player.global_position
-	if _following and p.x < -1.7 and p.z > 0.0 and p.z < 6.0 and p.y < 2.0:  # inside the living room
-		_following = false
-		_hud.say(GONE)
-		_hud.set_objective("")
+	if beat == Beat.FOLLOW and p.x < -1.7 and p.z > 0.0 and p.z < 6.0 and p.y < 2.0:  # inside the portrait room
+		_room_empty()
+	if beat == Beat.LETTER and not _letter_read and not _letter.is_open and not _hinted:
+		_idle += delta
+		if _idle > HINT_AFTER:
+			_hinted = true
+			_hud.say(HINT_LETTER)
 
 
 func _answer() -> void:
-	_ringing = false
+	beat = Beat.CALL
 	_ring.stop()
 	_hud.show_prompt(false)
-	_player.input_locked = true
-	await _lines(CALL)
-	_player.input_locked = false
-	_interactor.locked = false
+	for text: String in CALL:
+		await _stage.line(text)
+	beat = Beat.LETTER
+	_lock(false)
+	_read.enabled = true
+	_portrait.use.enabled = true
+	_hud.set_objective("Read the letter in the entrance hall.")
+
+
+func _on_read() -> void:
+	_lock(true)
+	_letter.open()
+
+
+## The letter stays readable; his reaction, and the voices from the garden, come only the first time.
+func _on_letter_closed() -> void:
+	_lock(false)
+	if _letter_read:
+		return
+	_letter_read = true
+	_hud.set_objective("")
+	for text: String in AFTER_LETTER:
+		await _stage.line(text)
+	beat = Beat.GARDEN
 	_talk.enabled = true
-	_hud.set_objective("Talk to Grandma and Grandpa")
+	_hud.set_objective("Find Grandpa in the garden.")
 
 
 func _on_talk() -> void:
-	_talk.enabled = false
+	if beat != Beat.GARDEN:
+		if beat > Beat.TALKING:
+			_stage.say(READY)
+		return
+	beat = Beat.TALKING
 	_hud.set_objective("")
-	_player.input_locked = true
-	_interactor.locked = true
+	_lock(true)
+	_hud.set_cutscene(true)
 	_chat_id += 1  # stop their gossip: the lines now say who talks
-	for who: Node3D in [_grandma, _grandpa]:
-		_face(who, _player.global_position)
-		_listen(who)
+	_stage.face(_arthur, _player.global_position, 0.6)
+	_listen(_eleanor)
+	_listen(_arthur)
 	await _lines(TALK)
-	# the girl comes round the corner of the house
-	_girl.global_position = $Marks/GirlCorner.global_position
+	# Lily comes out of the house; Grandpa turns to her
+	_stage.stand(_girl, &"GirlAppear")
 	_girl.visible = true
-	await _walk(_girl, [$Marks/GirlStop], GIRL_WALK)
-	_face(_girl, _player.global_position)
-	for who: Node3D in [_grandma, _grandpa]:
-		_face(who, _girl.global_position)
-	await _lines(GIRL)
-	# and runs back into the house
-	_player.input_locked = false
-	_interactor.locked = false
-	_hud.set_objective("Follow her")
-	_following = true
+	_stage.face(_arthur, _stage.mark(&"GirlStop").global_position, 0.8)
+	await _stage.walk(_girl, [&"GirlStep", &"GirlStop"], GIRL_WALK)
+	_stage.face(_girl, _player.global_position, 0.4)
+	await _lines(LILY)
+	beat = Beat.FOLLOW  # before she runs, so she waits for him at the doorway however fast the lines go
+	_lily_run()
+	await _stage.line(WAIT)
+	_hud.set_cutscene(false)
+	_lock(false)
+	_hud.set_objective("Follow Lily.")
+	_stage.face(_arthur, _eleanor.global_position, 0.8)
 	_gossip()
-	await _walk(_girl, [$Marks/GirlStep, $Marks/GirlDoor, $Marks/GirlHall, $Marks/GirlDoorway, $Marks/GirlRoom], GIRL_RUN)
-	_girl.queue_free()  # out of sight in the portrait room: where she goes is the mystery
+
+
+## Back into the house to the portrait-room doorway; she waits there until he can see her, then goes to the frame.
+func _lily_run() -> void:
+	await _stage.walk(_girl, [&"GirlStep", &"GirlDoor", &"GirlHall", &"GirlDoorway"], GIRL_RUN)
+	var waited := 0.0
+	while beat == Beat.FOLLOW and not _in_hall():
+		_stage.face(_girl, _player.global_position, 0.2)
+		await _stage.wait(0.25)
+		waited += 0.25
+		if waited >= HINT_AFTER and waited - 0.25 < HINT_AFTER:
+			_stage.say(IN_HERE)
+	if beat != Beat.FOLLOW:
+		return
+	_stage.face(_girl, _player.global_position, 0.3)
+	await _stage.line(LOOK)
+	if beat == Beat.FOLLOW:
+		await _stage.walk(_girl, [&"GirlRoom"], GIRL_WALK)
+
+
+func _in_hall() -> bool:
+	var p := _player.global_position
+	return absf(p.x) < 1.5 and p.z < 5.9 and p.z > -6.0 and p.y < 2.0
+
+
+## She fades beside the frame as he comes in. shortcut: gone in one frame, no fade yet.
+func _room_empty() -> void:
+	beat = Beat.EMPTY
+	_girl.visible = false
+	_flower.visible = false
+	_hud.set_objective("")
+	for text: String in GONE:
+		await _stage.line(text)
+	_hud.set_objective("Look at your parents in the portrait.")
 
 
 ## The two of them chatting with each other: they take turns, one talks while the other listens.
 func _gossip() -> void:
 	_chat_id += 1
 	var id := _chat_id
-	_face(_grandma, _grandpa.global_position)
-	_face(_grandpa, _grandma.global_position)
-	var talker := _grandma
-	while id == _chat_id:
-		var listener := _grandpa if talker == _grandma else _grandma
+	var talker := _eleanor
+	while id == _chat_id and is_inside_tree():
+		var listener := _arthur if talker == _eleanor else _eleanor
 		_speak(talker)
 		_listen(listener)
-		await _wait(randf_range(3.0, 6.5))
+		await _stage.wait(randf_range(3.0, 6.5))
 		talker = listener
 
 
@@ -154,43 +310,20 @@ func _speak(who: Node3D) -> void:
 
 func _listen(who: Node3D) -> void:
 	var anim: AnimationPlayer = who.get_node("AnimationPlayer")
-	anim.play(&"Idle" if who == _grandpa else &"Standing_Idle", 0.6, randf_range(0.85, 1.0))
+	anim.play(&"Idle", 0.6, randf_range(0.85, 1.0))
 	anim.seek(randf() * anim.current_animation_length)
 
 
-func _lines(lines: PackedStringArray) -> void:
-	for text in lines:
-		if text.begins_with("Grandma:") or text.begins_with("Grandpa:"):  # whoever has the line gestures
-			var talker := _grandma if text.begins_with("Grandma:") else _grandpa
+## Lines one after the other; whichever grandparent has the line gestures, the other listens.
+func _lines(lines: Array) -> void:
+	for text: String in lines:
+		if text.begins_with("Grandma:") or text.begins_with("Grandpa:"):
+			var talker := _eleanor if text.begins_with("Grandma:") else _arthur
 			_speak(talker)
-			_listen(_grandpa if talker == _grandma else _grandma)
-		var read := READ_BASE + text.length() * READ_PER_CHAR
-		_hud.say([text], read - text.length() * 0.02)  # say() adds 0.02 s per character itself
-		_skip = false
-		var left := read + 0.9
-		while left > 0.0 and not _skip:
-			await get_tree().process_frame
-			if not get_tree().paused:
-				left -= get_process_delta_time()
+			_listen(_arthur if talker == _eleanor else _eleanor)
+		await _stage.line(text)
 
 
-## Turns someone (front −Z) to face a point, upright.
-func _face(who: Node3D, at: Vector3) -> void:
-	at.y = who.global_position.y
-	if who.global_position.distance_to(at) > 0.05:
-		who.look_at(at, Vector3.UP)
-
-
-func _walk(who: Node3D, marks: Array, speed: float) -> void:
-	var anim: AnimationPlayer = who.get_node("AnimationPlayer")
-	anim.play(&"Walk", 0.2, speed / WALK_CLIP_SPEED)
-	for mark: Node3D in marks:
-		_face(who, mark.global_position)
-		var step := create_tween()
-		step.tween_property(who, "global_position", mark.global_position, who.global_position.distance_to(mark.global_position) / speed)
-		await step.finished
-	anim.play(&"Idle", 0.3)
-
-
-func _wait(seconds: float) -> void:
-	await get_tree().create_timer(seconds, false).timeout
+func _lock(on: bool) -> void:
+	_player.input_locked = on
+	_interactor.locked = on

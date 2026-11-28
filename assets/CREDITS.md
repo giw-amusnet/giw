@@ -40,3 +40,4 @@ All third-party assets here are CC0 (public domain, no attribution required). Cr
 - `audio/menu_theme` (the main-menu music): composed and synthesized for this project (felt piano, string pad, D drone, reverb).
 - The view from Orin's window (`shaders/rainy_street.gdshader`), the window grime (and its broken panes) and the letter paper are drawn by shaders (no image files).
 - `scenes/props/car.tscn` (Orin's car): made for this project from CSG shapes.
+- `models/characters/lily` (Lily): generated with [Tripo](https://www.tripo3d.ai) by the team. Licence depends on the Tripo plan it was made on (free-plan models are CC BY 4.0 and need attribution): to confirm.

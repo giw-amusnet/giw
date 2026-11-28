@@ -1,7 +1,8 @@
 extends SceneTree
-## The present after the grandfather's memory, played through: the mended house, the call from Honey, talking to
-## the grandparents, the girl appearing, running inside and vanishing in the living room.
-## Prints PASS/FAIL lines and exits with the number of failures (~1.5 minutes).
+## The present after the second visit, played through (Story_Script.md, S09 and S10): the mended house and the
+## portrait, the call from Honey, Grandpa's note on the hall table and the bird, the grandparents in the garden, Lily
+## appearing, running inside, waiting at the doorway and gone in the portrait room. Also checks every line has its
+## voice clip. Prints PASS/FAIL lines and exits with the number of failures (~1.5 minutes).
 ## Run: godot --headless --path . -s res://scripts/tests/test_present_honey.gd
 
 var fails := 0
@@ -18,35 +19,40 @@ func frames(n: int) -> void:
 		await physics_frame
 
 
-func seconds(s: float) -> void:
-	await create_timer(s).timeout
+func subtitle() -> String:
+	return (current_scene.get_node("HUD/Subtitle") as Label).text
 
 
-func until(cond: Callable, limit: float) -> bool:
+func until(cond: Callable, seconds: float) -> bool:
 	var t := 0.0
-	while not cond.call() and t < limit:
-		await create_timer(0.2).timeout
-		t += 0.2
+	while t < seconds:
+		if cond.call():
+			return true
+		await create_timer(0.1).timeout
+		t += 0.1
 	return cond.call()
 
 
-func aim(player: Node3D, eye_target: Vector3) -> void:
-	var cam: Camera3D = player.get_node("Camera3D")
-	var eye := player.global_position + Vector3(0, 1.6, 0)
-	var d := (eye_target - eye).normalized()
-	player.rotation.y = atan2(-d.x, -d.z)
-	cam.rotation.x = asin(d.y)
+## Presses Space (debug: skips the line on screen) until cond holds, for at most `seconds`.
+func skip_until(cond: Callable, seconds: float) -> bool:
+	var t := 0.0
+	while t < seconds and not cond.call():
+		var k := InputEventKey.new()
+		k.keycode = KEY_SPACE
+		k.pressed = true
+		root.push_input(k)
+		await create_timer(0.1).timeout
+		t += 0.1
+	return cond.call()
 
 
-func press_interact() -> void:
-	var e := InputEventAction.new()
-	e.action = &"interact"
-	e.pressed = true
-	root.push_input(e)
-	await frames(2)
-	e = e.duplicate()
-	e.pressed = false
-	root.push_input(e)
+func tap() -> void:  # press and release E, as real input events
+	for pressed in [true, false]:
+		var e := InputEventAction.new()
+		e.action = &"interact"
+		e.pressed = pressed
+		Input.parse_input_event(e)
+		await frames(2)
 
 
 func _initialize() -> void:
@@ -60,44 +66,66 @@ func _run() -> void:
 	check(main != null and main.name == "PresentHoney", "scene loaded")
 	var beat := main.get_node("Beat")
 	var player: CharacterBody3D = main.get_node("Player")
-	var interactor: Interactor = main.get_node("Player/Camera3D/Interactor")
-	var talk: Interactable = beat.get_node("Talk")
-	var girl: Node3D = main.get_node("Daughter")
+	var talk: Interactable = main.get_node("Arthur/Talk")
+	var girl: Node3D = main.get_node("Girl")
+	var read: Interactable = main.get_node("Hall/Letter/Read")
+	var stage: VoicedStage = main.get_node("Stage")
+	var portrait := get_first_node_in_group("family_portrait") as FamilyPortrait
 	check(main.get_node_or_null("House/Neglect") == null, "no dust or debris in the mended house")
+	check(main.get_node_or_null("House/Exterior/Now/WindowDamage") == null, "no boarded or broken windows")
+	check(main.get_node_or_null("House/Exterior/Shed/Neglect") == null, "the shed is in use")
+	check(main.get_node_or_null("Garden/FrontGarden") != null, "Grandma's garden is there")
+	check(portrait.colour_of(FamilyPortrait.Part.ELEANOR) > 0.99, "Grandma in colour in the portrait")
 	check(not main.get_node("House/Doors/FrontDoor").locked, "front door unlocked")
-	check(not girl.visible, "the girl isn't there yet")
-	check(not talk.enabled, "can't talk before the call")
+	check(SitPose.on(main.get_node("Eleanor")).influence > 0.99, "Grandma sits on her bench")
+	check(not girl.visible and not talk.enabled and not read.enabled, "nothing to do before the call")
+	var silent: Array[String] = []
+	var lines: Array = [beat.BIRD, beat.WAIT, beat.IN_HERE, beat.LOOK, beat.READY, beat.GRANDPA_FIRST]
+	for text: String in lines + beat.OPENING + beat.CALL + beat.AFTER_LETTER + beat.TALK + beat.LILY + beat.GONE:
+		if text != "" and not stage.has_voice(text):
+			silent.append(text)
+	check(silent.is_empty(), "every line of S09 and S10 has its voice clip %s" % [silent])
 
-	check(await until(func() -> bool: return beat._ringing, 15.0), "the phone rings")
-	check((beat.get_node("Ring") as AudioStreamPlayer).playing, "ring sound plays")
-	await press_interact()
+	check(await until(func() -> bool: return portrait.colour_of(FamilyPortrait.Part.ARTHUR) > 0.99, 15.0), "Grandpa's part of the portrait fills with colour")
+	check(await skip_until(func() -> bool: return beat.beat == beat.Beat.RINGING, 20.0), "the phone rings")
+	check(beat.get_node("Ring").playing and main.get_node("HUD/Prompt").label == "Answer: Honey", "Honey; prompt: Answer")
+	await tap()
+	check(beat.beat == beat.Beat.CALL and player.input_locked, "answered: on the phone, standing still")
+	check(await skip_until(func() -> bool: return beat.beat == beat.Beat.LETTER, 60.0), "the call ends")
+	check(not player.input_locked and read.enabled and not talk.enabled, "the letter first, then the garden")
+	portrait.use.press()
 	await frames(5)
-	check(not beat._ringing and player.input_locked, "answered: on the phone, standing still")
-	for i in 6:  # debug: Space skips each line of the call
-		var k := InputEventKey.new()
-		k.keycode = KEY_SPACE
-		k.pressed = true
-		root.push_input(k)
-		await frames(3)
-	check(await until(func() -> bool: return talk.enabled, 2.0), "Space skipped the call's lines")
-	check(await until(func() -> bool: return talk.enabled, 60.0), "after the call the grandparents can be talked to")
-	check(not player.input_locked, "control back after the call")
+	check(subtitle() == beat.GRANDPA_FIRST, "the portrait before the garden: I need to see him")
 
-	player.global_position = Vector3(3.1, 0.0, 14.2)
-	await frames(10)
-	aim(player, talk.global_position)
-	await frames(10)
-	check(interactor.target == talk, "grandparents targeted from the yard")
-	await press_interact()
+	read.press()
 	await frames(5)
-	check(player.input_locked, "talking: control locked")
-	check(await until(func() -> bool: return girl.visible, 60.0), "the girl appears")
-	check(await until(func() -> bool: return beat._following, 60.0), "she runs off and the player can follow")
-	check(not player.input_locked, "control back to follow her")
-	check(await until(func() -> bool: return main.get_node_or_null("Daughter") == null, 20.0), "she is gone once in the living room")
+	check(beat._letter.is_open and player.input_locked, "Grandpa's note, full screen")
+	check("Bring Audrey and Lily" in (beat._letter.get_node("Pages/LetterPage/Text") as RichTextLabel).text and beat._letter.get_node_or_null("Pages/DeedPage") == null, "one page, the script's text")
+	await create_timer(beat._letter.read_time + 1.0).timeout
+	await tap()
+	check(await until(func() -> bool: return not beat._letter.is_open and not player.input_locked, 5.0), "put away")
+	check(await skip_until(func() -> bool: return beat.beat == beat.Beat.GARDEN and talk.enabled, 30.0), "voices from the garden: find Grandpa")
+	main.get_node("Bird/Look").press()
+	await frames(5)
+	check(subtitle() == beat.BIRD, "the wooden bird on the mantel, mended")
 
+	player.global_position = Vector3(-0.9, -0.15, 9.6)  # out in the garden, by Grandpa
+	talk.press()
+	await frames(5)
+	check(player.input_locked, "talking to Grandpa: a staged moment")
+	check(await skip_until(func() -> bool: return girl.visible, 60.0), "Lily comes out of the house")
+	check(await skip_until(func() -> bool: return beat.beat == beat.Beat.FOLLOW and not player.input_locked, 60.0), "she runs back in; he can follow")
+	var doorway: Vector3 = main.get_node("Marks/GirlDoorway").global_position
+	check(await until(func() -> bool: return girl.global_position.distance_to(doorway) < 0.1, 20.0), "she waits at the portrait-room doorway")
+	await create_timer(1.0).timeout
+	check(girl.global_position.distance_to(doorway) < 0.1, "she keeps waiting until he's in the house")
+	talk.press()
+	await frames(5)
+	check(subtitle() == beat.READY, "Grandpa afterwards: we'll be here when you're ready")
+	player.global_position = Vector3(0.0, 0.0, 4.5)
+	check(await skip_until(func() -> bool: return girl.global_position.distance_to(main.get_node("Marks/GirlRoom").global_position) < 0.1, 20.0), "seen from the hall, she goes to the frame")
 	player.global_position = Vector3(-3.0, 0.0, 3.0)
 	await frames(10)
-	check(not beat._following, "entering the living room ends the chase")
+	check(beat.beat == beat.Beat.EMPTY and not girl.visible, "she's gone when he enters the portrait room")
 	print("\n%d failure(s)" % fails)
 	quit(fails)

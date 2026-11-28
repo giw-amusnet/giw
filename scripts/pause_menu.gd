@@ -11,6 +11,7 @@ const PLACES := {
 	"res://scenes/apartment.tscn": ["Brinport", "24 November 2026", ""],
 	"res://scenes/main.tscn": ["Bellwash", "24 November 2026", ""],
 	"res://scenes/past_may_2001.tscn": ["Bellwash", "12 May 2001", "Danny, eight years old"],
+	"res://scenes/memory_grandpa.tscn": ["Bellwash", "9 June 2001", "Danny, eight years old"],
 	"res://scenes/present_honey.tscn": ["Bellwash", "24 November 2026", ""],
 }
 

@@ -1,0 +1,126 @@
+Claire Reed
+Search for words, a cue ID, or a filename.
+
+S11_001  s11_001_you_said_youd_be_home_by_six.mp3  [exported]
+  Upstairs Voices · Story_Script.md line 1335 · spoken · behind the door
+  You said you'd be home by six.
+
+S11_003  s11_003_i_know_i_needed_you_to_call.mp3  [exported]
+  Upstairs Voices · Story_Script.md line 1343 · spoken
+  I know. I needed you to call.
+
+S11_005  s11_005_yes_so_i_wasnt_standing_at_the.mp3  [exported]
+  Upstairs Voices · Story_Script.md line 1351 · spoken
+  Yes. So I wasn't standing at the window.
+
+S11_007  s11_007_so_am_i.mp3  [exported]
+  Upstairs Voices · Story_Script.md line 1359 · spoken
+  So am I.
+
+S12_005  s12_005_mrs_wife.mp3  [exported]
+  Mrs. Wife · Story_Script.md line 1488 · spoken · quietly
+  Mrs. Wife.
+
+S13_002  s13_002_morning_sleepyhead.mp3  [exported]
+  The Cake · Story_Script.md line 1537 · spoken
+  Morning, sleepyhead.
+
+S13_004  s13_004_a_cake.mp3  [exported]
+  The Cake · Story_Script.md line 1547 · spoken
+  A cake?
+
+S13_006  s13_006_all_right_wash_your_hands_ill_find.mp3  [exported]
+  The Cake · Story_Script.md line 1557 · spoken
+  All right. Wash your hands. I'll find the big bowl.
+
+S13_007  s13_007_the_trays_beside_the_cupboard_can_you.mp3  [exported]
+  The Cake · Story_Script.md line 1565 · spoken
+  The tray's beside the cupboard. Can you bring it over?
+
+S13_008  s13_008_did_you_leave_something_in_my_room.mp3  [exported]
+  The Cake · Story_Script.md line 1573 · spoken
+  Did you leave something in my room last night?
+
+S13_010  s13_010_your_father_doesnt_usually_call_me_mrs.mp3  [exported]
+  The Cake · Story_Script.md line 1581 · spoken
+  Your father doesn't usually call me Mrs. Wife.
+
+S13_012  s13_012_i_did_thank_you.mp3  [exported]
+  The Cake · Story_Script.md line 1591 · spoken
+  I did. Thank you.
+
+S13_014  s13_014_weve_been_finding_it_hard_to_talk.mp3  [exported]
+  The Cake · Story_Script.md line 1607 · spoken
+  We've been finding it hard to talk to each other.
+
+S13_016  s13_016_i_know_sweetheart_but_thats_for_us.mp3  [exported]
+  The Cake · Story_Script.md line 1617 · spoken
+  I know, sweetheart. But that's for us to work on. You don't have to make it right.
+
+S13_018  s13_018_oh_absolutely.mp3  [exported]
+  The Cake · Story_Script.md line 1627 · spoken
+  Oh, absolutely.
+
+S13_019  s13_019_you_missed_a_bit.mp3  [exported]
+  The Cake · Story_Script.md line 1639 · spoken
+  You missed a bit.
+
+S13_021  s13_021_of_course_my_mistake.mp3  [exported]
+  The Cake · Story_Script.md line 1647 · spoken
+  Of course. My mistake.
+
+S13_023  s13_023_come_on_chef_i_need_someone_to.mp3  [exported]
+  The Cake · Story_Script.md line 1664 · fallback
+  Come on, chef. I need someone to stir.
+
+S13_024  s13_024_save_a_piece_for_your_dad.mp3  [exported]
+  The Cake · Story_Script.md line 1665 · repeat
+  Save a piece for your dad.
+
+S14_004  s14_004_i_had_help.mp3  [exported]
+  A Chair at the Table · Story_Script.md line 1700 · spoken
+  I had help.
+
+S14_010  s14_010_i_wanted_to_know_what_was_happening.mp3  [exported]
+  A Chair at the Table · Story_Script.md line 1732 · spoken
+  I wanted to know what was happening. I don't like spending the evening worrying.
+
+S14_012  s14_012_thank_you_but_we_still_need_to.mp3  [exported]
+  A Chair at the Table · Story_Script.md line 1740 · spoken
+  Thank you. But we still need to talk.
+
+S14_014  s14_014_id_like_that.mp3  [exported]
+  A Chair at the Table · Story_Script.md line 1750 · spoken
+  I'd like that.
+
+S14_020  s14_020_the_designer_gets_to_choose_his_piece.mp3  [exported]
+  A Chair at the Table · Story_Script.md line 1788 · spoken
+  The designer gets to choose his piece.
+
+S16_001  s16_001_thomas_have_you_seen_the_serving_spoon.mp3  [exported]
+  Downstairs · Story_Script.md line 1933 · spoken · offscreen
+  Thomas, have you seen the serving spoon?
+
+S16_003  s16_003_of_course_it_is.mp3  [exported]
+  Downstairs · Story_Script.md line 1941 · spoken
+  Of course it is.
+
+S16_005  s16_005_there_you_are_your_grandma_said_you.mp3  [exported]
+  Downstairs · Story_Script.md line 1955 · spoken
+  There you are. Your grandma said you were upstairs.
+
+S16_007  s16_007_youre_shaking.mp3  [exported]
+  Downstairs · Story_Script.md line 1969 · spoken
+  You're shaking.
+
+S16_010  s16_010_weve_saved_you_a_place.mp3  [exported]
+  Downstairs · Story_Script.md line 1985 · spoken
+  We've saved you a place.
+
+S16_013  s16_013_danny.mp3  [exported]
+  Downstairs · Story_Script.md line 1997 · fallback
+  Danny?
+
+S19_009  s19_009_danny_its_getting_cold.mp3  [exported]
+  This Way · Story_Script.md line 2346 · spoken · from the dining room
+  Danny? It's getting cold.
