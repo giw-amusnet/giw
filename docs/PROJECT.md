@@ -22,11 +22,11 @@ Full design of the opening: `docs/superpowers/specs/2026-11-28-intro-design.md`.
 | Done | Placeholder / missing |
 |---|---|
 | Three-level house (basement, ground floor, upstairs) with 13 furnished spaces and walkable stairs | Pictures show blurry sepia noise, not real photos (grandma's is a painted placeholder) |
-| First-person walking (WASD/arrows + mouse) | Only grandma's photo can be focused; the other 33 pictures aren't hooked up yet |
+| First-person walking (WASD/arrows + mouse); third person for the memories, with the animated heir character |  Only grandma's photo can be focused; the other 33 pictures aren't hooked up yet |
 | The opening: outside on a foggy morning, the locked door, grandma's photo, hold-to-focus, the pull into the memory | Grandma's memory is a placeholder screen ("50 years earlier") |
 | The outside: yard, path, porch, roof, chimney, fence, bare trees, mist; the player can't leave the yard | The past ("then") version of the house: no clean/cozy dressing or daytime lighting yet |
 | Now/then era switch (`Era` autoload + `era_now`/`era_then` groups) | Sounds are synthesized placeholders (door, wind, clock, pull-in); no music or footsteps |
-| Interaction system (`Interactable` + the player's `Interactor`), minimal prompt, subtitles | No menus or saving; the attic hatch doesn't open; you can't get inside the house in the present |
+| Interaction system (`Interactable` + the player's `Interactor`), minimal prompt, subtitles; room doors open and close with E | No menus or saving; the attic hatch doesn't open; you can't get inside the house in the present |
 
 ## Getting started
 
@@ -34,13 +34,15 @@ Full design of the opening: `docs/superpowers/specs/2026-11-28-intro-design.md`.
 2. Clone the repo. Git LFS downloads the models and textures automatically. If the assets come down as tiny text files, run `git lfs pull`.
 3. Open `project.godot` in Godot and press Play (F5). `scenes/main.tscn` is the starting scene.
 
-Controls: WASD / arrows to walk, mouse to look, **E** to use (press for the door, hold to focus on a photo), Esc frees the mouse (click to recapture).
+Controls: WASD / arrows to walk, mouse to look, **E** to use (press for doors, hold to focus on a photo), Esc frees the mouse (click to recapture). **V** switches between first and third person (debug builds only, for testing).
 
 ## Project layout
 
 ```
 assets/
-  models/<id>/        CC0 furniture, plants and logs from Poly Haven (glTF + textures)
+  models/<id>/        CC0 furniture, plants and logs from Poly Haven; front door from Polyscann, room door from OpenGameArt
+  models/player/      the heir (player character): heir.glb, editable source in source/heir.blend
+  animations/         Quaternius Universal Animation Library (CC0) + humanoid bone maps for retargeting
   textures/<id>/      CC0 textures (Poly Haven, ambientCG) + our cobweb, dust and grandma photo placeholder
   audio/<id>/         sounds (door, wind, clock, pull-in): synthesized placeholders for now
   CREDITS.md          where every third-party asset came from
@@ -53,8 +55,8 @@ scenes/
   decay/              present-day mess per floor (ground_floor_decay.tscn: debris, broken glass, cobwebs)
   hud.tscn            centre dot, E prompt with hold ring, subtitles, focus effect, fades
   memory_grandma.tscn placeholder for grandma's memory (what the opening leads into)
-  player.tscn         first-person player (capsule + camera + Interactor)
-  props/              reusable pieces: cobweb, dust_motes, dust_decal, grandma_photo
+  player.tscn         the player: first-person camera + Interactor, third-person spring-arm camera, Body (heir model + animation)
+  props/              reusable pieces: front_door, room_door, cobweb, dust_motes, dust_decal, grandma_photo
 scripts/
   era.gd              autoload "Era": now/then; frees nodes of the other era as they load
   interactable.gd     put on an Area3D to make something usable (press or hold)
@@ -62,7 +64,8 @@ scripts/
   intro.gd            the opening's logic: door → photo → focus → pull → memory
   bare_tree.gd        @tool leafless tree built from code; change its seed for a new tree
   lamp.gd             attach to lamp/lantern/bulb models (extends no_shadow.gd); goes out in the present
-  player.gd           walking and mouse look (slow walk speed on purpose); input_locked for cutscenes
+  player.gd           walking, mouse look, first/third person (set_view_mode), input_locked for cutscenes
+  door.gd             hinged door (both door scenes): opens with its Interactable, locked doors rattle, per-door tint
   flicker_light.gd    attach to a light to make it waver like a dying bulb or fire (no lights use it right now)
   no_shadow.gd        stops a model blocking the light inside it (lamp.gd builds on it)
   hud/                HUD scripts: key prompt, centre dot, HUD controller
@@ -124,6 +127,7 @@ The house has **no light sources**: the lamps, lanterns, candles and bulbs are o
   - `Now`: the present only (dead trees, weeds, broken fence, boarded and broken windows, fallen slates, ground mist, wind).
   - `Then`: grandma's era. It's empty for now.
 - **Neglect** (present only, group `era_now`): `Cobwebs`, `DustMotes`, `Dust` (decals) and `Decay` (the instance of `decay/ground_floor_decay.tscn`).
+- **Doors:** the front door and the four ground-floor room doors (`upstairs.tscn` has its own `Doors` node for the four upstairs rooms).
 - **Upstairs / Basement:** instances of `upstairs.tscn` and `basement.tscn`, organised the same way (Structure, one node per room, Neglect). Open those scenes to edit those floors.
 
 ### Stairs (read before changing them)
@@ -134,6 +138,41 @@ The player is a `CharacterBody3D`, and it can't climb real steps. Each staircase
 - **`UnderStairs`:** a low invisible box that stops you walking into the solid stair block from the side.
 
 If you move or resize a staircase, move its `Ramp` with it, and keep the matching opening in the floor or ceiling above (a subtraction box in `Structure/Ceiling` or `Structure/Floor`) long enough for headroom. Too short an opening and the player's head catches on the edge halfway up.
+
+### Doors and interaction
+
+- **Two door scenes, so the entrance stands out:**
+  - **`scenes/props/front_door.tscn`:** the heavy, dark-stained wooden door, used only for the front door.
+  - **`scenes/props/room_door.tscn`:** a painted six-panel door with aged off-white paint, a brass knob and its own painted frame, used for every room.
+- **Settings in the Inspector** (both scenes use `scripts/door.gd`):
+  - **`start_open`:** 0 = shut, 1 = fully open. Some doors are deliberately ajar.
+  - **`swing`:** which side of the wall it opens to. All current doors use −1, so they open into the room.
+  - **`locked`:** a locked door rattles instead of opening. The front door is locked.
+  - **`tint`:** multiplies the paint or wood colour. Each room's door has a slightly different paint (pale green, faded blue, cream…).
+  - **`leaf` and `hinge_axis`:** which part swings and around which axis. These are set inside each door scene; leave them alone.
+- **Changes only show in-game.** Open angle and tint are applied when the game runs, so the editor always shows doors shut and untinted.
+- **To add a room door:** drag `room_door.tscn` into a doorway, centred in the wall. A standard doorway is a 1.0 × 2.1 m subtraction box, and the door's frame covers its edges. Rotate it so it lies in the wall: 0° for walls running east–west, ±90° for walls running north–south.
+- **How doors are used:** each door has its own `Interactable` (`LeafBody/Interactable`), which swings with the leaf, and its `interacted` signal opens or closes the door. The front door is different: its `use_interactable` points at the intro's `Exterior/FrontDoor` interactable, so one press triggers both the intro (locked sound, subtitle) and the door's rattle, and the door's own interactable is switched off.
+- **Making something usable with E:** use the `Interactable` system (see `scripts/interactable.gd`): an `Area3D` with that script plus a collision shape, then connect its `interacted` signal.
+
+### The player: first and third person
+
+The game is first person in the house and **third person inside the memories** (the pictures). One `Player` scene handles both views:
+
+- **Switching:** call `player.set_view_mode(player.View.THIRD_PERSON)` when entering a memory, and `View.FIRST_PERSON` when coming back. The direction the player faces carries over between views. In debug builds, V toggles it for testing.
+- **Third-person camera:** sits over the right shoulder on a `SpringArm3D`, so it pulls in instead of going through walls. Mouse look orbits it, and WASD moves relative to the camera.
+- **`Body`:** where the character model lives. It's only visible in third person and turns smoothly towards the walking direction (its front is −Z).
+- **The character, "the heir":** a man around 30 in an olive jacket over a striped shirt, jeans and worn brown shoes, with short messy brown hair. He was built with MakeHuman (the MPFB plugin in Blender), so he's CC0.
+  - **In-game model:** `assets/models/player/heir.glb` (1.80 m tall, 52-bone skeleton with Mixamo names, so Mixamo animations fit directly).
+  - **Editable source:** `assets/models/player/source/heir.blend`, with textures packed in. Godot ignores this folder.
+  - **To change him:** open the `.blend`, edit the `Heir` character (MPFB panel), then re-export. The export steps are: make an export copy, bake modifiers and remove helpers, apply shape keys, then export a GLB with skinning, `+Y up`, and no animations, to `heir.glb`. In `player.tscn` the model is turned 180° inside `Body`, because MakeHuman characters face +Z.
+- **Animations:** from Quaternius's **Universal Animation Library** (CC0, 43 clips) in `assets/animations/ual/`, imported as an *animation library*.
+  - **How the clips fit him:** both skeletons are retargeted to Godot's humanoid profile using the bone maps in `assets/animations/bone_maps/`. That gives them the same bone names, so the clips play on the heir.
+  - **His import has "fix silhouette" on (threshold 2°).** It straightens his A-pose rest pose to the T-pose the clips were made for. Without it his arms and legs come out wrong. Keep it on if you re-export him.
+  - **`Body/AnimationTree`** blends Idle and Walk by speed, and plays Interact once when E is pressed in third person.
+  - **Walking speed in third person** is `third_person_speed` (1.2 m/s). The Walk clip naturally travels 0.97 m/s, so the tree speeds it up to match and his feet don't slide.
+  - **Other useful clips in the library:** `Walk_Formal`, `Idle_Talking`, `Sitting_Enter` / `Sitting_Idle` / `Sitting_Exit`, `PickUp_Table`, `Crouch_*`. Add them to the tree as needed.
+- **Interaction in third person:** the player's one `Interactor` moves from `Camera3D` to the third-person camera when switching views. The HUD and `intro.gd` keep working, because it's the same node. Its `reach_offset` is set to the camera's distance behind the player, so reach and each Interactable's `max_distance` still count from the player. Keep the game starting in first person: `intro.gd` finds the Interactor at `Player/Camera3D/Interactor` when it starts.
 
 ## Visual rules (keep the mood consistent)
 
@@ -150,7 +189,8 @@ Open `scenes/house.tscn` and edit it directly. There is no generator script any 
 - **Move or rotate furniture:** select the model node under its room and use the move/rotate tools.
 - **Add a cobweb:** drag `scenes/props/cobweb.tscn` into the scene. Its origin is the anchor point (top centre), so put it in a ceiling corner, turn it to span the corner diagonally, and scale it (1 = 1 m wide).
 - **Add dust or grime:** drag in `scenes/props/dust_decal.tscn`. It sprays down onto everything inside its box. Set `Size` to cover the surface (keep Y small, about 0.15, for table tops) and rotate it so repeats don't line up.
-- **Add floating dust:** drag in `scenes/props/dust_motes.tscn`. One per room is enough; it fills about a 4 × 2.4 × 4 m box.
+- **Add floating dust:** drag in `scenes/props/dust_motes.tscn`. One per room is enough; it fills about a 4 × 2.4 × 4 m box. The specks are soft and tiny, fade in and out, and only show where there's light, like real dust.
+- **Editing a prop scene** (cobweb, dust, doors) updates every copy in the house. Don't override a prop's mesh or material on a single copy in the Inspector: that saves a private copy, and later changes to the prop scene won't reach it.
 - **Add a light:** the present has none on purpose. For a light that only exists in grandma's day, add an `OmniLight3D` to the `era_then` group, turn shadows on and keep it weak.
 - **Add a memory picture:** duplicate an existing picture node (for example `Hallway/Pictures/HallPicture1`). It must stay in the **`memory_pictures`** group, which is how the game will find them. The picture's front faces its local +Z axis.
 
@@ -198,5 +238,6 @@ The player's `Interactor` (a ray from the camera) finds it. Walls and window fra
 - Sound: replace the synthesized placeholders with recorded CC0 sounds, and add footsteps, house creaks and music.
 - Real photos for the pictures, including grandma's, the darkroom prints and the turned frames in the box room.
 - Present-day mess for upstairs and the basement (only the ground floor has a `Decay` scene so far).
+- Door sounds (creak, latch) for the room doors.
 - The attic: make the hatch open and build the attic.
 - Check performance on weaker machines (Forward+ with fog and shadows is fairly heavy).

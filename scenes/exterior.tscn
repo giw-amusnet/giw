@@ -408,9 +408,9 @@ size = Vector3(1.4, 1.2, 0.6)
 material = SubResource("StandardMaterial3D_lerav")
 
 [node name="CSGBox3D24" type="CSGBox3D" parent="Shell/Cladding" unique_id=1943761533]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 6)
 operation = 2
-size = Vector3(1.1, 2.1, 0.6)
+size = Vector3(1.15, 2.3, 0.6)
 material = SubResource("StandardMaterial3D_lerav")
 
 [node name="CSGBox3D25" type="CSGBox3D" parent="Shell/Cladding" unique_id=9974254]
@@ -747,6 +747,12 @@ material = SubResource("StandardMaterial3D_adblu")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.13, 2.875, 6.13)
 size = Vector3(0.16, 6.05, 0.16)
 material = SubResource("StandardMaterial3D_adblu")
+
+[node name="TransomHole" type="CSGBox3D" parent="Shell/Cladding"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 6)
+operation = 2
+size = Vector3(0.8, 0.28, 0.6)
+material = SubResource("StandardMaterial3D_lerav")
 
 [node name="Roof" type="CSGCombiner3D" parent="Shell" unique_id=1220287773]
 

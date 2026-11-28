@@ -1,23 +1,91 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
-[ext_resource type="Script" path="res://scripts/interactor.gd" id="2_interactor"]
+[ext_resource type="Script" path="res://scripts/interactor.gd" id="4_interactor"]
+[ext_resource type="PackedScene" path="res://assets/models/player/heir.glb" id="2_heir"]
+[ext_resource type="AnimationLibrary" path="res://assets/animations/ual/UAL1_Standard.glb" id="3_qhqgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.3
 height = 1.7
 
-[node name="Player" type="CharacterBody3D"]
-script = ExtResource("1_player")
-floor_constant_speed = true
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_dqkch"]
+fadein_time = 0.2
+fadeout_time = 0.3
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qlg0r"]
+animation = &"Interact"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tuyoq"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fjrip"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_smehm"]
+min_space = 0.0
+blend_point_0/node = SubResource("AnimationNodeAnimation_tuyoq")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"0"
+blend_point_1/node = SubResource("AnimationNodeAnimation_fjrip")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"1"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ur7pv"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_y4r1p"]
+nodes/locomotion/node = SubResource("AnimationNodeBlendSpace1D_smehm")
+nodes/locomotion/position = Vector2(0, 0)
+nodes/walk_speed/node = SubResource("AnimationNodeTimeScale_ur7pv")
+nodes/walk_speed/position = Vector2(220, 0)
+nodes/interact_clip/node = SubResource("AnimationNodeAnimation_qlg0r")
+nodes/interact_clip/position = Vector2(220, 160)
+nodes/interact/node = SubResource("AnimationNodeOneShot_dqkch")
+nodes/interact/position = Vector2(440, 0)
+node_connections = [&"output", 0, &"interact", &"walk_speed", 0, &"locomotion", &"interact", 0, &"walk_speed", &"interact", 1, &"interact_clip"]
+
+[node name="Player" type="CharacterBody3D" unique_id=691780816]
+floor_constant_speed = true
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1791047190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 shape = SubResource("CapsuleShape3D_body")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1947527063]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 fov = 70.0
 
 [node name="Interactor" type="RayCast3D" parent="Camera3D"]
-script = ExtResource("2_interactor")
+script = ExtResource("4_interactor")
+
+[node name="Body" type="Node3D" parent="." unique_id=119213856]
+visible = false
+
+[node name="Heir" parent="Body" unique_id=1663566548 instance=ExtResource("2_heir")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Body" unique_id=949400840]
+root_node = NodePath("../Heir")
+libraries/ = ExtResource("3_qhqgy")
+
+[node name="AnimationTree" type="AnimationTree" parent="Body" unique_id=1496702679]
+root_node = NodePath("../Heir")
+tree_root = SubResource("AnimationNodeBlendTree_y4r1p")
+anim_player = NodePath("../AnimationPlayer")
+parameters/locomotion/blend_position = 0.0
+parameters/walk_speed/scale = 1.0
+parameters/interact/active = false
+parameters/interact/internal_active = false
+parameters/interact/request = 0
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1116639007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=856650420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0, 0)
+spring_length = 2.2
+margin = 0.15
+
+[node name="ThirdPersonCamera" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=372187231]
+fov = 70.0

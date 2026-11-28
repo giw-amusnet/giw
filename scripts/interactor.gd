@@ -9,6 +9,12 @@ signal target_changed(target: Interactable)
 @export var reach := 3.0
 
 var target: Interactable
+## Distance between this ray's origin and the player, when the ray sits on a camera behind them (third person).
+## Reach and each Interactable's max_distance are measured from the player, not from the camera.
+var reach_offset := 0.0:
+	set(value):
+		reach_offset = value
+		target_position = Vector3(0, 0, -(reach + reach_offset))
 ## While locked (during a cutscene) nothing is targeted.
 var locked := false:
 	set(value):
@@ -43,7 +49,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _look_target() -> Interactable:
 	var hit := get_collider()
 	if hit is Interactable and hit.enabled:
-		if global_position.distance_to(get_collision_point()) <= hit.max_distance:
+		if global_position.distance_to(get_collision_point()) - reach_offset <= hit.max_distance:
 			return hit
 	return null
 

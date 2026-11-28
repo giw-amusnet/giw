@@ -56,9 +56,11 @@
 [ext_resource type="PackedScene" path="res://assets/models/Rockingchair_01/Rockingchair_01.gltf" id="54_ayd6c"]
 [ext_resource type="PackedScene" path="res://assets/models/GothicCommode_01/GothicCommode_01.gltf" id="55_yq8x8"]
 [ext_resource type="PackedScene" path="res://scenes/props/cobweb.tscn" id="56_y08by"]
-[ext_resource type="Texture2D" path="res://assets/textures/cobweb/cobweb.png" id="57_e6xbv"]
 [ext_resource type="PackedScene" path="res://scenes/props/dust_motes.tscn" id="58_wmhmw"]
 [ext_resource type="PackedScene" path="res://scenes/props/dust_decal.tscn" id="59_l6yao"]
+[ext_resource type="PackedScene" path="res://scenes/props/front_door.tscn" id="63_ij34q"]
+[ext_resource type="Script" path="res://scripts/door.gd" id="64_4ni8k"]
+[ext_resource type="PackedScene" path="res://scenes/props/room_door.tscn" id="64_5ne2e"]
 [ext_resource type="PackedScene" path="res://scenes/upstairs.tscn" id="67_dlt11"]
 [ext_resource type="PackedScene" path="res://scenes/basement.tscn" id="68_j8m1h"]
 
@@ -241,6 +243,9 @@ size = Vector3(0.01, 1.2, 1.4)
 [sub_resource type="BoxMesh" id="BoxMesh_p3pxi"]
 size = Vector3(1.4, 1.2, 0.01)
 
+[sub_resource type="BoxMesh" id="BoxMesh_5ne2e"]
+size = Vector3(0.8, 0.28, 0.01)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gvsfs"]
 albedo_color = Color(0.75, 0.55, 0.55, 1)
 albedo_texture = ExtResource("25_t68ji")
@@ -249,11 +254,6 @@ normal_enabled = true
 normal_texture = ExtResource("26_dm3oj")
 uv1_scale = Vector3(1.25, 1.25, 1.25)
 uv1_triplanar = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3him6"]
-albedo_color = Color(0.45, 0.34, 0.17, 1)
-metallic = 0.8
-roughness = 0.45
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bnrfy"]
 albedo_color = Color(0.8, 0.77, 0.68, 1)
@@ -696,39 +696,6 @@ roughness = 0.4
 [sub_resource type="BoxMesh" id="BoxMesh_kn2yo"]
 size = Vector3(0.6, 0.45, 0.01)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6fm7k"]
-transparency = 1
-cull_mode = 2
-albedo_texture = ExtResource("57_e6xbv")
-
-[sub_resource type="QuadMesh" id="QuadMesh_kj20m"]
-size = Vector2(1, 0.5)
-center_offset = Vector3(0, -0.25, 0)
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1x3la"]
-emission_shape = 3
-emission_box_extents = Vector3(2, 1.2, 2)
-direction = Vector3(0, 1, 0)
-spread = 180.0
-initial_velocity_min = 0.005
-initial_velocity_max = 0.03
-gravity = Vector3(0, -0.004, 0)
-scale_min = 0.5
-scale_max = 1.5
-turbulence_enabled = true
-turbulence_noise_strength = 0.4
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qpstr"]
-transparency = 1
-albedo_color = Color(1, 0.95, 0.85, 0.55)
-billboard_mode = 3
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
-
-[sub_resource type="QuadMesh" id="QuadMesh_8r24w"]
-material = SubResource("StandardMaterial3D_qpstr")
-size = Vector2(0.012, 0.012)
 
 [node name="House" type="Node3D" unique_id=1511442462]
 
@@ -926,9 +893,9 @@ size = Vector3(0.4, 2.1, 1)
 material = SubResource("StandardMaterial3D_pmn8u")
 
 [node name="CSGBox3D29" type="CSGBox3D" parent="Structure/Walls" unique_id=53462985]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 6)
 operation = 2
-size = Vector3(1.1, 2.1, 0.4)
+size = Vector3(1.15, 2.3, 0.4)
 material = SubResource("StandardMaterial3D_pmn8u")
 
 [node name="CSGBox3D30" type="CSGBox3D" parent="Structure/Walls" unique_id=1648840040]
@@ -971,6 +938,12 @@ material = SubResource("StandardMaterial3D_pmn8u")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.5, 6)
 operation = 2
 size = Vector3(1.4, 1.2, 0.4)
+material = SubResource("StandardMaterial3D_pmn8u")
+
+[node name="CSGBox3D37" type="CSGBox3D" parent="Structure/Walls" unique_id=1497707319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 6)
+operation = 2
+size = Vector3(0.8, 0.28, 0.4)
 material = SubResource("StandardMaterial3D_pmn8u")
 
 [node name="WindowFrames" type="CSGCombiner3D" parent="Structure" unique_id=244147963]
@@ -1186,6 +1159,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.5, 6)
 size = Vector3(1.4, 0.04, 0.12)
 material = SubResource("StandardMaterial3D_pmn8u")
 
+[node name="CSGBox3D43" type="CSGBox3D" parent="Structure/WindowFrames" unique_id=1955370282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.72, 6)
+size = Vector3(0.84, 0.04, 0.12)
+material = SubResource("StandardMaterial3D_pmn8u")
+
+[node name="CSGBox3D44" type="CSGBox3D" parent="Structure/WindowFrames" unique_id=448302142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.48, 6)
+size = Vector3(0.88, 0.04, 0.2)
+material = SubResource("StandardMaterial3D_pmn8u")
+
+[node name="CSGBox3D45" type="CSGBox3D" parent="Structure/WindowFrames" unique_id=1383270154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 2.6, 6)
+size = Vector3(0.04, 0.28, 0.12)
+material = SubResource("StandardMaterial3D_pmn8u")
+
+[node name="CSGBox3D46" type="CSGBox3D" parent="Structure/WindowFrames" unique_id=1257556275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 2.6, 6)
+size = Vector3(0.04, 0.28, 0.12)
+material = SubResource("StandardMaterial3D_pmn8u")
+
+[node name="CSGBox3D47" type="CSGBox3D" parent="Structure/WindowFrames" unique_id=865231191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 6)
+size = Vector3(0.03, 0.28, 0.12)
+material = SubResource("StandardMaterial3D_pmn8u")
+
 [node name="WindowGlass" type="Node3D" parent="Structure" unique_id=82179183]
 
 [node name="Glass" type="MeshInstance3D" parent="Structure/WindowGlass" unique_id=1336907597]
@@ -1230,6 +1228,12 @@ material_override = SubResource("StandardMaterial3D_xj6aa")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_p3pxi")
 
+[node name="TransomGlass" type="MeshInstance3D" parent="Structure/WindowGlass" unique_id=1229723349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 6)
+material_override = SubResource("StandardMaterial3D_xj6aa")
+cast_shadow = 0
+mesh = SubResource("BoxMesh_5ne2e")
+
 [node name="Hallway" type="Node3D" parent="." unique_id=1452803860]
 
 [node name="Furniture" type="CSGCombiner3D" parent="Hallway" unique_id=1507403321]
@@ -1239,16 +1243,6 @@ use_collision = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.005, -0.2)
 size = Vector3(0.9, 0.01, 10.6)
 material = SubResource("StandardMaterial3D_gvsfs")
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="Hallway/Furniture" unique_id=365730476]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03, 5.92)
-size = Vector3(1.1, 2.06, 0.06)
-material = SubResource("StandardMaterial3D_pmn8u")
-
-[node name="CSGBox3D3" type="CSGBox3D" parent="Hallway/Furniture" unique_id=306302321]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1, 5.86)
-size = Vector3(0.06, 0.06, 0.06)
-material = SubResource("StandardMaterial3D_3him6")
 
 [node name="CSGBox3D4" type="CSGBox3D" parent="Hallway/Furniture" unique_id=1345596863]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0.77, 4.7)
@@ -2855,7 +2849,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015172124, 0.63188547, -0.
 shape = SubResource("BoxShape3D_gchl2")
 
 [node name="painted_wooden_chair_03" parent="Kitchen" unique_id=1167354364 instance=ExtResource("46_3rl6s")]
-transform = Transform3D(-0.50000006, -0.8660254, -3.7855173e-08, 0, -4.371139e-08, 1, -0.8660254, 0.50000006, 2.1855696e-08, 3.4, 0.36, 1.75)
+transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, 5.6, 0.36, 4.7)
 
 [node name="Collision" type="StaticBody3D" parent="Kitchen/painted_wooden_chair_03" unique_id=753838825]
 
@@ -3081,105 +3075,65 @@ mesh = SubResource("BoxMesh_kn2yo")
 
 [node name="Cobweb" parent="Neglect/Cobwebs" unique_id=184573868 instance=ExtResource("56_y08by")]
 transform = Transform3D(-0.90926933, 0, -0.90926933, 0, 1.2859011, 0, 0.90926933, 0, -0.90926933, -0.9353653, 2.785, -5.435365)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="Cobweb2" parent="Neglect/Cobwebs" unique_id=990030518 instance=ExtResource("56_y08by")]
 transform = Transform3D(0.91150045, 0, -0.91150045, 0, 1.2890563, 0, 0.91150045, 0, 0.91150045, 0.93424976, 2.785, -5.43425)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="Cobweb3" parent="Neglect/Cobwebs" unique_id=1393877747 instance=ExtResource("56_y08by")]
 transform = Transform3D(-0.6972887, 0, 0.69728905, 0, 0.9861154, 0, -0.69728905, 0, -0.6972887, -1.0413556, 2.785, 5.541355)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="Cobweb4" parent="Neglect/Cobwebs" unique_id=1872971962 instance=ExtResource("56_y08by")]
 transform = Transform3D(-1.0263022, 0, -1.0263022, 0, 1.4514105, 0, 1.0263022, 0, -1.0263022, -6.371849, 2.785, 0.62815106)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="Cobweb5" parent="Neglect/Cobwebs" unique_id=1103633088 instance=ExtResource("56_y08by")]
 transform = Transform3D(-0.8852401, 0, 0.8852401, 0, 1.2519186, 0, -0.8852401, 0, -0.8852401, -6.44238, 2.785, 5.44238)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="Cobweb6" parent="Neglect/Cobwebs" unique_id=1182786550 instance=ExtResource("56_y08by")]
 transform = Transform3D(0.7629759, 0, 0.76297575, 0, 1.0790107, 0, -0.76297575, 0, 0.7629759, -1.996488, 2.785, 5.5035124)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="Cobweb7" parent="Neglect/Cobwebs" unique_id=97974014 instance=ExtResource("56_y08by")]
 transform = Transform3D(-0.62453556, 0, -0.62453556, 0, 0.88322663, 0, 0.62453556, 0, -0.62453556, -6.5727324, 2.785, -5.5727324)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="Cobweb8" parent="Neglect/Cobwebs" unique_id=471788574 instance=ExtResource("56_y08by")]
 transform = Transform3D(0.7581117, 0, -0.7581119, 0, 1.072132, 0, 0.7581119, 0, 0.7581117, -1.9940559, 2.785, -5.5059443)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="Cobweb9" parent="Neglect/Cobwebs" unique_id=1062258998 instance=ExtResource("56_y08by")]
 transform = Transform3D(-0.82076204, 0, 0.82076204, 0, 1.1607329, 0, -0.82076204, 0, -0.82076204, -6.474619, 2.785, -0.525381)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="Cobweb10" parent="Neglect/Cobwebs" unique_id=2132499806 instance=ExtResource("56_y08by")]
 transform = Transform3D(0.61266804, 0, 0.61266804, 0, 0.86644346, 0, -0.61266804, 0, 0.61266804, 6.578666, 2.785, 5.578666)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="Cobweb11" parent="Neglect/Cobwebs" unique_id=671793305 instance=ExtResource("56_y08by")]
 transform = Transform3D(-0.99648166, 0, -0.99648166, 0, 1.4092379, 0, 0.99648166, 0, -0.99648166, 2.1132407, 2.785, 0.61324084)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="Cobweb12" parent="Neglect/Cobwebs" unique_id=2099660954 instance=ExtResource("56_y08by")]
 transform = Transform3D(0.9940257, 0, -0.9940257, 0, 1.4057647, 0, 0.9940257, 0, 0.9940257, 6.387987, 2.785, -5.387987)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="Cobweb13" parent="Neglect/Cobwebs" unique_id=453600200 instance=ExtResource("56_y08by")]
 transform = Transform3D(-0.67894536, 0, -0.678945, 0, 0.9601735, 0, 0.678945, 0, -0.67894536, 1.9544727, 2.785, -5.5455275)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="Cobweb14" parent="Neglect/Cobwebs" unique_id=2066582395 instance=ExtResource("56_y08by")]
 transform = Transform3D(0.6963849, 0, 0.69638485, 0, 0.98483694, 0, -0.69638485, 0, 0.6963849, 6.536808, 2.785, -0.46319243)
-material_override = SubResource("StandardMaterial3D_6fm7k")
-mesh = SubResource("QuadMesh_kj20m")
 
 [node name="DustMotes" type="Node3D" parent="Neglect" unique_id=1103670628]
 
 [node name="DustMotes" parent="Neglect/DustMotes" unique_id=623622421 instance=ExtResource("58_wmhmw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.3, 3)
-process_material = SubResource("ParticleProcessMaterial_1x3la")
-draw_pass_1 = SubResource("QuadMesh_8r24w")
 
 [node name="DustMotes2" parent="Neglect/DustMotes" unique_id=587375419 instance=ExtResource("58_wmhmw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.3, -3)
-process_material = SubResource("ParticleProcessMaterial_1x3la")
-draw_pass_1 = SubResource("QuadMesh_8r24w")
 
 [node name="DustMotes3" parent="Neglect/DustMotes" unique_id=443161777 instance=ExtResource("58_wmhmw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.3, 3)
-process_material = SubResource("ParticleProcessMaterial_1x3la")
-draw_pass_1 = SubResource("QuadMesh_8r24w")
 
 [node name="DustMotes4" parent="Neglect/DustMotes" unique_id=301040230 instance=ExtResource("58_wmhmw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.3, -3)
-process_material = SubResource("ParticleProcessMaterial_1x3la")
-draw_pass_1 = SubResource("QuadMesh_8r24w")
 
 [node name="DustMotes5" parent="Neglect/DustMotes" unique_id=1029048470 instance=ExtResource("58_wmhmw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -2.5)
-process_material = SubResource("ParticleProcessMaterial_1x3la")
-draw_pass_1 = SubResource("QuadMesh_8r24w")
 
 [node name="DustMotes6" parent="Neglect/DustMotes" unique_id=618985726 instance=ExtResource("58_wmhmw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 2.5)
-process_material = SubResource("ParticleProcessMaterial_1x3la")
-draw_pass_1 = SubResource("QuadMesh_8r24w")
 
 [node name="Dust" type="Node3D" parent="Neglect" unique_id=1330891825]
 
@@ -3228,3 +3182,48 @@ size = Vector3(2, 0.3, 2)
 [node name="Upstairs" parent="." unique_id=1186774086 instance=ExtResource("67_dlt11")]
 
 [node name="Basement" parent="." unique_id=1214693869 instance=ExtResource("68_j8m1h")]
+
+[node name="Doors" type="Node3D" parent="." unique_id=1047025996]
+
+[node name="FrontDoor" parent="Doors" unique_id=1529415202 node_paths=PackedStringArray("use_interactable") instance=ExtResource("63_ij34q")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0, 6)
+swing = -1.0
+locked = true
+tint = Color(0.36, 0.28, 0.25, 1)
+use_interactable = NodePath("../../Exterior/FrontDoor")
+
+[node name="LivingRoomDoor" type="Node3D" parent="Doors" unique_id=1282530739 node_paths=PackedStringArray("leaf") instance=ExtResource("64_5ne2e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 0, 3)
+script = ExtResource("64_4ni8k")
+start_open = 0.85
+swing = -1.0
+tint = Color(0.9, 0.95, 0.88, 1)
+leaf = NodePath("Hinge")
+hinge_axis = Vector3(0, -1, 0)
+
+[node name="StudyDoor" type="Node3D" parent="Doors" unique_id=1132984454 node_paths=PackedStringArray("leaf") instance=ExtResource("64_5ne2e")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 0, -3)
+script = ExtResource("64_4ni8k")
+start_open = 0.3
+swing = -1.0
+tint = Color(0.8, 0.82, 0.86, 1)
+leaf = NodePath("Hinge")
+hinge_axis = Vector3(0, -1, 0)
+
+[node name="KitchenDoor" type="Node3D" parent="Doors" unique_id=2097013598 node_paths=PackedStringArray("leaf") instance=ExtResource("64_5ne2e")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.5, 0, 3)
+script = ExtResource("64_4ni8k")
+start_open = 1.0
+swing = 1.0
+tint = Color(1, 0.97, 0.88, 1)
+leaf = NodePath("Hinge")
+hinge_axis = Vector3(0, -1, 0)
+
+[node name="BedroomDoor" type="Node3D" parent="Doors" unique_id=541889941 node_paths=PackedStringArray("leaf") instance=ExtResource("64_5ne2e")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 0, -3)
+script = ExtResource("64_4ni8k")
+start_open = 0.15
+swing = -1.0
+tint = Color(0.95, 0.9, 0.9, 1)
+leaf = NodePath("Hinge")
+hinge_axis = Vector3(0, -1, 0)
