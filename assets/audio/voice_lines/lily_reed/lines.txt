@@ -1,0 +1,91 @@
+Lily Reed
+Search for words, a cue ID, or a filename.
+
+S01_004  s01_004_this_way.mp3  [exported]
+  The Key · Story_Script.md line 141 · spoken
+  This way.
+
+S01_008  s01_008_in_here.mp3  [exported]
+  The Key · Story_Script.md line 158 · fallback
+  In here.
+
+S02_001  s02_001_there.mp3  [exported]
+  Five People · Story_Script.md line 178 · spoken
+  There.
+
+S05_004  s05_004_come_and_see.mp3  [exported]
+  Green in the Glass · Story_Script.md line 480 · spoken
+  Come and see.
+
+S05_007  s05_007_over_here.mp3  [exported]
+  Green in the Glass · Story_Script.md line 494 · fallback
+  Over here.
+
+S09_013  s09_013_mom_ask_dad_if_hes_coming.mp3  [exported]
+  Honey · Story_Script.md line 1042 · spoken · audible through the phone
+  Mom! Ask Dad if he's coming!
+
+S10_021  s10_021_i_picked_the_pink_one.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1246 · spoken · echo
+  I picked the pink one.
+
+S10_024  s10_024_dad_come_on_i_want_to_show.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1260 · spoken · echo
+  Dad, come on. I want to show you something.
+
+S10_027  s10_027_dad_look.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1280 · spoken · echo
+  Dad, look.
+
+S10_030  s10_030_dad_in_here.mp3  [exported]
+  You Didn't Tell Us · Story_Script.md line 1304 · fallback · echo, from the portrait-room doorway
+  Dad? In here.
+
+S17_002  s17_002_daddy.mp3  [exported]
+  The Girl at the Door · Story_Script.md line 2021 · spoken
+  Daddy!
+
+S17_004  s17_004_you_went_without_me.mp3  [exported]
+  The Girl at the Door · Story_Script.md line 2033 · spoken
+  You went without me.
+
+S17_006  s17_006_no_i_was_with_mom_we_couldnt.mp3  [exported]
+  The Girl at the Door · Story_Script.md line 2041 · spoken
+  No. I was with Mom. We couldn't find my shoes.
+
+S17_012  s17_012_can_i_see_the_wooden_bird.mp3  [exported]
+  The Girl at the Door · Story_Script.md line 2071 · spoken
+  Can I see the wooden bird?
+
+S18_011  s18_011_the_pink_one.mp3  [exported]
+  The Life in the Notebooks · Story_Script.md line 2260 · spoken
+  The pink one.
+
+S19_001  s19_001_daddy_come_and_look.mp3  [exported]
+  This Way · Story_Script.md line 2294 · spoken
+  Daddy, come and look.
+
+S19_003  s19_003_why_are_you_on_your_own.mp3  [exported]
+  This Way · Story_Script.md line 2310 · spoken · real child, beside him
+  Why are you on your own?
+
+S19_005  s19_005_this_way.mp3  [exported]
+  This Way · Story_Script.md line 2320 · spoken
+  This way.
+  Recording also used for S01_004.
+
+S19_006  s19_006_did_he_see_me.mp3  [exported]
+  This Way · Story_Script.md line 2330 · spoken
+  Did he see me?
+
+S19_008  s19_008_good.mp3  [exported]
+  This Way · Story_Script.md line 2338 · spoken
+  Good.
+
+S19_011  s19_011_youre_coming_arent_you.mp3  [exported]
+  This Way · Story_Script.md line 2356 · spoken
+  You're coming, aren't you?
+
+S19_013  s19_013_come_on_daddy.mp3  [exported]
+  This Way · Story_Script.md line 2373 · fallback
+  Come on, Daddy.
