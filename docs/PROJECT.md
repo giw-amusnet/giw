@@ -9,7 +9,7 @@ A first-person 3D story game about **the butterfly effect**.
 ### Story draft
 
 - In the [story draft](story.md#the-inheritance), an inheritance letter slides under Orin Rook’s apartment door and tells him where to find the house in Bellwash.
-- A portrait of Senna alone above the mantel opens the 1977 packing flashback. Inside the house, Orin can enter four family memories in any order, with two behind local time shifts.
+- A portrait of Senna alone above the mantel opens the [1977 packing memory](story.md#packing-and-departure). Senna has 30 seconds upstairs before the staircase leads into the departure animation. A brief prompt decides whether Orin finds the front door unlocked or has to enter through a window. Inside, he can enter four family memories in any order, with two behind local time shifts.
 - Each family ending changes what appears in the hallway. Each newly completed memory also reveals the next piece of Orin’s own past. A separate story, [The Spare Copy](story.md#the-spare-copy), follows the prints Sive and Ada made for a family who stayed in the house.
 
 ### Playable opening
@@ -119,6 +119,8 @@ The house has **no light sources**: the lamps, lanterns, candles and bulbs are o
 ### Story routes in the house
 
 In the story draft, the living-room window beside the front door faces `LivingRoom/Pictures/MantelPicture`, the planned home for Senna’s portrait. The main staircase stays open to the upstairs landing and child’s room, and the cellar stairs stay open from the kitchen to the basement storage area.
+
+Senna’s packing items are in the upstairs child’s room, box room, and sewing room. The top of `Hallway/Staircase` starts the departure animation. If Senna locks the front door, the planned entry uses a loose stone by the path and the west living-room side window (`Structure/WindowGlass/Glass`). Both entry routes lead to the same hallway.
 
 | Memory or side story | Entry or trigger | Hallway or landing frame |
 |---|---|---|
@@ -270,7 +272,7 @@ The player's `Interactor` (a ray from the camera) finds it. Walls and window fra
 
 ## Next steps (open for anyone to pick up)
 
-- Stage the apartment opening and Senna’s mantel portrait flashback. Dress the past house with warm lighting and furnishings in `era_then` and tag present-day dust sheets and debris as `era_now`. The story opening will replace the prototype transition to `scenes/memory_grandma.tscn`.
+- Stage the apartment opening and Senna’s playable packing memory, including the door prompt and both present-day entry routes. Dress the past house with warm lighting and furnishings in `era_then` and tag present-day dust sheets and debris as `era_now`. The story opening will replace the prototype transition to `scenes/memory_grandma.tscn`.
 - Reuse the hold-to-focus `Interactable` from `scenes/props/grandma_photo.tscn` for the family memories. Implement returns to the house, the three local time shifts, and their room unlocks.
 - Build the study keepsakes, Orin’s hallway memory sequence, and The Spare Copy’s landing photograph.
 - Sound: music, a crackling fire for grandma's era, and recorded clock/pull-in sounds. Footsteps pick wood/grass/concrete from where the player stands (`_floor_sound` in `player.gd`); tag floors instead if rugs or tiles need their own sound.
