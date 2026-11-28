@@ -9,7 +9,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/keys/keys.ogg" id="7_r"]
 [ext_resource type="AudioStream" path="res://assets/audio/can_on_stone/can_on_stone.wav" id="8_r"]
 [ext_resource type="AudioStream" path="res://assets/audio/paper_rustle/paper_rustle.wav" id="9_r"]
-[ext_resource type="Script" path="res://scripts/stage.gd" id="10_r"]
+[ext_resource type="Script" path="res://scripts/voiced_stage.gd" id="10_r"]
 [ext_resource type="PackedScene" path="res://scenes/characters/lily.tscn" id="11_r"]
 [ext_resource type="PackedScene" path="res://scenes/characters/grandmother.tscn" id="12_r"]
 [ext_resource type="Script" path="res://scripts/walker_steps.gd" id="13_r"]
@@ -233,6 +233,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.9, 11.5)
 
 [node name="Stage" type="Node" parent="." node_paths=PackedStringArray("marks", "hud")]
 script = ExtResource("10_r")
+scenes = PackedStringArray("S01", "S02", "S05", "S06")
 marks = NodePath("../Marks")
 hud = NodePath("../HUD")
 

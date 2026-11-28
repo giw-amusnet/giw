@@ -14,7 +14,6 @@ All third-party assets here are CC0 (public domain, no attribution required). Cr
 - `textures/family_portrait`: made for this project (the family portrait and the photos of Mom and Dad and of Maggie, rendered in the engine from our character models by `scripts/portrait_studio.gd`; the black and white and the dust are done by `shaders/portrait.gdshader`). The photos in the gardening magazine are painted by `shaders/magazine_picture.gdshader`.
 - `textures/crack`: made for this project (drawn by a script).
 - `audio/clock_tick_loop`, `audio/pull_swell`, `audio/can_on_stone` (the watering can heard as the portrait pulls him in): made for this project (synthesized placeholders; swap for recorded CC0 sounds when we have them).
-- `audio/lily_whisper` (the guide girl's lines as a child's whisper: filtered noise shaped by moving vowel formants): made for this project (synthesized placeholders until her lines are recorded). CC0.
 - Sound effects from [Freesound](https://freesound.org), all CC0 (freesound.org/s/<id>, HQ ogg previews):
   - `audio/door_creak`: 219492, 219499 (JarredGibb), 244425 (Aiyumi)
   - `audio/door_shut`: 184307 "Bedroom Door Close" (swiftoid)

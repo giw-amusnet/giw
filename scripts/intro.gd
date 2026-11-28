@@ -14,9 +14,6 @@ const SOONER := "\"I should have come sooner.\""
 const ASK := "\"Hello? Are you here with someone?\""
 const THIS_WAY := "Girl: This way."
 const THERE := "Girl: There."
-## Her lines as a whisper; Stage.ghost_line puts them through the echo (she is only an echo herself).
-const WHISPER_THIS_WAY := preload("res://assets/audio/lily_whisper/this_way.wav")
-const WHISPER_THERE := preload("res://assets/audio/lily_whisper/there.wav")
 const KNOW := "\"Do you know these people?\""
 const SHUTTER := "Mom always said I moved just before the shutter."
 const RIGHT := "She was right."
@@ -157,7 +154,7 @@ func _inside() -> void:
 	await _stage.face(_girl, _camera.global_position, 0.5).finished
 	var wave := _stage.reach(_girl, "Left", $"../Marks/GirlBeckon", $"../Marks/GirlBeckonElbow", 0.4)
 	await _stage.line(ASK)
-	await _stage.ghost_line(THIS_WAY, WHISPER_THIS_WAY)
+	await _stage.ghost_line(THIS_WAY)
 	_stage.release(wave, 0.4)
 	await _stage.walk(_girl, [&"GirlInside", &"GirlCabinet"], girl_speed * 0.8)
 	_watching = false
@@ -171,7 +168,7 @@ func _show_portrait() -> void:
 	beat = Beat.SHOWN
 	_stage.face(_girl, _portrait.global_position, 0.4)
 	var point := _stage.reach(_girl, "Right", $"../Marks/GirlPoint", $"../Marks/GirlPointElbow", 0.5)
-	await _stage.ghost_line(THERE, WHISPER_THERE)
+	await _stage.ghost_line(THERE)
 	await _stage.line(KNOW)
 	_stage.release(point, 0.6)
 	_portrait.use.mode = Interactable.Mode.PRESS

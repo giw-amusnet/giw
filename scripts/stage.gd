@@ -34,8 +34,9 @@ func line(text: String) -> void:
 	await wait(read + 0.9)
 
 
-## A line from the guide girl, whom only Daniel sees: her voice (a whisper) goes through the echoing "Ghost" audio
-## bus (default_bus_layout.tres), inside his head rather than from where she stands, and her subtitle echoes.
+## A line from the guide girl, whom only Daniel sees: her voice goes through the echoing "Ghost" audio bus
+## (default_bus_layout.tres), inside his head rather than from where she stands, and her subtitle echoes. A
+## VoicedStage plays her recorded line; here `voice` is played if given.
 func ghost_line(text: String, voice: AudioStream = null) -> void:
 	if voice:
 		var p := AudioStreamPlayer.new()
