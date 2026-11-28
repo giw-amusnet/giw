@@ -2,7 +2,7 @@
 
 ## Role and relationship to Orin
 
-Kellan is Orin’s father, Leda’s husband, and a picture framer in Ordel. Orin first sees him as an unfamiliar man at a workbench. The 1984 shop scene and the childhood kitchen memory let Orin place his face and learn who he was.
+Kellan is Orin’s father, Leda’s husband, and a picture framer in Ordel. In the happy ending Orin first sees him as an unfamiliar man at a workbench. The 1984 shop scene and the childhood kitchen memory let Orin place his face and learn who he was.
 
 ## Appearance
 

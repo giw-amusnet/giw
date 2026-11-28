@@ -2,7 +2,7 @@
 
 ## Role and relationship to Orin
 
-This is a possible background figure for Orin’s work at the Brinport hardware shop. They are a work contact outside his family. Orin’s reason for taking the job comes to him in his last hallway memory.
+This is a possible background figure for Orin’s work at the Brinport hardware shop. They are a work contact outside his family. Orin remembers taking the job in the happy ending.
 
 ## Appearance if Orin’s work is shown
 

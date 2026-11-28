@@ -2,7 +2,7 @@
 
 ## Role and relationship to Orin
 
-Orin is the playable main character. He is the son of Leda Venn, later Leda Rook, and Kellan Rook. In 2008 he counts stock at a hardware shop in Brinport. His parents and childhood return to him in fragments while he explores the house in Bellwash.
+Orin is the playable main character. He is the son of Leda Venn, later Leda Rook, and Kellan Rook. In 2008 he counts stock at a hardware shop in Brinport. His childhood and memories of his parents return in the happy ending after all four family photographs have been restored.
 
 ## Appearance
 

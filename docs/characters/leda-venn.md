@@ -2,7 +2,7 @@
 
 ## Role and relationship to Orin
 
-Leda Venn, later Leda Rook, is Orin’s mother. She is the daughter of Senna and Davor Venn and Kellan Rook’s wife. She is playable at fourteen in *The Return Address*. Orin also sees her meeting Kellan, riding the bus with him as a child, and living with him in Ordel before his move.
+Leda Venn, later Leda Rook, is Orin’s mother. She is the daughter of Senna and Davor Venn and Kellan Rook’s wife. She is playable at fourteen in *The Return Address*. In the happy ending, Orin sees her meeting Kellan, riding the bus with Orin as a child, and living with him in Ordel before his move.
 
 ## Appearance
 

@@ -10,7 +10,7 @@ A first-person 3D story game about **the butterfly effect**.
 
 - In the [story draft](story.md#the-inheritance), an inheritance letter slides under Orin Rook’s apartment door and tells him where to find the house in Bellwash.
 - A portrait of Senna alone above the mantel opens the [1977 packing memory](story.md#packing-and-departure). Senna has 30 seconds upstairs before the staircase leads into the departure animation. A brief prompt decides whether Orin finds the front door unlocked or has to enter through a window. Inside, he can enter four family memories in any order, with two behind local time shifts.
-- Each family ending changes what appears in the hallway. Each newly completed memory also reveals the next piece of Orin’s own past. A separate story, [The Spare Copy](story.md#the-spare-copy), follows the prints Sive and Ada made for a family who stayed in the house.
+- Each family ending changes what appears in the hallway. All four good endings unlock Orin’s own memories in [The Last Light](story.md#the-last-light). The optional [A Place for Latch](story.md#a-place-for-latch) follows the dog Senna and Davor rescued and restores his portrait upstairs.
 
 ### Playable opening
 
@@ -146,11 +146,11 @@ Senna’s packing items are in the upstairs child’s room, box room, and sewing
 | The Return Address | `Hallway/Pictures/HallPicture6` beside the suitcase | `HallPicture6` |
 | The Red Parcel | `BoxRoom/Pictures/TurnedPicture1` after the box-room time shift | `HallPicture4` |
 | The Chair by the Door | `Darkroom/Prints/Print8` after the darkroom time shift | `HallPicture3` |
-| The Spare Copy | Returned envelope in the box room, cloth sleeve in the sewing room, spare print in the darkroom | `Landing/Pictures/EndOfHallPortrait` |
+| A Place for Latch | Dog tag in the box room, mended collar in the sewing room, dog portrait in the darkroom | `Landing/Pictures/EndOfHallPortrait` |
 
 The box-room shift starts at `Landing/Pictures/LandingPicture1` and uses the vase on the landing table. The sewing-room shift starts at `ChildsRoom/Pictures/ChildsRoomPicture` and uses the stool and worktable. These puzzles gate the existing upstairs `Doors/BoxRoomDoor` and `Doors/SewingRoomDoor`. The darkroom shift starts at a contact print on `Storage/worn_metal_rack` and uses a planned inside bolt at the existing doorway. A shift can be retried on its own without completing a family memory, and the sewing room is optional for the family stories.
 
-The study desk displays the shared chapter keepsakes once both related family endings are known. Orin’s personal memories depend on how many distinct chapters he has completed. The final living-room window scene becomes available after all four, including a playthrough with four blank hallway frames.
+The study desk displays the shared chapter keepsakes once both related family endings are known. The living-room window finale becomes available after all four family memories. With four good endings Orin recovers his own past. With any blank family frame he gets the incomplete ending. Latch’s landing portrait can be restored on either route.
 
 ### How `house.tscn` is organised
 
@@ -316,7 +316,7 @@ The player's `Interactor` (a ray from the camera) finds it. Walls and window fra
 
 - Stage the apartment opening and the hallway’s six blank frames. Follow the transition pattern in `memory_1977.gd` and `return_2008.gd` and record outcomes in `Story`.
 - Reuse the hold-to-focus `Interactable` from `scenes/props/senna_portrait.tscn` for the four family memories. Build the three local time shifts and their room unlocks.
-- Build the study keepsakes, Orin’s hallway memory sequence, and The Spare Copy’s landing photograph.
+- Build the study keepsakes, the two versions of The Last Light, and Latch’s landing portrait.
 - Senna's memory, polish: footsteps and a visible hand-over in the departure, a use for `Story.items`, 1977 dressing for the basement.
 - Sound: music, and recorded clock/pull-in sounds. Footsteps pick wood/grass/concrete from where the player stands (`_floor_sound` in `player.gd`); tag floors instead if rugs or tiles need their own sound.
 - Real photos for the pictures, including the darkroom prints and the turned frames in the box room.
