@@ -1,35 +1,63 @@
 [gd_scene format=3]
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_1x3la"]
+[sub_resource type="Gradient" id="Gradient_life"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_life"]
+gradient = SubResource("Gradient_life")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_drift"]
 emission_shape = 3
 emission_box_extents = Vector3(2, 1.2, 2)
 direction = Vector3(0, 1, 0)
 spread = 180.0
-initial_velocity_min = 0.005
-initial_velocity_max = 0.03
-gravity = Vector3(0, -0.004, 0)
-scale_min = 0.5
-scale_max = 1.5
+initial_velocity_min = 0.003
+initial_velocity_max = 0.02
+gravity = Vector3(0, -0.003, 0)
+scale_min = 0.25
+scale_max = 1.0
+color_ramp = SubResource("GradientTexture1D_life")
 turbulence_enabled = true
-turbulence_noise_strength = 0.4
+turbulence_noise_strength = 0.35
+turbulence_noise_scale = 4.0
+turbulence_noise_speed_random = 0.2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qpstr"]
+[sub_resource type="Gradient" id="Gradient_speck"]
+offsets = PackedFloat32Array(0, 0.35, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_speck"]
+gradient = SubResource("Gradient_speck")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_speck"]
 transparency = 1
-albedo_color = Color(1, 0.95, 0.85, 0.55)
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.96, 0.88, 1)
+albedo_texture = SubResource("GradientTexture2D_speck")
 billboard_mode = 3
+billboard_keep_scale = true
 particles_anim_h_frames = 1
 particles_anim_v_frames = 1
 particles_anim_loop = false
+distance_fade_mode = 1
+distance_fade_min_distance = 0.15
+distance_fade_max_distance = 0.6
 
-[sub_resource type="QuadMesh" id="QuadMesh_8r24w"]
-material = SubResource("StandardMaterial3D_qpstr")
-size = Vector2(0.012, 0.012)
+[sub_resource type="QuadMesh" id="QuadMesh_speck"]
+material = SubResource("StandardMaterial3D_speck")
+size = Vector2(0.016, 0.016)
 
-[node name="DustMotes" type="GPUParticles3D" unique_id=623622421]
+[node name="DustMotes" type="GPUParticles3D"]
 cast_shadow = 0
-amount = 160
+amount = 120
 lifetime = 14.0
 preprocess = 14.0
 visibility_aabb = AABB(-2.5, -1.5, -2.5, 5, 3, 5)
-process_material = SubResource("ParticleProcessMaterial_1x3la")
-draw_pass_1 = SubResource("QuadMesh_8r24w")
+process_material = SubResource("ParticleProcessMaterial_drift")
+draw_pass_1 = SubResource("QuadMesh_speck")

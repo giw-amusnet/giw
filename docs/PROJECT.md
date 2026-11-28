@@ -19,7 +19,7 @@ A first-person 3D story game about **the butterfly effect**.
 | Done | Placeholder / missing |
 |---|---|
 | Three-level house (basement, ground floor, upstairs) with 13 furnished spaces and walkable stairs | Pictures show blurry sepia noise, not real photos |
-| First-person walking (WASD/arrows + mouse) | No interaction yet (can't look at or enter pictures) |
+| First-person walking (WASD/arrows + mouse), E to use things (doors open/close; the front door is locked) | Pictures can't be looked at or entered yet |
 | Lighting and mood: moonlight, flickering lamps, fog, dust, cobwebs | No sound or music |
 | 33 pictures and prints marked for the memory mechanic (13 ground, 10 upstairs, 10 darkroom prints) | No menus, saving, story or memory scenes; the attic hatch doesn't open |
 
@@ -29,13 +29,13 @@ A first-person 3D story game about **the butterfly effect**.
 2. Clone the repo. Git LFS downloads the models and textures automatically. If the assets come down as tiny text files, run `git lfs pull`.
 3. Open `project.godot` in Godot and press Play (F5). `scenes/main.tscn` is the starting scene.
 
-Controls: WASD / arrows to walk, mouse to look, Esc frees the mouse (click to recapture).
+Controls: WASD / arrows to walk, mouse to look, **E** to use what you're looking at (doors), Esc frees the mouse (click to recapture).
 
 ## Project layout
 
 ```
 assets/
-  models/<id>/        CC0 furniture from Poly Haven (glTF + textures)
+  models/<id>/        CC0 furniture from Poly Haven; front door from Polyscann, room door from OpenGameArt
   textures/<id>/      CC0 floor/wall/fabric textures (Poly Haven, ambientCG) + our cobweb and dust textures
   CREDITS.md          where every third-party asset came from
 scenes/
@@ -43,10 +43,11 @@ scenes/
   house.tscn          ground floor, stairs, lighting/environment; instances the two scenes below
   upstairs.tscn       second floor (own scene so people can work on floors in parallel)
   basement.tscn       basement + cellar stairs
-  player.tscn         first-person player (capsule + camera)
-  props/              reusable detail pieces: cobweb, dust_motes, dust_decal
+  player.tscn         first-person player (capsule, camera, interaction ray, on-screen prompt)
+  props/              reusable pieces: front_door, room_door, cobweb, dust_motes, dust_decal
 scripts/
-  player.gd           walking and mouse look (slow walk speed on purpose)
+  player.gd           walking, mouse look (slow walk speed on purpose), E to interact
+  door.gd             hinged door (used by both door scenes): open/close/locked, per-door tint
   flicker_light.gd    attach to any light to make it waver like a dying bulb or fire
   no_shadow.gd        attach to a lamp/lantern model so it doesn't block the light inside it
 docs/PROJECT.md       this file
@@ -96,6 +97,7 @@ Three levels, all the same 14 × 12 m footprint except the smaller basement. Hei
 - **Hallway, LivingRoom, Study, Kitchen, Bedroom:** each holds a `Furniture` CSG node (simple shapes such as rugs and the bookshelf), the furniture models, its lights and a `Pictures` node.
 - **Exterior:** ground and dead trees seen through the windows. The ground has a hole cut out where the house stands, so it doesn't poke into the basement.
 - **Neglect:** `Cobwebs`, `DustMotes` and `Dust` (decals).
+- **Doors:** the front door and the four ground-floor room doors (`upstairs.tscn` has its own `Doors` node for the four upstairs rooms).
 - **Upstairs / Basement:** instances of `upstairs.tscn` and `basement.tscn`, organised the same way (Structure, one node per room, Neglect). Open those scenes to edit those floors.
 
 ### Stairs (read before changing them)
@@ -106,6 +108,21 @@ The player is a `CharacterBody3D`, and it can't climb real steps. Each staircase
 - **`UnderStairs`:** a low invisible box that stops you walking into the solid stair block from the side.
 
 If you move or resize a staircase, move its `Ramp` with it, and keep the matching opening in the floor or ceiling above (a subtraction box in `Structure/Ceiling` or `Structure/Floor`) long enough for headroom. Too short an opening and the player's head catches on the edge halfway up.
+
+### Doors and interaction
+
+- **Two door scenes, so the entrance stands out:**
+  - **`scenes/props/front_door.tscn`:** the heavy, dark-stained wooden door, used only for the front door.
+  - **`scenes/props/room_door.tscn`:** a painted six-panel door with aged off-white paint, a brass knob and its own painted frame, used for every room.
+- **Settings in the Inspector** (both scenes use `scripts/door.gd`):
+  - **`start_open`:** 0 = shut, 1 = fully open. Some doors are deliberately ajar.
+  - **`swing`:** which side of the wall it opens to. All current doors use −1, so they open into the room.
+  - **`locked`:** a locked door rattles instead of opening. The front door is locked.
+  - **`tint`:** multiplies the paint or wood colour. Each room's door has a slightly different paint (pale green, faded blue, cream…).
+  - **`leaf` and `hinge_axis`:** which part swings and around which axis. These are set inside each door scene; leave them alone.
+- **Changes only show in-game.** Open angle and tint are applied when the game runs, so the editor always shows doors shut and untinted.
+- **To add a room door:** drag `room_door.tscn` into a doorway, centred in the wall. A standard doorway is a 1.0 × 2.1 m subtraction box, and the door's frame covers its edges. Rotate it so it lies in the wall: 0° for walls running east–west, ±90° for walls running north–south.
+- **Making something usable with E:** give a node an `interact()` function, plus an optional `prompt()` that returns the hint text, and give it or a child a collision shape. The player's ray (2 m from the camera) finds it automatically and shows "[E] …". Pictures can use the same mechanism later.
 
 ## Visual rules (keep the mood consistent)
 
@@ -122,7 +139,8 @@ Open `scenes/house.tscn` and edit it directly. There is no generator script any 
 - **Move or rotate furniture:** select the model node under its room and use the move/rotate tools.
 - **Add a cobweb:** drag `scenes/props/cobweb.tscn` into the scene. Its origin is the anchor point (top centre), so put it in a ceiling corner, turn it to span the corner diagonally, and scale it (1 = 1 m wide).
 - **Add dust or grime:** drag in `scenes/props/dust_decal.tscn`. It sprays down onto everything inside its box. Set `Size` to cover the surface (keep Y small, about 0.15, for table tops) and rotate it so repeats don't line up.
-- **Add floating dust:** drag in `scenes/props/dust_motes.tscn`. One per room is enough; it fills about a 4 × 2.4 × 4 m box.
+- **Add floating dust:** drag in `scenes/props/dust_motes.tscn`. One per room is enough; it fills about a 4 × 2.4 × 4 m box. The specks are soft and tiny, fade in and out, and only show where there's light, like real dust.
+- **Editing a prop scene** (cobweb, dust, doors) updates every copy in the house. Don't override a prop's mesh or material on a single copy in the Inspector: that saves a private copy, and later changes to the prop scene won't reach it.
 - **Add a light:** add an `OmniLight3D`, turn shadows on, keep it weak, and attach `flicker_light.gd` if it should waver.
 - **Add a memory picture:** duplicate an existing picture node (for example `Hallway/Pictures/HallPicture1`). It must stay in the **`memory_pictures`** group, which is how the game will find them. The picture's front faces its local +Z axis.
 - **Change walls, doors or windows:** edit the box sizes and positions under `Structure/Walls`, and move the matching window frame and glass too.
@@ -144,7 +162,8 @@ Open `scenes/house.tscn` and edit it directly. There is no generator script any 
 
 ## Next steps (open for anyone to pick up)
 
-- Picture interaction: look at a picture (raycast from the camera), show a prompt, and transition into the memory.
+- Picture interaction: give the pictures `interact()`/`prompt()` and a collision shape (the E-to-use system already exists), then transition into the memory.
+- Door sounds (creak, latch, the locked rattle).
 - The first memory scene, and how the player returns to the house.
 - Decide the story: who left the house, and what the butterfly effect changes.
 - Sound: house ambience, clock ticking, floor creaks, flickering bulb.

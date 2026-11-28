@@ -1,0 +1,58 @@
+extends Node3D
+## Hinged door (scenes/props/front_door.tscn, room_door.tscn). The player's E key calls interact(); prompt() is the hint.
+
+## 0 = shut, 1 = fully open. Leave some doors ajar for atmosphere.
+@export_range(0.0, 1.0) var start_open := 0.0
+@export var open_degrees := 100.0
+## 1 or -1: which side of the wall the door swings to.
+@export var swing := 1.0
+@export var locked := false
+## Stain/darken this door's wood (white = as downloaded).
+@export var tint := Color.WHITE
+@export var swing_time := 0.9
+## The node that swings; its origin must sit on the hinge line.
+@export var leaf: Node3D
+## Hinge axis in the leaf's own space (the vertical axis of that node).
+@export var hinge_axis := Vector3.UP
+
+@onready var _body: Node3D = $LeafBody  # collision; its shape is laid out in the leaf's own space
+@onready var _rest := leaf.basis
+var _open := 0.0
+var _tween: Tween
+
+
+func _ready() -> void:
+	_set_open(start_open)
+	if tint != Color.WHITE:  # tints every MeshInstance3D (fittings are CSG, so they keep their colour)
+		for m: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+			var src := m.material_override if m.material_override else m.mesh.surface_get_material(0)
+			if src:
+				var mat := src.duplicate() as BaseMaterial3D
+				mat.albedo_color = mat.albedo_color * tint
+				m.material_override = mat
+
+
+func interact() -> void:
+	if _tween and _tween.is_running():
+		return
+	_tween = create_tween()
+	if locked:
+		var from := _open
+		for to in [0.012, -0.006, 0.008, 0.0]:  # rattles against the lock
+			_tween.tween_method(_set_open, from, to, 0.05)
+			from = to
+		return
+	var target := 0.0 if _open > 0.5 else 1.0
+	_tween.tween_method(_set_open, _open, target, swing_time).set_trans(Tween.TRANS_SINE)
+
+
+func prompt() -> String:
+	if locked:
+		return "Locked"
+	return "Close" if _open > 0.5 else "Open"
+
+
+func _set_open(v: float) -> void:
+	_open = v
+	leaf.basis = _rest * Basis(hinge_axis, deg_to_rad(open_degrees) * v * swing)
+	_body.global_transform = leaf.global_transform

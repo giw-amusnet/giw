@@ -1,0 +1,266 @@
+{
+  "asset": {
+    "generator": "Khronos glTF Blender I/O v5.1.18",
+    "version": "2.0"
+  },
+  "extensionsUsed": [
+    "KHR_materials_specular"
+  ],
+  "scene": 0,
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        1
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "mesh": 0,
+      "name": "Old_Wooden_Door",
+      "translation": [
+        -0.45399999618530273,
+        0.06849999725818634,
+        0
+      ]
+    },
+    {
+      "children": [
+        0
+      ],
+      "mesh": 1,
+      "name": "Old_Wooden_Door_02",
+      "rotation": [
+        0.7071068286895752,
+        0,
+        0,
+        0.7071068286895752
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "doubleSided": true,
+      "extensions": {
+        "KHR_materials_specular": {
+          "specularFactor": 0.5
+        }
+      },
+      "name": "M_Old_Wooden_Door",
+      "normalTexture": {
+        "index": 0
+      },
+      "occlusionTexture": {
+        "index": 3
+      },
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 2
+        },
+        "metallicRoughnessTexture": {
+          "index": 1
+        }
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Old_Wooden_Door_Mesh",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2
+          },
+          "indices": 3,
+          "material": 0
+        }
+      ]
+    },
+    {
+      "name": "Old_Wooden_Door_02_Mesh",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 4,
+            "NORMAL": 5,
+            "TEXCOORD_0": 6
+          },
+          "indices": 7,
+          "material": 0
+        }
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "source": 3
+    }
+  ],
+  "images": [
+    {
+      "mimeType": "image/jpeg",
+      "name": "Old_Wooden_Door_1k_Normal",
+      "uri": "Textures/Old_Wooden_Door_1k_Normal.jpg"
+    },
+    {
+      "mimeType": "image/jpeg",
+      "name": "Old_Wooden_Door_1k_AO-Old_Wooden_Door_1k_Roughness-Old_Wooden_Door_1k_Metallic",
+      "uri": "Textures/Old_Wooden_Door_1K_MetallicRoughness.jpg"
+    },
+    {
+      "mimeType": "image/jpeg",
+      "name": "Old_Wooden_Door_1k_Albedo",
+      "uri": "Textures/Old_Wooden_Door_1k_Albedo.jpg"
+    },
+    {
+      "uri": "Textures/Old_Wooden_Door_1K_AO.jpg"
+    }
+  ],
+  "accessors": [
+    {
+      "bufferView": 0,
+      "componentType": 5126,
+      "count": 2768,
+      "max": [
+        0.906000018119812,
+        0.0560000017285347,
+        -0.009999999776482582
+      ],
+      "min": [
+        -0.008500009775161743,
+        -0.11699999868869781,
+        -2.056999921798706
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 1,
+      "componentType": 5126,
+      "count": 2768,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 2,
+      "componentType": 5126,
+      "count": 2768,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 3,
+      "componentType": 5123,
+      "count": 9366,
+      "type": "SCALAR"
+    },
+    {
+      "bufferView": 4,
+      "componentType": 5126,
+      "count": 626,
+      "max": [
+        0.5519999861717224,
+        0.07999999821186066,
+        0
+      ],
+      "min": [
+        -0.5519999861717224,
+        -0.07999999821186066,
+        -2.1570000648498535
+      ],
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 5,
+      "componentType": 5126,
+      "count": 626,
+      "type": "VEC3"
+    },
+    {
+      "bufferView": 6,
+      "componentType": 5126,
+      "count": 626,
+      "type": "VEC2"
+    },
+    {
+      "bufferView": 7,
+      "componentType": 5123,
+      "count": 1800,
+      "type": "SCALAR"
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 0,
+      "byteLength": 33216,
+      "byteOffset": 0,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 33216,
+      "byteOffset": 33216,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 22144,
+      "byteOffset": 66432,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 18732,
+      "byteOffset": 88576,
+      "target": 34963
+    },
+    {
+      "buffer": 0,
+      "byteLength": 7512,
+      "byteOffset": 107308,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 7512,
+      "byteOffset": 114820,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 5008,
+      "byteOffset": 122332,
+      "target": 34962
+    },
+    {
+      "buffer": 0,
+      "byteLength": 3600,
+      "byteOffset": 127340,
+      "target": 34963
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987
+    }
+  ],
+  "buffers": [
+    {
+      "byteLength": 130940,
+      "uri": "Old_Wooden_Door_1K.bin"
+    }
+  ]
+}
