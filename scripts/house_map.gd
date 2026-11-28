@@ -26,7 +26,14 @@ var restorations: int = 0:
 ## Memory scripts own their player, dialogue and HUD on the inherited estate.
 @export var childhood_memory := false
 
-## Keep the original overcast weather on a planted estate.
+## Show flowers in the beds, lawn and pots once Eleanor has planted the seeds.
+@export var garden_in_bloom := true:
+	set(value):
+		garden_in_bloom = value
+		if is_node_ready():
+			_build_house.call_deferred()
+
+## Keep the original overcast weather on the estate.
 @export var arrival_weather := false:
 	set(value):
 		arrival_weather = value
@@ -35,6 +42,7 @@ var restorations: int = 0:
 
 var _built_restorations := -1
 var _built_arrival_weather := false
+var _built_garden_in_bloom := true
 
 
 func _enter_tree() -> void:
@@ -54,7 +62,8 @@ func _ready() -> void:
 
 
 func _build_house() -> void:
-	if not is_inside_tree() or (_built_restorations == restorations and _built_arrival_weather == arrival_weather):
+	if not is_inside_tree() or (_built_restorations == restorations and _built_arrival_weather == arrival_weather
+			and _built_garden_in_bloom == garden_in_bloom):
 		return
 	var previous := get_node_or_null("House")
 	if previous:
@@ -62,11 +71,14 @@ func _build_house() -> void:
 		previous.queue_free()
 
 	var house := make_house(restorations, childhood_memory, arrival_weather)
+	if not garden_in_bloom and restorations & Restoration.GARDEN:
+		house.get_node("Garden").prepare_for_planting()
 	if not story_chapter:
 		house.get_node("Doors/FrontDoor").locked = false
 	add_child(house)
 	_built_restorations = restorations
 	_built_arrival_weather = arrival_weather
+	_built_garden_in_bloom = garden_in_bloom
 
 
 ## Assemble before entering the tree, while both eras' window and roof pieces still exist.

@@ -92,13 +92,12 @@ func _run() -> void:
 	check(is_zero_approx((portrait.get_node("Photo") as MeshInstance3D).get_instance_shader_parameter(&"dust")), "the portrait is new: no dust")
 	check(portrait.global_position.distance_to(Vector3(-4.25, 2.0, 0.53)) < 0.05, "on the same wall")
 	var beds: Node3D = past.get_node("House/Garden")
-	check(past.restorations == 1 and beds.scene_file_path == "res://scenes/props/grandmother_garden.tscn" and beds.has_node("FrontGarden"), "May uses the restored garden's flower beds and furnishings")
+	check(past.restorations == 1 and beds.scene_file_path == "res://scenes/props/grandmother_garden.tscn", "May uses the restored garden furnishings")
 	check(past.find_children("PottingBench", "", true, false).size() == 1 and past.find_children("WateringCan", "", true, false).size() == 1, "there is one workbench and one watering can in May")
 	check(eleanor.global_position.is_equal_approx(beds.get_node("Bench/Seat2").global_position), "Eleanor sits on the restored garden bench")
 	var left_door_pot: FlowerPot = beds.get_node("Pots/ByTheDoor3")
-	var flowering_spot := left_door_pot.global_position
-	var blooms := left_door_pot.flowers
-	check(blooms > 0 and beds.get_node("Pots/Tipped1").flowers > 0, "the same flowers are already planted in the memory")
+	var door_pot_spot := left_door_pot.global_position
+	check(left_door_pot.flowers == 0, "the pot beside the door has no flowers in May")
 	check(past.has_node("House/Exterior/Yard/Terrain/Collision") and past.has_node("House/Exterior/Lane/TerrainRoad"), "the garden stands on the estate terrain and lane")
 	check(era.current == 1 and past.has_node("House/Exterior/Now/WindowDamage") and past.has_node("House/Exterior/Now/Car"), "the childhood visit keeps the original weathered house")
 	var morning: Environment = past.get_node("House/WorldEnvironment").environment
@@ -106,7 +105,7 @@ func _run() -> void:
 	check(has_fog and past.get_node("House/Exterior/Now/GroundMist").is_visible_in_tree(), "May keeps the arrival fog over the garden")
 	check(morning.sky.resource_path == "res://assets/materials/arrival_sky.tres" and past.get_node("House/Hallway/DimBulb/DimLamplight").is_visible_in_tree(), "the childhood scene uses the arrival sky over the garden-stage corridor lamp")
 	var pot_spot: Vector3 = past.get_node("Marks/PotByDoor").global_position
-	check(pot_spot.distance_to(flowering_spot) > FlowerPot.RADIUS * 2.0 and pot_spot.distance_to(flowering_spot) < 0.5, "the quest pot has a free spot beside the left door flowers")
+	check(pot_spot.distance_to(door_pot_spot) > FlowerPot.RADIUS * 2.0 and pot_spot.distance_to(door_pot_spot) < 0.5, "the quest pot has a free spot beside the existing pot")
 	Engine.time_scale = 3.0
 	check(await until(func() -> bool: return subtitle() == "Grandma: I nearly phoned you this morning, Maggie.", 20.0), "through the open door: she's talking to Maggie")
 	var front: Node3D = past.get_node("House/Doors/FrontDoor")
@@ -169,6 +168,7 @@ func _run() -> void:
 	check(await until(func() -> bool: return subtitle() == "Grandma: For now. I'll see it when I make the tea.", 15.0), "it goes by the door")
 	check(await until(func() -> bool: return subtitle() == "Grandma: Thank you for holding that.", 80.0), "she thanks him")
 	check(past.get_node("QuestProps/ChosenPot").global_position.is_equal_approx(pot_spot), "the pot stands by the front door")
+	check(pot.flowers == 0 and left_door_pot.flowers == 0 and not beds.has_node("FrontGarden"), "the memory garden is still flowerless after Danny plants the seeds")
 	check(await until(func() -> bool: return SitPose.on(eleanor).influence > 0.99 and not player.input_locked, 20.0), "back on her bench; control back")
 	Engine.time_scale = 1.0
 
@@ -179,10 +179,10 @@ func _run() -> void:
 	check(era.current == 0 and story.grandma_saved, "the present has changed: Grandma lived")
 	var reunion := main.get_node_or_null("Reunion")
 	var garden: Node3D = main.get_node("House/Garden")
-	check(reunion != null and garden.has_node("FrontGarden"), "Grandma and the stage's flower beds are in the present")
-	check(garden.get_node("Pots/ByTheDoor3").global_position.is_equal_approx(flowering_spot), "the present keeps the flowering pot in exactly the same place")
+	check(reunion != null and garden.get_node("FrontGarden").is_visible_in_tree(), "Grandma and the stage's flower beds are in the present")
+	check(garden.get_node("Pots/ByTheDoor3").global_position.is_equal_approx(door_pot_spot), "the present keeps the flowering pot in exactly the same place")
 	check(main.find_children("PottingBench", "", true, false).size() == 1, "one shared set of garden furniture")
-	check(garden.get_node("Pots/ByTheDoor3").flowers == blooms and not main.has_node("QuestProps"), "the garden keeps its blossoms and the memory props retire")
+	check(garden.get_node("Pots/ByTheDoor3").flowers > 0 and not main.has_node("QuestProps"), "the same doorstep pot flowers in the present and the memory props retire")
 	var env: Environment = main.get_node("House/WorldEnvironment").environment
 	var foggy := (env.volumetric_fog_enabled and env.volumetric_fog_density > 0.0) or (env.fog_enabled and env.fog_density > 0.0)
 	check(main.has_node("House/RestoredGarden/IndoorDust") and not foggy, "the restored garden uses its midday light")

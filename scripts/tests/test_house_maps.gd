@@ -20,6 +20,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var era := root.get_node("Era")
 	var authored_garden: Dictionary
+	var garden_before_planting: Dictionary
 	var arrival_weather: Array
 	var garden_weather: Array
 
@@ -37,6 +38,7 @@ func _run() -> void:
 			arrival_weather = _outdoor_weather()
 		if PRESETS[i] == 1:
 			authored_garden = _garden_layout()
+			garden_before_planting = _garden_layout(true)
 			garden_weather = _outdoor_weather()
 			var lens := current_scene.get_node("House/RestoredGarden/EveningSun/LensGlare") as MeshInstance3D
 			var player := current_scene.get_node("Player") as Node3D
@@ -67,9 +69,10 @@ func _run() -> void:
 		await scene_changed
 		await physics_frame
 		var layout := _garden_layout()
-		check(layout.size() == authored_garden.size(), "%s has the complete planted garden" % scene)
-		for path in authored_garden:
-			if layout.get(path) != authored_garden[path]:
+		var expected := garden_before_planting if scene == "past_may_2001" else authored_garden
+		check(layout.size() == expected.size(), "%s has the expected garden scenery" % scene)
+		for path in expected:
+			if layout.get(path) != expected[path]:
 				check(false, "%s differs from stage 02 at %s" % [scene, path])
 				break
 		var expected_weather := arrival_weather if scene == "past_may_2001" else garden_weather
@@ -80,8 +83,9 @@ func _run() -> void:
 
 
 ## Compare scene instances, rendered meshes and the settings of procedurally grown pots in their world positions.
-func _garden_layout() -> Dictionary:
+func _garden_layout(before_planting := false) -> Dictionary:
 	var house := current_scene.get_node("House")
+	var beds := house.get_node_or_null("Garden/FrontGarden")
 	var layout := {}
 	for path in ["Garden", "RestoredGarden/Trees", "RestoredGarden/Grass", "RestoredGarden/RoadsideTrees",
 			"Exterior/Yard", "Exterior/Lane/TerrainRoad", "Exterior/Now/Car"]:
@@ -90,6 +94,8 @@ func _garden_layout() -> Dictionary:
 		if not branch:
 			continue
 		for node: Node3D in [branch] + branch.find_children("*", "Node3D", true, true):
+			if before_planting and beds and (node == beds or beds.is_ancestor_of(node)):
+				continue
 			var part := [node.scene_file_path, node.global_transform, node.is_visible_in_tree()]
 			if node is MeshInstance3D and node.mesh:
 				part.append(node.mesh.resource_path)
@@ -98,7 +104,7 @@ func _garden_layout() -> Dictionary:
 			elif node is CollisionShape3D and node.shape:
 				part.append(node.shape.resource_path)
 			elif node is FlowerPot:
-				part.append_array([node.get_script().resource_path, node.pot_seed, node.flowers, node.soil, node.tipped])
+				part.append_array([node.get_script().resource_path, node.pot_seed, 0 if before_planting else node.flowers, node.soil, node.tipped])
 			layout[house.get_path_to(node)] = part
 	return layout
 

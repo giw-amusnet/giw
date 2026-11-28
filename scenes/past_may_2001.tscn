@@ -60,6 +60,7 @@ size = Vector3(0.4, 0.4, 0.4)
 [node name="Past2001" instance=ExtResource("2_r")]
 script = ExtResource("1_r")
 childhood_memory = true
+garden_in_bloom = false
 arrival_weather = true
 
 [node name="Player" parent="." index="0"]
