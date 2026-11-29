@@ -1,0 +1,36 @@
+name: Deploy web build to Pages
+
+# The web build (index.pck is ~550 MB) is too big for git, so it lives as giw-web.zip on the "web-build" release.
+# To update the site: export Web locally, zip build/web, replace the zip on that release, then run this workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download the web build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download web-build --repo "$GITHUB_REPOSITORY" --pattern giw-web.zip
+          mkdir site
+          unzip -q giw-web.zip -d site
+          touch site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
