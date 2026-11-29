@@ -10,6 +10,10 @@ extends Node
 ## On a 2020s AMD integrated GPU at 1080p the house runs at about 35 fps on High, 41 on Medium, 60+ on Low.
 ## Scenes don't need to do anything: lights, meshes and environments are adjusted as they appear (and put back
 ## exactly as they were for High).
+## The web build runs on the Compatibility renderer (WebGL 2), which has no volumetric fog, fog volumes, SSAO,
+## SSIL, SDFGI or TAA, and ignores a ReflectionProbe's interior ambient. There, at every quality: plain distance
+## fog stands in for the volumetric fog (as on Low), and indoors the scene's ambient light is brought down to the
+## indoor probe's, as the probe does in Forward+ (the house would otherwise be lit inside by the sky).
 
 enum Quality { LOW, MEDIUM, HIGH }
 
@@ -21,6 +25,9 @@ const SHADOW_REACH := [20.0, 30.0]
 const SMALL := 0.6
 ## Low: the share of the screen the 3D view is rendered at before FSR scales it up.
 const LOW_SCALE := 0.75
+## Compatibility: how brightly the plain fog standing in for the volumetric haze is lit, relative to the ambient light
+## (matched by eye to Forward+ on the menu at night and on the lane in the morning).
+const WEB_FOG_LIGHT := 1.4
 
 signal changed(quality: Quality)
 
@@ -30,6 +37,7 @@ var quality := Quality.MEDIUM:
 var persist := true
 
 var _pending: Array[Node] = []
+var _indoor_probes: Array[ReflectionProbe] = []  # Compatibility only: the probes whose interior ambient we stand in for
 
 
 func _ready() -> void:
@@ -52,6 +60,11 @@ static func integrated_gpu() -> bool:
 	if gpu.begins_with("intel") and not "arc" in gpu:
 		return true
 	return RegEx.create_from_string(r"^amd\s+radeon\s+((vega\s+\d+\s+)?graphics|\d{3}m)$").search(gpu) != null
+
+
+## True on the Compatibility renderer: the web build (WebGL 2), or `--rendering-method gl_compatibility`.
+static func compatibility() -> bool:
+	return RenderingServer.get_current_rendering_method() == "gl_compatibility"
 
 
 func set_quality(q: Quality) -> void:
@@ -115,8 +128,10 @@ func _apply_global() -> void:
 	var vp := get_tree().root if is_inside_tree() else null
 	if vp:
 		var low := quality == Quality.LOW
-		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if low else Viewport.SCALING_3D_MODE_BILINEAR
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if low and not compatibility() else Viewport.SCALING_3D_MODE_BILINEAR
 		vp.scaling_3d_scale = LOW_SCALE if low else 1.0
+		if compatibility():
+			vp.use_taa = false  # Forward+ only (project setting): it would only warn
 
 
 # ---- things in the scenes, as they come
@@ -124,6 +139,8 @@ func _apply_global() -> void:
 func _on_node_added(n: Node) -> void:
 	if n is DirectionalLight3D or n is GeometryInstance3D:
 		_pending.append(n)  # next frame: meshes and transforms are in place by then
+	elif n is ReflectionProbe and n.interior and n.ambient_mode == ReflectionProbe.AMBIENT_COLOR and compatibility():
+		_indoor_probes.append(n)
 
 
 func _process(_delta: float) -> void:
@@ -141,6 +158,40 @@ func _process(_delta: float) -> void:
 		env = cam.environment
 	if env and int(env.get_meta(&"graphics_quality", -1)) != quality:
 		_tune_environment(env)
+	if env and cam and not _indoor_probes.is_empty():
+		_indoor_light(env, cam)
+
+
+## Compatibility: what an interior ReflectionProbe does to the ambient light in Forward+. The deeper the camera is
+## inside the probe's box (fading over its last metre), the more the scene's ambient light becomes the probe's.
+func _indoor_light(env: Environment, cam: Camera3D) -> void:
+	for i in range(_indoor_probes.size() - 1, -1, -1):
+		if not is_instance_valid(_indoor_probes[i]):
+			_indoor_probes.remove_at(i)
+	if not env.has_meta(&"graphics_original"):
+		return
+	var o: Dictionary = env.get_meta(&"graphics_original")
+	var inside := 0.0
+	var probe: ReflectionProbe = null
+	for p in _indoor_probes:
+		if not p.is_visible_in_tree():
+			continue
+		var depth := p.size * 0.5 - p.to_local(cam.global_position).abs()
+		var d := smoothstep(0.0, 1.0, depth[depth.min_axis_index()])
+		if d > inside:
+			inside = d
+			probe = p
+	if probe == null:
+		env.ambient_light_energy = o.ambient
+		env.ambient_light_color = o.ambient_colour
+	else:
+		env.ambient_light_energy = lerpf(o.ambient, probe.ambient_color_energy, inside)
+		env.ambient_light_color = o.ambient_colour.lerp(probe.ambient_color, inside)
+	if o.vfog and not o.fog and env.fog_enabled:
+		# the stand-in haze dims indoors with the light, as the volumetric haze does (bright indoors, it turns the rooms milky)
+		var dim := _web_fog_colour(env) * (env.ambient_light_energy / maxf(o.ambient, 0.001))
+		dim.a = 1.0
+		env.fog_light_color = dim
 
 
 func _tune_tree(root: Node) -> void:
@@ -193,23 +244,31 @@ func _tune_environment(e: Environment) -> void:
 			ssao = e.ssao_enabled, ssil = e.ssil_enabled, sdfgi = e.sdfgi_enabled, glow = e.glow_enabled,
 			vfog = e.volumetric_fog_enabled, fog = e.fog_enabled, fog_mode = e.fog_mode, fog_density = e.fog_density,
 			fog_colour = e.fog_light_color, fog_energy = e.fog_light_energy, fog_sky = e.fog_sky_affect,
+			ambient = e.ambient_light_energy, ambient_colour = e.ambient_light_color,
 		})
 	var o: Dictionary = e.get_meta(&"graphics_original")
 	var low := quality == Quality.LOW
-	e.ssao_enabled = o.ssao and not low
-	e.ssil_enabled = o.ssil and not low
-	e.sdfgi_enabled = o.sdfgi and not low
+	var web := compatibility()  # none of these exist there: plain fog stands in for the haze at every quality
+	e.ssao_enabled = o.ssao and not low and not web
+	e.ssil_enabled = o.ssil and not low and not web
+	e.sdfgi_enabled = o.sdfgi and not low and not web
 	e.glow_enabled = o.glow and not low
-	e.volumetric_fog_enabled = o.vfog and not low
-	if low and o.vfog and not o.fog:
+	e.volumetric_fog_enabled = o.vfog and not low and not web
+	if (low or web) and o.vfog and not o.fog:
 		# plain distance fog standing in for the volumetric haze: as thick, and as dim as the haze looks in the house
 		# (plain fog glows evenly; brighter turns the rooms milky)
 		e.fog_enabled = true
 		e.fog_mode = Environment.FOG_MODE_EXPONENTIAL
 		e.fog_density = e.volumetric_fog_density * 2.7
-		e.fog_light_color = e.volumetric_fog_albedo * 0.42
 		e.fog_light_energy = 1.0
-		e.fog_sky_affect = 0.0
+		if web:
+			# The web build's only haze, outdoors too: lit as the volumetric haze is by the sky and the moon or sun (its
+			# albedo in the ambient light), over the sky as well. _indoor_light dims it with the ambient indoors.
+			e.fog_light_color = _web_fog_colour(e)
+			e.fog_sky_affect = e.volumetric_fog_sky_affect
+		else:
+			e.fog_light_color = e.volumetric_fog_albedo * 0.42
+			e.fog_sky_affect = 0.0
 	else:
 		e.fog_enabled = o.fog
 		e.fog_mode = o.fog_mode
@@ -218,3 +277,11 @@ func _tune_environment(e: Environment) -> void:
 		e.fog_light_energy = o.fog_energy
 		e.fog_sky_affect = o.fog_sky
 	e.set_meta(&"graphics_quality", quality)
+
+
+## Compatibility: the plain fog's colour outdoors (WEB_FOG_LIGHT times the haze's albedo in the ambient light).
+func _web_fog_colour(e: Environment) -> Color:
+	var o: Dictionary = e.get_meta(&"graphics_original")
+	var c: Color = e.volumetric_fog_albedo * Color(o.ambient_colour) * WEB_FOG_LIGHT
+	c.a = 1.0
+	return c

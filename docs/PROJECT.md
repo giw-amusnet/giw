@@ -407,6 +407,8 @@ Measured on an AMD integrated GPU at 1920 × 1080, vsync off (fps):
 
 Medium mostly saves on the sun's shadows: on High the shadow pass draws the whole yard (about 1,500 extra draw calls and 3 million triangles) even indoors. When you add something, keep in mind what Medium and Low drop: a small prop casts no shadow there, and Low has no volumetric fog, SSAO or glow, so don't make a moment depend on them.
 
+**The web build** (`export_presets.cfg`, preset "Web", to `build/web/`) runs on the Compatibility renderer (WebGL 2), which has no volumetric fog, fog volumes, SSAO, SSIL, SDFGI or TAA, and ignores a ReflectionProbe's interior ambient. `Graphics` stands in for them there at every quality: plain distance fog lit by the scene's ambient light (`WEB_FOG_LIGHT`) and over the sky, and indoors the ambient light and that fog are brought down to the indoor probe's (`Neglect/IndoorAmbient`), so the sky doesn't light the rooms. The preset includes `*.json`: the voice lines read `manifest.json` at run time, and Godot leaves non-resource files out of an export. To try the web renderer without exporting: `godot --path . --rendering-method gl_compatibility`.
+
 ## Visual rules (keep the mood consistent)
 
 - **Foggy morning, not horror.** The present is an early, overcast morning: a pale grey sky that's a little brighter and warmer in the east, a weak low `MorningSun` with soft shadows, and white-grey fog (global volumetric fog plus the ground mist in `exterior.tscn`). The house has no light sources, so rooms are lit only by daylight through the windows. The light-coloured trims outline the windows and door against the dark siding. The past (1977) is a winter night: see "Now and then".

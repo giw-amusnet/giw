@@ -49,7 +49,11 @@ var _manual_look := false
 ## Third person: where the boom was before a framed shot moved it (frame_subject with an offset), to go back to.
 var _shoulder_home := Vector3.ZERO
 var _arm_length := 0.0
+var _shoulder_side := 0.0
 var _boom_moved := false
+## How far the boom sits to the side in a framed shot: the shots were framed with it scaled to the body
+## (0.21 m for Danny), which keeps it clear of the props beside the subject.
+var _shot_side := 0.0
 
 
 func _ready() -> void:
@@ -73,6 +77,7 @@ func _ready() -> void:
 	camera.position.y = eye_height
 	# The third-person boom stays as the scene has it (CameraPivot, SpringArm3D): the past sets Danny's lower and closer.
 	var stature := eye_height / 1.665
+	_shot_side = _spring.position.x * stature
 	var collider: CollisionShape3D = $CollisionShape3D
 	var capsule := collider.shape as CapsuleShape3D
 	capsule.radius = 0.3 * stature
@@ -203,12 +208,15 @@ func _update_camera(delta: float) -> void:
 			_boom_moved = true
 			_shoulder_home = _pivot.position
 			_arm_length = _spring.spring_length
+			_shoulder_side = _spring.position.x
 		var centre := to_local(aim) if dolly else _shoulder_home
 		_pivot.position = _pivot.position.lerp(centre, blend)
 		_spring.spring_length = lerpf(_spring.spring_length, _shot_offset.length() if dolly else _arm_length, blend)
+		_spring.position.x = lerpf(_spring.position.x, _shot_side if dolly else _shoulder_side, blend)
 		if not dolly and _pivot.position.distance_to(_shoulder_home) < 0.005 and absf(_spring.spring_length - _arm_length) < 0.005:
 			_pivot.position = _shoulder_home  # back on his shoulder: the ordinary camera again
 			_spring.spring_length = _arm_length
+			_spring.position.x = _shoulder_side
 			_boom_moved = false
 	if tracking and not _manual_look:
 		var active_camera := _tp_camera if third else camera
